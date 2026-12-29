@@ -1,4 +1,4 @@
-"""Unit, integration, and anonymization audit tests for ng-surface-index."""
+"""Unit, integration, precision-regression, and anonymization audit tests for ng-surface-index."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import openpyxl
 from fastapi.testclient import TestClient
-from shapely.geometry import Polygon, mapping
+from shapely.geometry import Polygon, box, mapping
 
 from ngindex.api.server import app
 from ngindex.ingest.mco_licenses import (
@@ -25,11 +25,28 @@ from ngindex.ingest.mco_licenses import (
     parse_mco_workbook,
 )
 from ngindex.ingest.spatial_seeds import geodesic_area_ha, parse_gpkg_geom
-from ngindex.satellite.sentinel2_cog import FEATURE_NAMES, compute_spectral_temporal_features
+from ngindex.ml.detector import _compute_shape_compactness_and_elongation
+from ngindex.satellite.earth_embeddings import dequantize_aef_int8
+from ngindex.satellite.sentinel2_cog import (
+    FEATURE_NAMES,
+    _scale_reflectance,
+    compute_spectral_temporal_features,
+)
 from ngindex.spatial.export_targets import render_kml_document
 
 ROOT = Path(__file__).resolve().parent.parent
-FORBIDDEN_TERMS = ("sprnt", "chinggisx", "pixel 8", "termux", "ontology", "sufyan", "palantir", "gecd", "speedrunning")
+FORBIDDEN_TERMS = (
+    "sprnt",
+    "chinggisx",
+    "pixel 8",
+    "termux",
+    "ontology",
+    "drone",
+    "sufyan",
+    "palantir",
+    "gecd",
+    "speedrunning",
+)
 
 
 def test_anonymization_audit_public_files():
@@ -52,7 +69,66 @@ def test_anonymization_audit_public_files():
             assert term not in text, f"Forbidden identifier '{term}' found in {path.relative_to(ROOT)}"
 
 
-def test_mco_normalization_helpers():
+def test_earthsearch_boa_offset_regression():
+    """Ensure Earth Search v1 COGs with boa_offset_applied=True do NOT double-subtract -0.1."""
+    raw_dn = np.array([[890, 1450], [420, 2100]], dtype=np.uint16)
+    item_boa_applied = {
+        "properties": {
+            "datetime": "2026-01-14T10:02:11Z",
+            "earthsearch:boa_offset_applied": True,
+        }
+    }
+    asset_with_metadata_offset = {
+        "raster:bands": [{"scale": 0.0001, "offset": -0.1}],
+    }
+    scaled = _scale_reflectance(raw_dn, item_boa_applied, asset_with_metadata_offset)
+    assert np.isclose(scaled[0, 0], 0.089, atol=1e-5), f"Expected 0.089, got {scaled[0, 0]}"
+    assert np.isclose(scaled[1, 0], 0.042, atol=1e-5), f"Expected 0.042, got {scaled[1, 0]}"
+
+    # When boa_offset_applied is explicitly False (raw PB>=04.00 DN with +1000 offset still in pixels):
+    item_unshifted = {
+        "properties": {
+            "datetime": "2026-01-14T10:02:11Z",
+            "earthsearch:boa_offset_applied": False,
+        }
+    }
+    raw_pb04 = np.array([[1890, 2450]], dtype=np.uint16)
+    scaled_pb04 = _scale_reflectance(raw_pb04, item_unshifted, asset_with_metadata_offset)
+    assert np.isclose(scaled_pb04[0, 0], 0.089, atol=1e-5)
+
+
+def test_aef_foundation_embedding_dequantization():
+    """Verify signed-square int8 AEF foundation embeddings restore unit-norm vectors and mask -128 nodata."""
+    raw = np.zeros((64, 2, 2), dtype=np.int8)
+    raw[0, 0, 0] = 90
+    raw[1, 0, 0] = -90
+    raw[:, 0, 1] = -128  # nodata pixel
+    raw[2, 1, 0] = 127
+    raw[3, 1, 1] = -64
+
+    emb, valid = dequantize_aef_int8(raw)
+    assert emb.shape == (64, 2, 2)
+    assert valid[0, 0] and not valid[0, 1]
+    assert np.allclose(emb[:, 0, 1], 0.0)
+    norm_00 = float(np.linalg.norm(emb[:, 0, 0]))
+    assert np.isclose(norm_00, 1.0, atol=1e-4)
+    assert emb[0, 0, 0] > 0 and emb[1, 0, 0] < 0
+
+
+def test_road_ribbon_compactness_and_elongation_veto():
+    """Ensure compact quarry pits pass and elongated highway/road strips trigger geometric veto."""
+    quarry_utm = box(0, 0, 260, 220)  # 260m x 220m open pit
+    comp_q, elong_q = _compute_shape_compactness_and_elongation(quarry_utm)
+    assert comp_q > 0.70
+    assert elong_q < 1.5
+
+    road_strip_utm = box(0, 0, 900, 35)  # 900m x 35m road corridor
+    comp_r, elong_r = _compute_shape_compactness_and_elongation(road_strip_utm)
+    assert comp_r < 0.16
+    assert elong_r > 20.0
+
+
+def test_mco_normalization_and_critical_minerals():
     assert normalize_title_type("QLS") == ("QL", "QLS")
     assert normalize_title_type("ml") == ("ML", "ML")
     assert normalize_state_name("FCT ABUJA") == "FCT"
@@ -65,6 +141,9 @@ def test_mco_normalization_helpers():
     assert "limestone" in classify_commodities("Limestone, Shale")
     assert "coal" in classify_commodities("Sub-bituminous Coal")
     assert "granite" in classify_commodities("Granite, Gneiss")
+    assert "rare_earth_critical" in classify_commodities("Monazite, Zircon, Xenotime")
+    assert "lithium_pegmatite" in classify_commodities("Lithium, Lepidolite, Spodumene")
+    assert "tin_columbite" in classify_commodities("Cassiterite, Columbite, Tantalite")
 
 
 def test_mco_workbook_parser_strips_pii_and_preserves_blank_cells(tmp_path: Path):

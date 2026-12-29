@@ -1,10 +1,40 @@
-/* NG-S01 // Continuous Sentinel-2 L2A Sector Sweeper & Cadastre Ledger */
+/* NG-S01 // 64D Foundation Embedding + Sentinel-2 L2A Sector Sweeper & Cadastre Ledger */
 (function () {
   "use strict";
 
   const STAC_URL = "https://earth-search.aws.element84.com/v1/search";
   const SWEEP_INTERVAL_SEC = 15;
   const DATA_POLL_MS = 60000;
+  const FEEDBACK_STORAGE_KEY = "ng_s01_site_feedback_v1";
+  const CRITICAL_TAGS = new Set([
+    "rare_earth_critical",
+    "lithium_pegmatite",
+    "tin_columbite",
+    "gold",
+    "lead_zinc_barite",
+  ]);
+
+  const COMMODITY_LABELS = {
+    rare_earth_critical: "RARE-EARTH/MONAZITE",
+    lithium_pegmatite: "LITHIUM",
+    tin_columbite: "TIN/COLUMBITE",
+    gold: "GOLD",
+    lead_zinc_barite: "LEAD/ZINC/BARITE",
+    limestone: "LIMESTONE",
+    marble_dolomite: "MARBLE/DOLOMITE",
+    granite: "GRANITE",
+    coal: "COAL",
+    iron_laterite: "IRON/LATERITE",
+    sand_clay_laterite: "LATERITE/CLAY",
+  };
+
+  function loadFeedbackMap() {
+    try {
+      return JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || "{}") || {};
+    } catch (_) {
+      return {};
+    }
+  }
 
   const app = {
     stats: null,
@@ -26,20 +56,21 @@
     probeMode: false,
     timerHandle: null,
     lastUpdatedStamp: "",
+    feedback: loadFeedbackMap(),
   };
 
   const TIER_SHORT = {
-    tier_4_field_verified: ["VERIFIED", "solid"],
-    tier_3_multi_source_active: ["AI+SEED", "solid"],
-    tier_2_ai_detected: ["AI NEW", ""],
-    tier_1_open_satellite_seed: ["SEED", ""],
+    tier_4_field_verified: ["VERIFIED", "emerald"],
+    tier_3_multi_source_active: ["CONFIRMED+AI", "emerald"],
+    tier_1_open_satellite_seed: ["OPEN SEED", "teal"],
+    tier_2_ai_detected: ["64D AI LEAD", "amber"],
   };
 
   const MATCH_SHORT = {
-    matched_extraction_lease: ["MATCHED", ""],
+    matched_extraction_lease: ["LEASE MATCH", ""],
     unmatched_off_cadastre: ["OFF-GRID", "accent"],
     exploration_only_in_lga: ["EL-ONLY", "accent"],
-    revoked_or_expired_match: ["REV/EXP", "accent"],
+    revoked_or_expired_match: ["REVOKED/EXP", "accent"],
   };
 
   function esc(v) {
@@ -50,18 +81,72 @@
       .replaceAll('"', "&quot;");
   }
 
-  function polyColor(p) {
-    if (
+  function effectiveTier(p) {
+    const fb = app.feedback[p.site_id];
+    if (fb && fb.verdict === "confirmed") return "tier_4_field_verified";
+    return p.verification_tier;
+  }
+
+  function polyStyle(p) {
+    const tier = effectiveTier(p);
+    const isOffGrid =
       p.license_match_status === "unmatched_off_cadastre" ||
-      p.license_match_status === "revoked_or_expired_match" ||
-      p.license_match_status === "exploration_only_in_lga"
-    ) {
-      return "#d94e34";
+      p.license_match_status === "revoked_or_expired_match";
+
+    if (tier === "tier_4_field_verified" || tier === "tier_3_multi_source_active") {
+      const c = isOffGrid ? "#d94e34" : "#10b981";
+      return { color: c, weight: 2.8, fillColor: c, fillOpacity: 0.24, dashArray: null };
     }
-    if (p.verification_tier === "tier_3_multi_source_active") return "#10b981";
-    if (p.verification_tier === "tier_2_ai_detected") return "#ffffff";
-    if (p.verification_tier === "tier_4_field_verified") return "#10b981";
-    return "#737373";
+    if (tier === "tier_1_open_satellite_seed") {
+      const c = isOffGrid ? "#d94e34" : "#06b6d4";
+      return { color: c, weight: 2.4, fillColor: c, fillOpacity: 0.22, dashArray: null };
+    }
+    // tier_2_ai_detected: high-contrast dashed Amber Gold (never white!)
+    return {
+      color: isOffGrid ? "#d94e34" : "#f59e0b",
+      weight: 2.4,
+      fillColor: "#f59e0b",
+      fillOpacity: 0.2,
+      dashArray: "6 3",
+    };
+  }
+
+  function updateFeedbackCounter() {
+    const el = document.getElementById("feedback-count");
+    if (el) el.textContent = String(Object.keys(app.feedback || {}).length);
+  }
+
+  async function recordSiteFeedback(siteId, verdict) {
+    app.feedback[siteId] = {
+      site_id: siteId,
+      verdict,
+      timestamp_utc: new Date().toISOString(),
+    };
+    try {
+      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(app.feedback));
+    } catch (_) {}
+    updateFeedbackCounter();
+
+    // Best-effort sync if running against local FastAPI server
+    fetch("./api/v1/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        site_id: siteId,
+        confirmed_active: verdict === "confirmed",
+        notes: verdict === "rejected" ? "user_rejected_false_positive" : "user_confirmed_pit",
+      }),
+    }).catch(() => {});
+
+    if (verdict === "rejected") {
+      document.getElementById("site-drawer").classList.add("hidden");
+      app.selectedSiteId = null;
+    }
+    applySiteFilters();
+    renderPriorityList();
+    if (verdict === "confirmed") {
+      selectSite(siteId, false);
+    }
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {
@@ -94,19 +179,12 @@
     L.control.layers({ SATELLITE: satGroup, OSM: osm }, {}, { position: "topleft" }).addTo(map);
 
     app.siteLayer = L.geoJSON([], {
-      style: (feat) => {
-        const c = polyColor(feat.properties);
-        return {
-          color: c,
-          weight: feat.properties.verification_tier === "tier_1_open_satellite_seed" ? 1.5 : 2.2,
-          fillColor: c,
-          fillOpacity: feat.properties.verification_tier === "tier_1_open_satellite_seed" ? 0.18 : 0.28,
-        };
-      },
+      style: (feat) => polyStyle(feat.properties),
       onEachFeature: (feat, layer) => {
         const sid = feat.properties.site_id;
         app.layerById.set(sid, layer);
-        layer.bindTooltip(`${sid} · ${feat.properties.area_ha} ha`, { sticky: true });
+        const [tLbl] = TIER_SHORT[effectiveTier(feat.properties)] || ["SITE"];
+        layer.bindTooltip(`${sid} · ${tLbl} · ${feat.properties.area_ha} ha`, { sticky: true });
         layer.on("click", (ev) => {
           if (app.probeMode) return;
           L.DomEvent.stopPropagation(ev);
@@ -135,8 +213,18 @@
 
   function renderTelemetry() {
     const st = app.stats || {};
-    document.getElementById("kpi-sites").textContent = (st.total_sites || 0).toLocaleString();
-    document.getElementById("kpi-ai").textContent = (st.live_ai_verified_sites || 0).toLocaleString();
+    const visibleCount = app.sitesFeatures.filter((f) => {
+      const fb = app.feedback[f.properties.site_id];
+      return !(fb && fb.verdict === "rejected");
+    }).length;
+    document.getElementById("kpi-sites").textContent = (visibleCount || st.total_sites || 0).toLocaleString();
+    const tiers = st.sites_by_tier || {};
+    const confirmedAndAi =
+      (tiers.tier_3_multi_source_active || 0) +
+      (tiers.tier_1_open_satellite_seed || 0) +
+      (tiers.tier_4_field_verified || 0) +
+      (tiers.tier_2_ai_detected || 0);
+    document.getElementById("kpi-ai").textContent = (confirmedAndAi || st.live_ai_verified_sites || 0).toLocaleString();
     document.getElementById("kpi-area").textContent = Math.round(st.total_area_ha || 0).toLocaleString();
     document.getElementById("kpi-lic").textContent = (st.valid_mco_licenses || 0).toLocaleString();
     const m = st.sites_by_match_status || {};
@@ -155,14 +243,19 @@
 
     const kv = document.getElementById("model-kv");
     if (app.metrics) {
+      const aefPct =
+        app.metrics.foundation_embedding_coverage_pct != null
+          ? `${Number(app.metrics.foundation_embedding_coverage_pct).toFixed(0)}%`
+          : `${app.metrics.n_features || 80}D`;
       kv.innerHTML = `
         <div><span class="micro-label">ROC-AUC</span><strong>${Number(app.metrics.roc_auc || 0).toFixed(3)}</strong></div>
         <div><span class="micro-label">PR-AUC</span><strong>${Number(app.metrics.pr_auc || 0).toFixed(3)}</strong></div>
         <div><span class="micro-label">F1</span><strong>${Number(app.metrics.f1 || 0).toFixed(3)}</strong></div>
         <div><span class="micro-label">PREC</span><strong>${Number(app.metrics.precision || 0).toFixed(3)}</strong></div>
-        <div><span class="micro-label">RECALL</span><strong>${Number(app.metrics.recall || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">AEF-64D</span><strong>${esc(aefPct)}</strong></div>
         <div><span class="micro-label">SAMPLES</span><strong>${Number(app.metrics.total_samples || 0).toLocaleString()}</strong></div>`;
     }
+    updateFeedbackCounter();
   }
 
   function populateStates() {
@@ -188,9 +281,19 @@
     lSel.value = prevL;
   }
 
+  function formatCommodityBadges(commodities) {
+    const list = (commodities || []).filter((c) => c && c !== "other_solid_mineral");
+    return list.slice(0, 2).map((c) => {
+      const lbl = COMMODITY_LABELS[c] || c.replaceAll("_", " ").toUpperCase();
+      const cls = CRITICAL_TAGS.has(c) ? "accent" : "";
+      return `<span class="row-tag ${cls}">${esc(lbl)}</span>`;
+    }).join("");
+  }
+
   function applySiteFilters() {
     const q = document.getElementById("site-q").value.trim().toLowerCase();
     const stF = document.getElementById("site-state").value;
+    const commF = document.getElementById("site-commodity").value;
     const clsF = document.getElementById("site-class").value;
     const tierF = document.getElementById("site-tier").value;
     const matchF = document.getElementById("site-match").value;
@@ -199,13 +302,29 @@
 
     app.filteredSites = app.sitesFeatures.filter((f) => {
       const p = f.properties;
+      const fb = app.feedback[p.site_id];
+      if (fb && fb.verdict === "rejected") return false;
+
+      const tier = effectiveTier(p);
       if (stF && p.state !== stF) return false;
+      if (commF) {
+        const comms = p.inferred_commodities || [];
+        if (commF === "__critical__") {
+          if (!comms.some((c) => CRITICAL_TAGS.has(c))) return false;
+        } else if (!comms.includes(commF)) {
+          return false;
+        }
+      }
       if (clsF && p.spectral_mineral_class !== clsF) return false;
-      if (tierF && p.verification_tier !== tierF) return false;
+      if (tierF === "confirmed_only") {
+        if (tier === "tier_2_ai_detected") return false;
+      } else if (tierF && tier !== tierF) {
+        return false;
+      }
       if (matchF && p.license_match_status !== matchF) return false;
       if (Number(p.area_ha || 0) < minArea) return false;
       if (q) {
-        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")}`.toLowerCase();
+        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.source || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -215,12 +334,13 @@
     app.siteLayer.clearLayers();
     app.siteLayer.addData({ type: "FeatureCollection", features: app.filteredSites });
 
-    document.getElementById("site-count-label").textContent = `${Math.min(150, app.filteredSites.length)} / ${app.filteredSites.length} RECORDS`;
+    document.getElementById("site-count-label").textContent = `${Math.min(150, app.filteredSites.length)} / ${app.filteredSites.length} SITES`;
     const list = document.getElementById("site-list");
     list.innerHTML = "";
     app.filteredSites.slice(0, 150).forEach((f) => {
       const p = f.properties;
-      const [tLbl, tCls] = TIER_SHORT[p.verification_tier] || ["SITE", ""];
+      const tier = effectiveTier(p);
+      const [tLbl, tCls] = TIER_SHORT[tier] || ["SITE", ""];
       const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
       const el = document.createElement("div");
       el.className = "row-item" + (p.site_id === app.selectedSiteId ? " selected" : "");
@@ -230,12 +350,11 @@
           <span class="row-id">${esc(p.site_id)} · ${esc(p.lga || "—")}, ${esc(p.state || "—")}</span>
           <span class="row-metric">${Number(p.area_ha).toFixed(1)}HA</span>
         </div>
-        <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · ACT ${Math.round((p.activity_score || 0) * 100)}% · P${Math.round(p.priority_score || 0)}</div>
+        <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · CONF ${Math.round((p.confidence || 0) * 100)}% · P${Math.round(p.priority_score || 0)}</div>
         <div class="row-tags">
           <span class="row-tag ${tCls}">${esc(tLbl)}</span>
           <span class="row-tag ${mCls}">${esc(mLbl)}</span>
-          <span class="row-tag">${esc((p.spectral_mineral_class || "").replaceAll("_", " "))}</span>
-          ${p.expansion_2021_2026_pct > 2 ? `<span class="row-tag accent">+${p.expansion_2021_2026_pct}%</span>` : ""}
+          ${formatCommodityBadges(p.inferred_commodities)}
         </div>`;
       el.addEventListener("click", () => selectSite(p.site_id, true));
       list.appendChild(el);
@@ -291,21 +410,32 @@
   function renderPriorityList() {
     const list = document.getElementById("priority-list");
     list.innerHTML = "";
-    app.sitesFeatures.slice(0, 60).forEach((f) => {
-      const p = f.properties;
-      const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
-      const el = document.createElement("div");
-      el.className = "row-item";
-      el.innerHTML = `
-        <div class="row-top">
-          <span class="row-id">${esc(p.site_id)} · ${esc(p.lga)}, ${esc(p.state)}</span>
-          <span class="row-metric">P${Math.round(p.priority_score || 0)}</span>
-        </div>
-        <div class="row-sub">${Number(p.area_ha).toFixed(1)} HA · ${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)}</div>
-        <div class="row-tags"><span class="row-tag ${mCls}">${esc(mLbl)}</span></div>`;
-      el.addEventListener("click", () => selectSite(p.site_id, true));
-      list.appendChild(el);
-    });
+    app.sitesFeatures
+      .filter((f) => {
+        const fb = app.feedback[f.properties.site_id];
+        return !(fb && fb.verdict === "rejected");
+      })
+      .slice(0, 60)
+      .forEach((f) => {
+        const p = f.properties;
+        const [tLbl, tCls] = TIER_SHORT[effectiveTier(p)] || ["SITE", ""];
+        const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
+        const el = document.createElement("div");
+        el.className = "row-item";
+        el.innerHTML = `
+          <div class="row-top">
+            <span class="row-id">${esc(p.site_id)} · ${esc(p.lga)}, ${esc(p.state)}</span>
+            <span class="row-metric">P${Math.round(p.priority_score || 0)}</span>
+          </div>
+          <div class="row-sub">${Number(p.area_ha).toFixed(1)} HA · ${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)}</div>
+          <div class="row-tags">
+            <span class="row-tag ${tCls}">${esc(tLbl)}</span>
+            <span class="row-tag ${mCls}">${esc(mLbl)}</span>
+            ${formatCommodityBadges(p.inferred_commodities)}
+          </div>`;
+        el.addEventListener("click", () => selectSite(p.site_id, true));
+        list.appendChild(el);
+      });
   }
 
   function renderCiLog() {
@@ -344,7 +474,7 @@
   async function runLiveStacProbe(target) {
     const ts = new Date().toISOString().slice(11, 19);
     document.getElementById("active-sector-name").textContent = target.label.toUpperCase();
-    document.getElementById("live-ticker").textContent = `[${ts}Z] QUERYING SENTINEL-2 L2A // ${target.label.toUpperCase()}...`;
+    document.getElementById("live-ticker").textContent = `[${ts}Z] QUERYING SENTINEL-2 L2A + AEF-64D // ${target.label.toUpperCase()}...`;
     drawReticle(target.bbox, target.label);
 
     const localSites = app.sitesFeatures.filter((f) => {
@@ -383,13 +513,13 @@
       if (app.sweepPasses.length > 50) app.sweepPasses.pop();
 
       document.getElementById("live-ticker").textContent =
-        `[${entry.time}Z] ${entry.label.toUpperCase()} · ${entry.sceneId} · ${entry.date} · CLOUD ${entry.cloud} · ${localSites} LOCAL POLYGON(S)`;
+        `[${entry.time}Z] ${entry.label.toUpperCase()} · ${entry.sceneId} · ${entry.date} · CLOUD ${entry.cloud} · ${localSites} INDEXED PIT(S)`;
 
       if (entry.thumb) {
         document.getElementById("stac-preview-box").classList.remove("hidden");
         document.getElementById("stac-preview-img").src = entry.thumb;
         document.getElementById("stac-preview-meta").innerHTML =
-          `<b>${esc(entry.label)}</b><br/>${esc(entry.sceneId)}<br/>DATE: ${esc(entry.date)} · CLOUD: ${esc(entry.cloud)}<br/>INDEXED NEARBY: ${localSites}`;
+          `<b>${esc(entry.label)}</b><br/>${esc(entry.sceneId)}<br/>DATE: ${esc(entry.date)} · CLOUD: ${esc(entry.cloud)}<br/>INDEXED PITS NEARBY: ${localSites}`;
       }
       renderSweepLog();
     } catch (err) {
@@ -408,7 +538,7 @@
       el.innerHTML = `
         <div class="row-top">
           <span class="row-id">[${esc(e.time)}Z] ${esc(e.label)}</span>
-          <span class="row-metric">${e.localSites} HIT</span>
+          <span class="row-metric">${e.localSites} PIT(S)</span>
         </div>
         <div class="row-sub">${esc(e.sceneId)} · ${esc(e.date)} · CLOUD ${esc(e.cloud)}</div>`;
       box.appendChild(el);
@@ -466,14 +596,19 @@
     const p = feat.properties;
     const layer = app.layerById.get(siteId);
     if (layer && zoomTo) {
-      app.map.fitBounds(layer.getBounds().pad(0.8), { maxZoom: 16 });
+      app.map.fitBounds(layer.getBounds().pad(0.45), { maxZoom: 16 });
+      if (app.map.getZoom() < 15) {
+        app.map.setView([p.centroid_lat, p.centroid_lon], 15);
+      }
     } else if (zoomTo) {
-      app.map.setView([p.centroid_lat, p.centroid_lon], 15);
+      app.map.setView([p.centroid_lat, p.centroid_lon], 16);
     }
 
-    const [tLbl, tCls] = TIER_SHORT[p.verification_tier] || ["SITE", ""];
+    const tier = effectiveTier(p);
+    const [tLbl, tCls] = TIER_SHORT[tier] || ["SITE", ""];
     const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
     const gmaps = `https://www.google.com/maps/@?api=1&map_action=map&center=${p.centroid_lat},${p.centroid_lon}&zoom=16&basemap=satellite`;
+    const provText = (p.source || "multi_source").replaceAll("_", " ").toUpperCase();
     const licsHtml =
       (p.matched_license_details || [])
         .map(
@@ -490,19 +625,25 @@
       <div class="row-tags" style="margin-top:0">
         <span class="row-tag ${tCls}">${esc(tLbl)}</span>
         <span class="row-tag ${mCls}">${esc(mLbl)}</span>
+        ${formatCommodityBadges(p.inferred_commodities)}
       </div>
       <div class="sheet-title">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
       <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
+      <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)}</div>
       <div class="sheet-grid">
         <div><span class="micro-label">AREA</span><strong>${Number(p.area_ha).toFixed(2)} HA</strong></div>
         <div><span class="micro-label">PRIORITY</span><strong>${Math.round(p.priority_score || 0)} / 100</strong></div>
-        <div><span class="micro-label">ACTIVITY</span><strong>${Math.round((p.activity_score || 0) * 100)}%</strong></div>
-        <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
         <div><span class="micro-label">CONFIDENCE</span><strong>${Math.round((p.confidence || 0) * 100)}%</strong></div>
+        <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
+        <div><span class="micro-label">ACTIVITY</span><strong>${Math.round((p.activity_score || 0) * 100)}%</strong></div>
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>
+      <div class="export-actions" style="margin-bottom:6px">
+        <button class="action-btn" id="btn-confirm-site" title="Confirm active mine pit (feeds active-learning labels)">CONFIRM PIT</button>
+        <button class="action-btn primary" id="btn-reject-site" title="Hide false positive and log negative training sample">REJECT SITE</button>
+      </div>
       <div class="export-actions" style="margin-bottom:8px">
-        <button class="action-btn primary" id="btn-dl-kml">KML</button>
+        <button class="action-btn" id="btn-dl-kml">KML</button>
         <button class="action-btn" id="btn-copy-gps">COPY GPS</button>
         <a class="action-btn" href="${gmaps}" target="_blank" rel="noopener">MAPS</a>
       </div>
@@ -510,6 +651,8 @@
       ${licsHtml}
     `;
 
+    document.getElementById("btn-confirm-site").onclick = () => recordSiteFeedback(p.site_id, "confirmed");
+    document.getElementById("btn-reject-site").onclick = () => recordSiteFeedback(p.site_id, "rejected");
     document.getElementById("btn-copy-gps").onclick = () => {
       navigator.clipboard?.writeText(`${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}`);
       document.getElementById("btn-copy-gps").textContent = "COPIED";
@@ -595,7 +738,29 @@
       stepNextSector();
     });
 
-    ["site-q", "site-state", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
+    document.getElementById("btn-export-feedback").addEventListener("click", () => {
+      const payload = JSON.stringify(Object.values(app.feedback || {}), null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ng_s01_active_learning_labels.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-reset-feedback").addEventListener("click", () => {
+      app.feedback = {};
+      try {
+        localStorage.removeItem(FEEDBACK_STORAGE_KEY);
+      } catch (_) {}
+      updateFeedbackCounter();
+      renderTelemetry();
+      applySiteFilters();
+      renderPriorityList();
+    });
+
+    ["site-q", "site-state", "site-commodity", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
       document.getElementById(id).addEventListener(id === "site-q" || id === "site-min-area" ? "input" : "change", applySiteFilters);
     });
     ["lic-q", "lic-state", "lic-type", "lic-commodity", "lic-ind-only"].forEach((id) => {
@@ -603,7 +768,7 @@
     });
 
     await loadAllData(false);
-    stepNextSector(); // Run first live STAC pass immediately on boot
+    stepNextSector();
     startSweepTimer();
     setInterval(() => loadAllData(true).catch(() => {}), DATA_POLL_MS);
   }

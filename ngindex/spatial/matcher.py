@@ -12,12 +12,16 @@ from shapely.geometry import mapping, shape
 from ngindex.config import INDUSTRIAL_COMMODITIES
 from ngindex.ingest.spatial_seeds import NigeriaAdminIndex
 
+CRITICAL_MINERAL_TAGS = frozenset(
+    {"rare_earth_critical", "lithium_pegmatite", "tin_columbite", "gold", "lead_zinc"}
+)
+
 SPECTRAL_TO_COMMODITY_HINTS: dict[str, set[str]] = {
-    "carbonate_or_granite_quarry": {"limestone", "granite", "marble_dolomite"},
-    "dark_coal_open_cut": {"coal"},
-    "iron_laterite_cut": {"iron_laterite"},
-    "water_sump_pit": {"tin_columbite", "gold", "sand_clay", "limestone", "granite"},
-    "industrial_quarry_pit": {"limestone", "granite", "marble_dolomite", "coal", "iron_laterite"},
+    "carbonate_or_granite_quarry": {"limestone", "granite", "marble_dolomite", "lithium_pegmatite"},
+    "dark_coal_open_cut": {"coal", "lead_zinc"},
+    "iron_laterite_cut": {"iron_laterite", "gold", "tin_columbite", "rare_earth_critical"},
+    "water_sump_pit": {"tin_columbite", "gold", "rare_earth_critical", "sand_clay", "limestone"},
+    "industrial_quarry_pit": {"limestone", "granite", "marble_dolomite", "coal", "iron_laterite", "tin_columbite"},
 }
 
 
@@ -32,8 +36,9 @@ def build_lga_priority_queue(
     existing_queue: dict[str, dict[str, Any]] | None = None,
     scanned_lgas: set[tuple[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Score all 774 LGAs by industrial lease density and seed feature presence."""
+    """Score all 774 LGAs weighting verified seed mines, rare-earth/critical leases, and industrial leases."""
     ind_counts: dict[str, int] = {}
+    crit_counts: dict[str, int] = {}
     tot_counts: dict[str, int] = {}
     seed_counts: dict[str, int] = {}
 
@@ -43,6 +48,8 @@ def build_lga_priority_queue(
         matched_ids: set[str] = set()
         states = r.get("states") or ([r["primary_state"]] if r.get("primary_state") else [])
         lgas = r.get("lgas") or ([r["primary_lga"]] if r.get("primary_lga") else [])
+        tags = set(r.get("commodity_tags") or [])
+        is_crit = bool(r["title_type"] in {"QL", "ML", "SSML"} and (tags & CRITICAL_MINERAL_TAGS))
         for lga_name in lgas:
             for st_name in states or [""]:
                 rec = admin_index.match_name(st_name, lga_name)
@@ -51,6 +58,8 @@ def build_lga_priority_queue(
                     tot_counts[rec["lga_id"]] = tot_counts.get(rec["lga_id"], 0) + 1
                     if r.get("is_industrial_priority"):
                         ind_counts[rec["lga_id"]] = ind_counts.get(rec["lga_id"], 0) + 1
+                    if is_crit:
+                        crit_counts[rec["lga_id"]] = crit_counts.get(rec["lga_id"], 0) + 1
 
     for f in seed_features:
         p = f["properties"]
@@ -66,9 +75,10 @@ def build_lga_priority_queue(
     for rec in admin_index.lgas:
         lid = rec["lga_id"]
         ic = ind_counts.get(lid, 0)
+        cc = crit_counts.get(lid, 0)
         tc = tot_counts.get(lid, 0)
         sc = seed_counts.get(lid, 0)
-        priority = round(ic * 6.0 + sc * 3.5 + tc * 0.4, 2)
+        priority = round(sc * 8.0 + cc * 7.5 + ic * 5.0 + tc * 0.35, 2)
 
         prev = existing_queue.get(lid, {})
         key_pair = (_norm_key(rec["state_name"]), _norm_key(rec["lga_name"]))
@@ -94,7 +104,7 @@ def build_lga_priority_queue(
             }
         )
 
-    rows.sort(key=lambda r: (-r["priority_score"], -r["industrial_lease_count"], r["state_name"], r["lga_name"]))
+    rows.sort(key=lambda r: (-r["priority_score"], -r["seed_site_count"], -r["industrial_lease_count"], r["state_name"], r["lga_name"]))
     return rows
 
 
@@ -128,7 +138,7 @@ def _score_license_match(
     score = -neighbor_penalty
     tt = lic["title_type"]
     if lic["status"] == "valid":
-        score += {"QL": 4.0, "ML": 4.0, "SSML": 3.0, "EL": 1.0}.get(tt, 0.5)
+        score += {"QL": 4.0, "ML": 4.2, "SSML": 3.4, "EL": 1.0}.get(tt, 0.5)
     else:
         score += {"QL": 1.5, "ML": 1.5, "SSML": 1.0, "EL": 0.3}.get(tt, 0.1)
 
@@ -136,6 +146,8 @@ def _score_license_match(
     tags = set(lic.get("commodity_tags") or [])
     if tags & hints:
         score += 3.0
+    if tags & CRITICAL_MINERAL_TAGS:
+        score += 1.6
     elif tags & INDUSTRIAL_COMMODITIES:
         score += 1.2
 
@@ -152,7 +164,10 @@ def reconcile_spatial_index(
     admin_index: NigeriaAdminIndex,
     existing_ai_features: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Fuse seed polygons + Sentinel-2 AI detections, match cadastre titles (with 0.02deg border fallback)."""
+    """Fuse multi-source academic/OSM seeds + verified AI detections with trust-first ranking."""
+    from shapely.ops import unary_union
+    from ngindex.ingest.spatial_seeds import geodesic_area_ha
+
     combined_ai: list[dict[str, Any]] = []
     ai_pool = list(ai_detections) + list(existing_ai_features or [])
     if ai_pool:
@@ -165,7 +180,7 @@ def reconcile_spatial_index(
             for kg in kept_geoms:
                 if g.intersects(kg):
                     inter = g.intersection(kg).area
-                    if inter > 0.4 * min(g.area, kg.area):
+                    if inter > 0.35 * min(g.area, kg.area):
                         dup = True
                         break
             if not dup:
@@ -181,39 +196,56 @@ def reconcile_spatial_index(
     for ai_feat in combined_ai:
         ap = ai_feat["properties"]
         ag = shape(ai_feat["geometry"])
-        overlap_idx = None
+        overlapping_seeds: list[int] = []
         if seed_tree is not None:
-            buf_ag = ag.buffer(0.0014)
+            buf_ag = ag.buffer(0.0018)
             for cand in seed_tree.query(buf_ag):
-                if buf_ag.intersects(seed_geoms[cand]):
-                    overlap_idx = int(cand)
-                    matched_seed_indices.add(overlap_idx)
-                    break
+                if buf_ag.intersects(seed_geoms[int(cand)]):
+                    overlapping_seeds.append(int(cand))
 
-        if overlap_idx is not None:
-            sp = seed_features[overlap_idx]["properties"]
+        if overlapping_seeds:
+            primary_idx = max(overlapping_seeds, key=lambda idx: seed_features[idx]["properties"]["area_ha"])
+            for idx in overlapping_seeds:
+                matched_seed_indices.add(idx)
+            sp = seed_features[primary_idx]["properties"]
+            # Union expert-delineated mine polygon with live 2026 AI active boundary!
+            union_g = unary_union([ag] + [seed_geoms[idx] for idx in overlapping_seeds]).simplify(0.00007, preserve_topology=True)
+            if union_g.is_empty:
+                union_g = ag
+            c = union_g.centroid
             tier = "tier_3_multi_source_active"
-            det_source = "hybrid_seed_ai"
+            det_source = f"verified_{sp.get('source', 'academic')}+live_ai"
             state = ap.get("state") or sp.get("state") or ""
             lga = ap.get("lga") or sp.get("lga") or ""
+            area_ha = geodesic_area_ha(union_g)
+            site_label = sp.get("site_label") or ""
+            geom_dict = mapping(union_g)
+            c_lat, c_lon = round(c.y, 5), round(c.x, 5)
+            conf = round(min(0.99, max(float(ap.get("confidence", 0.80)), 0.88)), 3)
         else:
             tier = "tier_2_ai_detected"
-            det_source = "sentinel2_ai_new"
+            det_source = "sentinel2_aef_ai_new"
             state = ap.get("state") or ""
             lga = ap.get("lga") or ""
+            area_ha = float(ap["area_ha"])
+            site_label = ""
+            geom_dict = mapping(ag)
+            c_lat, c_lon = float(ap["centroid_lat"]), float(ap["centroid_lon"])
+            conf = float(ap.get("confidence", 0.78))
 
         merged_records.append(
             {
-                "geometry": mapping(ag),
+                "geometry": geom_dict,
                 "state": state,
                 "lga": lga,
-                "centroid_lat": float(ap["centroid_lat"]),
-                "centroid_lon": float(ap["centroid_lon"]),
-                "area_ha": float(ap["area_ha"]),
+                "site_label": site_label,
+                "centroid_lat": c_lat,
+                "centroid_lon": c_lon,
+                "area_ha": area_ha,
                 "detection_source": det_source,
                 "verification_tier": tier,
-                "confidence": float(ap.get("confidence", 0.72)),
-                "activity_score": float(ap.get("activity_score", 0.65)),
+                "confidence": conf,
+                "activity_score": float(ap.get("activity_score", 0.72)),
                 "is_active": bool(ap.get("is_active", True)),
                 "expansion_2021_2026_pct": float(ap.get("expansion_2021_2026_pct", 0.0)),
                 "has_sump_water": bool(ap.get("has_sump_water", False)),
@@ -230,24 +262,26 @@ def reconcile_spatial_index(
             continue
         sp = sf["properties"]
         area_ha = float(sp["area_ha"])
+        src_cnt = int(sp.get("source_count", 1))
         merged_records.append(
             {
                 "geometry": sf["geometry"],
                 "state": sp.get("state", ""),
                 "lga": sp.get("lga", ""),
+                "site_label": sp.get("site_label") or "",
                 "centroid_lat": float(sp["centroid_lat"]),
                 "centroid_lon": float(sp["centroid_lon"]),
                 "area_ha": area_ha,
-                "detection_source": sp.get("source", "open_satellite_seed"),
+                "detection_source": sp.get("source", "academic_seed"),
                 "verification_tier": "tier_1_open_satellite_seed",
-                "confidence": 0.68 if sp.get("source") == "maus_osm_ml_verified" else 0.58,
-                "activity_score": round(min(0.62, 0.35 + 0.015 * min(area_ha, 18.0)), 3),
+                "confidence": 0.90 if src_cnt >= 2 else 0.84,
+                "activity_score": round(min(0.76, 0.48 + 0.015 * min(area_ha, 20.0)), 3),
                 "is_active": True,
                 "expansion_2021_2026_pct": 0.0,
                 "has_sump_water": False,
-                "spectral_mineral_class": "industrial_quarry_pit" if area_ha >= 4.0 else "open_seed_site",
-                "first_observed": "2019-01-01",
-                "last_observed": "2022-07-01",
+                "spectral_mineral_class": "industrial_quarry_pit" if area_ha >= 3.0 else "open_seed_site",
+                "first_observed": "2020-01-01",
+                "last_observed": "2026-01-01" if "osm_2026" in str(sp.get("corroborated_sources", "")) else "2022-07-01",
                 "scene_id": "",
                 "aoi_name": "",
             }
@@ -312,25 +346,26 @@ def reconcile_spatial_index(
             inferred_comms = sorted(SPECTRAL_TO_COMMODITY_HINTS.get(rec["spectral_mineral_class"], {"quarry"}))[:2]
 
         tier_bonus = {
-            "tier_4_field_verified": -30.0,
-            "tier_3_multi_source_active": 24.0,
-            "tier_2_ai_detected": 20.0,
-            "tier_1_open_satellite_seed": 8.0,
-        }.get(rec["verification_tier"], 5.0)
+            "tier_4_field_verified": 52.0,
+            "tier_3_multi_source_active": 44.0,
+            "tier_1_open_satellite_seed": 34.0,
+            "tier_2_ai_detected": 16.0,
+        }.get(rec["verification_tier"], 10.0)
+        crit_bonus = 6.0 if (set(inferred_comms) & CRITICAL_MINERAL_TAGS) else 0.0
         anomaly_bonus = {
-            "unmatched_off_cadastre": 22.0,
-            "exploration_only_in_lga": 18.0,
-            "revoked_or_expired_match": 16.0,
-            "matched_extraction_lease": 6.0,
-        }.get(match_status, 5.0)
-        size_bonus = min(16.0, rec["area_ha"] * 0.45)
-        expansion_bonus = min(12.0, rec["expansion_2021_2026_pct"] * 0.35)
+            "unmatched_off_cadastre": 10.0,
+            "exploration_only_in_lga": 8.0,
+            "revoked_or_expired_match": 7.0,
+            "matched_extraction_lease": 5.0,
+        }.get(match_status, 4.0)
+        size_bonus = min(14.0, rec["area_ha"] * 0.35)
+        expansion_bonus = min(8.0, rec["expansion_2021_2026_pct"] * 0.20)
         p_score = round(
             max(
                 5.0,
                 min(
                     100.0,
-                    tier_bonus + anomaly_bonus + 22.0 * rec["activity_score"] + size_bonus + expansion_bonus,
+                    tier_bonus + crit_bonus + anomaly_bonus + 16.0 * rec["activity_score"] + size_bonus + expansion_bonus,
                 ),
             ),
             1,
@@ -360,5 +395,6 @@ def reconcile_spatial_index(
         s["site_id"] = f"NG-{i:06d}"
         label_cls = s["spectral_mineral_class"].replace("_", " ").title()
         loc = f"{s['lga']}, {s['state']}".strip(", ") or "Nigeria"
-        s["name"] = f"{loc} — {label_cls}"
+        custom_lbl = s.get("site_label", "")
+        s["name"] = f"{loc} — {custom_lbl}" if custom_lbl else f"{loc} — {label_cls}"
     return sites

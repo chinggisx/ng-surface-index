@@ -125,8 +125,19 @@ def search_stac_scenes(
 
 
 def _scale_reflectance(arr: np.ndarray, item: dict[str, Any], asset: dict[str, Any]) -> np.ndarray:
-    """Apply correct Sentinel-2 PB04.00 BOA offset/scale normalization to [0, 1]."""
+    """Apply accurate Sentinel-2 L2A surface reflectance scaling to [0, 1].
+
+    Earth Search v1 COGs with `earthsearch:boa_offset_applied = True` have ALREADY had
+    the 1000 DN offset subtracted from the pixels, even though `raster:bands` still lists
+    `offset: -0.1`. Checking `boa_offset_applied` first prevents double-subtracting 0.1.
+    """
     data = arr.astype(np.float32)
+    props = item.get("properties", {})
+    boa_applied = props.get("earthsearch:boa_offset_applied")
+    dt = str(props.get("datetime", ""))[:10]
+    if boa_applied is True or (boa_applied is None and dt and dt < "2022-01-25"):
+        return np.clip(data * 0.0001, 0.0, 1.0)
+
     bands_meta = asset.get("raster:bands") or []
     if bands_meta and isinstance(bands_meta[0], dict):
         scale = bands_meta[0].get("scale")
@@ -134,11 +145,7 @@ def _scale_reflectance(arr: np.ndarray, item: dict[str, Any], asset: dict[str, A
         if scale is not None and offset is not None:
             return np.clip(data * float(scale) + float(offset), 0.0, 1.0)
 
-    boa_applied = bool(item.get("properties", {}).get("earthsearch:boa_offset_applied", False))
-    dt = str(item.get("properties", {}).get("datetime", ""))[:10]
-    if boa_applied or (dt and dt < "2022-01-25"):
-        return np.clip(data / 10000.0, 0.0, 1.0)
-    return np.clip((data - 1000.0) / 10000.0, 0.0, 1.0)
+    return np.clip((data - 1000.0) * 0.0001, 0.0, 1.0)
 
 
 def _read_single_band(

@@ -1,12 +1,15 @@
-"""Download Nigeria ADM1/ADM2 boundaries and filter open global satellite mining polygons to NGA."""
+"""Ingest Nigeria boundaries, multi-source academic mine polygons (Maus v2, Merged OSM, Live 2026 OSM, Ghana IIASA/Tang), and OSM urban/road/farm exclusion masks."""
 
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 import logging
 import re
 import sqlite3
+import threading
+import time
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -14,13 +17,15 @@ from typing import Any
 import httpx
 from pyproj import Geod
 from shapely import STRtree, wkb
-from shapely.geometry import Point, mapping, shape
-from shapely.ops import unary_union
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
+from shapely.ops import polygonize, unary_union
 
 from ngindex.config import (
     CACHE_DIR,
     GEOBOUNDARIES_ADM1_API,
     GEOBOUNDARIES_ADM2_API,
+    OVERPASS_URLS,
+    PANGAEA_MAUS_V2_URL,
     RAW_DIR,
     ZENODO_MERGED_POLYGONS_API,
     ZENODO_ML_READY_API,
@@ -30,7 +35,7 @@ from ngindex.ingest.mco_licenses import download_file, normalize_lga_name, norma
 
 logger = logging.getLogger(__name__)
 GEOD = Geod(ellps="WGS84")
-HEADERS = {"User-Agent": "NG-Surface-Index/0.2"}
+HEADERS = {"User-Agent": "NG-Surface-Index/0.3"}
 
 
 def parse_gpkg_geom(blob: bytes | None):
@@ -151,7 +156,6 @@ class NigeriaAdminIndex:
         for idx in self._state_tree.query(pt):
             if self.states[idx]["geometry"].contains(pt):
                 return self.states[idx]["state_name"]
-        # Nearest fallback for coastal/border centroids
         nearest_idx = self._state_tree.nearest(pt)
         if nearest_idx is not None:
             return self.states[int(nearest_idx)]["state_name"]
@@ -193,7 +197,6 @@ class NigeriaAdminIndex:
         return None
 
     def export_lga_table(self) -> list[dict[str, Any]]:
-        """Serialize lightweight LGA metadata (without heavy boundary coordinates)."""
         return [
             {k: v for k, v in rec.items() if k not in {"geometry", "norm_key", "state_norm"}}
             for rec in self.lgas
@@ -203,7 +206,6 @@ class NigeriaAdminIndex:
 def _download_zenodo_file(api_url: str, filename_substring: str, dest: Path, force: bool = False) -> Path:
     if dest.exists() and not force:
         return dest
-    # Prefer direct /records/{id}/files/{name}?download=1 (avoids Zenodo API /content 504s)
     rec_match = re.search(r"/records/(\d+)", api_url)
     if rec_match:
         rec_id = rec_match.group(1)
@@ -217,7 +219,6 @@ def _download_zenodo_file(api_url: str, filename_substring: str, dest: Path, for
     for f in meta.get("files", []):
         if filename_substring in f.get("key", ""):
             url = f["links"]["self"]
-            logger.info("Downloading Zenodo file %s (%.1f MB)", f["key"], f.get("size", 0) / 1e6)
             return download_file(url, dest, timeout=240.0)
     raise RuntimeError(f"File matching '{filename_substring}' not found in {api_url}")
 
@@ -227,20 +228,22 @@ def extract_nga_seed_polygons(
     admin_index: NigeriaAdminIndex,
     source_tag: str = "maus_v2_osm",
 ) -> list[dict[str, Any]]:
-    """Read Nigerian mining polygons directly from GeoPackage SQLite table without GDAL/Fiona."""
+    """Read Nigerian mining polygons directly from GeoPackage SQLite table."""
+    if not gpkg_path.exists():
+        return []
     conn = sqlite3.connect(str(gpkg_path))
     try:
         cur = conn.cursor()
         tables = [r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
         table = next((t for t in ("mining_polygons", "global_mining_polygons_v2") if t in tables), None)
         if not table:
-            fc_tables = [
-                r[0]
-                for r in cur.execute("SELECT table_name FROM gpkg_contents WHERE data_type='features'").fetchall()
-            ] if "gpkg_contents" in tables else []
+            fc_tables = (
+                [r[0] for r in cur.execute("SELECT table_name FROM gpkg_contents WHERE data_type='features'").fetchall()]
+                if "gpkg_contents" in tables
+                else []
+            )
             table = fc_tables[0] if fc_tables else None
         if not table:
-            logger.warning("No feature table found in %s (tables: %s)", gpkg_path, tables)
             return []
         cols = [c[1] for c in cur.execute(f'PRAGMA table_info("{table}")').fetchall()]
         iso_col = next((c for c in cols if c.lower() in {"isoa3", "iso3_code", "iso3"}), None)
@@ -251,9 +254,7 @@ def extract_nga_seed_polygons(
                 f'SELECT "{id_col}", "{iso_col}", "{geom_col}" FROM "{table}" WHERE UPPER("{iso_col}") = \'NGA\''
             ).fetchall()
         else:
-            rows = cur.execute(
-                f'SELECT "{id_col}", \'NGA\', "{geom_col}" FROM "{table}"'
-            ).fetchall()
+            rows = cur.execute(f'SELECT "{id_col}", \'NGA\', "{geom_col}" FROM "{table}"').fetchall()
     finally:
         conn.close()
 
@@ -266,21 +267,16 @@ def extract_nga_seed_polygons(
             geom = geom.buffer(0)
         if geom.is_empty:
             continue
-
         centroid = geom.centroid
-        # Extra Nigeria bbox sanity guard if no ISO column existed
         if not (2.6 <= centroid.x <= 14.75 and 4.2 <= centroid.y <= 13.95):
             continue
-
         area_ha = geodesic_area_ha(geom)
         if area_ha < 0.05:
             continue
-
         lga_rec = admin_index.lookup_lga(centroid.y, centroid.x)
         simplified = geom.simplify(0.00005, preserve_topology=True)
         if simplified.is_empty:
             simplified = geom
-
         features.append(
             {
                 "type": "Feature",
@@ -294,106 +290,292 @@ def extract_nga_seed_polygons(
                     "centroid_lat": round(centroid.y, 6),
                     "centroid_lon": round(centroid.x, 6),
                     "area_ha": area_ha,
+                    "site_label": "",
+                    "resource_tag": "",
                 },
             }
         )
     return features
 
 
-def extract_ml_ready_nga_polygons(zip_path: Path, admin_index: NigeriaAdminIndex) -> list[dict[str, Any]]:
-    """Extract any Nigerian validated masks from Zenodo 14195737 mining_area_data.zip."""
+def fetch_live_osm_nigeria_quarries(
+    admin_index: NigeriaAdminIndex,
+    force: bool = False,
+) -> list[dict[str, Any]]:
+    """Fetch all live 2026 OpenStreetMap quarry/mine polygons in Nigeria (stripping personal contact tags)."""
+    cache_json = RAW_DIR / "osm_nigeria_quarries_2026.json"
+    if force or not cache_json.exists():
+        query = """
+[out:json][timeout:60];
+area["ISO3166-1"="NG"]->.ng;
+(
+  way["landuse"="quarry"](area.ng);
+  relation["landuse"="quarry"](area.ng);
+  way["industrial"="mine"](area.ng);
+  relation["industrial"="mine"](area.ng);
+  way["man_made"~"mineshaft|adit|tailings_pond"](area.ng);
+);
+out tags center geom;
+"""
+        for host in OVERPASS_URLS:
+            try:
+                resp = httpx.post(host, data={"data": query}, headers=HEADERS, timeout=65.0)
+                if resp.status_code == 200 and resp.json().get("elements") is not None:
+                    cache_json.write_text(resp.text, encoding="utf-8")
+                    break
+            except Exception as exc:
+                logger.warning("Overpass quarry query failed on %s: %s", host, exc)
+
+    if not cache_json.exists():
+        return []
+
+    raw = json.loads(cache_json.read_text(encoding="utf-8"))
+    features: list[dict[str, Any]] = []
+    for el in raw.get("elements", []):
+        tags = el.get("tags") or {}
+        # Skip explicitly abandoned sites if marked abandoned/disused
+        if tags.get("abandoned") == "yes" or tags.get("disused") == "yes":
+            continue
+        geom = None
+        if el.get("type") == "way" and el.get("geometry"):
+            pts = [(float(pt["lon"]), float(pt["lat"])) for pt in el["geometry"]]
+            if len(pts) >= 4:
+                if pts[0] != pts[-1]:
+                    pts.append(pts[0])
+                poly = Polygon(pts)
+                geom = poly if poly.is_valid else poly.buffer(0)
+        elif el.get("type") == "relation" and el.get("members"):
+            outer_lines = []
+            for m in el["members"]:
+                if m.get("role") in ("outer", "") and m.get("geometry"):
+                    pts = [(float(pt["lon"]), float(pt["lat"])) for pt in m["geometry"]]
+                    if len(pts) >= 2:
+                        outer_lines.append(LineString(pts))
+            if outer_lines:
+                polys = list(polygonize(unary_union(outer_lines)))
+                if polys:
+                    geom = unary_union(polys)
+                    if not geom.is_valid:
+                        geom = geom.buffer(0)
+
+        if geom is None or geom.is_empty:
+            continue
+        area_ha = geodesic_area_ha(geom)
+        if area_ha < 0.10:
+            continue
+        c = geom.centroid
+        if not (2.6 <= c.x <= 14.75 and 4.2 <= c.y <= 13.95):
+            continue
+        lga_rec = admin_index.lookup_lga(c.y, c.x)
+        # Strip any phone/email/website PII, keep only generic facility/resource name
+        raw_name = str(tags.get("name") or tags.get("operator") or "").strip()
+        if "@" in raw_name or re.search(r"\d{7,}", raw_name):
+            raw_name = ""
+        resource = str(tags.get("resource") or tags.get("mineral") or "").strip().lower()
+
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": mapping(geom.simplify(0.00005, preserve_topology=True)),
+                "properties": {
+                    "seed_id": f"osm_2026:{el['type']}_{el['id']}",
+                    "source": "osm_2026_quarry",
+                    "isoa3": "NGA",
+                    "state": lga_rec["state_name"] if lga_rec else "",
+                    "lga": lga_rec["lga_name"] if lga_rec else "",
+                    "centroid_lat": round(c.y, 6),
+                    "centroid_lon": round(c.x, 6),
+                    "area_ha": area_ha,
+                    "site_label": raw_name[:80],
+                    "resource_tag": resource[:40],
+                },
+            }
+        )
+    logger.info("Extracted %d live 2026 OpenStreetMap quarry/mine polygons in Nigeria", len(features))
+    return features
+
+
+def extract_west_africa_ghana_reference_mines(zip_path: Path) -> list[dict[str, Any]]:
+    """Extract manually verified Ghanaian / West African artisanal & industrial mine masks from IIASA Zenodo 14195737."""
     if not zip_path.exists():
         return []
     extracted_gpkg = RAW_DIR / "mining_area_data.gpkg"
-    with zipfile.ZipFile(zip_path) as zf:
-        candidates = [n for n in zf.namelist() if n.endswith(".gpkg")]
-        if not candidates:
-            return []
-        if not extracted_gpkg.exists():
+    if not extracted_gpkg.exists():
+        with zipfile.ZipFile(zip_path) as zf:
+            candidates = [n for n in zf.namelist() if n.endswith(".gpkg")]
+            if not candidates:
+                return []
             with zf.open(candidates[0]) as src, extracted_gpkg.open("wb") as dst:
                 dst.write(src.read())
 
     conn = sqlite3.connect(str(extracted_gpkg))
-    found: list[dict[str, Any]] = []
+    out: list[dict[str, Any]] = []
     try:
         cur = conn.cursor()
-        tables = [
-            r[0]
-            for r in cur.execute(
-                "SELECT table_name FROM gpkg_contents WHERE data_type='features'"
-            ).fetchall()
-        ]
-        for t in tables:
-            cols = [c[1] for c in cur.execute(f"PRAGMA table_info('{t}')").fetchall()]
-            geom_col = next((c for c in cols if c.lower() in {"geom", "geometry"}), None)
-            if not geom_col:
+        tile_meta: dict[Any, tuple[str, str, float, float]] = {}
+        for tid, mt1, mt2, blob in cur.execute("SELECT tile_id, minetype1, minetype2, geom FROM tiles").fetchall():
+            g = parse_gpkg_geom(blob)
+            if g is None:
                 continue
-            select_cols = ", ".join(f'"{c}"' for c in cols)
-            for row in cur.execute(f'SELECT {select_cols} FROM "{t}"').fetchall():
-                d = dict(zip(cols, row))
-                blob = d.get(geom_col)
-                if not isinstance(blob, (bytes, bytearray)):
-                    continue
-                geom = parse_gpkg_geom(bytes(blob))
-                if geom is None or geom.is_empty:
-                    continue
-                c = geom.centroid
-                # Rough Nigeria bbox filter first
-                if not (2.6 <= c.x <= 14.7 and 4.2 <= c.y <= 13.95):
-                    continue
-                lga_rec = admin_index.lookup_lga(c.y, c.x)
-                area_ha = geodesic_area_ha(geom)
-                if area_ha < 0.05:
-                    continue
-                meta_clean = {k: v for k, v in d.items() if k != geom_col and not isinstance(v, (bytes, bytearray))}
-                found.append(
-                    {
-                        "type": "Feature",
-                        "geometry": mapping(geom.simplify(0.00005, preserve_topology=True)),
-                        "properties": {
-                            "seed_id": f"zenodo_ml:{t}:{meta_clean.get('fid', len(found))}",
-                            "source": "zenodo_ml_verified",
-                            "state": lga_rec["state_name"] if lga_rec else "",
-                            "lga": lga_rec["lga_name"] if lga_rec else "",
-                            "centroid_lat": round(c.y, 6),
-                            "centroid_lon": round(c.x, 6),
-                            "area_ha": area_ha,
-                            "mine_type": str(meta_clean.get("mine_type", meta_clean.get("type", ""))),
-                            "scale": str(meta_clean.get("scale", "")),
-                        },
-                    }
-                )
-    except Exception as exc:
-        logger.warning("Could not parse ML-ready GeoPackage %s: %s", extracted_gpkg, exc)
+            cx, cy = g.centroid.x, g.centroid.y
+            # West Africa forest & savanna belt (Ghana / Cote d'Ivoire / Nigeria latitude band)
+            if -4.5 <= cx <= 15.0 and 4.5 <= cy <= 13.5:
+                tile_meta[tid] = (str(mt1 or ""), str(mt2 or ""), cx, cy)
+
+        if not tile_meta:
+            return []
+
+        for fid, tid, blob in cur.execute("SELECT fid, tile_id, geom FROM preferred_polygons").fetchall():
+            if tid not in tile_meta:
+                continue
+            g = parse_gpkg_geom(blob)
+            if g is None or g.is_empty:
+                continue
+            if not g.is_valid:
+                g = g.buffer(0)
+            area_ha = geodesic_area_ha(g)
+            if area_ha < 0.3:
+                continue
+            mt1, mt2, _tx, _ty = tile_meta[tid]
+            c = g.centroid
+            out.append(
+                {
+                    "type": "Feature",
+                    "geometry": mapping(g.simplify(0.00005, preserve_topology=True)),
+                    "properties": {
+                        "seed_id": f"iiasa_waf:{tid}:{fid}",
+                        "tile_id": tid,
+                        "mine_type": mt1,
+                        "scale": mt2,
+                        "centroid_lat": round(c.y, 6),
+                        "centroid_lon": round(c.x, 6),
+                        "area_ha": area_ha,
+                    },
+                }
+            )
     finally:
         conn.close()
-    return found
+
+    cache_out = CACHE_DIR / "west_africa_reference_mines.geojson"
+    cache_out.write_text(json.dumps({"type": "FeatureCollection", "features": out}), encoding="utf-8")
+    logger.info("Extracted %d verified Ghanaian/West-African mine polygons across %d IIASA tiles", len(out), len({f['properties']['tile_id'] for f in out}))
+    return out
+
+
+_OVERPASS_LOCK = threading.Lock()
+_LAST_OVERPASS_TS = 0.0
+
+
+def fetch_osm_exclusion_geoms(bbox_wgs84: tuple[float, float, float, float]) -> list[Any]:
+    """Fetch OSM residential estates, commercial zones, buildings, farmland, and roads inside bbox to veto false positives."""
+    global _LAST_OVERPASS_TS
+    min_lon, min_lat, max_lon, max_lat = bbox_wgs84
+    bb_str = f"{min_lat:.4f},{min_lon:.4f},{max_lat:.4f},{max_lon:.4f}"
+    cache_dir = CACHE_DIR / "osm_excl"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_dir / f"{hashlib.md5(bb_str.encode('utf-8')).hexdigest()}.json"
+
+    elements: list[dict[str, Any]] | None = None
+    if cache_file.exists():
+        try:
+            elements = json.loads(cache_file.read_text(encoding="utf-8")).get("elements", [])
+        except Exception:
+            elements = None
+
+    if elements is None:
+        query = f"""
+[out:json][timeout:25];
+(
+  way["landuse"~"residential|commercial|retail|industrial|farmland|farmyard|institutional|military|cemetery|recreation_ground"]({bb_str});
+  way["building"]({bb_str});
+  way["aeroway"]({bb_str});
+  way["highway"~"motorway|trunk|primary|secondary|tertiary|residential|unclassified"]({bb_str});
+);
+out tags geom;
+"""
+        with _OVERPASS_LOCK:
+            # Double-check cache inside lock
+            if cache_file.exists():
+                try:
+                    elements = json.loads(cache_file.read_text(encoding="utf-8")).get("elements", [])
+                except Exception:
+                    elements = None
+            if elements is None:
+                for host in OVERPASS_URLS:
+                    wait_s = 1.35 - (time.monotonic() - _LAST_OVERPASS_TS)
+                    if wait_s > 0:
+                        time.sleep(wait_s)
+                    try:
+                        _LAST_OVERPASS_TS = time.monotonic()
+                        resp = httpx.post(host, data={"data": query}, headers=HEADERS, timeout=28.0)
+                        if resp.status_code == 429:
+                            time.sleep(2.5)
+                            continue
+                        if resp.status_code != 200:
+                            continue
+                        payload = resp.json()
+                        elements = payload.get("elements", [])
+                        cache_file.write_text(json.dumps({"elements": elements}), encoding="utf-8")
+                        break
+                    except Exception as exc:
+                        logger.debug("OSM exclusion query skipped on %s: %s", host, exc)
+
+    if not elements:
+        return []
+
+    geoms: list[Any] = []
+    for el in elements:
+        tags = el.get("tags") or {}
+        if tags.get("landuse") == "quarry" or tags.get("industrial") == "mine":
+            continue
+        pts = [(float(p["lon"]), float(p["lat"])) for p in (el.get("geometry") or [])]
+        if len(pts) < 2:
+            continue
+        if "highway" in tags:
+            geoms.append(LineString(pts).buffer(0.00032))
+        elif len(pts) >= 4:
+            if pts[0] != pts[-1]:
+                pts.append(pts[0])
+            poly = Polygon(pts)
+            g = poly if poly.is_valid else poly.buffer(0)
+            if not g.is_empty:
+                geoms.append(g.buffer(0.00018) if "building" in tags else g)
+    return geoms
 
 
 def ingest_spatial_seeds(force_download: bool = False) -> dict[str, Any]:
-    """Download Nigeria boundaries & open satellite mine polygons; write cached GeoJSON."""
+    """Download & fuse Nigeria boundaries + Maus v2 + Merged Maus-OSM + Live 2026 OSM + Ghana IIASA reference masks."""
     ensure_dirs()
     adm1_path, adm2_path = download_admin_boundaries(force=force_download)
     admin_index = NigeriaAdminIndex(adm1_path, adm2_path)
 
-    source_tag = "maus_v2_osm"
+    # Source 1: Zenodo 7307210 (Maus v2 + historical OSM merged GeoPackage)
+    merged_features: list[dict[str, Any]] = []
     try:
-        gpkg_path = _download_zenodo_file(
+        gpkg_merged = _download_zenodo_file(
             ZENODO_MERGED_POLYGONS_API,
             "global_mining_polygons.gpkg",
             RAW_DIR / "global_mining_polygons.gpkg",
             force=force_download,
         )
+        merged_features = extract_nga_seed_polygons(gpkg_merged, admin_index, source_tag="maus_osm_academic")
     except Exception as exc:
-        logger.warning("Zenodo merged polygons failed (%s); falling back to PANGAEA Maus v2 GeoPackage.", exc)
-        pangaea_url = "https://download.pangaea.de/dataset/942325/files/global_mining_polygons_v2.gpkg"
-        gpkg_path = RAW_DIR / "global_mining_polygons_v2.gpkg"
-        if force_download or not gpkg_path.exists():
-            download_file(pangaea_url, gpkg_path, timeout=180.0)
-        source_tag = "maus_v2"
-    maus_osm_features = extract_nga_seed_polygons(gpkg_path, admin_index, source_tag=source_tag)
+        logger.warning("Zenodo 7307210 unavailable: %s", exc)
 
-    ml_features: list[dict[str, Any]] = []
+    # Source 2: PANGAEA 942325 (Maus et al. 2022 FINEPRINT v2 direct academic polygons)
+    pangaea_path = RAW_DIR / "global_mining_polygons_v2.gpkg"
+    if force_download or not pangaea_path.exists():
+        try:
+            download_file(PANGAEA_MAUS_V2_URL, pangaea_path, timeout=180.0)
+        except Exception as exc:
+            logger.warning("PANGAEA Maus v2 download skipped: %s", exc)
+    maus_v2_features = extract_nga_seed_polygons(pangaea_path, admin_index, source_tag="maus_v2_fineprint")
+
+    # Source 3: Live 2026 OpenStreetMap Nigeria quarries & industrial mines
+    osm_2026_features = fetch_live_osm_nigeria_quarries(admin_index, force=force_download)
+
+    # Source 4: IIASA / Jasansky et al. 2024 manually verified Ghanaian/West-African ML masks
+    waf_ref_features: list[dict[str, Any]] = []
     try:
         ml_zip = _download_zenodo_file(
             ZENODO_ML_READY_API,
@@ -401,31 +583,51 @@ def ingest_spatial_seeds(force_download: bool = False) -> dict[str, Any]:
             RAW_DIR / "mining_area_data.zip",
             force=force_download,
         )
-        ml_features = extract_ml_ready_nga_polygons(ml_zip, admin_index)
+        waf_ref_features = extract_west_africa_ghana_reference_mines(ml_zip)
     except Exception as exc:
-        logger.warning("Skipping optional ML-ready Zenodo archive: %s", exc)
+        logger.warning("Skipping IIASA ML-ready reference archive: %s", exc)
 
-    # Deduplicate ML features that heavily overlap an existing Maus/OSM polygon
-    all_features = list(maus_osm_features)
-    if all_features and ml_features:
-        base_geoms = [shape(f["geometry"]) for f in all_features]
-        tree = STRtree(base_geoms)
-        for feat in ml_features:
+    # Spatial fusion & deduplication of Nigerian seed sources (preserving richest metadata & multi-source corroboration!)
+    all_features: list[dict[str, Any]] = []
+    kept_geoms: list[Any] = []
+
+    for src_list in (maus_v2_features, merged_features, osm_2026_features):
+        for feat in src_list:
             g = shape(feat["geometry"])
-            hits = tree.query(g)
-            overlapped = False
-            for h in hits:
-                inter = g.intersection(base_geoms[h]).area
-                if inter > 0.5 * min(g.area, base_geoms[h].area):
-                    all_features[h]["properties"]["source"] = "maus_osm_ml_verified"
-                    overlapped = True
-                    break
-            if not overlapped:
+            if g.is_empty:
+                continue
+            dup_idx = None
+            if kept_geoms:
+                for idx, kg in enumerate(kept_geoms):
+                    if g.intersects(kg):
+                        inter = g.intersection(kg).area
+                        if inter > 0.30 * min(g.area, kg.area):
+                            dup_idx = idx
+                            break
+            if dup_idx is not None:
+                existing_p = all_features[dup_idx]["properties"]
+                sources = set(existing_p.get("corroborated_sources", [existing_p["source"]]))
+                sources.add(feat["properties"]["source"])
+                existing_p["corroborated_sources"] = sorted(sources)
+                existing_p["source_count"] = len(sources)
+                if len(sources) >= 2:
+                    existing_p["source"] = "multi_academic_osm_verified"
+                if not existing_p.get("site_label") and feat["properties"].get("site_label"):
+                    existing_p["site_label"] = feat["properties"]["site_label"]
+                if not existing_p.get("resource_tag") and feat["properties"].get("resource_tag"):
+                    existing_p["resource_tag"] = feat["properties"]["resource_tag"]
+                # Keep larger/more complete union footprint if similar complex
+                u_geom = unary_union([kept_geoms[dup_idx], g]).simplify(0.00005, preserve_topology=True)
+                if not u_geom.is_empty:
+                    kept_geoms[dup_idx] = u_geom
+                    all_features[dup_idx]["geometry"] = mapping(u_geom)
+                    all_features[dup_idx]["properties"]["area_ha"] = geodesic_area_ha(u_geom)
+            else:
+                feat["properties"]["corroborated_sources"] = [feat["properties"]["source"]]
+                feat["properties"]["source_count"] = 1
                 all_features.append(feat)
-    else:
-        all_features.extend(ml_features)
+                kept_geoms.append(g)
 
-    # Write caches
     seed_path = CACHE_DIR / "nigeria_seed_polygons.geojson"
     seed_path.write_text(
         json.dumps({"type": "FeatureCollection", "features": all_features}),
@@ -435,7 +637,6 @@ def ingest_spatial_seeds(force_download: bool = False) -> dict[str, Any]:
     lga_table_path = CACHE_DIR / "nigeria_lgas.json"
     lga_table_path.write_text(json.dumps(admin_index.export_lga_table()), encoding="utf-8")
 
-    # Summary stats
     by_state: dict[str, int] = {}
     for f in all_features:
         st = f["properties"].get("state") or "Unknown"
@@ -444,12 +645,15 @@ def ingest_spatial_seeds(force_download: bool = False) -> dict[str, Any]:
     summary = {
         "adm1_states": len(admin_index.states),
         "adm2_lgas": len(admin_index.lgas),
-        "maus_osm_nga_count": len(maus_osm_features),
-        "ml_verified_nga_count": len(ml_features),
-        "total_seed_polygons": len(all_features),
+        "maus_v2_count": len(maus_v2_features),
+        "maus_osm_merged_count": len(merged_features),
+        "live_osm_2026_count": len(osm_2026_features),
+        "ghana_waf_ml_reference_polygons": len(waf_ref_features),
+        "total_fused_nigeria_seed_polygons": len(all_features),
+        "multi_source_corroborated_seeds": sum(1 for f in all_features if f["properties"].get("source_count", 1) >= 2),
         "total_seed_area_ha": round(sum(f["properties"]["area_ha"] for f in all_features), 2),
-        "top_states": sorted(by_state.items(), key=lambda kv: -kv[1])[:10],
+        "top_states": sorted(by_state.items(), key=lambda kv: -kv[1])[:12],
         "seed_path": str(seed_path),
     }
-    logger.info("Spatial seed ingestion complete: %s", summary)
+    logger.info("Multi-source spatial seed fusion complete: %s", summary)
     return summary

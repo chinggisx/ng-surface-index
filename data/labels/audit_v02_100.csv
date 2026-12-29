@@ -1,0 +1,101 @@
+site_id,lat,lon,label,fp_reason,boundary_quality,notes
+NG-000015,9.12776,7.46339,PROBABLE,,oversegmented,"Large graded terraces and pale excavated slopes with haul road, pads and small structures; no clear benches or plant, could partly be constr"
+NG-000054,11.55332,4.88218,NOT_MINE,settlement,mostly_wrong,Dense village rooftops in centre surrounded by farmland plots; no pit or spoil
+NG-000057,11.99579,8.35543,NOT_MINE,settlement,mostly_wrong,"Town rooftops, roads and farmland across polygon; no mining workings"
+NG-000064,10.36855,7.21948,NOT_MINE,other,tight,[water] Green river channel with rocky bars and banks traced by polygon; no sump pond or workings
+NG-000068,10.36895,7.21209,NOT_MINE,other,tight,"[water] Same river system; water, rocky bars and vegetated banks only"
+NG-000091,9.04152,7.36852,NOT_MINE,other,tight,"[industrial_non_mine] Warehouse roofs, yards and bare scrub lots in industrial estate; no pit"
+NG-000096,9.0813,7.3464,NOT_MINE,settlement,tight,Polygon tightly covers a large building complex beside housing estates
+NG-000145,9.55176,8.90751,PROBABLE,,oversegmented,"Pale spoil or sand heap at NW and elongated bare disturbed ground near ponds, but much farmland also inside polygon"
+NG-000149,9.10836,7.33881,NOT_MINE,road,tight,Dirt road junction and bare scrub plot between housing areas; no workings
+NG-000165,7.01735,3.47565,NOT_MINE,vegetation,tight,Continuous green vegetation and farm clearings south of highway; no bare pit
+NG-000167,10.55557,4.75351,NOT_MINE,road,mostly_wrong,Long polygon follows a road corridor through dry farmland and a small settlement patch
+NG-000183,12.90125,7.55163,NOT_MINE,farmland,mostly_wrong,Dry farmland and bare savanna plots with scattered trees; no pit or spoil
+NG-000194,9.15491,7.48433,NOT_MINE,settlement,mostly_wrong,Dense town rooftops and streets fill polygon; no mining evidence
+NG-000196,7.20496,3.19074,CONFIRMED,,oversegmented,"Clear pale quarry pit with excavated faces, tracks and spoil in forest; polygon also covers vegetation west and south"
+NG-000204,12.05438,8.29578,NOT_MINE,settlement,mostly_wrong,"Village rooftops, road and surrounding farmland; no workings"
+NG-000212,8.88439,5.17246,NOT_MINE,river_sand,tight,Pale sand bar between dark river channels; no excavation signs
+NG-000215,10.37672,7.222,NOT_MINE,river_sand,tight,Rocky pale riverbank strip beside green river; no pit or plant
+NG-000234,12.84389,7.61279,NOT_MINE,farmland,mostly_wrong,Dark scrub and fallow farmland plots with field boundaries; no pit or spoil
+NG-000261,12.73827,8.31054,NOT_MINE,farmland,mostly_wrong,Dry farmland plots and scattered trees; no mining disturbance
+NG-000293,9.21737,7.23027,NOT_MINE,other,tight,"[industrial_non_mine] Blue-roof industrial building, yard and bare ground tightly outlined; no pit"
+NG-000326,11.7127,8.55237,NOT_MINE,other,mostly_wrong,[water] Green algae pond and dark water edge amid irrigated fields; no pit benches or spoil
+NG-000334,12.89179,7.54647,NOT_MINE,farmland,mostly_wrong,Patchwork dry fields and scrub; no workings
+NG-000342,11.54322,4.86083,NOT_MINE,farmland,mostly_wrong,"Dry fields, scattered trees and drainage lines; no pit or spoil"
+NG-000343,10.2418,11.51146,NOT_MINE,farmland,mostly_wrong,Fields and bare ground north of village; no workings
+NG-000359,9.15456,7.48867,NOT_MINE,settlement,mostly_wrong,Dense houses and streets; quarry-like hill is outside polygon to southeast
+NG-000402,9.09216,7.46123,NOT_MINE,settlement,mostly_wrong,"Urban roads, buildings and vacant plots; no quarry workings"
+NG-000416,12.13816,8.38024,NOT_MINE,bare_savanna,mostly_wrong,Bare reddish field plots beside highway; no pit inside polygon
+NG-000438,9.72179,8.86673,NOT_MINE,settlement,mostly_wrong,Village houses at road junction with rocky scrub; no workings
+NG-000449,9.16694,7.49965,NOT_MINE,other,mostly_wrong,Vacant tan lot and buildings; large quarry is east across road outside polygon
+NG-000456,9.10622,7.48632,NOT_MINE,other,mostly_wrong,Vacant bare lot among houses; no pit benches or spoil
+NG-000460,10.7149,10.0178,NOT_MINE,river_sand,tight,Pale sand in dry river channel tightly outlined; no workings
+NG-000466,10.28107,11.49546,NOT_MINE,settlement,mostly_wrong,Dense village houses and streets; no workings
+NG-000475,12.90739,7.55678,NOT_MINE,farmland,mostly_wrong,Dark field plot among farmland and scrub; no pit or spoil
+NG-000485,10.65344,7.48141,NOT_MINE,other,tight,[industrial_non_mine] Warehouse/factory roofs and yards tightly outlined; no extraction
+NG-000510,9.1186,7.4931,NOT_MINE,other,mostly_wrong,Vacant bare ground among housing estate; no workings
+NG-000550,9.76044,8.92474,PROBABLE,,oversegmented,"Disturbed bare ground, tracks and small dark pits/structures beside lake; no clear benches"
+NG-000555,12.13758,8.36804,NOT_MINE,farmland,mostly_wrong,Reddish field plots and scattered trees; no workings
+NG-000561,7.50354,6.25251,NOT_MINE,vegetation,mostly_wrong,Scrub and grassy hillside with tracks; no pit or spoil
+NG-000572,9.56412,8.89157,PROBABLE,,oversegmented,Reddish mottled disturbed strip with adjacent ponds; northern lobe is fields
+NG-000578,9.50396,8.91879,NOT_MINE,bare_savanna,mostly_wrong,Small mottled bare patch in grass/farmland; no clear pit benches or spoil
+NG-000602,10.92096,11.53331,NOT_MINE,farmland,mostly_wrong,Floodplain field plots and scrub east of river; no pit or spoil
+NG-000610,8.91229,5.19743,PROBABLE,,tight,Pale disturbed bare patch with dark excavation-like mark amid farmland; no clear benches
+NG-000700,12.00376,8.34482,PROBABLE,,oversegmented,Grey rocky worked-looking ground in south of polygon; north covers buildings and savanna
+NG-000707,7.02147,3.49318,NOT_MINE,vegetation,mostly_wrong,Dense green vegetation south of road; no clearing or workings
+NG-000715,12.17816,8.3828,NOT_MINE,settlement,mostly_wrong,Village edge buildings road and farmland; no pit or spoil
+NG-000738,11.56181,4.8327,NOT_MINE,farmland,mostly_wrong,Cultivated field strips at woodland edge; no excavation
+NG-000746,11.87451,8.73784,NOT_MINE,settlement,mostly_wrong,Large polygon over dense roadside town buildings and compounds
+NG-000751,9.77439,8.87048,NOT_MINE,settlement,mostly_wrong,Urban buildings bare plots and road near lake; no workings
+NG-000758,12.765,8.24149,NOT_MINE,farmland,mostly_wrong,Mosaic of small farm plots scrub and scattered compounds; no pit
+NG-000769,11.91767,8.80138,NOT_MINE,farmland,mostly_wrong,Dark and pale cultivated field plots; no excavation or spoil
+NG-000786,12.16425,8.36079,NOT_MINE,farmland,mostly_wrong,Bare cultivated fields with scattered trees; no workings
+NG-000788,7.64163,6.29213,NOT_MINE,vegetation,mostly_wrong,Continuous green forest canopy inside polygon; no clearing
+NG-000789,6.42666,7.49804,NOT_MINE,other,tight,[water] Dark urban pond tightly covered with grassy margin; no mine workings
+NG-000870,12.04867,8.29755,NOT_MINE,bare_savanna,mostly_wrong,Bare savanna farmland and few compounds; no pit or spoil
+NG-000875,11.4981,4.87862,NOT_MINE,farmland,mostly_wrong,Terraced-looking cultivated plots in valley; no excavation
+NG-000876,10.2702,11.48012,NOT_MINE,bare_savanna,mostly_wrong,Pale bare savanna and scrub near stream; no pit benches or spoil
+NG-000931,11.10533,4.63134,NOT_MINE,farmland,mostly_wrong,Pale farm fields with tracks and scattered trees; no workings
+NG-000940,11.56768,4.85799,NOT_MINE,farmland,mostly_wrong,Cultivated plots and scrub mosaic; no excavation
+NG-000952,12.91513,7.55926,NOT_MINE,settlement,mostly_wrong,Very large polygon over village buildings farmland and scrub
+NG-000958,9.55715,8.93771,NOT_MINE,farmland,mostly_wrong,Rectangular harvested farm fields; no pit or spoil
+NG-001046,10.66948,7.48585,NOT_MINE,other,mostly_wrong,[industrial_non_mine] Industrial buildings and bare yard beside highway/rail corridor; no pit or spoil
+NG-001106,9.50021,10.08933,NOT_MINE,river_sand,tight,Polygon tightly follows wide pale sandy river channel beside settlement
+NG-001111,11.83125,8.63197,NOT_MINE,farmland,mostly_wrong,Dry farmland fields with scattered trees and a small pale field patch; no workings
+NG-001129,12.02184,8.68453,NOT_MINE,farmland,mostly_wrong,Grass/farmland with scattered trees and tracks south of industrial units; no excavation
+NG-001143,10.55996,4.78594,NOT_MINE,river_sand,tight,Polygon follows pale sand bar/channel of meandering river
+NG-001162,11.85593,8.62437,NOT_MINE,farmland,mostly_wrong,Farmland mosaic with scattered trees; no pit benches or spoil
+NG-001195,11.13712,4.63396,PROBABLE,,oversegmented,Bright pale scraped/excavated patch with tracks in farmland near river; no clear benches or plant and polygon extends into fields
+NG-001219,9.23686,12.6395,NOT_MINE,bare_savanna,tight,Large bare dry savanna/fallow patch with tracks and sparse trees; no pit benches or spoil
+NG-001222,10.71892,10.00525,NOT_MINE,bare_savanna,mostly_wrong,Rocky bare savanna hillside with dry gully crossing SE part; no workings
+NG-001245,9.407,4.1078,NOT_MINE,farmland,mostly_wrong,Rectangular dry farmland fields; no excavation
+NG-001249,7.35965,9.04192,NOT_MINE,settlement,mostly_wrong,Houses and bare open ground at town edge beside wooded area; no mine workings
+NG-001260,8.97745,11.92647,NOT_MINE,farmland,mostly_wrong,Huge polygon over farmland/savanna both sides of road; no pit or plant
+NG-001294,9.96796,11.14206,NOT_MINE,vegetation,mostly_wrong,Dark vegetated/rocky ground at edge of pale dry plain; no workings
+NG-001318,10.02156,11.15981,NOT_MINE,bare_savanna,mostly_wrong,Bare ground and dark vegetation patches between settlements; no pit or spoil
+NG-001333,11.80835,8.63674,NOT_MINE,farmland,mostly_wrong,Farmland with scattered trees; pale pond is south outside polygon
+NG-001334,12.55554,7.25013,NOT_MINE,farmland,mostly_wrong,Farmland/vegetation mosaic with tracks and small bare centre; imagery tile seam to south; no workings
+NG-001342,12.8441,7.55418,NOT_MINE,farmland,mostly_wrong,Dry farmland fields with a track through polygon; no excavation
+NG-001343,10.26815,11.47493,NOT_MINE,farmland,mostly_wrong,Reddish farmland fields with gully through polygon near village; no workings
+NG-001360,12.91453,7.57737,NOT_MINE,farmland,mostly_wrong,Farmland crossed by gully with small pale patch at centre; no pit benches or spoil
+NG-001363,11.79563,8.62557,NOT_MINE,farmland,mostly_wrong,Farmland with scattered trees; small building just south outside polygon
+NG-001390,11.77984,8.63287,NOT_MINE,farmland,mostly_wrong,Farmland plots and scattered trees crossed by a track; no pit or spoil
+NG-001408,12.77916,8.3201,NOT_MINE,farmland,mostly_wrong,Cultivated field mosaic with tracks; no excavation or spoil
+NG-001422,10.24068,11.46018,NOT_MINE,bare_savanna,mostly_wrong,Mottled bare floodplain and savanna above river; no workings
+NG-001436,7.35539,9.02068,NOT_MINE,settlement,mostly_wrong,Dense town housing and streets inside polygon; no mine workings
+NG-001466,10.23471,11.44103,NOT_MINE,river_sand,tight,River channel and sandy floodplain strip; no pit benches or plant
+NG-001473,12.05862,8.6797,NOT_MINE,settlement,mostly_wrong,Village houses at settlement edge with bare plots; no workings
+NG-001474,10.26131,9.90926,NOT_MINE,bare_savanna,mostly_wrong,Scrub and bare savanna with field patches; no pit or spoil
+NG-001480,12.40065,6.03724,NOT_MINE,bare_savanna,tight,Pale bare strip along drainage between fields; no pit walls benches or spoil
+NG-001504,12.08057,8.7455,NOT_MINE,other,tight,[industrial_non_mine] Roadside buildings roofs and paved yard beside highway; no excavation
+NG-001535,8.96092,11.98444,UNCERTAIN,,mostly_wrong,Cloud covers most of polygon; visible south end is vegetation and bare ground
+NG-001536,12.84843,7.54714,NOT_MINE,vegetation,mostly_wrong,Dark scrub vegetation and farmland patches; no excavation
+NG-001550,12.05108,8.68256,PROBABLE,,oversegmented,Grey disturbed oval with dark pond or pit and converging tracks; polygon also covers surrounding farmland
+NG-001558,11.70638,8.57319,NOT_MINE,farmland,mostly_wrong,Bare farmland plots with scattered trees and tracks; no workings
+NG-001560,12.7844,8.31169,NOT_MINE,farmland,mostly_wrong,Farmland plots and a bare field crossed by track; no pit or spoil
+NG-001601,8.97108,11.97779,NOT_MINE,vegetation,mostly_wrong,Scrub-covered slope and field patches; cloud at north edge but no workings in visible polygon
+NG-001610,10.28495,12.95569,NOT_MINE,road,mostly_wrong,Dirt road and bare verge through farmland and vegetation; no pit
+NG-001632,12.39972,6.03972,NOT_MINE,bare_savanna,mostly_wrong,Pale bare patch and farmland crossed by track; no pit walls or spoil
+NG-001703,9.00837,11.93522,NOT_MINE,bare_savanna,mostly_wrong,Scrubby bare savanna and field patches; no excavation
+NG-001705,10.29075,12.89183,NOT_MINE,settlement,mostly_wrong,Village houses and plots at settlement edge; no workings
+NG-001710,8.98764,11.98891,NOT_MINE,vegetation,mostly_wrong,Grass and scrub slope above river and road; no pit benches or spoil

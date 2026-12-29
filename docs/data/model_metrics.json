@@ -1,96 +1,104 @@
 {
-  "trained_at_utc": "2026-12-29T11:58:02.174000+00:00",
-  "feature_names": [
-    "blue",
-    "green",
-    "red",
-    "nir",
-    "swir16",
-    "swir22",
-    "ndvi_now",
-    "delta_ndvi",
-    "bsi_now",
-    "delta_bsi",
-    "carbonate_clay_ratio",
-    "ferric_iron_ratio",
-    "dark_coal_index",
-    "mndwi_now",
-    "swir_texture_3x3"
-  ],
-  "n_features": 15,
-  "positive_chips": 11,
-  "hard_negative_chips": 6,
-  "total_samples": 24571,
-  "positive_samples": 5971,
-  "negative_samples": 18600,
+  "trained_at_utc": "2026-12-29T21:53:47.559899+00:00",
+  "architecture": "AlphaEarth-64d-Foundation-Embeddings + Sentinel2-15d-MultiTemporal + 4Gate-OSM-Shape-Veto",
+  "n_features": 80,
+  "positive_chips_nga_gha": 20,
+  "ghana_reference_chips": 5,
+  "hard_negative_chips": 32,
+  "audited_fp_chips": 14,
+  "audited_fp_coords_indexed": 90,
+  "total_samples": 66916,
+  "positive_samples": 12894,
+  "negative_samples": 54022,
+  "foundation_embedding_coverage_pct": 100.0,
   "eval_split": "spatial_group_holdout_25pct",
-  "eval_samples": 7082,
-  "decision_threshold": 0.58,
-  "roc_auc": 0.9533,
-  "pr_auc": 0.8264,
-  "precision": 0.7509,
-  "recall": 0.7241,
-  "f1": 0.7373,
-  "feature_importances": [
+  "eval_samples": 17750,
+  "decision_threshold": 0.76,
+  "roc_auc": 0.9648,
+  "pr_auc": 0.8857,
+  "precision": 0.9316,
+  "recall": 0.3591,
+  "f1": 0.5184,
+  "top_feature_importances": [
+    {
+      "feature": "emb_44",
+      "importance": 0.0726
+    },
     {
       "feature": "ndvi_now",
-      "importance": 0.3039
+      "importance": 0.0525
     },
     {
-      "feature": "red",
-      "importance": 0.1805
+      "feature": "emb_35",
+      "importance": 0.0419
     },
     {
-      "feature": "green",
-      "importance": 0.1117
+      "feature": "emb_01",
+      "importance": 0.038
+    },
+    {
+      "feature": "emb_59",
+      "importance": 0.0347
+    },
+    {
+      "feature": "emb_22",
+      "importance": 0.0324
     },
     {
       "feature": "mndwi_now",
-      "importance": 0.0936
+      "importance": 0.0313
     },
     {
-      "feature": "carbonate_clay_ratio",
-      "importance": 0.0694
+      "feature": "emb_46",
+      "importance": 0.0303
     },
     {
-      "feature": "swir22",
-      "importance": 0.0428
+      "feature": "emb_57",
+      "importance": 0.0284
     },
     {
-      "feature": "swir16",
-      "importance": 0.0336
+      "feature": "emb_09",
+      "importance": 0.0259
+    },
+    {
+      "feature": "emb_39",
+      "importance": 0.0215
+    },
+    {
+      "feature": "emb_04",
+      "importance": 0.0207
     },
     {
       "feature": "blue",
-      "importance": 0.0301
+      "importance": 0.0203
     },
     {
-      "feature": "bsi_now",
-      "importance": 0.0271
+      "feature": "emb_24",
+      "importance": 0.0179
     },
     {
-      "feature": "nir",
-      "importance": 0.0249
+      "feature": "emb_32",
+      "importance": 0.017
     },
     {
-      "feature": "dark_coal_index",
-      "importance": 0.0242
+      "feature": "emb_10",
+      "importance": 0.0168
     },
     {
-      "feature": "delta_ndvi",
-      "importance": 0.0219
+      "feature": "red",
+      "importance": 0.0165
     },
     {
-      "feature": "delta_bsi",
-      "importance": 0.0136
+      "feature": "green",
+      "importance": 0.0157
     },
     {
-      "feature": "swir_texture_3x3",
-      "importance": 0.013
+      "feature": "emb_53",
+      "importance": 0.0146
     },
     {
-      "feature": "ferric_iron_ratio",
-      "importance": 0.0097
+      "feature": "emb_38",
+      "importance": 0.0141
     }
   ]
 }

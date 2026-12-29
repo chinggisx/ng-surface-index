@@ -8,6 +8,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from shapely.geometry import shape
+
 from ngindex.config import (
     CACHE_DIR,
     DOCS_DATA_DIR,
@@ -46,13 +48,74 @@ def _load_existing_ai_features() -> list[dict[str, Any]]:
     return out
 
 
+def _build_mineral_belt_aois(
+    seed_features: list[dict[str, Any]],
+    priority_queue: list[dict[str, Any]],
+    max_hotspots: int = 85,
+) -> list[dict[str, Any]]:
+    """Target verified mineral belts and multi-source seed clusters first (never dense urban town halls)."""
+    aois: list[dict[str, Any]] = []
+
+    def _too_close(lat: float, lon: float, min_deg: float = 0.055) -> bool:
+        return any(abs(lat - a["lat"]) < min_deg and abs(lon - a["lon"]) < min_deg for a in aois)
+
+    # 1. Verified major industrial & critical/rare-earth mineral belts
+    for anc in INDUSTRIAL_HOTSPOT_ANCHORS:
+        if len(aois) >= max_hotspots:
+            break
+        if not _too_close(anc["lat"], anc["lon"]):
+            aois.append(dict(anc))
+
+    # 2. All confirmed Nigerian academic + 2026 OSM seed complexes (sorted largest first)
+    ranked_seeds = sorted(seed_features, key=lambda f: f["properties"]["area_ha"], reverse=True)
+    for sf in ranked_seeds:
+        if len(aois) >= max_hotspots:
+            break
+        sp = sf["properties"]
+        lat = float(sp["centroid_lat"])
+        lon = float(sp["centroid_lon"])
+        if _too_close(lat, lon):
+            continue
+        aois.append(
+            {
+                "name": f"{sp.get('lga') or 'Mineral'} Belt ({sp.get('source', 'seed')})",
+                "state": sp.get("state", ""),
+                "lga": sp.get("lga", ""),
+                "lat": lat,
+                "lon": lon,
+                "radius_km": 3.5,
+            }
+        )
+
+    # 3. Remaining high-priority extractive LGAs (excluding tiny dense urban inner-city wards <65 sq.km)
+    for q in priority_queue:
+        if len(aois) >= max_hotspots:
+            break
+        if float(q.get("area_sqkm", 0.0)) < 65.0:
+            continue
+        lat, lon = float(q["centroid_lat"]), float(q["centroid_lon"])
+        if _too_close(lat, lon, min_deg=0.08):
+            continue
+        aois.append(
+            {
+                "name": f"{q['lga_name']} Extractive Sector",
+                "state": q["state_name"],
+                "lga": q["lga_name"],
+                "lat": lat,
+                "lon": lon,
+                "radius_km": 3.5,
+            }
+        )
+    return aois
+
+
 def cmd_ingest(force: bool = False) -> dict[str, Any]:
     mco_res = ingest_mco_licenses(force_download=force)
     seed_res = ingest_spatial_seeds(force_download=force)
     return {"mco": mco_res, "seeds": seed_res}
 
 
-def cmd_train(max_pos: int = 12, max_neg: int = 6) -> dict[str, Any]:
+def cmd_train(max_pos: int = 15, max_neg: int = 18) -> dict[str, Any]:
     seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", None)
     if not seed_gj:
         ingest_spatial_seeds()
@@ -62,69 +125,46 @@ def cmd_train(max_pos: int = 12, max_neg: int = 6) -> dict[str, Any]:
 
 def cmd_run_all(
     force: bool = False,
-    max_hotspots: int = 90,
+    max_hotspots: int = 85,
     pixel_size_m: float = 20.0,
 ) -> dict[str, Any]:
     ensure_dirs()
-    logger.info("=== Phase 1: Ingesting Cadastre & Spatial Seeds ===")
-    ingest_summary = cmd_ingest(force=force)
+    logger.info("=== Phase 1: Ingesting Cadastre & Multi-Source Academic/OSM Seeds ===")
+    ingest_summary = cmd_ingest(force=False)
 
     licenses = _load_json(CACHE_DIR / "mco_licenses_normalized.json", [])
     seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", {"features": []})
     seed_features = seed_gj.get("features", [])
+    seed_geoms = [shape(f["geometry"]) for f in seed_features]
 
     adm1_path, adm2_path = download_admin_boundaries()
     admin_index = NigeriaAdminIndex(adm1_path, adm2_path)
 
-    logger.info("=== Phase 2: Model Check / Training ===")
-    if force or not MODEL_PATH.exists():
-        model_metrics = train_nigeria_detector(seed_features, max_pos_chips=12, max_neg_chips=6)
+    logger.info("=== Phase 2: Training / Loading 80-Feature Foundation-Embedding Detector ===")
+    need_retrain = force or not MODEL_PATH.exists()
+    if not need_retrain:
+        existing_bundle = load_detector_bundle(MODEL_PATH)
+        if len(existing_bundle.get("feature_names", ())) < 80:
+            need_retrain = True
+    if need_retrain:
+        model_metrics = train_nigeria_detector(seed_features, max_pos_chips=15, max_neg_chips=18, max_ghana_chips=5)
     else:
-        model_metrics = _load_json(DOCS_DATA_DIR / "model_metrics.json", None)
-        if not model_metrics:
-            model_metrics = train_nigeria_detector(seed_features, max_pos_chips=12, max_neg_chips=6)
+        model_metrics = _load_json(DOCS_DATA_DIR / "model_metrics.json", {})
 
     bundle = load_detector_bundle(MODEL_PATH)
-
-    # Combine anchor sectors + top priority LGAs from all 774 LGAs up to max_hotspots
     initial_q = build_lga_priority_queue(admin_index=admin_index, licenses=licenses, seed_features=seed_features)
-    aois: list[dict[str, Any]] = []
-    seen_keys: set[tuple[str, str]] = set()
-    for anc in INDUSTRIAL_HOTSPOT_ANCHORS:
-        k = (_norm_key(anc["state"]), _norm_key(anc["lga"]))
-        if k not in seen_keys:
-            aois.append(dict(anc))
-            seen_keys.add(k)
-        if len(aois) >= max_hotspots:
-            break
+    aois = _build_mineral_belt_aois(seed_features, initial_q, max_hotspots=max_hotspots)
 
-    for q in initial_q:
-        if len(aois) >= max_hotspots:
-            break
-        k = (_norm_key(q["state_name"]), _norm_key(q["lga_name"]))
-        if k in seen_keys:
-            continue
-        aois.append(
-            {
-                "name": f"{q['lga_name']} Sector",
-                "state": q["state_name"],
-                "lga": q["lga_name"],
-                "lat": q["centroid_lat"],
-                "lon": q["centroid_lon"],
-                "radius_km": 4.5,
-            }
-        )
-        seen_keys.add(k)
-
-    logger.info("=== Phase 3: Parallel Sentinel-2 AI Sweep across %d LGA Sectors ===", len(aois))
+    logger.info("=== Phase 3: Parallel Foundation-Embedding + Sentinel-2 Sweep across %d Mineral Sectors ===", len(aois))
     ai_detections, scan_log = scan_aoi_list(
         aois=aois,
         bundle=bundle,
         admin_index=admin_index,
+        seed_geoms_wgs84=seed_geoms,
         pixel_size_m=pixel_size_m,
-        threshold=float(bundle.get("threshold", 0.58)),
-        min_area_ha=1.5,
-        max_workers=5,
+        threshold=float(bundle.get("threshold", 0.72)),
+        min_area_ha=2.0,
+        max_workers=4,
     )
     scanned_pairs = {
         (_norm_key(s.get("state", "")), _norm_key(s.get("lga", "")))
@@ -176,14 +216,15 @@ def cmd_run_all(
     }
 
 
-def cmd_update_batch(batch_size: int = 15, state_filter: str = "") -> dict[str, Any]:
-    """Scheduled continuous updater: refresh cadastre + scan next queued priority LGAs."""
+def cmd_update_batch(batch_size: int = 12, state_filter: str = "") -> dict[str, Any]:
+    """Scheduled continuous updater: refresh cadastre + scan next queued mineral-belt LGAs."""
     ensure_dirs()
     ingest_mco_licenses(force_download=True)
     ingest_spatial_seeds(force_download=False)
 
     licenses = _load_json(CACHE_DIR / "mco_licenses_normalized.json", [])
     seed_features = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", {"features": []}).get("features", [])
+    seed_geoms = [shape(f["geometry"]) for f in seed_features]
     adm1_path, adm2_path = download_admin_boundaries()
     admin_index = NigeriaAdminIndex(adm1_path, adm2_path)
 
@@ -197,12 +238,12 @@ def cmd_update_batch(batch_size: int = 15, state_filter: str = "") -> dict[str, 
         q
         for q in existing_q_list
         if q.get("scan_status") != "scanned"
+        and float(q.get("area_sqkm", 100.0)) >= 55.0
         and (not state_filter or q["state_name"].lower() == state_filter.strip().lower())
     ]
     if not candidates:
-        # Cycle oldest-scanned LGAs continuously once all 774 have been swept
         candidates = sorted(
-            existing_q_list,
+            [q for q in existing_q_list if float(q.get("area_sqkm", 100.0)) >= 55.0],
             key=lambda q: (q.get("last_scanned_at") or "", -q.get("priority_score", 0.0)),
         )
     batch = candidates[:batch_size]
@@ -214,7 +255,7 @@ def cmd_update_batch(batch_size: int = 15, state_filter: str = "") -> dict[str, 
             "lga": q["lga_name"],
             "lat": q["centroid_lat"],
             "lon": q["centroid_lon"],
-            "radius_km": 4.5,
+            "radius_km": 3.5,
         }
         for q in batch
     ]
@@ -224,10 +265,11 @@ def cmd_update_batch(batch_size: int = 15, state_filter: str = "") -> dict[str, 
         aois=aois,
         bundle=bundle,
         admin_index=admin_index,
+        seed_geoms_wgs84=seed_geoms,
         pixel_size_m=20.0,
-        threshold=float(bundle.get("threshold", 0.58)),
-        min_area_ha=1.5,
-        max_workers=5,
+        threshold=float(bundle.get("threshold", 0.72)),
+        min_area_ha=2.0,
+        max_workers=4,
     )
     scanned_pairs = {
         (_norm_key(s.get("state", "")), _norm_key(s.get("lga", "")))
@@ -260,23 +302,23 @@ def cmd_update_batch(batch_size: int = 15, state_filter: str = "") -> dict[str, 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="ngindex", description="Automated Sentinel-2 surface extraction pipeline")
+    parser = argparse.ArgumentParser(prog="ngindex", description="Automated Sentinel-2 + Earth-Embedding surface extraction pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_ing = sub.add_parser("ingest", help="Download and normalize cadastre and spatial seeds")
+    p_ing = sub.add_parser("ingest", help="Download and normalize cadastre and multi-source academic/OSM seeds")
     p_ing.add_argument("--force", action="store_true")
 
-    p_tr = sub.add_parser("train", help="Train Sentinel-2 surface detector")
-    p_tr.add_argument("--max-pos", type=int, default=12)
-    p_tr.add_argument("--max-neg", type=int, default=6)
+    p_tr = sub.add_parser("train", help="Train 80-feature Foundation-Embedding + Sentinel-2 detector")
+    p_tr.add_argument("--max-pos", type=int, default=15)
+    p_tr.add_argument("--max-neg", type=int, default=18)
 
-    p_all = sub.add_parser("run-all", help="Run ingestion, detection across top priority LGAs, and export")
+    p_all = sub.add_parser("run-all", help="Run ingestion, training, mineral-belt sweep, and export")
     p_all.add_argument("--force", action="store_true")
-    p_all.add_argument("--max-hotspots", type=int, default=90)
+    p_all.add_argument("--max-hotspots", type=int, default=85)
     p_all.add_argument("--pixel-size", type=float, default=20.0)
 
     p_up = sub.add_parser("update-batch", help="Incremental batch updater for continuous CI sweep")
-    p_up.add_argument("--batch-size", type=int, default=15)
+    p_up.add_argument("--batch-size", type=int, default=12)
     p_up.add_argument("--state", type=str, default="")
 
     args = parser.parse_args()

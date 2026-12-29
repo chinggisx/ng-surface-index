@@ -1,13 +1,13 @@
 {
-  "updated_at_utc": "2026-12-29T20:18:25.702691+00:00",
-  "total_sites": 1847,
-  "live_ai_verified_sites": 1700,
-  "new_ai_discoveries": 1687,
-  "active_sites": 1472,
-  "total_area_ha": 18712.12,
+  "updated_at_utc": "2026-12-29T22:00:27.379009+00:00",
+  "total_sites": 208,
+  "live_ai_verified_sites": 50,
+  "new_ai_discoveries": 27,
+  "active_sites": 208,
+  "total_area_ha": 5023.63,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
-  "industrial_priority_licenses": 1770,
+  "industrial_priority_licenses": 3785,
   "revoked_or_expired_licenses": 2581,
   "licenses_by_type": {
     "QL": 1058,
@@ -16,76 +16,76 @@
     "ML": 408
   },
   "sites_by_tier": {
-    "tier_3_multi_source_active": 13,
-    "tier_2_ai_detected": 1687,
-    "tier_1_open_satellite_seed": 147
+    "tier_3_multi_source_active": 23,
+    "tier_1_open_satellite_seed": 158,
+    "tier_2_ai_detected": 27
   },
   "sites_by_match_status": {
-    "matched_extraction_lease": 1757,
-    "revoked_or_expired_match": 84,
-    "unmatched_off_cadastre": 5,
-    "exploration_only_in_lga": 1
+    "matched_extraction_lease": 198,
+    "revoked_or_expired_match": 3,
+    "exploration_only_in_lga": 1,
+    "unmatched_off_cadastre": 6
   },
   "sites_by_spectral_class": {
-    "dark_coal_open_cut": 356,
-    "water_sump_pit": 29,
-    "carbonate_or_granite_quarry": 816,
-    "iron_laterite_cut": 499,
-    "industrial_quarry_pit": 85,
-    "open_seed_site": 62
+    "iron_laterite_cut": 17,
+    "carbonate_or_granite_quarry": 20,
+    "dark_coal_open_cut": 8,
+    "industrial_quarry_pit": 96,
+    "open_seed_site": 66,
+    "water_sump_pit": 1
   },
   "top_states": [
     [
+      "Kogi",
+      33
+    ],
+    [
+      "Ebonyi",
+      14
+    ],
+    [
       "Kano",
-      285
+      13
     ],
     [
-      "Plateau",
-      208
+      "Cross River",
+      12
     ],
     [
-      "Gombe",
-      200
-    ],
-    [
-      "FCT",
-      153
+      "Nasarawa",
+      12
     ],
     [
       "Kebbi",
-      152
+      11
     ],
     [
-      "Katsina",
-      140
-    ],
-    [
-      "Adamawa",
-      132
+      "Edo",
+      10
     ],
     [
       "Ogun",
-      78
+      9
     ],
     [
-      "Kaduna",
-      61
+      "Plateau",
+      9
     ],
     [
-      "Zamfara",
-      59
+      "FCT",
+      8
     ],
     [
-      "Bauchi",
-      53
+      "Osun",
+      6
     ],
     [
-      "Jigawa",
-      52
+      "Adamawa",
+      6
     ]
   ],
   "lgas_total": 774,
-  "lgas_scanned": 120,
-  "model_roc_auc": 0.9533,
-  "model_f1": 0.7373
+  "lgas_scanned": 45,
+  "model_roc_auc": 0.9648,
+  "model_f1": 0.5184
 }

@@ -563,10 +563,13 @@ html, body {
   border: 1px solid var(--ink);
 }
 .sq-ai { background: #10b981; }
-.sq-new { background: #ffffff; }
+.sq-new { background: #f59e0b; }
 .sq-off { background: #d94e34; }
-.sq-seed { background: #737373; }
+.sq-seed { background: #06b6d4; }
 .sq-ret { background: transparent; border: 2px solid #d94e34; }
+.row-tag.emerald { background: #10b981; color: #0a0a0a; border-color: #0a0a0a; }
+.row-tag.amber { background: #f59e0b; color: #0a0a0a; border-color: #0a0a0a; }
+.row-tag.teal { background: #06b6d4; color: #0a0a0a; border-color: #0a0a0a; }
 
 .detail-sheet {
   position: absolute;
