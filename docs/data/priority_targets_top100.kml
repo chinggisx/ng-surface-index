@@ -19,7 +19,7 @@
         <name>NG-000001 (P75.2)</name>
         <description>ID: NG-000001
 Location: Akko, Gombe
-Area: 50.398 ha
+Area: 50.4 ha
 Tier: tier_3_multi_source_active
 Signature: dark_coal_open_cut
 Activity Score: 0.781
@@ -35,7 +35,7 @@ Priority: 75.2/100</description>
         <name>NG-000001 Perimeter</name>
         <description>ID: NG-000001
 Location: Akko, Gombe
-Area: 50.398 ha
+Area: 50.4 ha
 Tier: tier_3_multi_source_active
 Signature: dark_coal_open_cut
 Activity Score: 0.781
@@ -133,7 +133,7 @@ Priority: 74.3/100</description>
         <name>NG-000004 (P73.5)</name>
         <description>ID: NG-000004
 Location: Abuja Municipal, FCT
-Area: 17.926 ha
+Area: 17.93 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -149,7 +149,7 @@ Priority: 73.5/100</description>
         <name>NG-000004 Perimeter</name>
         <description>ID: NG-000004
 Location: Abuja Municipal, FCT
-Area: 17.926 ha
+Area: 17.93 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -171,7 +171,7 @@ Priority: 73.5/100</description>
         <name>NG-000005 (P73.2)</name>
         <description>ID: NG-000005
 Location: Jos South, Plateau
-Area: 55.459 ha
+Area: 55.46 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.874
@@ -187,7 +187,7 @@ Priority: 73.2/100</description>
         <name>NG-000005 Perimeter</name>
         <description>ID: NG-000005
 Location: Jos South, Plateau
-Area: 55.459 ha
+Area: 55.46 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.874
@@ -209,7 +209,7 @@ Priority: 73.2/100</description>
         <name>NG-000006 (P73.0)</name>
         <description>ID: NG-000006
 Location: Nasarawa, Nasarawa
-Area: 53.392 ha
+Area: 53.39 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.865
@@ -225,7 +225,7 @@ Priority: 73.0/100</description>
         <name>NG-000006 Perimeter</name>
         <description>ID: NG-000006
 Location: Nasarawa, Nasarawa
-Area: 53.392 ha
+Area: 53.39 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.865
@@ -247,7 +247,7 @@ Priority: 73.0/100</description>
         <name>NG-000007 (P72.1)</name>
         <description>ID: NG-000007
 Location: Abuja Municipal, FCT
-Area: 37.103 ha
+Area: 37.1 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.821
@@ -263,7 +263,7 @@ Priority: 72.1/100</description>
         <name>NG-000007 Perimeter</name>
         <description>ID: NG-000007
 Location: Abuja Municipal, FCT
-Area: 37.103 ha
+Area: 37.1 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.821
@@ -285,7 +285,7 @@ Priority: 72.1/100</description>
         <name>NG-000008 (P72.0)</name>
         <description>ID: NG-000008
 Location: Toro, Bauchi
-Area: 54.581 ha
+Area: 54.58 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.818
@@ -301,7 +301,7 @@ Priority: 72.0/100</description>
         <name>NG-000008 Perimeter</name>
         <description>ID: NG-000008
 Location: Toro, Bauchi
-Area: 54.581 ha
+Area: 54.58 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.818
@@ -323,7 +323,7 @@ Priority: 72.0/100</description>
         <name>NG-000009 (P72.0)</name>
         <description>ID: NG-000009
 Location: Abuja Municipal, FCT
-Area: 15.059 ha
+Area: 15.06 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.781
@@ -339,7 +339,7 @@ Priority: 72.0/100</description>
         <name>NG-000009 Perimeter</name>
         <description>ID: NG-000009
 Location: Abuja Municipal, FCT
-Area: 15.059 ha
+Area: 15.06 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.781
@@ -361,7 +361,7 @@ Priority: 72.0/100</description>
         <name>NG-000010 (P71.7)</name>
         <description>ID: NG-000010
 Location: Funakaye, Gombe
-Area: 72.898 ha
+Area: 72.9 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.806
@@ -377,7 +377,7 @@ Priority: 71.7/100</description>
         <name>NG-000010 Perimeter</name>
         <description>ID: NG-000010
 Location: Funakaye, Gombe
-Area: 72.898 ha
+Area: 72.9 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.806
@@ -399,7 +399,7 @@ Priority: 71.7/100</description>
         <name>NG-000011 (P71.7)</name>
         <description>ID: NG-000011
 Location: Sagamu, Ogun
-Area: 36.418 ha
+Area: 36.42 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.804
@@ -415,7 +415,7 @@ Priority: 71.7/100</description>
         <name>NG-000011 Perimeter</name>
         <description>ID: NG-000011
 Location: Sagamu, Ogun
-Area: 36.418 ha
+Area: 36.42 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.804
@@ -437,7 +437,7 @@ Priority: 71.7/100</description>
         <name>NG-000012 (P71.6)</name>
         <description>ID: NG-000012
 Location: Dawakin Tofa, Kano
-Area: 256.572 ha
+Area: 256.57 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.798
@@ -453,7 +453,7 @@ Priority: 71.6/100</description>
         <name>NG-000012 Perimeter</name>
         <description>ID: NG-000012
 Location: Dawakin Tofa, Kano
-Area: 256.572 ha
+Area: 256.57 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.798
@@ -475,7 +475,7 @@ Priority: 71.6/100</description>
         <name>NG-000013 (P71.6)</name>
         <description>ID: NG-000013
 Location: Igabi, Kaduna
-Area: 58.663 ha
+Area: 58.66 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.798
@@ -491,7 +491,7 @@ Priority: 71.6/100</description>
         <name>NG-000013 Perimeter</name>
         <description>ID: NG-000013
 Location: Igabi, Kaduna
-Area: 58.663 ha
+Area: 58.66 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.798
@@ -513,7 +513,7 @@ Priority: 71.6/100</description>
         <name>NG-000014 (P71.6)</name>
         <description>ID: NG-000014
 Location: Ganjuwa, Bauchi
-Area: 51.277 ha
+Area: 51.28 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.8
@@ -529,7 +529,7 @@ Priority: 71.6/100</description>
         <name>NG-000014 Perimeter</name>
         <description>ID: NG-000014
 Location: Ganjuwa, Bauchi
-Area: 51.277 ha
+Area: 51.28 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.8
@@ -551,7 +551,7 @@ Priority: 71.6/100</description>
         <name>NG-000015 (P71.5)</name>
         <description>ID: NG-000015
 Location: Bwari, FCT
-Area: 44.986 ha
+Area: 44.99 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.795
@@ -567,7 +567,7 @@ Priority: 71.5/100</description>
         <name>NG-000015 Perimeter</name>
         <description>ID: NG-000015
 Location: Bwari, FCT
-Area: 44.986 ha
+Area: 44.99 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.795
@@ -589,7 +589,7 @@ Priority: 71.5/100</description>
         <name>NG-000016 (P71.4)</name>
         <description>ID: NG-000016
 Location: Jos South, Plateau
-Area: 137.146 ha
+Area: 137.15 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.789
@@ -605,7 +605,7 @@ Priority: 71.4/100</description>
         <name>NG-000016 Perimeter</name>
         <description>ID: NG-000016
 Location: Jos South, Plateau
-Area: 137.146 ha
+Area: 137.15 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.789
@@ -627,7 +627,7 @@ Priority: 71.4/100</description>
         <name>NG-000017 (P71.4)</name>
         <description>ID: NG-000017
 Location: Dawakin Tofa, Kano
-Area: 45.912 ha
+Area: 45.91 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.791
@@ -643,7 +643,7 @@ Priority: 71.4/100</description>
         <name>NG-000017 Perimeter</name>
         <description>ID: NG-000017
 Location: Dawakin Tofa, Kano
-Area: 45.912 ha
+Area: 45.91 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.791
@@ -665,7 +665,7 @@ Priority: 71.4/100</description>
         <name>NG-000018 (P71.4)</name>
         <description>ID: NG-000018
 Location: Jos South, Plateau
-Area: 36.038 ha
+Area: 36.04 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.79
@@ -681,7 +681,7 @@ Priority: 71.4/100</description>
         <name>NG-000018 Perimeter</name>
         <description>ID: NG-000018
 Location: Jos South, Plateau
-Area: 36.038 ha
+Area: 36.04 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.79
@@ -703,7 +703,7 @@ Priority: 71.4/100</description>
         <name>NG-000019 (P71.3)</name>
         <description>ID: NG-000019
 Location: Ewekoro, Ogun
-Area: 48.499 ha
+Area: 48.5 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.786
@@ -719,7 +719,7 @@ Priority: 71.3/100</description>
         <name>NG-000019 Perimeter</name>
         <description>ID: NG-000019
 Location: Ewekoro, Ogun
-Area: 48.499 ha
+Area: 48.5 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.786
@@ -779,7 +779,7 @@ Priority: 71.1/100</description>
         <name>NG-000021 (P71.1)</name>
         <description>ID: NG-000021
 Location: Abuja Municipal, FCT
-Area: 2.947 ha
+Area: 2.95 ha
 Tier: tier_3_multi_source_active
 Signature: dark_coal_open_cut
 Activity Score: 0.806
@@ -795,7 +795,7 @@ Priority: 71.1/100</description>
         <name>NG-000021 Perimeter</name>
         <description>ID: NG-000021
 Location: Abuja Municipal, FCT
-Area: 2.947 ha
+Area: 2.95 ha
 Tier: tier_3_multi_source_active
 Signature: dark_coal_open_cut
 Activity Score: 0.806
@@ -817,7 +817,7 @@ Priority: 71.1/100</description>
         <name>NG-000022 (P70.9)</name>
         <description>ID: NG-000022
 Location: Jos South, Plateau
-Area: 124.172 ha
+Area: 124.17 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.768
@@ -833,7 +833,7 @@ Priority: 70.9/100</description>
         <name>NG-000022 Perimeter</name>
         <description>ID: NG-000022
 Location: Jos South, Plateau
-Area: 124.172 ha
+Area: 124.17 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.768
@@ -855,7 +855,7 @@ Priority: 70.9/100</description>
         <name>NG-000023 (P70.9)</name>
         <description>ID: NG-000023
 Location: Barkin Ladi, Plateau
-Area: 101.491 ha
+Area: 101.49 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.77
@@ -871,7 +871,7 @@ Priority: 70.9/100</description>
         <name>NG-000023 Perimeter</name>
         <description>ID: NG-000023
 Location: Barkin Ladi, Plateau
-Area: 101.491 ha
+Area: 101.49 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.77
@@ -893,7 +893,7 @@ Priority: 70.9/100</description>
         <name>NG-000024 (P70.9)</name>
         <description>ID: NG-000024
 Location: Barkin Ladi, Plateau
-Area: 78.123 ha
+Area: 78.12 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.767
@@ -909,7 +909,7 @@ Priority: 70.9/100</description>
         <name>NG-000024 Perimeter</name>
         <description>ID: NG-000024
 Location: Barkin Ladi, Plateau
-Area: 78.123 ha
+Area: 78.12 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.767
@@ -931,7 +931,7 @@ Priority: 70.9/100</description>
         <name>NG-000025 (P70.9)</name>
         <description>ID: NG-000025
 Location: Akure North, Ondo
-Area: 44.218 ha
+Area: 44.22 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.766
@@ -947,7 +947,7 @@ Priority: 70.9/100</description>
         <name>NG-000025 Perimeter</name>
         <description>ID: NG-000025
 Location: Akure North, Ondo
-Area: 44.218 ha
+Area: 44.22 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.766
@@ -969,7 +969,7 @@ Priority: 70.9/100</description>
         <name>NG-000026 (P70.8)</name>
         <description>ID: NG-000026
 Location: Barkin Ladi, Plateau
-Area: 199.579 ha
+Area: 199.58 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.762
@@ -985,7 +985,7 @@ Priority: 70.8/100</description>
         <name>NG-000026 Perimeter</name>
         <description>ID: NG-000026
 Location: Barkin Ladi, Plateau
-Area: 199.579 ha
+Area: 199.58 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.762
@@ -1007,7 +1007,7 @@ Priority: 70.8/100</description>
         <name>NG-000027 (P70.7)</name>
         <description>ID: NG-000027
 Location: Dawakin Tofa, Kano
-Area: 207.243 ha
+Area: 207.24 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.761
@@ -1023,7 +1023,7 @@ Priority: 70.7/100</description>
         <name>NG-000027 Perimeter</name>
         <description>ID: NG-000027
 Location: Dawakin Tofa, Kano
-Area: 207.243 ha
+Area: 207.24 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.761
@@ -1045,7 +1045,7 @@ Priority: 70.7/100</description>
         <name>NG-000028 (P70.7)</name>
         <description>ID: NG-000028
 Location: Barkin Ladi, Plateau
-Area: 135.802 ha
+Area: 135.8 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.757
@@ -1061,7 +1061,7 @@ Priority: 70.7/100</description>
         <name>NG-000028 Perimeter</name>
         <description>ID: NG-000028
 Location: Barkin Ladi, Plateau
-Area: 135.802 ha
+Area: 135.8 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.757
@@ -1083,7 +1083,7 @@ Priority: 70.7/100</description>
         <name>NG-000029 (P70.7)</name>
         <description>ID: NG-000029
 Location: Jos South, Plateau
-Area: 42.205 ha
+Area: 42.2 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.757
@@ -1099,7 +1099,7 @@ Priority: 70.7/100</description>
         <name>NG-000029 Perimeter</name>
         <description>ID: NG-000029
 Location: Jos South, Plateau
-Area: 42.205 ha
+Area: 42.2 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.757
@@ -1121,7 +1121,7 @@ Priority: 70.7/100</description>
         <name>NG-000030 (P70.7)</name>
         <description>ID: NG-000030
 Location: Sagamu, Ogun
-Area: 32.648 ha
+Area: 32.65 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.82
@@ -1137,7 +1137,7 @@ Priority: 70.7/100</description>
         <name>NG-000030 Perimeter</name>
         <description>ID: NG-000030
 Location: Sagamu, Ogun
-Area: 32.648 ha
+Area: 32.65 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.82
@@ -1159,7 +1159,7 @@ Priority: 70.7/100</description>
         <name>NG-000031 (P70.7)</name>
         <description>ID: NG-000031
 Location: Abuja Municipal, FCT
-Area: 15.302 ha
+Area: 15.3 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.721
@@ -1175,7 +1175,7 @@ Priority: 70.7/100</description>
         <name>NG-000031 Perimeter</name>
         <description>ID: NG-000031
 Location: Abuja Municipal, FCT
-Area: 15.302 ha
+Area: 15.3 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.721
@@ -1197,7 +1197,7 @@ Priority: 70.7/100</description>
         <name>NG-000032 (P70.6)</name>
         <description>ID: NG-000032
 Location: Dawakin Tofa, Kano
-Area: 247.046 ha
+Area: 247.05 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.753
@@ -1213,7 +1213,7 @@ Priority: 70.6/100</description>
         <name>NG-000032 Perimeter</name>
         <description>ID: NG-000032
 Location: Dawakin Tofa, Kano
-Area: 247.046 ha
+Area: 247.05 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.753
@@ -1235,7 +1235,7 @@ Priority: 70.6/100</description>
         <name>NG-000033 (P70.6)</name>
         <description>ID: NG-000033
 Location: Jos South, Plateau
-Area: 224.278 ha
+Area: 224.28 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -1251,7 +1251,7 @@ Priority: 70.6/100</description>
         <name>NG-000033 Perimeter</name>
         <description>ID: NG-000033
 Location: Jos South, Plateau
-Area: 224.278 ha
+Area: 224.28 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -1273,7 +1273,7 @@ Priority: 70.6/100</description>
         <name>NG-000034 (P70.6)</name>
         <description>ID: NG-000034
 Location: Jos South, Plateau
-Area: 36.239 ha
+Area: 36.24 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -1289,7 +1289,7 @@ Priority: 70.6/100</description>
         <name>NG-000034 Perimeter</name>
         <description>ID: NG-000034
 Location: Jos South, Plateau
-Area: 36.239 ha
+Area: 36.24 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -1311,7 +1311,7 @@ Priority: 70.6/100</description>
         <name>NG-000035 (P70.6)</name>
         <description>ID: NG-000035
 Location: Abuja Municipal, FCT
-Area: 11.547 ha
+Area: 11.55 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -1327,7 +1327,7 @@ Priority: 70.6/100</description>
         <name>NG-000035 Perimeter</name>
         <description>ID: NG-000035
 Location: Abuja Municipal, FCT
-Area: 11.547 ha
+Area: 11.55 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -1425,7 +1425,7 @@ Priority: 70.3/100</description>
         <name>NG-000038 (P70.3)</name>
         <description>ID: NG-000038
 Location: Sagamu, Ogun
-Area: 31.565 ha
+Area: 31.57 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.822
@@ -1441,7 +1441,7 @@ Priority: 70.3/100</description>
         <name>NG-000038 Perimeter</name>
         <description>ID: NG-000038
 Location: Sagamu, Ogun
-Area: 31.565 ha
+Area: 31.57 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.822
@@ -1501,7 +1501,7 @@ Priority: 70.1/100</description>
         <name>NG-000040 (P70.1)</name>
         <description>ID: NG-000040
 Location: Tofa, Kano
-Area: 49.309 ha
+Area: 49.31 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.734
@@ -1517,7 +1517,7 @@ Priority: 70.1/100</description>
         <name>NG-000040 Perimeter</name>
         <description>ID: NG-000040
 Location: Tofa, Kano
-Area: 49.309 ha
+Area: 49.31 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.734
@@ -1539,7 +1539,7 @@ Priority: 70.1/100</description>
         <name>NG-000041 (P70.0)</name>
         <description>ID: NG-000041
 Location: Jos South, Plateau
-Area: 59.783 ha
+Area: 59.78 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.725
@@ -1555,7 +1555,7 @@ Priority: 70.0/100</description>
         <name>NG-000041 Perimeter</name>
         <description>ID: NG-000041
 Location: Jos South, Plateau
-Area: 59.783 ha
+Area: 59.78 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.725
@@ -1577,7 +1577,7 @@ Priority: 70.0/100</description>
         <name>NG-000042 (P69.8)</name>
         <description>ID: NG-000042
 Location: Jos South, Plateau
-Area: 33.435 ha
+Area: 33.44 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.761
@@ -1593,7 +1593,7 @@ Priority: 69.8/100</description>
         <name>NG-000042 Perimeter</name>
         <description>ID: NG-000042
 Location: Jos South, Plateau
-Area: 33.435 ha
+Area: 33.44 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.761
@@ -1615,7 +1615,7 @@ Priority: 69.8/100</description>
         <name>NG-000043 (P69.7)</name>
         <description>ID: NG-000043
 Location: Akko, Gombe
-Area: 56.516 ha
+Area: 56.52 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.715
@@ -1631,7 +1631,7 @@ Priority: 69.7/100</description>
         <name>NG-000043 Perimeter</name>
         <description>ID: NG-000043
 Location: Akko, Gombe
-Area: 56.516 ha
+Area: 56.52 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.715
@@ -1653,7 +1653,7 @@ Priority: 69.7/100</description>
         <name>NG-000044 (P69.5)</name>
         <description>ID: NG-000044
 Location: Yamaltu/Deba, Gombe
-Area: 30.026 ha
+Area: 30.03 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.817
@@ -1669,7 +1669,7 @@ Priority: 69.5/100</description>
         <name>NG-000044 Perimeter</name>
         <description>ID: NG-000044
 Location: Yamaltu/Deba, Gombe
-Area: 30.026 ha
+Area: 30.03 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.817
@@ -1691,7 +1691,7 @@ Priority: 69.5/100</description>
         <name>NG-000045 (P69.4)</name>
         <description>ID: NG-000045
 Location: Tofa, Kano
-Area: 318.009 ha
+Area: 318.01 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.699
@@ -1707,7 +1707,7 @@ Priority: 69.4/100</description>
         <name>NG-000045 Perimeter</name>
         <description>ID: NG-000045
 Location: Tofa, Kano
-Area: 318.009 ha
+Area: 318.01 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.699
@@ -1729,7 +1729,7 @@ Priority: 69.4/100</description>
         <name>NG-000046 (P69.4)</name>
         <description>ID: NG-000046
 Location: Dawakin Tofa, Kano
-Area: 55.318 ha
+Area: 55.32 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.7
@@ -1745,7 +1745,7 @@ Priority: 69.4/100</description>
         <name>NG-000046 Perimeter</name>
         <description>ID: NG-000046
 Location: Dawakin Tofa, Kano
-Area: 55.318 ha
+Area: 55.32 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.7
@@ -1767,7 +1767,7 @@ Priority: 69.4/100</description>
         <name>NG-000047 (P69.3)</name>
         <description>ID: NG-000047
 Location: Barkin Ladi, Plateau
-Area: 38.995 ha
+Area: 38.99 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.697
@@ -1783,7 +1783,7 @@ Priority: 69.3/100</description>
         <name>NG-000047 Perimeter</name>
         <description>ID: NG-000047
 Location: Barkin Ladi, Plateau
-Area: 38.995 ha
+Area: 38.99 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.697
@@ -1843,7 +1843,7 @@ Priority: 69.3/100</description>
         <name>NG-000049 (P69.1)</name>
         <description>ID: NG-000049
 Location: Abuja Municipal, FCT
-Area: 10.699 ha
+Area: 10.7 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.739
@@ -1859,7 +1859,7 @@ Priority: 69.1/100</description>
         <name>NG-000049 Perimeter</name>
         <description>ID: NG-000049
 Location: Abuja Municipal, FCT
-Area: 10.699 ha
+Area: 10.7 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.739
@@ -1881,7 +1881,7 @@ Priority: 69.1/100</description>
         <name>NG-000050 (P68.9)</name>
         <description>ID: NG-000050
 Location: Abuja Municipal, FCT
-Area: 10.013 ha
+Area: 10.01 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.744
@@ -1897,7 +1897,7 @@ Priority: 68.9/100</description>
         <name>NG-000050 Perimeter</name>
         <description>ID: NG-000050
 Location: Abuja Municipal, FCT
-Area: 10.013 ha
+Area: 10.01 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.744
@@ -1919,7 +1919,7 @@ Priority: 68.9/100</description>
         <name>NG-000051 (P68.9)</name>
         <description>ID: NG-000051
 Location: Abuja Municipal, FCT
-Area: 7.671 ha
+Area: 7.67 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.794
@@ -1935,7 +1935,7 @@ Priority: 68.9/100</description>
         <name>NG-000051 Perimeter</name>
         <description>ID: NG-000051
 Location: Abuja Municipal, FCT
-Area: 7.671 ha
+Area: 7.67 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.794
@@ -1957,7 +1957,7 @@ Priority: 68.9/100</description>
         <name>NG-000052 (P68.8)</name>
         <description>ID: NG-000052
 Location: Tofa, Kano
-Area: 82.369 ha
+Area: 82.37 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.672
@@ -1973,7 +1973,7 @@ Priority: 68.8/100</description>
         <name>NG-000052 Perimeter</name>
         <description>ID: NG-000052
 Location: Tofa, Kano
-Area: 82.369 ha
+Area: 82.37 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.672
@@ -1995,7 +1995,7 @@ Priority: 68.8/100</description>
         <name>NG-000053 (P68.7)</name>
         <description>ID: NG-000053
 Location: Dawakin Tofa, Kano
-Area: 121.212 ha
+Area: 121.21 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.669
@@ -2011,7 +2011,7 @@ Priority: 68.7/100</description>
         <name>NG-000053 Perimeter</name>
         <description>ID: NG-000053
 Location: Dawakin Tofa, Kano
-Area: 121.212 ha
+Area: 121.21 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.669
@@ -2028,12 +2028,50 @@ Priority: 68.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000054 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000054 — Fakai, Kebbi — Carbonate Or Granite Quarry</name>
       <Placemark>
         <name>NG-000054 (P68.7)</name>
         <description>ID: NG-000054
+Location: Fakai, Kebbi
+Area: 67.335 ha
+Tier: tier_2_ai_detected
+Signature: carbonate_or_granite_quarry
+Activity Score: 0.667
+2021-2026 Cleared: 42.1%
+Cadastre Status: matched_extraction_lease
+Titles: ML-66901, EL-35375, EL-65039, ML-42264
+Holders: HENAN YUANXIN TRADING CO. LTD, HENAN YUAXIN TRADING CO. LTD, HERALD &amp; COHEN LIMITED
+Priority: 68.7/100</description>
+        <styleUrl>#ngPin</styleUrl>
+        <Point><coordinates>4.88218,11.55332,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>NG-000054 Perimeter</name>
+        <description>ID: NG-000054
+Location: Fakai, Kebbi
+Area: 67.335 ha
+Tier: tier_2_ai_detected
+Signature: carbonate_or_granite_quarry
+Activity Score: 0.667
+2021-2026 Cleared: 42.1%
+Cadastre Status: matched_extraction_lease
+Titles: ML-66901, EL-35375, EL-65039, ML-42264
+Holders: HENAN YUANXIN TRADING CO. LTD, HENAN YUAXIN TRADING CO. LTD, HERALD &amp; COHEN LIMITED
+Priority: 68.7/100</description>
+        <styleUrl>#ngPoly</styleUrl>
+        <Polygon>
+          <outerBoundaryIs><LinearRing><coordinates>4.87939,11.56138,0 4.87939,11.56120,0 4.87884,11.56121,0 4.87884,11.56084,0 4.87902,11.56084,0 4.87902,11.56029,0 4.87920,11.56029,0 4.87920,11.55993,0 4.87938,11.55993,0 4.87938,11.55938,0 4.87957,11.55938,0 4.87956,11.55883,0 4.87975,11.55883,0 4.87974,11.55774,0 4.87992,11.55774,0 4.87992,11.55738,0 4.87955,11.55738,0 4.87955,11.55756,0 4.87937,11.55756,0 4.87938,11.55865,0 4.87919,11.55865,0 4.87919,11.55847,0 4.87882,11.55847,0 4.87882,11.55829,0 4.87919,11.55829,0 4.87900,11.55756,0 4.87808,11.55757,0 4.87808,11.55793,0 4.87789,11.55793,0 4.87789,11.55702,0 4.87826,11.55684,0 4.87825,11.55648,0 4.87862,11.55647,0 4.87862,11.55593,0 4.87807,11.55593,0 4.87788,11.55630,0 4.87714,11.55612,0 4.87715,11.55648,0 4.87752,11.55666,0 4.87752,11.55703,0 4.87734,11.55703,0 4.87734,11.55757,0 4.87679,11.55758,0 4.87678,11.55721,0 4.87641,11.55722,0 4.87641,11.55703,0 4.87623,11.55704,0 4.87623,11.55667,0 4.87659,11.55667,0 4.87659,11.55630,0 4.87696,11.55630,0 4.87696,11.55594,0 4.87733,11.55594,0 4.87732,11.55539,0 4.87769,11.55539,0 4.87769,11.55502,0 4.87788,11.55502,0 4.87787,11.55448,0 4.87843,11.55447,0 4.87842,11.55393,0 4.87879,11.55392,0 4.87879,11.55356,0 4.87897,11.55356,0 4.87897,11.55301,0 4.87934,11.55301,0 4.87934,11.55319,0 4.87916,11.55319,0 4.87916,11.55374,0 4.87953,11.55374,0 4.87953,11.55356,0 4.87971,11.55355,0 4.87972,11.55410,0 4.87898,11.55429,0 4.87898,11.55465,0 4.87972,11.55483,0 4.87972,11.55446,0 4.87990,11.55446,0 4.87991,11.55501,0 4.88046,11.55501,0 4.88046,11.55482,0 4.88083,11.55482,0 4.88065,11.55519,0 4.88046,11.55519,0 4.88046,11.55555,0 4.88120,11.55536,0 4.88120,11.55518,0 4.88138,11.55518,0 4.88138,11.55482,0 4.88120,11.55482,0 4.88101,11.55446,0 4.88119,11.55445,0 4.88119,11.55427,0 4.88156,11.55427,0 4.88156,11.55391,0 4.88119,11.55391,0 4.88119,11.55318,0 4.88082,11.55318,0 4.88082,11.55300,0 4.88118,11.55300,0 4.88118,11.55282,0 4.88137,11.55282,0 4.88137,11.55300,0 4.88174,11.55299,0 4.88174,11.55318,0 4.88155,11.55318,0 4.88156,11.55372,0 4.88193,11.55372,0 4.88192,11.55318,0 4.88229,11.55317,0 4.88229,11.55263,0 4.88284,11.55262,0 4.88284,11.55226,0 4.88247,11.55226,0 4.88228,11.55153,0 4.88173,11.55154,0 4.88173,11.55136,0 4.88136,11.55136,0 4.88136,11.55172,0 4.88118,11.55172,0 4.88117,11.55154,0 4.88099,11.55154,0 4.88099,11.55082,0 4.88062,11.55082,0 4.88062,11.55136,0 4.88044,11.55136,0 4.88043,11.55118,0 4.88006,11.55119,0 4.88006,11.55100,0 4.87969,11.55101,0 4.87970,11.55119,0 4.87951,11.55119,0 4.87951,11.55155,0 4.88025,11.55155,0 4.88025,11.55173,0 4.88081,11.55173,0 4.88081,11.55191,0 4.88099,11.55191,0 4.88100,11.55245,0 4.88118,11.55245,0 4.88118,11.55263,0 4.88081,11.55264,0 4.88081,11.55245,0 4.88063,11.55246,0 4.88062,11.55191,0 4.87952,11.55192,0 4.87952,11.55228,0 4.87841,11.55247,0 4.87823,11.55211,0 4.87786,11.55211,0 4.87785,11.55193,0 4.87804,11.55193,0 4.87804,11.55138,0 4.87822,11.55138,0 4.87822,11.55065,0 4.87785,11.55065,0 4.87785,11.55102,0 4.87766,11.55102,0 4.87767,11.55193,0 4.87749,11.55193,0 4.87748,11.55138,0 4.87730,11.55139,0 4.87730,11.55120,0 4.87748,11.55120,0 4.87748,11.55084,0 4.87766,11.55084,0 4.87765,11.54938,0 4.87784,11.54938,0 4.87784,11.54901,0 4.87821,11.54919,0 4.87821,11.54938,0 4.87802,11.54938,0 4.87803,11.54992,0 4.87858,11.54992,0 4.87858,11.54974,0 4.87876,11.54974,0 4.87876,11.54937,0 4.87858,11.54937,0 4.87858,11.54919,0 4.87894,11.54919,0 4.87895,11.54955,0 4.87932,11.54973,0 4.87932,11.54992,0 4.87895,11.54992,0 4.87895,11.55046,0 4.87840,11.55047,0 4.87840,11.55083,0 4.87877,11.55083,0 4.87877,11.55119,0 4.87914,11.55119,0 4.87914,11.55101,0 4.87933,11.55101,0 4.87932,11.55064,0 4.88006,11.55046,0 4.88006,11.54973,0 4.87968,11.54955,0 4.87968,11.54919,0 4.88042,11.54918,0 4.88042,11.54936,0 4.88024,11.54936,0 4.88024,11.54973,0 4.88042,11.54973,0 4.88043,11.55009,0 4.88080,11.55009,0 4.88079,11.54991,0 4.88098,11.54990,0 4.88080,11.55063,0 4.88117,11.55063,0 4.88117,11.55045,0 4.88135,11.55045,0 4.88135,11.54972,0 4.88171,11.54954,0 4.88171,11.54899,0 4.88116,11.54899,0 4.88116,11.54918,0 4.88097,11.54918,0 4.88098,11.54954,0 4.88079,11.54954,0 4.88079,11.54900,0 4.88060,11.54900,0 4.88060,11.54882,0 4.88005,11.54882,0 4.88005,11.54864,0 4.88060,11.54863,0 4.88078,11.54827,0 4.88152,11.54826,0 4.88152,11.54844,0 4.88134,11.54845,0 4.88134,11.54881,0 4.88189,11.54881,0 4.88189,11.54753,0 4.88152,11.54753,0 4.88152,11.54735,0 4.88244,11.54735,0 4.88244,11.54698,0 4.88262,11.54698,0 4.88243,11.54625,0 4.88280,11.54607,0 4.88280,11.54680,0 4.88299,11.54680,0 4.88299,11.54716,0 4.88354,11.54716,0 4.88355,11.54789,0 4.88392,11.54788,0 4.88391,11.54734,0 4.88410,11.54734,0 4.88410,11.54752,0 4.88447,11.54752,0 4.88447,11.54715,0 4.88465,11.54715,0 4.88465,11.54733,0 4.88502,11.54733,0 4.88502,11.54769,0 4.88539,11.54787,0 4.88540,11.54806,0 4.88558,11.54805,0 4.88540,11.54842,0 4.88503,11.54842,0 4.88503,11.54824,0 4.88429,11.54824,0 4.88429,11.54861,0 4.88466,11.54879,0 4.88466,11.54897,0 4.88522,11.54897,0 4.88522,11.54933,0 4.88485,11.54933,0 4.88467,11.55006,0 4.88486,11.55006,0 4.88486,11.55024,0 4.88523,11.55024,0 4.88522,11.54970,0 4.88541,11.54969,0 4.88541,11.54988,0 4.88559,11.54987,0 4.88560,11.55042,0 4.88578,11.55042,0 4.88578,11.55078,0 4.88597,11.55078,0 4.88597,11.55096,0 4.88634,11.55096,0 4.88634,11.55078,0 4.88689,11.55078,0 4.88708,11.55114,0 4.88782,11.55113,0 4.88782,11.55132,0 4.88763,11.55132,0 4.88764,11.55223,0 4.88709,11.55223,0 4.88709,11.55278,0 4.88690,11.55278,0 4.88691,11.55314,0 4.88672,11.55314,0 4.88672,11.55351,0 4.88636,11.55351,0 4.88636,11.55369,0 4.88580,11.55370,0 4.88581,11.55406,0 4.88544,11.55424,0 4.88544,11.55443,0 4.88525,11.55443,0 4.88526,11.55461,0 4.88489,11.55461,0 4.88489,11.55516,0 4.88471,11.55516,0 4.88471,11.55552,0 4.88526,11.55552,0 4.88526,11.55570,0 4.88563,11.55570,0 4.88564,11.55625,0 4.88490,11.55607,0 4.88471,11.55643,0 4.88435,11.55662,0 4.88435,11.55698,0 4.88472,11.55698,0 4.88472,11.55734,0 4.88435,11.55753,0 4.88435,11.55771,0 4.88417,11.55771,0 4.88417,11.55789,0 4.88343,11.55790,0 4.88343,11.55753,0 4.88324,11.55754,0 4.88324,11.55735,0 4.88269,11.55736,0 4.88269,11.55772,0 4.88251,11.55772,0 4.88251,11.55736,0 4.88195,11.55736,0 4.88195,11.55718,0 4.88213,11.55718,0 4.88213,11.55682,0 4.88176,11.55682,0 4.88176,11.55700,0 4.88158,11.55700,0 4.88158,11.55773,0 4.88103,11.55773,0 4.88103,11.55700,0 4.88084,11.55701,0 4.88084,11.55682,0 4.88139,11.55682,0 4.88139,11.55664,0 4.88158,11.55664,0 4.88158,11.55627,0 4.88065,11.55628,0 4.88065,11.55591,0 4.87991,11.55610,0 4.87992,11.55665,0 4.87973,11.55665,0 4.87973,11.55701,0 4.88010,11.55701,0 4.88011,11.55737,0 4.88029,11.55737,0 4.88030,11.55810,0 4.88048,11.55810,0 4.88048,11.55828,0 4.88011,11.55828,0 4.88012,11.55901,0 4.88049,11.55901,0 4.88068,11.55974,0 4.88104,11.55973,0 4.88105,11.55992,0 4.88068,11.56010,0 4.88049,11.55974,0 4.87975,11.55974,0 4.87976,11.56029,0 4.87994,11.56029,0 4.87994,11.56065,0 4.88031,11.56065,0 4.88031,11.56029,0 4.88049,11.56028,0 4.88050,11.56047,0 4.88105,11.56046,0 4.88105,11.56064,0 4.88087,11.56065,0 4.88087,11.56101,0 4.88050,11.56101,0 4.88050,11.56138,0 4.88032,11.56138,0 4.88031,11.56101,0 4.87958,11.56102,0 4.87958,11.56138,0 4.87939,11.56138,0</coordinates></LinearRing></outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>NG-000055 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <Placemark>
+        <name>NG-000055 (P68.7)</name>
+        <description>ID: NG-000055
 Location: Abuja Municipal, FCT
-Area: 8.963 ha
+Area: 8.96 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.758
@@ -2046,10 +2084,10 @@ Priority: 68.7/100</description>
         <Point><coordinates>7.35153,9.09329,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000054 Perimeter</name>
-        <description>ID: NG-000054
+        <name>NG-000055 Perimeter</name>
+        <description>ID: NG-000055
 Location: Abuja Municipal, FCT
-Area: 8.963 ha
+Area: 8.96 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.758
@@ -2066,12 +2104,12 @@ Priority: 68.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000055 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000056 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000055 (P68.7)</name>
-        <description>ID: NG-000055
+        <name>NG-000056 (P68.7)</name>
+        <description>ID: NG-000056
 Location: Abuja Municipal, FCT
-Area: 8.196 ha
+Area: 8.2 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.773
@@ -2084,10 +2122,10 @@ Priority: 68.7/100</description>
         <Point><coordinates>7.34848,9.07900,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000055 Perimeter</name>
-        <description>ID: NG-000055
+        <name>NG-000056 Perimeter</name>
+        <description>ID: NG-000056
 Location: Abuja Municipal, FCT
-Area: 8.196 ha
+Area: 8.2 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.773
@@ -2104,12 +2142,12 @@ Priority: 68.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000056 — Tofa, Kano — Carbonate Or Granite Quarry</name>
+      <name>NG-000057 — Tofa, Kano — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000056 (P68.5)</name>
-        <description>ID: NG-000056
+        <name>NG-000057 (P68.5)</name>
+        <description>ID: NG-000057
 Location: Tofa, Kano
-Area: 148.651 ha
+Area: 148.65 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.659
@@ -2122,10 +2160,10 @@ Priority: 68.5/100</description>
         <Point><coordinates>8.35543,11.99579,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000056 Perimeter</name>
-        <description>ID: NG-000056
+        <name>NG-000057 Perimeter</name>
+        <description>ID: NG-000057
 Location: Tofa, Kano
-Area: 148.651 ha
+Area: 148.65 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.659
@@ -2142,12 +2180,12 @@ Priority: 68.5/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000057 — Rimin Gado, Kano — Carbonate Or Granite Quarry</name>
+      <name>NG-000058 — Rimin Gado, Kano — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000057 (P68.4)</name>
-        <description>ID: NG-000057
+        <name>NG-000058 (P68.4)</name>
+        <description>ID: NG-000058
 Location: Rimin Gado, Kano
-Area: 79.673 ha
+Area: 79.67 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.654
@@ -2160,10 +2198,10 @@ Priority: 68.4/100</description>
         <Point><coordinates>8.29096,11.98976,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000057 Perimeter</name>
-        <description>ID: NG-000057
+        <name>NG-000058 Perimeter</name>
+        <description>ID: NG-000058
 Location: Rimin Gado, Kano
-Area: 79.673 ha
+Area: 79.67 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.654
@@ -2180,12 +2218,12 @@ Priority: 68.4/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000058 — Tofa, Kano — Carbonate Or Granite Quarry</name>
+      <name>NG-000059 — Tofa, Kano — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000058 (P68.3)</name>
-        <description>ID: NG-000058
+        <name>NG-000059 (P68.3)</name>
+        <description>ID: NG-000059
 Location: Tofa, Kano
-Area: 98.899 ha
+Area: 98.9 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.651
@@ -2198,10 +2236,10 @@ Priority: 68.3/100</description>
         <Point><coordinates>8.35431,12.01093,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000058 Perimeter</name>
-        <description>ID: NG-000058
+        <name>NG-000059 Perimeter</name>
+        <description>ID: NG-000059
 Location: Tofa, Kano
-Area: 98.899 ha
+Area: 98.9 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.651
@@ -2218,12 +2256,12 @@ Priority: 68.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000059 — Jos South, Plateau — Carbonate Or Granite Quarry</name>
+      <name>NG-000060 — Jos South, Plateau — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000059 (P68.3)</name>
-        <description>ID: NG-000059
+        <name>NG-000060 (P68.3)</name>
+        <description>ID: NG-000060
 Location: Jos South, Plateau
-Area: 32.755 ha
+Area: 32.76 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.708
@@ -2236,10 +2274,10 @@ Priority: 68.3/100</description>
         <Point><coordinates>8.87790,9.74056,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000059 Perimeter</name>
-        <description>ID: NG-000059
+        <name>NG-000060 Perimeter</name>
+        <description>ID: NG-000060
 Location: Jos South, Plateau
-Area: 32.755 ha
+Area: 32.76 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.708
@@ -2256,10 +2294,10 @@ Priority: 68.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000060 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000061 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000060 (P68.3)</name>
-        <description>ID: NG-000060
+        <name>NG-000061 (P68.3)</name>
+        <description>ID: NG-000061
 Location: Abuja Municipal, FCT
 Area: 28.06 ha
 Tier: tier_2_ai_detected
@@ -2274,8 +2312,8 @@ Priority: 68.3/100</description>
         <Point><coordinates>7.39585,9.10340,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000060 Perimeter</name>
-        <description>ID: NG-000060
+        <name>NG-000061 Perimeter</name>
+        <description>ID: NG-000061
 Location: Abuja Municipal, FCT
 Area: 28.06 ha
 Tier: tier_2_ai_detected
@@ -2294,12 +2332,12 @@ Priority: 68.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000061 — Chikun, Kaduna — Water Sump Pit</name>
+      <name>NG-000062 — Chikun, Kaduna — Water Sump Pit</name>
       <Placemark>
-        <name>NG-000061 (P68.3)</name>
-        <description>ID: NG-000061
+        <name>NG-000062 (P68.3)</name>
+        <description>ID: NG-000062
 Location: Chikun, Kaduna
-Area: 21.609 ha
+Area: 21.61 ha
 Tier: tier_2_ai_detected
 Signature: water_sump_pit
 Activity Score: 0.937
@@ -2312,10 +2350,10 @@ Priority: 68.3/100</description>
         <Point><coordinates>7.21948,10.36855,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000061 Perimeter</name>
-        <description>ID: NG-000061
+        <name>NG-000062 Perimeter</name>
+        <description>ID: NG-000062
 Location: Chikun, Kaduna
-Area: 21.609 ha
+Area: 21.61 ha
 Tier: tier_2_ai_detected
 Signature: water_sump_pit
 Activity Score: 0.937
@@ -2332,12 +2370,12 @@ Priority: 68.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000062 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000063 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000062 (P68.3)</name>
-        <description>ID: NG-000062
+        <name>NG-000063 (P68.3)</name>
+        <description>ID: NG-000063
 Location: Abuja Municipal, FCT
-Area: 3.553 ha
+Area: 3.55 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.85
@@ -2350,10 +2388,10 @@ Priority: 68.3/100</description>
         <Point><coordinates>7.36749,9.04611,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000062 Perimeter</name>
-        <description>ID: NG-000062
+        <name>NG-000063 Perimeter</name>
+        <description>ID: NG-000063
 Location: Abuja Municipal, FCT
-Area: 3.553 ha
+Area: 3.55 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.85
@@ -2370,12 +2408,12 @@ Priority: 68.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000063 — Barkin Ladi, Plateau — Carbonate Or Granite Quarry</name>
+      <name>NG-000064 — Barkin Ladi, Plateau — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000063 (P68.2)</name>
-        <description>ID: NG-000063
+        <name>NG-000064 (P68.2)</name>
+        <description>ID: NG-000064
 Location: Barkin Ladi, Plateau
-Area: 79.631 ha
+Area: 79.63 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.647
@@ -2388,10 +2426,10 @@ Priority: 68.2/100</description>
         <Point><coordinates>8.87704,9.54434,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000063 Perimeter</name>
-        <description>ID: NG-000063
+        <name>NG-000064 Perimeter</name>
+        <description>ID: NG-000064
 Location: Barkin Ladi, Plateau
-Area: 79.631 ha
+Area: 79.63 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.647
@@ -2408,12 +2446,12 @@ Priority: 68.2/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000064 — Enugu East, Enugu — Carbonate Or Granite Quarry</name>
+      <name>NG-000065 — Enugu East, Enugu — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000064 (P68.2)</name>
-        <description>ID: NG-000064
+        <name>NG-000065 (P68.2)</name>
+        <description>ID: NG-000065
 Location: Enugu East, Enugu
-Area: 30.226 ha
+Area: 30.23 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -2426,10 +2464,10 @@ Priority: 68.2/100</description>
         <Point><coordinates>7.45355,6.48022,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000064 Perimeter</name>
-        <description>ID: NG-000064
+        <name>NG-000065 Perimeter</name>
+        <description>ID: NG-000065
 Location: Enugu East, Enugu
-Area: 30.226 ha
+Area: 30.23 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.753
@@ -2446,12 +2484,12 @@ Priority: 68.2/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000065 — Chikun, Kaduna — Water Sump Pit</name>
+      <name>NG-000066 — Chikun, Kaduna — Water Sump Pit</name>
       <Placemark>
-        <name>NG-000065 (P68.2)</name>
-        <description>ID: NG-000065
+        <name>NG-000066 (P68.2)</name>
+        <description>ID: NG-000066
 Location: Chikun, Kaduna
-Area: 22.338 ha
+Area: 22.34 ha
 Tier: tier_2_ai_detected
 Signature: water_sump_pit
 Activity Score: 0.915
@@ -2464,10 +2502,10 @@ Priority: 68.2/100</description>
         <Point><coordinates>7.21209,10.36895,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000065 Perimeter</name>
-        <description>ID: NG-000065
+        <name>NG-000066 Perimeter</name>
+        <description>ID: NG-000066
 Location: Chikun, Kaduna
-Area: 22.338 ha
+Area: 22.34 ha
 Tier: tier_2_ai_detected
 Signature: water_sump_pit
 Activity Score: 0.915
@@ -2484,12 +2522,12 @@ Priority: 68.2/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000066 — Tofa, Kano — Iron Laterite Cut</name>
+      <name>NG-000067 — Tofa, Kano — Iron Laterite Cut</name>
       <Placemark>
-        <name>NG-000066 (P68.1)</name>
-        <description>ID: NG-000066
+        <name>NG-000067 (P68.1)</name>
+        <description>ID: NG-000067
 Location: Tofa, Kano
-Area: 33.583 ha
+Area: 33.58 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.681
@@ -2502,10 +2540,10 @@ Priority: 68.1/100</description>
         <Point><coordinates>8.33235,12.02786,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000066 Perimeter</name>
-        <description>ID: NG-000066
+        <name>NG-000067 Perimeter</name>
+        <description>ID: NG-000067
 Location: Tofa, Kano
-Area: 33.583 ha
+Area: 33.58 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.681
@@ -2522,12 +2560,12 @@ Priority: 68.1/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000067 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000068 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000067 (P68.1)</name>
-        <description>ID: NG-000067
+        <name>NG-000068 (P68.1)</name>
+        <description>ID: NG-000068
 Location: Abuja Municipal, FCT
-Area: 6.339 ha
+Area: 6.34 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.785
@@ -2540,10 +2578,10 @@ Priority: 68.1/100</description>
         <Point><coordinates>7.38266,9.03664,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000067 Perimeter</name>
-        <description>ID: NG-000067
+        <name>NG-000068 Perimeter</name>
+        <description>ID: NG-000068
 Location: Abuja Municipal, FCT
-Area: 6.339 ha
+Area: 6.34 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.785
@@ -2560,10 +2598,10 @@ Priority: 68.1/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000068 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000069 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000068 (P68.1)</name>
-        <description>ID: NG-000068
+        <name>NG-000069 (P68.1)</name>
+        <description>ID: NG-000069
 Location: Abuja Municipal, FCT
 Area: 5.41 ha
 Tier: tier_2_ai_detected
@@ -2578,8 +2616,8 @@ Priority: 68.1/100</description>
         <Point><coordinates>7.35053,9.05005,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000068 Perimeter</name>
-        <description>ID: NG-000068
+        <name>NG-000069 Perimeter</name>
+        <description>ID: NG-000069
 Location: Abuja Municipal, FCT
 Area: 5.41 ha
 Tier: tier_2_ai_detected
@@ -2598,12 +2636,12 @@ Priority: 68.1/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000069 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000070 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000069 (P68.1)</name>
-        <description>ID: NG-000069
+        <name>NG-000070 (P68.1)</name>
+        <description>ID: NG-000070
 Location: Abuja Municipal, FCT
-Area: 4.643 ha
+Area: 4.64 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.818
@@ -2616,10 +2654,10 @@ Priority: 68.1/100</description>
         <Point><coordinates>7.34993,9.07401,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000069 Perimeter</name>
-        <description>ID: NG-000069
+        <name>NG-000070 Perimeter</name>
+        <description>ID: NG-000070
 Location: Abuja Municipal, FCT
-Area: 4.643 ha
+Area: 4.64 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.818
@@ -2636,12 +2674,50 @@ Priority: 68.1/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000070 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000071 — Fakai, Kebbi — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000070 (P68.0)</name>
-        <description>ID: NG-000070
+        <name>NG-000071 (P68.0)</name>
+        <description>ID: NG-000071
+Location: Fakai, Kebbi
+Area: 45.933 ha
+Tier: tier_2_ai_detected
+Signature: carbonate_or_granite_quarry
+Activity Score: 0.638
+2021-2026 Cleared: 76.0%
+Cadastre Status: matched_extraction_lease
+Titles: ML-66901, EL-35375, EL-65039, ML-42264
+Holders: HENAN YUANXIN TRADING CO. LTD, HENAN YUAXIN TRADING CO. LTD, HERALD &amp; COHEN LIMITED
+Priority: 68.0/100</description>
+        <styleUrl>#ngPin</styleUrl>
+        <Point><coordinates>4.83733,11.55143,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>NG-000071 Perimeter</name>
+        <description>ID: NG-000071
+Location: Fakai, Kebbi
+Area: 45.933 ha
+Tier: tier_2_ai_detected
+Signature: carbonate_or_granite_quarry
+Activity Score: 0.638
+2021-2026 Cleared: 76.0%
+Cadastre Status: matched_extraction_lease
+Titles: ML-66901, EL-35375, EL-65039, ML-42264
+Holders: HENAN YUANXIN TRADING CO. LTD, HENAN YUAXIN TRADING CO. LTD, HERALD &amp; COHEN LIMITED
+Priority: 68.0/100</description>
+        <styleUrl>#ngPoly</styleUrl>
+        <Polygon>
+          <outerBoundaryIs><LinearRing><coordinates>4.84061,11.55763,0 4.84061,11.55726,0 4.84024,11.55727,0 4.84024,11.55708,0 4.83913,11.55709,0 4.83913,11.55727,0 4.83895,11.55727,0 4.83894,11.55691,0 4.83821,11.55691,0 4.83820,11.55655,0 4.83802,11.55655,0 4.83783,11.55619,0 4.83820,11.55619,0 4.83820,11.55582,0 4.83857,11.55564,0 4.83856,11.55509,0 4.83782,11.55510,0 4.83782,11.55455,0 4.83837,11.55455,0 4.83837,11.55418,0 4.83763,11.55419,0 4.83764,11.55455,0 4.83745,11.55455,0 4.83745,11.55382,0 4.83708,11.55383,0 4.83708,11.55419,0 4.83690,11.55419,0 4.83689,11.55365,0 4.83671,11.55365,0 4.83670,11.55292,0 4.83597,11.55292,0 4.83597,11.55311,0 4.83560,11.55311,0 4.83560,11.55293,0 4.83504,11.55293,0 4.83504,11.55329,0 4.83523,11.55329,0 4.83523,11.55347,0 4.83449,11.55348,0 4.83449,11.55384,0 4.83413,11.55385,0 4.83412,11.55348,0 4.83357,11.55349,0 4.83357,11.55330,0 4.83394,11.55312,0 4.83393,11.55257,0 4.83338,11.55258,0 4.83338,11.55294,0 4.83320,11.55294,0 4.83319,11.55258,0 4.83301,11.55258,0 4.83301,11.55203,0 4.83338,11.55203,0 4.83337,11.55167,0 4.83300,11.55167,0 4.83300,11.55149,0 4.83282,11.55149,0 4.83281,11.55076,0 4.83300,11.55076,0 4.83299,11.55003,0 4.83318,11.55003,0 4.83317,11.54930,0 4.83354,11.54930,0 4.83354,11.54948,0 4.83428,11.54929,0 4.83428,11.54875,0 4.83391,11.54875,0 4.83391,11.54857,0 4.83428,11.54857,0 4.83427,11.54838,0 4.83464,11.54838,0 4.83465,11.54875,0 4.83501,11.54874,0 4.83501,11.54856,0 4.83575,11.54856,0 4.83575,11.54837,0 4.83612,11.54837,0 4.83612,11.54801,0 4.83556,11.54801,0 4.83556,11.54783,0 4.83575,11.54783,0 4.83574,11.54746,0 4.83538,11.54747,0 4.83537,11.54692,0 4.83574,11.54692,0 4.83574,11.54674,0 4.83592,11.54673,0 4.83593,11.54746,0 4.83630,11.54746,0 4.83630,11.54764,0 4.83704,11.54764,0 4.83704,11.54727,0 4.83722,11.54727,0 4.83722,11.54745,0 4.83778,11.54745,0 4.83777,11.54727,0 4.83796,11.54727,0 4.83796,11.54745,0 4.83870,11.54745,0 4.83870,11.54708,0 4.83888,11.54708,0 4.83888,11.54744,0 4.83907,11.54744,0 4.83907,11.54762,0 4.84036,11.54762,0 4.84036,11.54780,0 4.84018,11.54780,0 4.84018,11.54816,0 4.84055,11.54816,0 4.84055,11.54798,0 4.84073,11.54798,0 4.84073,11.54816,0 4.84110,11.54816,0 4.84110,11.54798,0 4.84129,11.54797,0 4.84129,11.54870,0 4.84092,11.54871,0 4.84093,11.54943,0 4.84056,11.54944,0 4.84056,11.54962,0 4.84037,11.54962,0 4.84019,11.54926,0 4.83982,11.54926,0 4.83982,11.54908,0 4.83926,11.54908,0 4.83926,11.54944,0 4.83945,11.54944,0 4.83945,11.54962,0 4.83908,11.54963,0 4.83908,11.54945,0 4.83853,11.54945,0 4.83852,11.54890,0 4.83797,11.54891,0 4.83797,11.54945,0 4.83816,11.54945,0 4.83816,11.54982,0 4.83853,11.54981,0 4.83853,11.55018,0 4.83927,11.55017,0 4.83927,11.55054,0 4.83964,11.55053,0 4.83964,11.55035,0 4.84019,11.55035,0 4.84020,11.55071,0 4.84038,11.55071,0 4.84038,11.55108,0 4.84001,11.55108,0 4.84002,11.55144,0 4.84038,11.55144,0 4.84039,11.55199,0 4.84020,11.55199,0 4.84021,11.55235,0 4.84076,11.55235,0 4.84076,11.55271,0 4.84058,11.55271,0 4.84058,11.55253,0 4.84002,11.55253,0 4.84002,11.55235,0 4.83984,11.55235,0 4.83984,11.55217,0 4.84002,11.55217,0 4.84002,11.55162,0 4.83928,11.55163,0 4.83928,11.55236,0 4.83965,11.55235,0 4.83965,11.55254,0 4.83929,11.55272,0 4.83929,11.55290,0 4.83892,11.55291,0 4.83892,11.55272,0 4.83855,11.55273,0 4.83855,11.55291,0 4.83836,11.55291,0 4.83836,11.55273,0 4.83781,11.55273,0 4.83781,11.55328,0 4.83855,11.55345,0 4.83855,11.55309,0 4.83873,11.55309,0 4.83874,11.55345,0 4.84021,11.55344,0 4.84003,11.55381,0 4.83985,11.55381,0 4.83985,11.55363,0 4.83948,11.55363,0 4.83948,11.55418,0 4.84059,11.55399,0 4.84059,11.55417,0 4.84096,11.55417,0 4.84096,11.55435,0 4.84133,11.55435,0 4.84133,11.55471,0 4.84151,11.55471,0 4.84152,11.55544,0 4.84133,11.55544,0 4.84133,11.55526,0 4.84059,11.55526,0 4.84059,11.55490,0 4.84041,11.55490,0 4.84041,11.55472,0 4.83985,11.55472,0 4.83985,11.55490,0 4.83967,11.55490,0 4.83967,11.55527,0 4.84004,11.55526,0 4.84023,11.55599,0 4.83949,11.55581,0 4.83930,11.55509,0 4.83893,11.55509,0 4.83893,11.55545,0 4.83875,11.55545,0 4.83875,11.55600,0 4.83931,11.55600,0 4.83931,11.55618,0 4.83968,11.55618,0 4.83968,11.55654,0 4.84023,11.55654,0 4.84024,11.55690,0 4.84079,11.55690,0 4.84079,11.55763,0 4.84061,11.55763,0</coordinates></LinearRing></outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>NG-000072 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <Placemark>
+        <name>NG-000072 (P68.0)</name>
+        <description>ID: NG-000072
 Location: Abuja Municipal, FCT
-Area: 7.025 ha
+Area: 7.03 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.764
@@ -2654,10 +2730,10 @@ Priority: 68.0/100</description>
         <Point><coordinates>7.38715,9.06988,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000070 Perimeter</name>
-        <description>ID: NG-000070
+        <name>NG-000072 Perimeter</name>
+        <description>ID: NG-000072
 Location: Abuja Municipal, FCT
-Area: 7.025 ha
+Area: 7.03 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.764
@@ -2674,12 +2750,12 @@ Priority: 68.0/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000071 — Dawakin Tofa, Kano — Iron Laterite Cut</name>
+      <name>NG-000073 — Dawakin Tofa, Kano — Iron Laterite Cut</name>
       <Placemark>
-        <name>NG-000071 (P67.8)</name>
-        <description>ID: NG-000071
+        <name>NG-000073 (P67.8)</name>
+        <description>ID: NG-000073
 Location: Dawakin Tofa, Kano
-Area: 30.272 ha
+Area: 30.27 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.735
@@ -2692,10 +2768,10 @@ Priority: 67.8/100</description>
         <Point><coordinates>8.35521,12.15236,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000071 Perimeter</name>
-        <description>ID: NG-000071
+        <name>NG-000073 Perimeter</name>
+        <description>ID: NG-000073
 Location: Dawakin Tofa, Kano
-Area: 30.272 ha
+Area: 30.27 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.735
@@ -2712,12 +2788,12 @@ Priority: 67.8/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000072 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000074 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000072 (P67.8)</name>
-        <description>ID: NG-000072
+        <name>NG-000074 (P67.8)</name>
+        <description>ID: NG-000074
 Location: Abuja Municipal, FCT
-Area: 4.926 ha
+Area: 4.93 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.797
@@ -2730,10 +2806,10 @@ Priority: 67.8/100</description>
         <Point><coordinates>7.35554,9.04703,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000072 Perimeter</name>
-        <description>ID: NG-000072
+        <name>NG-000074 Perimeter</name>
+        <description>ID: NG-000074
 Location: Abuja Municipal, FCT
-Area: 4.926 ha
+Area: 4.93 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.797
@@ -2750,12 +2826,12 @@ Priority: 67.8/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000073 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000075 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000073 (P67.8)</name>
-        <description>ID: NG-000073
+        <name>NG-000075 (P67.8)</name>
+        <description>ID: NG-000075
 Location: Abuja Municipal, FCT
-Area: 1.534 ha
+Area: 1.53 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.867
@@ -2768,10 +2844,10 @@ Priority: 67.8/100</description>
         <Point><coordinates>7.37545,9.04469,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000073 Perimeter</name>
-        <description>ID: NG-000073
+        <name>NG-000075 Perimeter</name>
+        <description>ID: NG-000075
 Location: Abuja Municipal, FCT
-Area: 1.534 ha
+Area: 1.53 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.867
@@ -2788,12 +2864,12 @@ Priority: 67.8/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000074 — Shanga, Kebbi — Dark Coal Open Cut</name>
+      <name>NG-000076 — Shanga, Kebbi — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000074 (P67.7)</name>
-        <description>ID: NG-000074
+        <name>NG-000076 (P67.7)</name>
+        <description>ID: NG-000076
 Location: Shanga, Kebbi
-Area: 25.124 ha
+Area: 25.12 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.835
@@ -2806,10 +2882,10 @@ Priority: 67.7/100</description>
         <Point><coordinates>4.58070,11.16128,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000074 Perimeter</name>
-        <description>ID: NG-000074
+        <name>NG-000076 Perimeter</name>
+        <description>ID: NG-000076
 Location: Shanga, Kebbi
-Area: 25.124 ha
+Area: 25.12 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.835
@@ -2826,12 +2902,12 @@ Priority: 67.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000075 — Tofa, Kano — Carbonate Or Granite Quarry</name>
+      <name>NG-000077 — Tofa, Kano — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000075 (P67.6)</name>
-        <description>ID: NG-000075
+        <name>NG-000077 (P67.6)</name>
+        <description>ID: NG-000077
 Location: Tofa, Kano
-Area: 873.875 ha
+Area: 873.88 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.619
@@ -2844,10 +2920,10 @@ Priority: 67.6/100</description>
         <Point><coordinates>8.31851,11.99712,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000075 Perimeter</name>
-        <description>ID: NG-000075
+        <name>NG-000077 Perimeter</name>
+        <description>ID: NG-000077
 Location: Tofa, Kano
-Area: 873.875 ha
+Area: 873.88 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.619
@@ -2864,12 +2940,12 @@ Priority: 67.6/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000076 — Toro, Bauchi — Dark Coal Open Cut</name>
+      <name>NG-000078 — Toro, Bauchi — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000076 (P67.6)</name>
-        <description>ID: NG-000076
+        <name>NG-000078 (P67.6)</name>
+        <description>ID: NG-000078
 Location: Toro, Bauchi
-Area: 26.008 ha
+Area: 26.01 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.813
@@ -2882,10 +2958,10 @@ Priority: 67.6/100</description>
         <Point><coordinates>9.19360,10.39391,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000076 Perimeter</name>
-        <description>ID: NG-000076
+        <name>NG-000078 Perimeter</name>
+        <description>ID: NG-000078
 Location: Toro, Bauchi
-Area: 26.008 ha
+Area: 26.01 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.813
@@ -2902,12 +2978,12 @@ Priority: 67.6/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000077 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000079 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000077 (P67.5)</name>
-        <description>ID: NG-000077
+        <name>NG-000079 (P67.5)</name>
+        <description>ID: NG-000079
 Location: Abuja Municipal, FCT
-Area: 4.481 ha
+Area: 4.48 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -2920,10 +2996,10 @@ Priority: 67.5/100</description>
         <Point><coordinates>7.32460,9.11331,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000077 Perimeter</name>
-        <description>ID: NG-000077
+        <name>NG-000079 Perimeter</name>
+        <description>ID: NG-000079
 Location: Abuja Municipal, FCT
-Area: 4.481 ha
+Area: 4.48 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.793
@@ -2940,12 +3016,12 @@ Priority: 67.5/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000078 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000080 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000078 (P67.4)</name>
-        <description>ID: NG-000078
+        <name>NG-000080 (P67.4)</name>
+        <description>ID: NG-000080
 Location: Abuja Municipal, FCT
-Area: 26.768 ha
+Area: 26.77 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.788
@@ -2958,10 +3034,10 @@ Priority: 67.4/100</description>
         <Point><coordinates>7.39105,9.11432,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000078 Perimeter</name>
-        <description>ID: NG-000078
+        <name>NG-000080 Perimeter</name>
+        <description>ID: NG-000080
 Location: Abuja Municipal, FCT
-Area: 26.768 ha
+Area: 26.77 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.788
@@ -2978,12 +3054,12 @@ Priority: 67.4/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000079 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000081 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000079 (P67.4)</name>
-        <description>ID: NG-000079
+        <name>NG-000081 (P67.4)</name>
+        <description>ID: NG-000081
 Location: Abuja Municipal, FCT
-Area: 8.802 ha
+Area: 8.8 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.721
@@ -2996,10 +3072,10 @@ Priority: 67.4/100</description>
         <Point><coordinates>7.38885,9.04064,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000079 Perimeter</name>
-        <description>ID: NG-000079
+        <name>NG-000081 Perimeter</name>
+        <description>ID: NG-000081
 Location: Abuja Municipal, FCT
-Area: 8.802 ha
+Area: 8.8 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.721
@@ -3016,12 +3092,12 @@ Priority: 67.4/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000080 — Ganjuwa, Bauchi — Dark Coal Open Cut</name>
+      <name>NG-000082 — Ganjuwa, Bauchi — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000080 (P67.3)</name>
-        <description>ID: NG-000080
+        <name>NG-000082 (P67.3)</name>
+        <description>ID: NG-000082
 Location: Ganjuwa, Bauchi
-Area: 26.625 ha
+Area: 26.62 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.787
@@ -3034,10 +3110,10 @@ Priority: 67.3/100</description>
         <Point><coordinates>10.02970,10.77664,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000080 Perimeter</name>
-        <description>ID: NG-000080
+        <name>NG-000082 Perimeter</name>
+        <description>ID: NG-000082
 Location: Ganjuwa, Bauchi
-Area: 26.625 ha
+Area: 26.62 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.787
@@ -3054,12 +3130,12 @@ Priority: 67.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000081 — Dawakin Tofa, Kano — Iron Laterite Cut</name>
+      <name>NG-000083 — Dawakin Tofa, Kano — Iron Laterite Cut</name>
       <Placemark>
-        <name>NG-000081 (P67.2)</name>
-        <description>ID: NG-000081
+        <name>NG-000083 (P67.2)</name>
+        <description>ID: NG-000083
 Location: Dawakin Tofa, Kano
-Area: 30.473 ha
+Area: 30.47 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.704
@@ -3072,10 +3148,10 @@ Priority: 67.2/100</description>
         <Point><coordinates>8.35252,12.13488,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000081 Perimeter</name>
-        <description>ID: NG-000081
+        <name>NG-000083 Perimeter</name>
+        <description>ID: NG-000083
 Location: Dawakin Tofa, Kano
-Area: 30.473 ha
+Area: 30.47 ha
 Tier: tier_2_ai_detected
 Signature: iron_laterite_cut
 Activity Score: 0.704
@@ -3092,12 +3168,12 @@ Priority: 67.2/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000082 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000084 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000082 (P67.1)</name>
-        <description>ID: NG-000082
+        <name>NG-000084 (P67.1)</name>
+        <description>ID: NG-000084
 Location: Abuja Municipal, FCT
-Area: 3.957 ha
+Area: 3.96 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.788
@@ -3110,10 +3186,10 @@ Priority: 67.1/100</description>
         <Point><coordinates>7.37596,9.05982,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000082 Perimeter</name>
-        <description>ID: NG-000082
+        <name>NG-000084 Perimeter</name>
+        <description>ID: NG-000084
 Location: Abuja Municipal, FCT
-Area: 3.957 ha
+Area: 3.96 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.788
@@ -3130,12 +3206,12 @@ Priority: 67.1/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000083 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000085 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000083 (P67.0)</name>
-        <description>ID: NG-000083
+        <name>NG-000085 (P67.0)</name>
+        <description>ID: NG-000085
 Location: Abuja Municipal, FCT
-Area: 2.786 ha
+Area: 2.79 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.807
@@ -3148,10 +3224,10 @@ Priority: 67.0/100</description>
         <Point><coordinates>7.38653,9.08748,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000083 Perimeter</name>
-        <description>ID: NG-000083
+        <name>NG-000085 Perimeter</name>
+        <description>ID: NG-000085
 Location: Abuja Municipal, FCT
-Area: 2.786 ha
+Area: 2.79 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.807
@@ -3168,12 +3244,12 @@ Priority: 67.0/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000084 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000086 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000084 (P67.0)</name>
-        <description>ID: NG-000084
+        <name>NG-000086 (P67.0)</name>
+        <description>ID: NG-000086
 Location: Abuja Municipal, FCT
-Area: 2.624 ha
+Area: 2.62 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.809
@@ -3186,10 +3262,10 @@ Priority: 67.0/100</description>
         <Point><coordinates>7.35263,9.07247,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000084 Perimeter</name>
-        <description>ID: NG-000084
+        <name>NG-000086 Perimeter</name>
+        <description>ID: NG-000086
 Location: Abuja Municipal, FCT
-Area: 2.624 ha
+Area: 2.62 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.809
@@ -3206,12 +3282,12 @@ Priority: 67.0/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000085 — Bwari, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000087 — Bwari, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000085 (P66.9)</name>
-        <description>ID: NG-000085
+        <name>NG-000087 (P66.9)</name>
+        <description>ID: NG-000087
 Location: Bwari, FCT
-Area: 26.104 ha
+Area: 26.1 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.78
@@ -3224,10 +3300,10 @@ Priority: 66.9/100</description>
         <Point><coordinates>7.47545,9.11880,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000085 Perimeter</name>
-        <description>ID: NG-000085
+        <name>NG-000087 Perimeter</name>
+        <description>ID: NG-000087
 Location: Bwari, FCT
-Area: 26.104 ha
+Area: 26.1 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.78
@@ -3244,12 +3320,12 @@ Priority: 66.9/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000086 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000088 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000086 (P66.9)</name>
-        <description>ID: NG-000086
+        <name>NG-000088 (P66.9)</name>
+        <description>ID: NG-000088
 Location: Abuja Municipal, FCT
-Area: 3.391 ha
+Area: 3.39 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.789
@@ -3262,10 +3338,10 @@ Priority: 66.9/100</description>
         <Point><coordinates>7.37718,9.04529,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000086 Perimeter</name>
-        <description>ID: NG-000086
+        <name>NG-000088 Perimeter</name>
+        <description>ID: NG-000088
 Location: Abuja Municipal, FCT
-Area: 3.391 ha
+Area: 3.39 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.789
@@ -3282,12 +3358,12 @@ Priority: 66.9/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000087 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000089 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000087 (P66.8)</name>
-        <description>ID: NG-000087
+        <name>NG-000089 (P66.8)</name>
+        <description>ID: NG-000089
 Location: Abuja Municipal, FCT
-Area: 6.096 ha
+Area: 6.1 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.732
@@ -3300,10 +3376,10 @@ Priority: 66.8/100</description>
         <Point><coordinates>7.36852,9.04152,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000087 Perimeter</name>
-        <description>ID: NG-000087
+        <name>NG-000089 Perimeter</name>
+        <description>ID: NG-000089
 Location: Abuja Municipal, FCT
-Area: 6.096 ha
+Area: 6.1 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.732
@@ -3320,12 +3396,12 @@ Priority: 66.8/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000088 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000090 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000088 (P66.8)</name>
-        <description>ID: NG-000088
+        <name>NG-000090 (P66.8)</name>
+        <description>ID: NG-000090
 Location: Abuja Municipal, FCT
-Area: 1.775 ha
+Area: 1.77 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.819
@@ -3338,10 +3414,10 @@ Priority: 66.8/100</description>
         <Point><coordinates>7.45520,9.09003,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000088 Perimeter</name>
-        <description>ID: NG-000088
+        <name>NG-000090 Perimeter</name>
+        <description>ID: NG-000090
 Location: Abuja Municipal, FCT
-Area: 1.775 ha
+Area: 1.77 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.819
@@ -3358,12 +3434,12 @@ Priority: 66.8/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000089 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000091 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000089 (P66.7)</name>
-        <description>ID: NG-000089
+        <name>NG-000091 (P66.7)</name>
+        <description>ID: NG-000091
 Location: Abuja Municipal, FCT
-Area: 5.168 ha
+Area: 5.17 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.743
@@ -3376,10 +3452,10 @@ Priority: 66.7/100</description>
         <Point><coordinates>7.34035,9.07594,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000089 Perimeter</name>
-        <description>ID: NG-000089
+        <name>NG-000091 Perimeter</name>
+        <description>ID: NG-000091
 Location: Abuja Municipal, FCT
-Area: 5.168 ha
+Area: 5.17 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.743
@@ -3396,12 +3472,12 @@ Priority: 66.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000090 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000092 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000090 (P66.7)</name>
-        <description>ID: NG-000090
+        <name>NG-000092 (P66.7)</name>
+        <description>ID: NG-000092
 Location: Abuja Municipal, FCT
-Area: 2.988 ha
+Area: 2.99 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.788
@@ -3414,10 +3490,10 @@ Priority: 66.7/100</description>
         <Point><coordinates>7.36159,9.04487,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000090 Perimeter</name>
-        <description>ID: NG-000090
+        <name>NG-000092 Perimeter</name>
+        <description>ID: NG-000092
 Location: Abuja Municipal, FCT
-Area: 2.988 ha
+Area: 2.99 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.788
@@ -3434,10 +3510,10 @@ Priority: 66.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000091 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000093 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000091 (P66.7)</name>
-        <description>ID: NG-000091
+        <name>NG-000093 (P66.7)</name>
+        <description>ID: NG-000093
 Location: Abuja Municipal, FCT
 Area: 2.14 ha
 Tier: tier_2_ai_detected
@@ -3452,8 +3528,8 @@ Priority: 66.7/100</description>
         <Point><coordinates>7.35694,9.07117,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000091 Perimeter</name>
-        <description>ID: NG-000091
+        <name>NG-000093 Perimeter</name>
+        <description>ID: NG-000093
 Location: Abuja Municipal, FCT
 Area: 2.14 ha
 Tier: tier_2_ai_detected
@@ -3472,12 +3548,12 @@ Priority: 66.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000092 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000094 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000092 (P66.7)</name>
-        <description>ID: NG-000092
+        <name>NG-000094 (P66.7)</name>
+        <description>ID: NG-000094
 Location: Abuja Municipal, FCT
-Area: 2.019 ha
+Area: 2.02 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.807
@@ -3490,10 +3566,10 @@ Priority: 66.7/100</description>
         <Point><coordinates>7.34640,9.08130,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000092 Perimeter</name>
-        <description>ID: NG-000092
+        <name>NG-000094 Perimeter</name>
+        <description>ID: NG-000094
 Location: Abuja Municipal, FCT
-Area: 2.019 ha
+Area: 2.02 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.807
@@ -3510,12 +3586,12 @@ Priority: 66.7/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000093 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000095 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000093 (P66.6)</name>
-        <description>ID: NG-000093
+        <name>NG-000095 (P66.6)</name>
+        <description>ID: NG-000095
 Location: Abuja Municipal, FCT
-Area: 2.705 ha
+Area: 2.71 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.792
@@ -3528,10 +3604,10 @@ Priority: 66.6/100</description>
         <Point><coordinates>7.34531,9.06445,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000093 Perimeter</name>
-        <description>ID: NG-000093
+        <name>NG-000095 Perimeter</name>
+        <description>ID: NG-000095
 Location: Abuja Municipal, FCT
-Area: 2.705 ha
+Area: 2.71 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.792
@@ -3548,12 +3624,12 @@ Priority: 66.6/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000094 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000096 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000094 (P66.6)</name>
-        <description>ID: NG-000094
+        <name>NG-000096 (P66.6)</name>
+        <description>ID: NG-000096
 Location: Abuja Municipal, FCT
-Area: 1.817 ha
+Area: 1.82 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.809
@@ -3566,10 +3642,10 @@ Priority: 66.6/100</description>
         <Point><coordinates>7.37669,9.06284,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000094 Perimeter</name>
-        <description>ID: NG-000094
+        <name>NG-000096 Perimeter</name>
+        <description>ID: NG-000096
 Location: Abuja Municipal, FCT
-Area: 1.817 ha
+Area: 1.82 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.809
@@ -3586,12 +3662,12 @@ Priority: 66.6/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000095 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
+      <name>NG-000097 — Abuja Municipal, FCT — Dark Coal Open Cut</name>
       <Placemark>
-        <name>NG-000095 (P66.5)</name>
-        <description>ID: NG-000095
+        <name>NG-000097 (P66.5)</name>
+        <description>ID: NG-000097
 Location: Abuja Municipal, FCT
-Area: 1.736 ha
+Area: 1.74 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.804
@@ -3604,10 +3680,10 @@ Priority: 66.5/100</description>
         <Point><coordinates>7.33930,9.06693,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000095 Perimeter</name>
-        <description>ID: NG-000095
+        <name>NG-000097 Perimeter</name>
+        <description>ID: NG-000097
 Location: Abuja Municipal, FCT
-Area: 1.736 ha
+Area: 1.74 ha
 Tier: tier_2_ai_detected
 Signature: dark_coal_open_cut
 Activity Score: 0.804
@@ -3624,12 +3700,12 @@ Priority: 66.5/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000096 — Funakaye, Gombe — Carbonate Or Granite Quarry</name>
+      <name>NG-000098 — Funakaye, Gombe — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000096 (P66.3)</name>
-        <description>ID: NG-000096
+        <name>NG-000098 (P66.3)</name>
+        <description>ID: NG-000098
 Location: Funakaye, Gombe
-Area: 94.783 ha
+Area: 94.78 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.677
@@ -3642,10 +3718,10 @@ Priority: 66.3/100</description>
         <Point><coordinates>11.47470,10.91439,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000096 Perimeter</name>
-        <description>ID: NG-000096
+        <name>NG-000098 Perimeter</name>
+        <description>ID: NG-000098
 Location: Funakaye, Gombe
-Area: 94.783 ha
+Area: 94.78 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.677
@@ -3662,12 +3738,12 @@ Priority: 66.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000097 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000099 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000097 (P66.3)</name>
-        <description>ID: NG-000097
+        <name>NG-000099 (P66.3)</name>
+        <description>ID: NG-000099
 Location: Abuja Municipal, FCT
-Area: 5.571 ha
+Area: 5.57 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.72
@@ -3680,10 +3756,10 @@ Priority: 66.3/100</description>
         <Point><coordinates>7.35544,9.09576,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000097 Perimeter</name>
-        <description>ID: NG-000097
+        <name>NG-000099 Perimeter</name>
+        <description>ID: NG-000099
 Location: Abuja Municipal, FCT
-Area: 5.571 ha
+Area: 5.57 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.72
@@ -3700,12 +3776,12 @@ Priority: 66.3/100</description>
     </Folder>
 
     <Folder>
-      <name>NG-000098 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
+      <name>NG-000100 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
       <Placemark>
-        <name>NG-000098 (P66.3)</name>
-        <description>ID: NG-000098
+        <name>NG-000100 (P66.3)</name>
+        <description>ID: NG-000100
 Location: Abuja Municipal, FCT
-Area: 4.683 ha
+Area: 4.68 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.736
@@ -3718,10 +3794,10 @@ Priority: 66.3/100</description>
         <Point><coordinates>7.33730,9.05764,0</coordinates></Point>
       </Placemark>
       <Placemark>
-        <name>NG-000098 Perimeter</name>
-        <description>ID: NG-000098
+        <name>NG-000100 Perimeter</name>
+        <description>ID: NG-000100
 Location: Abuja Municipal, FCT
-Area: 4.683 ha
+Area: 4.68 ha
 Tier: tier_2_ai_detected
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.736
@@ -3733,82 +3809,6 @@ Priority: 66.3/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
           <outerBoundaryIs><LinearRing><coordinates>7.33765,9.05944,0 7.33765,9.05925,0 7.33711,9.05925,0 7.33711,9.05871,0 7.33747,9.05871,0 7.33748,9.05835,0 7.33802,9.05835,0 7.33803,9.05798,0 7.33766,9.05798,0 7.33748,9.05726,0 7.33730,9.05725,0 7.33730,9.05707,0 7.33693,9.05707,0 7.33693,9.05689,0 7.33657,9.05689,0 7.33657,9.05725,0 7.33675,9.05725,0 7.33675,9.05780,0 7.33711,9.05780,0 7.33711,9.05798,0 7.33729,9.05798,0 7.33729,9.05816,0 7.33675,9.05816,0 7.33674,9.05834,0 7.33638,9.05834,0 7.33638,9.05780,0 7.33620,9.05779,0 7.33620,9.05761,0 7.33584,9.05743,0 7.33584,9.05707,0 7.33620,9.05707,0 7.33620,9.05670,0 7.33657,9.05652,0 7.33657,9.05598,0 7.33676,9.05598,0 7.33675,9.05616,0 7.33749,9.05617,0 7.33748,9.05653,0 7.33821,9.05653,0 7.33821,9.05690,0 7.33785,9.05689,0 7.33785,9.05726,0 7.33821,9.05726,0 7.33821,9.05817,0 7.33839,9.05817,0 7.33839,9.05853,0 7.33802,9.05853,0 7.33802,9.05907,0 7.33857,9.05908,0 7.33875,9.05944,0 7.33820,9.05944,0 7.33820,9.05926,0 7.33784,9.05926,0 7.33784,9.05944,0 7.33765,9.05944,0</coordinates></LinearRing></outerBoundaryIs>
-        </Polygon>
-      </Placemark>
-    </Folder>
-
-    <Folder>
-      <name>NG-000099 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
-      <Placemark>
-        <name>NG-000099 (P66.3)</name>
-        <description>ID: NG-000099
-Location: Abuja Municipal, FCT
-Area: 3.109 ha
-Tier: tier_2_ai_detected
-Signature: carbonate_or_granite_quarry
-Activity Score: 0.766
-2021-2026 Cleared: 48.1%
-Cadastre Status: revoked_or_expired_match
-Titles: EL-45657
-Holders: XINHUI INDUSTRIAL NIG. LTD
-Priority: 66.3/100</description>
-        <styleUrl>#ngPin</styleUrl>
-        <Point><coordinates>7.34885,9.04712,0</coordinates></Point>
-      </Placemark>
-      <Placemark>
-        <name>NG-000099 Perimeter</name>
-        <description>ID: NG-000099
-Location: Abuja Municipal, FCT
-Area: 3.109 ha
-Tier: tier_2_ai_detected
-Signature: carbonate_or_granite_quarry
-Activity Score: 0.766
-2021-2026 Cleared: 48.1%
-Cadastre Status: revoked_or_expired_match
-Titles: EL-45657
-Holders: XINHUI INDUSTRIAL NIG. LTD
-Priority: 66.3/100</description>
-        <styleUrl>#ngPoly</styleUrl>
-        <Polygon>
-          <outerBoundaryIs><LinearRing><coordinates>7.34812,9.04840,0 7.34812,9.04822,0 7.34794,9.04822,0 7.34794,9.04804,0 7.34812,9.04804,0 7.34812,9.04767,0 7.34794,9.04767,0 7.34776,9.04731,0 7.34813,9.04731,0 7.34813,9.04713,0 7.34867,9.04713,0 7.34868,9.04695,0 7.34904,9.04677,0 7.34904,9.04641,0 7.34850,9.04640,0 7.34849,9.04659,0 7.34831,9.04658,0 7.34850,9.04550,0 7.34868,9.04550,0 7.34886,9.04586,0 7.34923,9.04604,0 7.34923,9.04641,0 7.34977,9.04641,0 7.34977,9.04659,0 7.34941,9.04659,0 7.34941,9.04695,0 7.35014,9.04714,0 7.35014,9.04732,0 7.34977,9.04750,0 7.34977,9.04768,0 7.34940,9.04768,0 7.34940,9.04732,0 7.34904,9.04731,0 7.34904,9.04750,0 7.34886,9.04750,0 7.34885,9.04786,0 7.34922,9.04786,0 7.34922,9.04804,0 7.34867,9.04804,0 7.34867,9.04840,0 7.34812,9.04840,0</coordinates></LinearRing></outerBoundaryIs>
-        </Polygon>
-      </Placemark>
-    </Folder>
-
-    <Folder>
-      <name>NG-000100 — Abuja Municipal, FCT — Carbonate Or Granite Quarry</name>
-      <Placemark>
-        <name>NG-000100 (P66.2)</name>
-        <description>ID: NG-000100
-Location: Abuja Municipal, FCT
-Area: 3.714 ha
-Tier: tier_2_ai_detected
-Signature: carbonate_or_granite_quarry
-Activity Score: 0.75
-2021-2026 Cleared: 85.9%
-Cadastre Status: revoked_or_expired_match
-Titles: EL-45657
-Holders: XINHUI INDUSTRIAL NIG. LTD
-Priority: 66.2/100</description>
-        <styleUrl>#ngPin</styleUrl>
-        <Point><coordinates>7.34626,9.06718,0</coordinates></Point>
-      </Placemark>
-      <Placemark>
-        <name>NG-000100 Perimeter</name>
-        <description>ID: NG-000100
-Location: Abuja Municipal, FCT
-Area: 3.714 ha
-Tier: tier_2_ai_detected
-Signature: carbonate_or_granite_quarry
-Activity Score: 0.75
-2021-2026 Cleared: 85.9%
-Cadastre Status: revoked_or_expired_match
-Titles: EL-45657
-Holders: XINHUI INDUSTRIAL NIG. LTD
-Priority: 66.2/100</description>
-        <styleUrl>#ngPoly</styleUrl>
-        <Polygon>
-          <outerBoundaryIs><LinearRing><coordinates>7.34455,9.06928,0 7.34455,9.06910,0 7.34437,9.06910,0 7.34437,9.06855,0 7.34456,9.06855,0 7.34456,9.06837,0 7.34492,9.06819,0 7.34492,9.06783,0 7.34511,9.06783,0 7.34511,9.06765,0 7.34547,9.06765,0 7.34548,9.06728,0 7.34566,9.06729,0 7.34566,9.06710,0 7.34603,9.06692,0 7.34603,9.06656,0 7.34639,9.06656,0 7.34639,9.06638,0 7.34713,9.06620,0 7.34713,9.06602,0 7.34731,9.06602,0 7.34731,9.06566,0 7.34841,9.06548,0 7.34841,9.06566,0 7.34804,9.06584,0 7.34804,9.06602,0 7.34786,9.06602,0 7.34786,9.06621,0 7.34767,9.06620,0 7.34767,9.06639,0 7.34749,9.06639,0 7.34749,9.06657,0 7.34731,9.06657,0 7.34731,9.06675,0 7.34712,9.06675,0 7.34712,9.06693,0 7.34694,9.06693,0 7.34694,9.06711,0 7.34676,9.06711,0 7.34675,9.06729,0 7.34657,9.06729,0 7.34657,9.06747,0 7.34639,9.06747,0 7.34639,9.06765,0 7.34620,9.06765,0 7.34620,9.06783,0 7.34566,9.06783,0 7.34547,9.06819,0 7.34529,9.06819,0 7.34529,9.06856,0 7.34474,9.06855,0 7.34474,9.06910,0 7.34510,9.06910,0 7.34510,9.06928,0 7.34455,9.06928,0</coordinates></LinearRing></outerBoundaryIs>
         </Polygon>
       </Placemark>
     </Folder>
