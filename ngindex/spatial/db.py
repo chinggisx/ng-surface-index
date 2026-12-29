@@ -381,14 +381,14 @@ def export_static_shards(
         "confirmed_sites": sum(
             1
             for s in sites
-            if s["verification_tier"]
-            in {"tier_1_open_satellite_seed", "tier_3_multi_source_active", "tier_4_field_verified"}
+            if s["verification_tier"] in {"tier_3_multi_source_active", "tier_4_field_verified"}
         ),
         "multi_source_confirmed_sites": sum(
             1
             for s in sites
             if s["verification_tier"] in {"tier_3_multi_source_active", "tier_4_field_verified"}
         ),
+        "open_seed_sites": tier_counts.get("tier_1_open_satellite_seed", 0),
         "ai_candidate_leads": tier_counts.get("tier_2_ai_detected", 0),
         "active_sites": sum(1 for s in sites if s["is_active"]),
         "total_area_ha": round(sum(float(s["area_ha"]) for s in sites), 2),

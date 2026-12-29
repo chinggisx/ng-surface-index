@@ -658,7 +658,7 @@ html, body {
   .masthead-controls { min-height: 44px; }
   .sweep-clock-box { min-width: 0; padding: 4px 10px; }
   .clock-num { font-size: 17px; }
-  .ctrl-btn { padding: 0 10px; min-height: 44px; }
+  .ctrl-btn { padding: 0 10px; min-height: 44px; min-width: 44px; }
   .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-cell { padding: 6px 10px; border-bottom: 1px solid var(--rule); min-width: 0; }
   .spec-cell:nth-child(2n) { border-right: none; }
@@ -677,16 +677,17 @@ html, body {
     padding: 6px 8px;
   }
   .map-index-strip span { white-space: nowrap; }
-  .tab { min-height: 44px; font-size: 10px; padding: 6px 2px; }
+  .tab { min-height: 44px; font-size: 9.5px; letter-spacing: 0; padding: 6px 2px; white-space: nowrap; }
   .filter-2col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .filters input[type="search"], .filters select {
     font-size: 16px;
     min-height: 44px;
     padding: 8px;
   }
+  .filters input[type="range"] { min-height: 44px; width: 100%; }
   .mini-btn, .action-btn { min-height: 44px; padding: 8px 12px; }
   .sheet-close { width: 44px; height: 44px; }
   .detail-sheet { left: 8px; right: 8px; width: auto; top: 8px; }
-  .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+  .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
   .ledger-list { max-height: none; }
 }

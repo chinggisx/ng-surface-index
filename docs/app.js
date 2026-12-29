@@ -63,7 +63,7 @@
     tier_4_field_verified: ["VERIFIED", "emerald"],
     tier_3_multi_source_active: ["CONFIRMED+AI", "emerald"],
     tier_1_open_satellite_seed: ["OPEN SEED", "teal"],
-    tier_2_ai_detected: ["64D AI LEAD", "amber"],
+    tier_2_ai_detected: ["64D AI LEAD · UNVERIFIED", "amber"],
   };
 
   const MATCH_SHORT = {
@@ -325,7 +325,7 @@
       if (matchF && p.license_match_status !== matchF) return false;
       if (Number(p.area_ha || 0) < minArea) return false;
       if (q) {
-        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.source || ""}`.toLowerCase();
+        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.detection_source || p.source || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -609,7 +609,17 @@
     const [tLbl, tCls] = TIER_SHORT[tier] || ["SITE", ""];
     const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
     const gmaps = `https://www.google.com/maps/@?api=1&map_action=map&center=${p.centroid_lat},${p.centroid_lon}&zoom=16&basemap=satellite`;
-    const provText = (p.source || "multi_source").replaceAll("_", " ").toUpperCase();
+    const provText = (p.detection_source || p.source || "unknown").replaceAll("_", " ").toUpperCase();
+    const activityText =
+      tier === "tier_4_field_verified"
+        ? "FIELD VERIFIED"
+        : tier === "tier_3_multi_source_active"
+          ? "ACTIVE (AI + SEED)"
+          : tier === "tier_2_ai_detected"
+            ? "UNVERIFIED AI LEAD"
+            : p.is_active
+              ? "ACTIVE (AUDITED SEED)"
+              : "ARCHIVAL SEED (UNAUDITED)";
     const matchConfPct = Math.round((p.match_confidence || 0) * 100);
     const matchBasis = (p.match_basis || "lga_attribute_rank").replaceAll("_", " ").toUpperCase();
     const poolSize = Number(p.candidate_pool_size || 0);
@@ -634,7 +644,7 @@
       </div>
       <div class="sheet-title">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
       <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
-      <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)}</div>
+      <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)} · STATUS: ${esc(activityText)}</div>
       <div class="sheet-grid">
         <div><span class="micro-label">AREA / CU EST</span><strong>${Number(p.area_ha).toFixed(2)} HA (${cuCount} CU)</strong></div>
         <div><span class="micro-label">PRIORITY</span><strong>${Math.round(p.priority_score || 0)} / 100</strong></div>

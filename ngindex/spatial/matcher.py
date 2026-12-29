@@ -829,10 +829,41 @@ def reconcile_spatial_index(
             }
         )
 
+    # Load optional tier_1 seed audit overrides (demote NOT_MINE seeds, mark audited active/inactive status)
+    seed_not_mine_coords: list[tuple[float, float]] = []
+    seed_active_coords: list[tuple[float, float]] = []
+    labels_dir = DATA_DIR / "labels"
+    if labels_dir.exists():
+        for sp_csv in sorted(labels_dir.glob("*seed_audit*.csv")):
+            try:
+                with sp_csv.open("r", encoding="utf-8", newline="") as fh:
+                    for row in csv.DictReader(fh):
+                        lbl = str(row.get("label") or "").strip().upper()
+                        lat_s = row.get("lat") or row.get("centroid_lat")
+                        lon_s = row.get("lon") or row.get("centroid_lon")
+                        if not lat_s or not lon_s:
+                            continue
+                        lat_v, lon_v = float(lat_s), float(lon_s)
+                        if lbl == "NOT_MINE":
+                            seed_not_mine_coords.append((lat_v, lon_v))
+                        elif lbl == "CONFIRMED":
+                            act = str(row.get("activity") or row.get("active") or "").strip().lower()
+                            if act in {"active", "true", "1", "yes"}:
+                                seed_active_coords.append((lat_v, lon_v))
+            except Exception as exc:
+                logger.warning("Failed reading seed audit CSV %s: %s", sp_csv, exc)
+
     for idx, sf in enumerate(seed_features):
         if idx in matched_seed_indices:
             continue
         sp = sf["properties"]
+        s_lat = float(sp["centroid_lat"])
+        s_lon = float(sp["centroid_lon"])
+        if any(abs(s_lat - nlat) <= 0.0014 and abs(s_lon - nlon) <= 0.0014 for nlat, nlon in seed_not_mine_coords):
+            continue
+        seed_is_active = any(
+            abs(s_lat - alat) <= 0.0014 and abs(s_lon - alon) <= 0.0014 for alat, alon in seed_active_coords
+        )
         area_ha = float(sp["area_ha"])
         src_cnt = int(sp.get("source_count", 1))
         merged_records.append(
@@ -842,14 +873,14 @@ def reconcile_spatial_index(
                 "lga": sp.get("lga", ""),
                 "site_label": sp.get("site_label") or "",
                 "resource_tag": sp.get("resource_tag") or "",
-                "centroid_lat": float(sp["centroid_lat"]),
-                "centroid_lon": float(sp["centroid_lon"]),
+                "centroid_lat": s_lat,
+                "centroid_lon": s_lon,
                 "area_ha": area_ha,
                 "detection_source": sp.get("source", "academic_seed"),
                 "verification_tier": "tier_1_open_satellite_seed",
                 "confidence": 0.90 if src_cnt >= 2 else 0.84,
                 "activity_score": round(min(0.76, 0.48 + 0.015 * min(area_ha, 20.0)), 3),
-                "is_active": True,
+                "is_active": seed_is_active,
                 "expansion_2021_2026_pct": 0.0,
                 "has_sump_water": False,
                 "spectral_mineral_class": "industrial_quarry_pit" if area_ha >= 3.0 else "open_seed_site",

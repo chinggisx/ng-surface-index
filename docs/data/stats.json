@@ -1,10 +1,10 @@
 {
   "updated_at_utc": "2026-12-29T22:59:05.710242+00:00",
   "total_sites": 185,
-  "confirmed_sites": 176,
+  "confirmed_sites": 14,
   "multi_source_confirmed_sites": 14,
   "ai_candidate_leads": 9,
-  "active_sites": 185,
+  "active_sites": 23,
   "total_area_ha": 4135.96,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
@@ -87,5 +87,6 @@
   "lgas_total": 774,
   "lgas_scanned": 70,
   "model_roc_auc": 0.9768,
-  "model_f1": 0.311
+  "model_f1": 0.311,
+  "open_seed_sites": 162
 }
