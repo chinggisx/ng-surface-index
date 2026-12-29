@@ -219,12 +219,13 @@
     }).length;
     document.getElementById("kpi-sites").textContent = (visibleCount || st.total_sites || 0).toLocaleString();
     const tiers = st.sites_by_tier || {};
-    const confirmedAndAi =
-      (tiers.tier_3_multi_source_active || 0) +
-      (tiers.tier_1_open_satellite_seed || 0) +
-      (tiers.tier_4_field_verified || 0) +
-      (tiers.tier_2_ai_detected || 0);
-    document.getElementById("kpi-ai").textContent = (confirmedAndAi || st.live_ai_verified_sites || 0).toLocaleString();
+    const confirmedOnly =
+      st.confirmed_sites != null
+        ? st.confirmed_sites
+        : (tiers.tier_3_multi_source_active || 0) +
+          (tiers.tier_1_open_satellite_seed || 0) +
+          (tiers.tier_4_field_verified || 0);
+    document.getElementById("kpi-ai").textContent = (confirmedOnly || 0).toLocaleString();
     document.getElementById("kpi-area").textContent = Math.round(st.total_area_ha || 0).toLocaleString();
     document.getElementById("kpi-lic").textContent = (st.valid_mco_licenses || 0).toLocaleString();
     const m = st.sites_by_match_status || {};

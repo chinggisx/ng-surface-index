@@ -464,11 +464,59 @@ def extract_west_africa_ghana_reference_mines(zip_path: Path) -> list[dict[str, 
 
 _OVERPASS_LOCK = threading.Lock()
 _LAST_OVERPASS_TS = 0.0
+_LOCAL_OSM_LOCK = threading.Lock()
+_LOCAL_OSM_LOADED = False
+_LOCAL_OSM_GEOMS: list[Any] = []
+_LOCAL_OSM_TREE: STRtree | None = None
+
+
+def _ensure_local_osm_exclusion_index() -> tuple[list[Any], STRtree | None]:
+    """Load local Geofabrik OSM exclusion GeoParquet into an in-memory STRtree if present."""
+    global _LOCAL_OSM_LOADED, _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
+    if _LOCAL_OSM_LOADED:
+        return _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
+    with _LOCAL_OSM_LOCK:
+        if _LOCAL_OSM_LOADED:
+            return _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
+        candidates = [
+            CACHE_DIR / "nigeria_osm_exclusion.parquet",
+            CACHE_DIR.parent / "labels" / "nigeria_osm_exclusion.parquet",
+            CACHE_DIR.parent / "osm" / "nigeria_osm_exclusion.parquet",
+        ]
+        pq_path = next((p for p in candidates if p.exists() and p.stat().st_size > 1000), None)
+        if pq_path is not None:
+            try:
+                import pyarrow.parquet as pq
+
+                tbl = pq.read_table(pq_path)
+                geom_col = next((c for c in ("geometry", "wkb", "geom") if c in tbl.column_names), None)
+                if geom_col is not None:
+                    geoms: list[Any] = []
+                    for val in tbl[geom_col].to_pylist():
+                        if not val:
+                            continue
+                        g = wkb.loads(val) if isinstance(val, (bytes, bytearray)) else None
+                        if g is not None and not g.is_empty:
+                            geoms.append(g)
+                    if geoms:
+                        _LOCAL_OSM_GEOMS = geoms
+                        _LOCAL_OSM_TREE = STRtree(geoms)
+                        logger.info("Loaded %d local OSM exclusion geometries from %s", len(geoms), pq_path)
+            except Exception as exc:
+                logger.warning("Failed loading local OSM exclusion GeoParquet %s: %s", pq_path, exc)
+        _LOCAL_OSM_LOADED = True
+        return _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
 
 
 def fetch_osm_exclusion_geoms(bbox_wgs84: tuple[float, float, float, float]) -> list[Any]:
     """Fetch OSM residential estates, commercial zones, buildings, farmland, and roads inside bbox to veto false positives."""
     global _LAST_OVERPASS_TS
+    local_geoms, local_tree = _ensure_local_osm_exclusion_index()
+    if local_tree is not None and local_geoms:
+        bb_poly = box(*bbox_wgs84)
+        idxs = local_tree.query(bb_poly)
+        return [local_geoms[int(i)] for i in idxs]
+
     min_lon, min_lat, max_lon, max_lat = bbox_wgs84
     bb_str = f"{min_lat:.4f},{min_lon:.4f},{max_lat:.4f},{max_lon:.4f}"
     cache_dir = CACHE_DIR / "osm_excl"

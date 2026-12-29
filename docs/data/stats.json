@@ -1,10 +1,11 @@
 {
-  "updated_at_utc": "2026-12-29T22:00:27.379009+00:00",
-  "total_sites": 208,
-  "live_ai_verified_sites": 50,
-  "new_ai_discoveries": 27,
-  "active_sites": 208,
-  "total_area_ha": 5023.63,
+  "updated_at_utc": "2026-12-29T22:31:42.751211+00:00",
+  "total_sites": 199,
+  "confirmed_sites": 180,
+  "multi_source_confirmed_sites": 25,
+  "ai_candidate_leads": 19,
+  "active_sites": 199,
+  "total_area_ha": 4949.84,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
   "industrial_priority_licenses": 3785,
@@ -16,40 +17,30 @@
     "ML": 408
   },
   "sites_by_tier": {
-    "tier_3_multi_source_active": 23,
-    "tier_1_open_satellite_seed": 158,
-    "tier_2_ai_detected": 27
+    "tier_3_multi_source_active": 25,
+    "tier_1_open_satellite_seed": 155,
+    "tier_2_ai_detected": 19
   },
   "sites_by_match_status": {
-    "matched_extraction_lease": 198,
+    "matched_extraction_lease": 188,
     "revoked_or_expired_match": 3,
     "exploration_only_in_lga": 1,
-    "unmatched_off_cadastre": 6
+    "unmatched_off_cadastre": 7
   },
   "sites_by_spectral_class": {
-    "iron_laterite_cut": 17,
-    "carbonate_or_granite_quarry": 20,
-    "dark_coal_open_cut": 8,
-    "industrial_quarry_pit": 96,
-    "open_seed_site": 66,
-    "water_sump_pit": 1
+    "iron_laterite_cut": 21,
+    "industrial_quarry_pit": 89,
+    "carbonate_or_granite_quarry": 22,
+    "open_seed_site": 67
   },
   "top_states": [
     [
       "Kogi",
-      33
-    ],
-    [
-      "Ebonyi",
-      14
+      34
     ],
     [
       "Kano",
-      13
-    ],
-    [
-      "Cross River",
-      12
+      14
     ],
     [
       "Nasarawa",
@@ -60,11 +51,11 @@
       11
     ],
     [
-      "Edo",
-      10
+      "Cross River",
+      11
     ],
     [
-      "Ogun",
+      "Adamawa",
       9
     ],
     [
@@ -72,20 +63,28 @@
       9
     ],
     [
+      "Ebonyi",
+      8
+    ],
+    [
       "FCT",
       8
     ],
     [
-      "Osun",
-      6
+      "Edo",
+      8
     ],
     [
-      "Adamawa",
+      "Gombe",
+      8
+    ],
+    [
+      "Delta",
       6
     ]
   ],
   "lgas_total": 774,
-  "lgas_scanned": 45,
-  "model_roc_auc": 0.9648,
-  "model_f1": 0.5184
+  "lgas_scanned": 60,
+  "model_roc_auc": 0.9422,
+  "model_f1": 0.4301
 }

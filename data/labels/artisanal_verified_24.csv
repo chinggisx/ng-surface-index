@@ -1,0 +1,25 @@
+site_id,lat,lon,label,fp_reason,boundary_quality,notes,mineral,state,source
+ART-001,8.786498,7.950287,CONFIRMED,,point_only,Pale linear pit/spoil workings run NW-SE through marker in scrub; tracks converge on disturbed ground.,lithium,Nasarawa,web:Angwa-Kede lithium ore characterization 2024
+ART-002,8.424639,7.892,CONFIRMED,,point_only,"Extensive pale spoil, excavated ground and green/tan ponds around marker; plant buildings NE.",mixed,Nasarawa,web:Nasarawa abandoned mines assessment 2024 (Udege tin/columbite district)
+ART-003,8.423194,7.895528,CONFIRMED,,point_only,"Tan tailings/settling ponds and pale excavated spoil at marker, south of plant buildings.",columbite,Nasarawa,web:Nasarawa abandoned mines assessment 2024 (Udege tin/columbite district)
+ART-004,9.8336,8.9119,CONFIRMED,,point_only,Large pale/red excavated tin workings and spoil across panel; blue-green mine ponds north.,tin,Plateau,web:Ecosafrica Jos tin legacy / FIG Jos South
+ART-005,9.759536,8.864408,CONFIRMED,,point_only,Water-filled mine pond at marker with spoil banks; second pond south in farmland.,tin,Plateau,web:Ecosafrica Jos tin legacy / FIG Jos South
+ART-006,9.6964,8.8833,CONFIRMED,,point_only,Pale spoil/pit area at marker west of highway; small green ponds and disturbed ground around.,tin,Plateau,web:Ecosafrica Jos tin legacy / FIG Jos South
+ART-007,9.785408,8.860569,CONFIRMED,,point_only,Dark water-filled mine pond at marker amid settlement; spoil/disturbed margins.,tin,Plateau,web:Ecosafrica Jos tin legacy / FIG Jos South
+ART-008,9.69709,8.71411,CONFIRMED,,tight,Large open pit with pale benches/spoil and dark pond east; polygon closely follows workings.,tin,Plateau,repo:NG-000039 (multi_academic_osm_verified)
+ART-009,9.70116,8.70793,CONFIRMED,,tight,Excavated pale workings and spoil inside polygon; small green ponds south of marker.,tin,Plateau,repo:NG-000089 (multi_academic_osm_verified)
+ART-010,9.8421,8.88407,CONFIRMED,,tight,Green water-filled mine pond exactly inside polygon amid settlement/farmland.,tin,Plateau,repo:NG-000120 (maus_osm_academic)
+ART-011,9.86065,8.85492,CONFIRMED,,tight,Long dark water-filled mine pond exactly inside polygon amid settlement.,tin,Plateau,repo:NG-000121 (maus_osm_academic)
+ART-012,9.75317,8.86168,CONFIRMED,,tight,Small dark pit/spoil patch inside polygon; larger mine ponds east and south.,tin,Plateau,repo:NG-000141 (osm_2026_quarry)
+ART-013,12.42245,6.21496,CONFIRMED,,tight,Flooded pit (dark water east) with pale spoil benches inside polygon; second pond SW.,gold,Zamfara,repo:NG-000067 + OSM way 933394104
+ART-014,12.42463,6.20341,CONFIRMED,,tight,Green processing/settling ponds and pale spoil inside polygon; plant area west.,gold,Zamfara,repo:NG-000076 + OSM way 933393529
+ART-015,7.585937,4.655039,CONFIRMED,,point_only,Pale excavated patches and small ponds at marker south of highway in forest/farmland.,gold,Osun,web:Atakunmosa West gold villages GPS table
+ART-016,7.56705,4.60706,CONFIRMED,,oversegmented,Scattered pale pits/tracks inside polygon in scrub; polygon also includes undisturbed scrub.,gold,Osun,repo:NG-000056 (multi_academic_osm_verified)
+ART-017,7.55673,4.60823,CONFIRMED,,tight,Pale pit/spoil clearing inside polygon; dense artisanal tracks and pits across panel.,gold,Osun,repo:NG-000100 (multi_academic_osm_verified)
+ART-018,7.56281,4.60345,CONFIRMED,,tight,Small pale pit clearing inside polygon in forest; tracks and further pits around.,gold,Osun,repo:NG-000113 (multi_academic_osm_verified)
+ART-019,9.069335,4.048965,CONFIRMED,,point_only,Pale circular pit/spoil at marker with access track; farmland/scrub around.,lithium,Kwara,web:ASX Fonlo assay UTM31N
+ART-020,9.077866,4.047816,CONFIRMED,,point_only,Small pale pit/spoil patch just east of marker at scrub edge; track to workings.,lithium,Kwara,web:ASX Fonlo assay UTM31N
+ART-021,8.023362,3.201474,CONFIRMED,,point_only,Pale pit/spoil and small structures at marker in forest clearing; access track south.,lithium,Oyo,web:ASX Iganna assay UTM31N
+ART-022,7.50876,11.38467,CONFIRMED,,tight,Excavated pit north and processing yard south inside polygon; spoil heaps visible.,rare_earth,Taraba,repo:NG-000059 (multi_academic_osm_verified)
+ART-023,9.11744,5.27443,CONFIRMED,,tight,"Pale excavated pit/spoil inside polygon, extending NW; scrub/farmland around.",mixed,Niger,repo:NG-000093 + OSM way 634381780
+ART-024,10.18112,4.85702,CONFIRMED,,tight,Pale excavated pit/spoil patch inside polygon in farmland/scrub.,mixed,Niger,repo:NG-000094 (multi_academic_osm_verified)

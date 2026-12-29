@@ -169,7 +169,10 @@ def main(argv: list[str] | None = None) -> int:
         print("NG Surface Extraction Index")
         print(f"  Updated:       {st.get('updated_at_utc', '')}")
         print(f"  Sites:         {st.get('total_sites', 0)} ({st.get('total_area_ha', 0):,.1f} ha)")
-        print(f"  AI Verified:   {st.get('live_ai_verified_sites', 0)} (New: {st.get('new_ai_discoveries', 0)})")
+        print(
+            f"  Confirmed:     {st.get('confirmed_sites', 0)} "
+            f"(Multi-source: {st.get('multi_source_confirmed_sites', 0)}, AI Leads: {st.get('ai_candidate_leads', 0)})"
+        )
         print(f"  Valid Titles:  {st.get('valid_mco_licenses', 0):,} (Priority: {st.get('industrial_priority_licenses', 0):,})")
         print(f"  Sectors Swept: {st.get('lgas_scanned', 0)} / {st.get('lgas_total', 0)}")
         print(f"  ROC-AUC / F1:  {st.get('model_roc_auc')} / {st.get('model_f1')}")

@@ -1,0 +1,28 @@
+site_id,lat,lon,label,fp_reason,boundary_quality,notes
+NG-000155,7.48026,7.72062,NOT_MINE,farmland,mostly_wrong,Mottled fields and scattered trees inside polygon; no pit benches spoil or plant; excavation visible far east outside polygon
+NG-000158,5.95136,7.63446,NOT_MINE,water,oversegmented,Polygon covers lake/reservoir water and marshy shoreline; no pit walls benches or spoil
+NG-000169,5.96743,7.61109,NOT_MINE,vegetation,mostly_wrong,Dark green wetland/vegetation amid farmland patches; no excavation or spoil
+NG-000170,6.19147,8.15241,NOT_MINE,vegetation,mostly_wrong,Inside polygon is road grass and scrub with small building; clear green pit lake lies southeast outside polygon so polygon misses the mine
+NG-000173,5.91508,7.44526,NOT_MINE,water,tight,Polygon tightly follows two lakes but shorelines are vegetated with no benches spoil haul roads or plant; similar lakes nearby suggest natural/reservoir water
+NG-000175,5.9533,7.49527,NOT_MINE,vegetation,mostly_wrong,Undisturbed scrub/grassland inside polygon; no pit or disturbance
+NG-000188,6.19524,8.1389,CONFIRMED,,oversegmented,Large grey quarry pit with benches and spoil; polygon extends northwest along road beyond pit
+NG-000189,6.99464,3.02202,CONFIRMED,,oversegmented,Grey excavated pit floor with haul roads beside industrial plant; polygon includes some vegetated ground west and south
+NG-000190,5.98184,7.60108,NOT_MINE,farmland,mostly_wrong,Pale farmland clearings and vegetation mosaic; no pit benches spoil or plant
+NG-000191,6.91447,3.182,CONFIRMED,,tight,Polygon lies within flooded quarry pit lake ringed by benches and haul roads; coverage is partial southwest portion only
+NG-000192,6.99953,3.02183,NOT_MINE,industrial_non_mine,mostly_wrong,Polygon covers road junction green ponds and vegetation west of plant; no pit inside though quarry complex lies south
+NG-000193,7.45875,7.75624,CONFIRMED,,tight,Clear open cut with bare benches and spoil adjoining larger excavation to east
+NG-000194,5.06214,8.52234,CONFIRMED,,oversegmented,Grey quarry benches and spoil beside cement plant; polygon spills east into forest
+NG-000195,6.18961,8.15567,CONFIRMED,,tight,Green flooded pit with bare excavated shoreline benches; polygon follows pit closely
+NG-000196,7.1313,6.2705,CONFIRMED,,tight,Brown excavated pit with benches/spoil mounds and haul tracks inside polygon
+NG-000197,6.19145,8.13722,PROBABLE,,oversegmented,Flooded green pit ponds and disturbed banks but much vegetation/farmland inside; large quarry NE outside polygon
+NG-000198,7.97372,4.07119,NOT_MINE,water,mostly_wrong,Polygon is dark reservoir/lake water; quarry visible south of highway outside polygon
+NG-000199,7.6217,6.32449,NOT_MINE,road,mostly_wrong,Polygon follows highway carriageway and roadside buildings/toll area; no pit inside
+NG-000200,7.13711,6.24647,CONFIRMED,,tight,Grey quarry pit with benches and spoil beside road
+NG-000201,7.15473,6.25467,CONFIRMED,,oversegmented,Elongated grey quarry workings with pit at south end; polygon includes vegetated strips between workings
+NG-000202,6.24131,6.61713,CONFIRMED,,tight,Interior is bare laterite excavation; polygon captures only eastern slice of much larger pit extending west (undersegments full footprint)
+NG-000203,6.23579,6.62877,NOT_MINE,settlement,oversegmented,Flat cleared bare plot in dense settlement straddling highway; no benches spoil or plant visible
+NG-000204,10.94012,11.47482,PROBABLE,,oversegmented,Bare yard/hardstanding and sump pond edge at road junction beside plant buildings; polygon largely road and yard with no clear pit
+NG-000205,10.93506,11.46373,PROBABLE,,oversegmented,Small disturbed bare patch at road junction just north of large flooded pits; no clear benches inside and polygon includes road/vegetation
+NG-000206,5.96427,7.57487,PROBABLE,,mostly_wrong,Mostly vegetation/farmland with small grey excavation at south tip; main quarry/plant is NE outside polygon
+NG-000207,7.01891,3.05796,PROBABLE,,tight,Cleared brown ground with small grey pit/pond at south edge and tracks; further disturbed ground SE outside
+NG-000208,6.91405,3.18748,PROBABLE,,oversegmented,Grey disturbed spoil-like strip beside flooded pit lake with tracks; hazy imagery and no clear benches or plant inside

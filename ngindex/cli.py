@@ -199,9 +199,10 @@ def cmd_run_all(
     export_info = export_priority_targets(sites, top_n=100)
 
     logger.info(
-        "=== DONE: %d sites (%d live AI verified), %d valid titles, %d/%d LGAs scanned ===",
+        "=== DONE: %d sites (%d confirmed, %d unverified AI leads), %d valid titles, %d/%d LGAs scanned ===",
         stats["total_sites"],
-        stats["live_ai_verified_sites"],
+        stats["confirmed_sites"],
+        stats["ai_candidate_leads"],
         stats["valid_mco_licenses"],
         stats["lgas_scanned"],
         stats["lgas_total"],

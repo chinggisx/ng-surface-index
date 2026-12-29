@@ -216,6 +216,62 @@ def train_nigeria_detector(
             if ghana_chips_added >= max_ghana_chips:
                 break
 
+    # Add visually verified artisanal/critical-mineral positive polygons from data/labels/*.geojson or *artisanal*.csv
+    labels_dir = DATA_DIR / "labels"
+    artisanal_chips_added = 0
+    if labels_dir.exists():
+        for gj_path in sorted(labels_dir.glob("*.geojson")):
+            try:
+                gj_feats = json.loads(gj_path.read_text(encoding="utf-8")).get("features", [])
+                gj_geoms = [shape(f["geometry"]) for f in gj_feats if f.get("geometry")]
+                for idx_a, af in enumerate(gj_feats):
+                    g = shape(af["geometry"])
+                    if g.is_empty:
+                        continue
+                    c = g.centroid
+                    selected_pos_chips.append(
+                        (f"nga_art_{gj_path.stem}_{idx_a}", bbox_from_center(c.y, c.x, 1.5), gj_geoms + seed_geoms)
+                    )
+                    artisanal_chips_added += 1
+                    if artisanal_chips_added >= 12:
+                        break
+            except Exception as exc:
+                logger.warning("Failed reading artisanal label GeoJSON %s: %s", gj_path, exc)
+
+        if artisanal_chips_added < 12:
+            from shapely.geometry import Point
+
+            csv_art_geoms: list[Any] = []
+            csv_art_rows: list[tuple[str, float, float]] = []
+            for csv_path in sorted(labels_dir.glob("*artisanal*.csv")):
+                try:
+                    with csv_path.open("r", encoding="utf-8", newline="") as fh:
+                        for row in csv.DictReader(fh):
+                            if str(row.get("label", "")).strip().upper() != "CONFIRMED":
+                                continue
+                            lat = float(row["lat"])
+                            lon = float(row["lon"])
+                            sid = str(row.get("site_id") or f"art_{len(csv_art_rows)}")
+                            # ~110 m pit core radius; pos_mask still enforces exposed bare rock (ndvi<0.19, bsi>0.02)
+                            csv_art_geoms.append(Point(lon, lat).buffer(0.0010))
+                            csv_art_rows.append((sid, lat, lon))
+                except Exception as exc:
+                    logger.warning("Failed reading artisanal CSV %s: %s", csv_path, exc)
+
+            for sid, lat, lon in csv_art_rows:
+                if artisanal_chips_added >= 12:
+                    break
+                too_close = any(
+                    abs(lat - 0.5 * (b[1] + b[3])) < 0.08 and abs(lon - 0.5 * (b[0] + b[2])) < 0.08
+                    for _, b, _ in selected_pos_chips
+                )
+                if too_close:
+                    continue
+                selected_pos_chips.append(
+                    (f"nga_art_{sid}", bbox_from_center(lat, lon, 1.5), csv_art_geoms + seed_geoms)
+                )
+                artisanal_chips_added += 1
+
     X_chunks: list[np.ndarray] = []
     y_chunks: list[np.ndarray] = []
     g_chunks: list[np.ndarray] = []
@@ -242,11 +298,12 @@ def train_nigeria_detector(
             continue
         group_idx, chip_name, chip, full_feats, pos_mask_raw, excl_mask = item
         ndvi = chip.features[FEAT_IDX["ndvi_now"]]
+        bsi = chip.features[FEAT_IDX["bsi_now"]]
         red = chip.features[FEAT_IDX["red"]]
         mndwi = chip.features[FEAT_IDX["mndwi_now"]]
 
-        # Strictly active/exposed pit or mine pond pixels (exclude green tree canopy & deep cloud shadow)
-        pos_mask = pos_mask_raw & chip.valid_mask & (((ndvi < 0.26) & (red > 0.04)) | (mndwi > 0.05))
+        # Strictly exposed quarry rock/pit/spoil pixels — exclude open water (mndwi>=0.05) and dry scrub (ndvi>=0.19)
+        pos_mask = pos_mask_raw & chip.valid_mask & (ndvi < 0.19) & (bsi > 0.02) & (mndwi < 0.05) & (red > 0.05)
         neg_mask = (~excl_mask) & chip.valid_mask
 
         pos_idx = np.flatnonzero(pos_mask.ravel())
@@ -326,13 +383,14 @@ def train_nigeria_detector(
                 break
         return selected, all_fp_coords
 
-    audited_neg_anchors, audited_fp_coords = _load_audited_label_anchors(max_extra=14)
+    audited_neg_anchors, audited_fp_coords = _load_audited_label_anchors(max_extra=24)
     all_neg_anchors = list(HARD_NEGATIVE_ANCHORS[:max_neg_chips]) + audited_neg_anchors
     logger.info(
-        "Hard-negative pool: %d built-in traps + %d visually audited FP chips (%d audited FP coords indexed)",
+        "Hard-negative pool: %d built-in traps + %d visually audited FP chips (%d audited FP coords indexed, %d artisanal pos chips)",
         min(len(HARD_NEGATIVE_ANCHORS), max_neg_chips),
         len(audited_neg_anchors),
         len(audited_fp_coords),
+        artisanal_chips_added,
     )
 
     def _fetch_neg(args):
@@ -566,11 +624,22 @@ def vectorize_detections(
         pit_ndvi = ndvi_arr[comp_mask]
         pit_red = red_arr[comp_mask]
         pit_tex = tex_arr[comp_mask]
-        bare_frac = float(np.mean(pit_ndvi < 0.24))
+        pit_bsi_pre = bsi_arr[comp_mask]
+        # Stricter dry-season bare-rock threshold (<0.19) to block savanna scrub/wetland grass
+        bare_frac = float(np.mean(pit_ndvi < 0.19))
+        ndvi_med = float(np.median(pit_ndvi))
+        bsi_med = float(np.median(pit_bsi_pre))
         water_frac = float(np.mean(mndwi_arr[comp_mask] > 0.05))
-        if bare_frac < 0.60 and water_frac < 0.25:
+        # No pure-water bypass: even flooded quarry sumps must include exposed benches/shores (bare >= 0.42)
+        if water_frac >= 0.65:
             continue
-        if float(np.median(pit_red)) < 0.045 and water_frac < 0.20:
+        if water_frac >= 0.18:
+            if bare_frac < 0.42:
+                continue
+        else:
+            if bare_frac < 0.62 or ndvi_med >= 0.185 or bsi_med < 0.025:
+                continue
+        if float(np.median(pit_red)) < 0.05 and water_frac < 0.20:
             continue  # cloud/topographic shadow veto
 
         # --- GATE 2: Earth-Index 64-dim Foundation Embedding Similarity Margin ---
@@ -592,8 +661,8 @@ def vectorize_detections(
                     emb_sim_mine = float(np.max(mine_protos @ mean_emb))
                     emb_sim_nonmine = float(np.max(nonmine_protos @ mean_emb))
                     emb_margin = emb_sim_mine - emb_sim_nonmine
-                    # Require 12-month+SAR foundation embedding to be strictly closer to mines than hard negatives
-                    if emb_margin < 0.0 or emb_sim_mine < 0.56:
+                    # Require 12-month+SAR foundation embedding to clearly beat hard-negative prototypes
+                    if emb_margin < 0.015 or emb_sim_mine < 0.58:
                         continue
 
         geoms_utm = [

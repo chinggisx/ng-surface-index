@@ -346,13 +346,18 @@ def export_static_shards(
     stats = {
         "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         "total_sites": len(sites),
-        "live_ai_verified_sites": sum(
+        "confirmed_sites": sum(
             1
             for s in sites
             if s["verification_tier"]
-            in {"tier_2_ai_detected", "tier_3_multi_source_active", "tier_4_field_verified"}
+            in {"tier_1_open_satellite_seed", "tier_3_multi_source_active", "tier_4_field_verified"}
         ),
-        "new_ai_discoveries": tier_counts.get("tier_2_ai_detected", 0),
+        "multi_source_confirmed_sites": sum(
+            1
+            for s in sites
+            if s["verification_tier"] in {"tier_3_multi_source_active", "tier_4_field_verified"}
+        ),
+        "ai_candidate_leads": tier_counts.get("tier_2_ai_detected", 0),
         "active_sites": sum(1 for s in sites if s["is_active"]),
         "total_area_ha": round(sum(float(s["area_ha"]) for s in sites), 2),
         "total_mco_licenses": len(licenses),
