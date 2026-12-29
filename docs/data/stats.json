@@ -1,10 +1,10 @@
 {
-  "updated_at_utc": "2026-12-29T12:28:00.296366+00:00",
-  "total_sites": 1494,
-  "live_ai_verified_sites": 1347,
-  "new_ai_discoveries": 1334,
-  "active_sites": 1249,
-  "total_area_ha": 15370.52,
+  "updated_at_utc": "2026-12-29T20:18:25.702691+00:00",
+  "total_sites": 1847,
+  "live_ai_verified_sites": 1700,
+  "new_ai_discoveries": 1687,
+  "active_sites": 1472,
+  "total_area_ha": 18712.12,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
   "industrial_priority_licenses": 1770,
@@ -17,31 +17,31 @@
   },
   "sites_by_tier": {
     "tier_3_multi_source_active": 13,
-    "tier_2_ai_detected": 1334,
+    "tier_2_ai_detected": 1687,
     "tier_1_open_satellite_seed": 147
   },
   "sites_by_match_status": {
-    "matched_extraction_lease": 1404,
+    "matched_extraction_lease": 1757,
     "revoked_or_expired_match": 84,
     "unmatched_off_cadastre": 5,
     "exploration_only_in_lga": 1
   },
   "sites_by_spectral_class": {
-    "dark_coal_open_cut": 280,
-    "water_sump_pit": 27,
-    "carbonate_or_granite_quarry": 710,
-    "iron_laterite_cut": 330,
+    "dark_coal_open_cut": 356,
+    "water_sump_pit": 29,
+    "carbonate_or_granite_quarry": 816,
+    "iron_laterite_cut": 499,
     "industrial_quarry_pit": 85,
     "open_seed_site": 62
   },
   "top_states": [
     [
-      "Plateau",
-      208
+      "Kano",
+      285
     ],
     [
-      "Kano",
-      201
+      "Plateau",
+      208
     ],
     [
       "Gombe",
@@ -56,16 +56,20 @@
       152
     ],
     [
+      "Katsina",
+      140
+    ],
+    [
+      "Adamawa",
+      132
+    ],
+    [
       "Ogun",
       78
     ],
     [
-      "Adamawa",
-      69
-    ],
-    [
       "Kaduna",
-      60
+      61
     ],
     [
       "Zamfara",
@@ -76,16 +80,12 @@
       53
     ],
     [
-      "Kogi",
+      "Jigawa",
       52
-    ],
-    [
-      "Enugu",
-      32
     ]
   ],
   "lgas_total": 774,
-  "lgas_scanned": 105,
+  "lgas_scanned": 120,
   "model_roc_auc": 0.9533,
   "model_f1": 0.7373
 }
