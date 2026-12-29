@@ -1,0 +1,96 @@
+{
+  "trained_at_utc": "2026-12-29T11:58:02.174000+00:00",
+  "feature_names": [
+    "blue",
+    "green",
+    "red",
+    "nir",
+    "swir16",
+    "swir22",
+    "ndvi_now",
+    "delta_ndvi",
+    "bsi_now",
+    "delta_bsi",
+    "carbonate_clay_ratio",
+    "ferric_iron_ratio",
+    "dark_coal_index",
+    "mndwi_now",
+    "swir_texture_3x3"
+  ],
+  "n_features": 15,
+  "positive_chips": 11,
+  "hard_negative_chips": 6,
+  "total_samples": 24571,
+  "positive_samples": 5971,
+  "negative_samples": 18600,
+  "eval_split": "spatial_group_holdout_25pct",
+  "eval_samples": 7082,
+  "decision_threshold": 0.58,
+  "roc_auc": 0.9533,
+  "pr_auc": 0.8264,
+  "precision": 0.7509,
+  "recall": 0.7241,
+  "f1": 0.7373,
+  "feature_importances": [
+    {
+      "feature": "ndvi_now",
+      "importance": 0.3039
+    },
+    {
+      "feature": "red",
+      "importance": 0.1805
+    },
+    {
+      "feature": "green",
+      "importance": 0.1117
+    },
+    {
+      "feature": "mndwi_now",
+      "importance": 0.0936
+    },
+    {
+      "feature": "carbonate_clay_ratio",
+      "importance": 0.0694
+    },
+    {
+      "feature": "swir22",
+      "importance": 0.0428
+    },
+    {
+      "feature": "swir16",
+      "importance": 0.0336
+    },
+    {
+      "feature": "blue",
+      "importance": 0.0301
+    },
+    {
+      "feature": "bsi_now",
+      "importance": 0.0271
+    },
+    {
+      "feature": "nir",
+      "importance": 0.0249
+    },
+    {
+      "feature": "dark_coal_index",
+      "importance": 0.0242
+    },
+    {
+      "feature": "delta_ndvi",
+      "importance": 0.0219
+    },
+    {
+      "feature": "delta_bsi",
+      "importance": 0.0136
+    },
+    {
+      "feature": "swir_texture_3x3",
+      "importance": 0.013
+    },
+    {
+      "feature": "ferric_iron_ratio",
+      "importance": 0.0097
+    }
+  ]
+}

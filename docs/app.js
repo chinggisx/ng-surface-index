@@ -1,0 +1,615 @@
+/* NG-S01 // Continuous Sentinel-2 L2A Sector Sweeper & Cadastre Ledger */
+(function () {
+  "use strict";
+
+  const STAC_URL = "https://earth-search.aws.element84.com/v1/search";
+  const SWEEP_INTERVAL_SEC = 15;
+  const DATA_POLL_MS = 60000;
+
+  const app = {
+    stats: null,
+    sitesFeatures: [],
+    filteredSites: [],
+    licenses: [],
+    queue: [],
+    ciLog: [],
+    metrics: null,
+    selectedSiteId: null,
+    map: null,
+    siteLayer: null,
+    reticleLayer: null,
+    layerById: new Map(),
+    sweepRunning: true,
+    sweepIdx: 0,
+    sweepCountdown: SWEEP_INTERVAL_SEC,
+    sweepPasses: [],
+    probeMode: false,
+    timerHandle: null,
+    lastUpdatedStamp: "",
+  };
+
+  const TIER_SHORT = {
+    tier_4_field_verified: ["VERIFIED", "solid"],
+    tier_3_multi_source_active: ["AI+SEED", "solid"],
+    tier_2_ai_detected: ["AI NEW", ""],
+    tier_1_open_satellite_seed: ["SEED", ""],
+  };
+
+  const MATCH_SHORT = {
+    matched_extraction_lease: ["MATCHED", ""],
+    unmatched_off_cadastre: ["OFF-GRID", "accent"],
+    exploration_only_in_lga: ["EL-ONLY", "accent"],
+    revoked_or_expired_match: ["REV/EXP", "accent"],
+  };
+
+  function esc(v) {
+    return String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function polyColor(p) {
+    if (
+      p.license_match_status === "unmatched_off_cadastre" ||
+      p.license_match_status === "revoked_or_expired_match" ||
+      p.license_match_status === "exploration_only_in_lga"
+    ) {
+      return "#d94e34";
+    }
+    if (p.verification_tier === "tier_3_multi_source_active") return "#10b981";
+    if (p.verification_tier === "tier_2_ai_detected") return "#ffffff";
+    if (p.verification_tier === "tier_4_field_verified") return "#10b981";
+    return "#737373";
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  }
+
+  function initMap() {
+    const map = L.map("map", { zoomControl: true, preferCanvas: true }).setView([8.8, 7.5], 6);
+    const sat = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, attribution: "Esri World Imagery" }
+    );
+    const labels = L.tileLayer(
+      "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, opacity: 0.72 }
+    );
+    const satGroup = L.layerGroup([sat, labels]).addTo(map);
+    const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "OpenStreetMap",
+    });
+    L.control.layers({ SATELLITE: satGroup, OSM: osm }, {}, { position: "topleft" }).addTo(map);
+
+    app.siteLayer = L.geoJSON([], {
+      style: (feat) => {
+        const c = polyColor(feat.properties);
+        return {
+          color: c,
+          weight: feat.properties.verification_tier === "tier_1_open_satellite_seed" ? 1.5 : 2.2,
+          fillColor: c,
+          fillOpacity: feat.properties.verification_tier === "tier_1_open_satellite_seed" ? 0.18 : 0.28,
+        };
+      },
+      onEachFeature: (feat, layer) => {
+        const sid = feat.properties.site_id;
+        app.layerById.set(sid, layer);
+        layer.bindTooltip(`${sid} · ${feat.properties.area_ha} ha`, { sticky: true });
+        layer.on("click", (ev) => {
+          if (app.probeMode) return;
+          L.DomEvent.stopPropagation(ev);
+          selectSite(sid, false);
+        });
+      },
+    }).addTo(map);
+
+    app.reticleLayer = L.layerGroup().addTo(map);
+
+    map.on("click", (ev) => {
+      if (!app.probeMode) return;
+      const { lat, lng } = ev.latlng;
+      const pad = 0.045;
+      runLiveStacProbe({
+        label: `PROBE ${lat.toFixed(3)}, ${lng.toFixed(3)}`,
+        state: "MANUAL",
+        lga: `${lat.toFixed(3)} / ${lng.toFixed(3)}`,
+        bbox: [lng - pad, lat - pad, lng + pad, lat + pad],
+        center: [lat, lng],
+      });
+    });
+
+    app.map = map;
+  }
+
+  function renderTelemetry() {
+    const st = app.stats || {};
+    document.getElementById("kpi-sites").textContent = (st.total_sites || 0).toLocaleString();
+    document.getElementById("kpi-ai").textContent = (st.live_ai_verified_sites || 0).toLocaleString();
+    document.getElementById("kpi-area").textContent = Math.round(st.total_area_ha || 0).toLocaleString();
+    document.getElementById("kpi-lic").textContent = (st.valid_mco_licenses || 0).toLocaleString();
+    const m = st.sites_by_match_status || {};
+    const anomalies =
+      (m.unmatched_off_cadastre || 0) +
+      (m.exploration_only_in_lga || 0) +
+      (m.revoked_or_expired_match || 0);
+    document.getElementById("kpi-unmatched").textContent = anomalies.toLocaleString();
+    document.getElementById("kpi-sectors").textContent = `${st.lgas_scanned || 0}/${st.lgas_total || 774}`;
+    document.getElementById("kpi-auc").textContent = st.model_roc_auc != null ? Number(st.model_roc_auc).toFixed(3) : "—";
+
+    const pct = st.lgas_total ? Math.min(100, Math.round((100 * (st.lgas_scanned || 0)) / st.lgas_total)) : 0;
+    document.getElementById("coverage-bar").style.width = `${Math.max(1, pct)}%`;
+    document.getElementById("coverage-summary").textContent = `${st.lgas_scanned || 0} / ${st.lgas_total || 774} SECTORS SWEPT (${pct}%)`;
+    document.getElementById("ci-log-date").textContent = (st.updated_at_utc || "").slice(0, 16).replace("T", " ") + " UTC";
+
+    const kv = document.getElementById("model-kv");
+    if (app.metrics) {
+      kv.innerHTML = `
+        <div><span class="micro-label">ROC-AUC</span><strong>${Number(app.metrics.roc_auc || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">PR-AUC</span><strong>${Number(app.metrics.pr_auc || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">F1</span><strong>${Number(app.metrics.f1 || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">PREC</span><strong>${Number(app.metrics.precision || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">RECALL</span><strong>${Number(app.metrics.recall || 0).toFixed(3)}</strong></div>
+        <div><span class="micro-label">SAMPLES</span><strong>${Number(app.metrics.total_samples || 0).toLocaleString()}</strong></div>`;
+    }
+  }
+
+  function populateStates() {
+    const sSel = document.getElementById("site-state");
+    const lSel = document.getElementById("lic-state");
+    const prevS = sSel.value;
+    const prevL = lSel.value;
+    sSel.innerHTML = `<option value="">STATE: ALL</option>`;
+    lSel.innerHTML = `<option value="">STATE: ALL</option>`;
+    [...new Set(app.sitesFeatures.map((f) => f.properties.state).filter(Boolean))].sort().forEach((st) => {
+      const o = document.createElement("option");
+      o.value = st;
+      o.textContent = st.toUpperCase();
+      sSel.appendChild(o);
+    });
+    [...new Set(app.licenses.map((r) => r.s).filter(Boolean))].sort().forEach((st) => {
+      const o = document.createElement("option");
+      o.value = st;
+      o.textContent = st.toUpperCase();
+      lSel.appendChild(o);
+    });
+    sSel.value = prevS;
+    lSel.value = prevL;
+  }
+
+  function applySiteFilters() {
+    const q = document.getElementById("site-q").value.trim().toLowerCase();
+    const stF = document.getElementById("site-state").value;
+    const clsF = document.getElementById("site-class").value;
+    const tierF = document.getElementById("site-tier").value;
+    const matchF = document.getElementById("site-match").value;
+    const minArea = Number(document.getElementById("site-min-area").value || 0);
+    document.getElementById("site-min-area-val").textContent = String(minArea);
+
+    app.filteredSites = app.sitesFeatures.filter((f) => {
+      const p = f.properties;
+      if (stF && p.state !== stF) return false;
+      if (clsF && p.spectral_mineral_class !== clsF) return false;
+      if (tierF && p.verification_tier !== tierF) return false;
+      if (matchF && p.license_match_status !== matchF) return false;
+      if (Number(p.area_ha || 0) < minArea) return false;
+      if (q) {
+        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    app.layerById.clear();
+    app.siteLayer.clearLayers();
+    app.siteLayer.addData({ type: "FeatureCollection", features: app.filteredSites });
+
+    document.getElementById("site-count-label").textContent = `${Math.min(150, app.filteredSites.length)} / ${app.filteredSites.length} RECORDS`;
+    const list = document.getElementById("site-list");
+    list.innerHTML = "";
+    app.filteredSites.slice(0, 150).forEach((f) => {
+      const p = f.properties;
+      const [tLbl, tCls] = TIER_SHORT[p.verification_tier] || ["SITE", ""];
+      const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
+      const el = document.createElement("div");
+      el.className = "row-item" + (p.site_id === app.selectedSiteId ? " selected" : "");
+      el.dataset.siteId = p.site_id;
+      el.innerHTML = `
+        <div class="row-top">
+          <span class="row-id">${esc(p.site_id)} · ${esc(p.lga || "—")}, ${esc(p.state || "—")}</span>
+          <span class="row-metric">${Number(p.area_ha).toFixed(1)}HA</span>
+        </div>
+        <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · ACT ${Math.round((p.activity_score || 0) * 100)}% · P${Math.round(p.priority_score || 0)}</div>
+        <div class="row-tags">
+          <span class="row-tag ${tCls}">${esc(tLbl)}</span>
+          <span class="row-tag ${mCls}">${esc(mLbl)}</span>
+          <span class="row-tag">${esc((p.spectral_mineral_class || "").replaceAll("_", " "))}</span>
+          ${p.expansion_2021_2026_pct > 2 ? `<span class="row-tag accent">+${p.expansion_2021_2026_pct}%</span>` : ""}
+        </div>`;
+      el.addEventListener("click", () => selectSite(p.site_id, true));
+      list.appendChild(el);
+    });
+  }
+
+  function applyLicenseFilters() {
+    const q = document.getElementById("lic-q").value.trim().toLowerCase();
+    const st = document.getElementById("lic-state").value;
+    const tt = document.getElementById("lic-type").value;
+    const comm = document.getElementById("lic-commodity").value;
+    const indOnly = document.getElementById("lic-ind-only").checked;
+
+    const hits = app.licenses.filter((r) => {
+      if (st && r.s !== st) return false;
+      if (tt && r.t !== tt) return false;
+      if (indOnly && !r.p) return false;
+      if (comm && !(r.c || []).includes(comm) && !(r.m || "").toLowerCase().includes(comm)) return false;
+      if (q) {
+        const hay = `${r.id} ${r.h} ${r.m} ${r.s} ${r.l}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("lic-count-label").textContent = `${Math.min(150, hits.length)} / ${hits.length.toLocaleString()} TITLES`;
+    const list = document.getElementById("lic-list");
+    list.innerHTML = "";
+    hits.slice(0, 150).forEach((r) => {
+      const el = document.createElement("div");
+      el.className = "row-item";
+      el.innerHTML = `
+        <div class="row-top">
+          <span class="row-loc">${esc(r.h)}</span>
+          <span class="row-metric">${esc(r.id)}</span>
+        </div>
+        <div class="row-sub">${esc(r.s)} / ${esc(r.l)} · ${Number(r.a || 0).toFixed(2)} KM² (${r.cu || 0} CU)</div>
+        <div class="row-tags">
+          <span class="row-tag ${r.st === "valid" ? "solid" : "accent"}">${esc(r.st)}</span>
+          <span class="row-tag">${esc(r.m)}</span>
+          ${r.e ? `<span class="row-tag">EXP ${esc(r.e)}</span>` : ""}
+        </div>`;
+      el.addEventListener("click", () => {
+        document.getElementById("site-q").value = r.l || r.s || "";
+        document.getElementById("site-state").value = r.s || "";
+        switchTab("sites");
+        applySiteFilters();
+      });
+      list.appendChild(el);
+    });
+  }
+
+  function renderPriorityList() {
+    const list = document.getElementById("priority-list");
+    list.innerHTML = "";
+    app.sitesFeatures.slice(0, 60).forEach((f) => {
+      const p = f.properties;
+      const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
+      const el = document.createElement("div");
+      el.className = "row-item";
+      el.innerHTML = `
+        <div class="row-top">
+          <span class="row-id">${esc(p.site_id)} · ${esc(p.lga)}, ${esc(p.state)}</span>
+          <span class="row-metric">P${Math.round(p.priority_score || 0)}</span>
+        </div>
+        <div class="row-sub">${Number(p.area_ha).toFixed(1)} HA · ${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)}</div>
+        <div class="row-tags"><span class="row-tag ${mCls}">${esc(mLbl)}</span></div>`;
+      el.addEventListener("click", () => selectSite(p.site_id, true));
+      list.appendChild(el);
+    });
+  }
+
+  function renderCiLog() {
+    const box = document.getElementById("ci-log");
+    box.innerHTML = "";
+    (app.ciLog || []).slice(0, 40).forEach((e) => {
+      const el = document.createElement("div");
+      el.className = "row-item";
+      el.innerHTML = `
+        <div class="row-top">
+          <span class="row-id">${esc(e.lga || e.aoi)}, ${esc(e.state || "")}</span>
+          <span class="row-metric">${e.detections || 0} PITS</span>
+        </div>
+        <div class="row-sub">${esc(e.status)} · ${esc(e.scene_date || "—")} · CLOUD ${e.cloud_cover != null ? e.cloud_cover + "%" : "—"}</div>`;
+      box.appendChild(el);
+    });
+  }
+
+  function drawReticle(bbox, label) {
+    app.reticleLayer.clearLayers();
+    const bounds = [
+      [bbox[1], bbox[0]],
+      [bbox[3], bbox[2]],
+    ];
+    L.rectangle(bounds, {
+      color: "#d94e34",
+      weight: 2,
+      dashArray: "6 4",
+      fillColor: "#d94e34",
+      fillOpacity: 0.08,
+    })
+      .bindTooltip(label, { permanent: false, sticky: true })
+      .addTo(app.reticleLayer);
+  }
+
+  async function runLiveStacProbe(target) {
+    const ts = new Date().toISOString().slice(11, 19);
+    document.getElementById("active-sector-name").textContent = target.label.toUpperCase();
+    document.getElementById("live-ticker").textContent = `[${ts}Z] QUERYING SENTINEL-2 L2A // ${target.label.toUpperCase()}...`;
+    drawReticle(target.bbox, target.label);
+
+    const localSites = app.sitesFeatures.filter((f) => {
+      const p = f.properties;
+      return haversineKm(target.center[0], target.center[1], p.centroid_lat, p.centroid_lon) <= 12;
+    }).length;
+
+    try {
+      const resp = await fetch(STAC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collections: ["sentinel-2-l2a"],
+          bbox: target.bbox.map((x) => Number(x.toFixed(5))),
+          datetime: "2025-11-01T00:00:00Z/2026-12-31T23:59:59Z",
+          query: { "eo:cloud_cover": { lt: 35 } },
+          limit: 1,
+          sortby: [{ field: "properties.datetime", direction: "desc" }],
+        }),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const feat = (data.features || [])[0];
+      const entry = {
+        time: ts,
+        label: target.label,
+        state: target.state,
+        lga: target.lga,
+        sceneId: feat ? feat.id : "NO CLEAR PASS",
+        date: feat ? String(feat.properties.datetime || "").slice(0, 10) : "—",
+        cloud: feat ? Number(feat.properties["eo:cloud_cover"] || 0).toFixed(1) + "%" : "—",
+        localSites,
+        thumb: feat && feat.assets && feat.assets.thumbnail ? feat.assets.thumbnail.href : null,
+      };
+      app.sweepPasses.unshift(entry);
+      if (app.sweepPasses.length > 50) app.sweepPasses.pop();
+
+      document.getElementById("live-ticker").textContent =
+        `[${entry.time}Z] ${entry.label.toUpperCase()} · ${entry.sceneId} · ${entry.date} · CLOUD ${entry.cloud} · ${localSites} LOCAL POLYGON(S)`;
+
+      if (entry.thumb) {
+        document.getElementById("stac-preview-box").classList.remove("hidden");
+        document.getElementById("stac-preview-img").src = entry.thumb;
+        document.getElementById("stac-preview-meta").innerHTML =
+          `<b>${esc(entry.label)}</b><br/>${esc(entry.sceneId)}<br/>DATE: ${esc(entry.date)} · CLOUD: ${esc(entry.cloud)}<br/>INDEXED NEARBY: ${localSites}`;
+      }
+      renderSweepLog();
+    } catch (err) {
+      document.getElementById("live-ticker").textContent = `[${ts}Z] STAC PASS ERR // ${target.label}: ${err.message}`;
+    }
+  }
+
+  function renderSweepLog() {
+    const n = app.sweepPasses.length;
+    document.getElementById("sweep-pass-count").textContent = `${n} ${n === 1 ? "PASS" : "PASSES"}`;
+    const box = document.getElementById("sweep-log");
+    box.innerHTML = "";
+    app.sweepPasses.forEach((e) => {
+      const el = document.createElement("div");
+      el.className = "row-item";
+      el.innerHTML = `
+        <div class="row-top">
+          <span class="row-id">[${esc(e.time)}Z] ${esc(e.label)}</span>
+          <span class="row-metric">${e.localSites} HIT</span>
+        </div>
+        <div class="row-sub">${esc(e.sceneId)} · ${esc(e.date)} · CLOUD ${esc(e.cloud)}</div>`;
+      box.appendChild(el);
+    });
+  }
+
+  function stepNextSector() {
+    if (!app.queue.length) return;
+    const q = app.queue[app.sweepIdx % app.queue.length];
+    app.sweepIdx = (app.sweepIdx + 1) % app.queue.length;
+    const pad = 0.045;
+    runLiveStacProbe({
+      label: `${q.lga_name}, ${q.state_name}`,
+      state: q.state_name,
+      lga: q.lga_name,
+      bbox: [q.centroid_lon - pad, q.centroid_lat - pad, q.centroid_lon + pad, q.centroid_lat + pad],
+      center: [q.centroid_lat, q.centroid_lon],
+    });
+  }
+
+  function startSweepTimer() {
+    if (app.timerHandle) clearInterval(app.timerHandle);
+    app.timerHandle = setInterval(() => {
+      if (!app.sweepRunning) return;
+      app.sweepCountdown -= 1;
+      if (app.sweepCountdown <= 0) {
+        app.sweepCountdown = SWEEP_INTERVAL_SEC;
+        stepNextSector();
+      }
+      document.getElementById("sweep-clock").innerHTML =
+        `00:${String(app.sweepCountdown).padStart(2, "0")}<sup>S</sup>`;
+    }, 1000);
+  }
+
+  function buildSingleKml(feat) {
+    const p = feat.properties;
+    const g = feat.geometry || {};
+    let ring = [];
+    if (g.type === "Polygon" && g.coordinates) ring = g.coordinates[0];
+    else if (g.type === "MultiPolygon" && g.coordinates) ring = g.coordinates[0][0];
+    const coords = ring.map((pt) => `${pt[0].toFixed(5)},${pt[1].toFixed(5)},0`).join(" ");
+    const polyXml = ring.length >= 3
+      ? `<Placemark><name>${esc(p.site_id)} Perimeter</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`
+      : "";
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(p.name)}</name><Placemark><name>${esc(p.site_id)}</name><Point><coordinates>${p.centroid_lon},${p.centroid_lat},0</coordinates></Point></Placemark>${polyXml}</Document></kml>`;
+  }
+
+  function selectSite(siteId, zoomTo) {
+    const feat = app.sitesFeatures.find((f) => f.properties.site_id === siteId);
+    if (!feat) return;
+    app.selectedSiteId = siteId;
+    document.querySelectorAll("#site-list .row-item").forEach((el) => {
+      el.classList.toggle("selected", el.dataset.siteId === siteId);
+    });
+    const p = feat.properties;
+    const layer = app.layerById.get(siteId);
+    if (layer && zoomTo) {
+      app.map.fitBounds(layer.getBounds().pad(0.8), { maxZoom: 16 });
+    } else if (zoomTo) {
+      app.map.setView([p.centroid_lat, p.centroid_lon], 15);
+    }
+
+    const [tLbl, tCls] = TIER_SHORT[p.verification_tier] || ["SITE", ""];
+    const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
+    const gmaps = `https://www.google.com/maps/@?api=1&map_action=map&center=${p.centroid_lat},${p.centroid_lon}&zoom=16&basemap=satellite`;
+    const licsHtml =
+      (p.matched_license_details || [])
+        .map(
+          (l) => `
+      <div class="sheet-lic ${l.status !== "valid" ? "alert" : ""}">
+        <strong>${esc(l.id)}</strong> [${esc(l.status.toUpperCase())}] — ${esc(l.holder)}<br/>
+        <span class="micro-label" style="margin-top:2px">${esc(l.mineral)} · ${Number(l.area_sqkm || 0).toFixed(2)} KM² ${l.expiry ? "· EXP " + esc(l.expiry) : ""}</span>
+      </div>`
+        )
+        .join("") || `<div class="sheet-lic alert">NO MATCHING TITLE RECORDED IN ${esc(p.lga || "SECTOR")}.</div>`;
+
+    document.getElementById("site-drawer").classList.remove("hidden");
+    document.getElementById("drawer-body").innerHTML = `
+      <div class="row-tags" style="margin-top:0">
+        <span class="row-tag ${tCls}">${esc(tLbl)}</span>
+        <span class="row-tag ${mCls}">${esc(mLbl)}</span>
+      </div>
+      <div class="sheet-title">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
+      <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
+      <div class="sheet-grid">
+        <div><span class="micro-label">AREA</span><strong>${Number(p.area_ha).toFixed(2)} HA</strong></div>
+        <div><span class="micro-label">PRIORITY</span><strong>${Math.round(p.priority_score || 0)} / 100</strong></div>
+        <div><span class="micro-label">ACTIVITY</span><strong>${Math.round((p.activity_score || 0) * 100)}%</strong></div>
+        <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
+        <div><span class="micro-label">CONFIDENCE</span><strong>${Math.round((p.confidence || 0) * 100)}%</strong></div>
+        <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
+      </div>
+      <div class="export-actions" style="margin-bottom:8px">
+        <button class="action-btn primary" id="btn-dl-kml">KML</button>
+        <button class="action-btn" id="btn-copy-gps">COPY GPS</button>
+        <a class="action-btn" href="${gmaps}" target="_blank" rel="noopener">MAPS</a>
+      </div>
+      <div class="micro-label">CANDIDATE CADASTRE TITLES</div>
+      ${licsHtml}
+    `;
+
+    document.getElementById("btn-copy-gps").onclick = () => {
+      navigator.clipboard?.writeText(`${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}`);
+      document.getElementById("btn-copy-gps").textContent = "COPIED";
+    };
+    document.getElementById("btn-dl-kml").onclick = () => {
+      const blob = new Blob([buildSingleKml(feat)], { type: "application/vnd.google-earth.kml+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${p.site_id}.kml`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+  }
+
+  async function loadAllData(isPoll) {
+    const bust = `?t=${Date.now()}`;
+    const stResp = await fetch(`./data/stats.json${bust}`);
+    const st = await stResp.json();
+    if (isPoll && st.updated_at_utc === app.lastUpdatedStamp) return;
+    app.lastUpdatedStamp = st.updated_at_utc || "";
+    app.stats = st;
+
+    const [sitesResp, licResp, qResp, logResp, mResp] = await Promise.all([
+      fetch(`./data/sites.geojson${bust}`),
+      fetch(`./data/licenses_registry.json${bust}`),
+      fetch(`./data/lga_priority_queue.json${bust}`),
+      fetch(`./data/last_scan_log.json${bust}`),
+      fetch(`./data/model_metrics.json${bust}`),
+    ]);
+    app.sitesFeatures = (await sitesResp.json()).features || [];
+    app.licenses = await licResp.json();
+    app.queue = await qResp.json();
+    app.ciLog = await logResp.json();
+    app.metrics = await mResp.json();
+
+    renderTelemetry();
+    populateStates();
+    applySiteFilters();
+    applyLicenseFilters();
+    renderPriorityList();
+    renderCiLog();
+
+    if (!isPoll && app.siteLayer.getLayers().length) {
+      app.map.fitBounds(app.siteLayer.getBounds().pad(0.05));
+    }
+  }
+
+  async function boot() {
+    initMap();
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("drawer-close").addEventListener("click", () => {
+      document.getElementById("site-drawer").classList.add("hidden");
+    });
+    document.getElementById("btn-fit-sites").addEventListener("click", () => {
+      if (app.siteLayer.getLayers().length) app.map.fitBounds(app.siteLayer.getBounds().pad(0.06));
+    });
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "paper" ? "carbon" : "paper";
+    });
+    document.getElementById("btn-sweep-toggle").addEventListener("click", (ev) => {
+      app.sweepRunning = !app.sweepRunning;
+      ev.currentTarget.classList.toggle("active", app.sweepRunning);
+      ev.currentTarget.textContent = app.sweepRunning ? "RUN" : "HOLD";
+      document.getElementById("sweep-state-label").textContent = app.sweepRunning ? "SWEEP: LIVE" : "SWEEP: HOLD";
+    });
+    document.getElementById("btn-probe-mode").addEventListener("click", (ev) => {
+      app.probeMode = !app.probeMode;
+      ev.currentTarget.classList.toggle("active", app.probeMode);
+      document.getElementById("map").classList.toggle("probe-cursor", app.probeMode);
+      document.getElementById("live-ticker").textContent = app.probeMode
+        ? "PROBE MODE ACTIVE // CLICK ANY COORDINATE ON MAP FOR LIVE SENTINEL-2 PASS"
+        : "PROBE MODE OFF // CONTINUOUS SECTOR SWEEP ENGAGED";
+    });
+    document.getElementById("btn-step-sweep").addEventListener("click", () => {
+      app.sweepCountdown = SWEEP_INTERVAL_SEC;
+      stepNextSector();
+    });
+
+    ["site-q", "site-state", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
+      document.getElementById(id).addEventListener(id === "site-q" || id === "site-min-area" ? "input" : "change", applySiteFilters);
+    });
+    ["lic-q", "lic-state", "lic-type", "lic-commodity", "lic-ind-only"].forEach((id) => {
+      document.getElementById(id).addEventListener(id === "lic-q" ? "input" : "change", applyLicenseFilters);
+    });
+
+    await loadAllData(false);
+    stepNextSector(); // Run first live STAC pass immediately on boot
+    startSweepTimer();
+    setInterval(() => loadAllData(true).catch(() => {}), DATA_POLL_MS);
+  }
+
+  boot().catch((err) => {
+    console.error(err);
+    document.getElementById("live-ticker").textContent = `BOOT ERROR: ${err.message}`;
+  });
+})();

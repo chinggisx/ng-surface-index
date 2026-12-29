@@ -1,0 +1,91 @@
+{
+  "updated_at_utc": "2026-12-29T12:23:28.053531+00:00",
+  "total_sites": 1336,
+  "live_ai_verified_sites": 1189,
+  "new_ai_discoveries": 1176,
+  "active_sites": 1151,
+  "total_area_ha": 14578.24,
+  "total_mco_licenses": 11645,
+  "valid_mco_licenses": 9064,
+  "industrial_priority_licenses": 1770,
+  "revoked_or_expired_licenses": 2581,
+  "licenses_by_type": {
+    "QL": 1058,
+    "EL": 4192,
+    "SSML": 3406,
+    "ML": 408
+  },
+  "sites_by_tier": {
+    "tier_3_multi_source_active": 13,
+    "tier_2_ai_detected": 1176,
+    "tier_1_open_satellite_seed": 147
+  },
+  "sites_by_match_status": {
+    "matched_extraction_lease": 1246,
+    "revoked_or_expired_match": 84,
+    "unmatched_off_cadastre": 5,
+    "exploration_only_in_lga": 1
+  },
+  "sites_by_spectral_class": {
+    "dark_coal_open_cut": 269,
+    "water_sump_pit": 26,
+    "carbonate_or_granite_quarry": 619,
+    "iron_laterite_cut": 275,
+    "industrial_quarry_pit": 85,
+    "open_seed_site": 62
+  },
+  "top_states": [
+    [
+      "Plateau",
+      201
+    ],
+    [
+      "Kano",
+      201
+    ],
+    [
+      "Gombe",
+      200
+    ],
+    [
+      "FCT",
+      153
+    ],
+    [
+      "Kebbi",
+      77
+    ],
+    [
+      "Ogun",
+      72
+    ],
+    [
+      "Kaduna",
+      60
+    ],
+    [
+      "Zamfara",
+      59
+    ],
+    [
+      "Bauchi",
+      53
+    ],
+    [
+      "Kogi",
+      52
+    ],
+    [
+      "Enugu",
+      32
+    ],
+    [
+      "Nasarawa",
+      29
+    ]
+  ],
+  "lgas_total": 774,
+  "lgas_scanned": 90,
+  "model_roc_auc": 0.9533,
+  "model_f1": 0.7373
+}

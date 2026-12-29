@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NG-S01 // SURFACE EXTRACTION INDEX</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><rect x='6' y='6' width='20' height='20' fill='%23D94E34'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-id">
+      <div class="id-block">NG<br/>S01</div>
+      <div class="id-titles">
+        <div class="micro-label">SENTINEL-2 L2A + PUBLIC CADASTRE SPATIAL LEDGER</div>
+        <h1>SURFACE EXTRACTION INDEX</h1>
+      </div>
+    </div>
+
+    <div class="masthead-controls">
+      <div class="sweep-clock-box">
+        <div class="micro-label" id="sweep-state-label">SWEEP: LIVE</div>
+        <div class="clock-num" id="sweep-clock">00:15<sup>S</sup></div>
+      </div>
+      <button type="button" class="ctrl-btn active" id="btn-sweep-toggle" title="Pause or resume continuous STAC sector sweep">RUN</button>
+      <button type="button" class="ctrl-btn" id="btn-probe-mode" title="Click anywhere on map to query live Sentinel-2 pass">PROBE</button>
+      <button type="button" class="ctrl-btn" id="btn-theme-toggle" title="Invert paper white / carbon black">INVERT</button>
+    </div>
+  </header>
+
+  <section class="spec-grid" aria-label="Index metrics">
+    <div class="spec-cell">
+      <span class="micro-label">01 / POLYGONS</span>
+      <strong class="spec-num" id="kpi-sites">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">02 / AI VERIFIED</span>
+      <strong class="spec-num is-accent" id="kpi-ai">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">03 / AREA (HA)</span>
+      <strong class="spec-num" id="kpi-area">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">04 / VALID TITLES</span>
+      <strong class="spec-num" id="kpi-lic">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">05 / OFF-GRID</span>
+      <strong class="spec-num is-accent" id="kpi-unmatched">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">06 / SECTORS</span>
+      <strong class="spec-num" id="kpi-sectors">—</strong>
+    </div>
+    <div class="spec-cell">
+      <span class="micro-label">07 / ROC-AUC</span>
+      <strong class="spec-num" id="kpi-auc">—</strong>
+    </div>
+  </section>
+
+  <div class="hazard-bar">
+    <div class="hazard-stripes" aria-hidden="true"></div>
+    <div class="ticker-text" id="live-ticker">INITIALIZING CONTINUOUS SECTOR SWEEP...</div>
+  </div>
+
+  <main class="workspace">
+    <aside class="ledger">
+      <nav class="tab-bar" role="tablist">
+        <button class="tab active" data-tab="sites" role="tab">01 / SITES</button>
+        <button class="tab" data-tab="cadastre" role="tab">02 / CADASTRE</button>
+        <button class="tab" data-tab="sweep" role="tab">03 / LIVE SWEEP</button>
+        <button class="tab" data-tab="export" role="tab">04 / EXPORT</button>
+      </nav>
+
+      <!-- 01 / SITES -->
+      <section class="panel active" id="panel-sites">
+        <div class="filters">
+          <input type="search" id="site-q" placeholder="FILTER ID / STATE / LGA / HOLDER..." />
+          <div class="filter-2col">
+            <select id="site-state"><option value="">STATE: ALL</option></select>
+            <select id="site-class">
+              <option value="">CLASS: ALL</option>
+              <option value="carbonate_or_granite_quarry">CARBONATE / GRANITE</option>
+              <option value="dark_coal_open_cut">DARK OPEN-CUT</option>
+              <option value="iron_laterite_cut">IRON / LATERITE</option>
+              <option value="water_sump_pit">WATER SUMP</option>
+              <option value="industrial_quarry_pit">SEED INDUSTRIAL</option>
+              <option value="open_seed_site">OPEN SEED</option>
+            </select>
+          </div>
+          <div class="filter-2col">
+            <select id="site-tier">
+              <option value="">TIER: ALL</option>
+              <option value="tier_3_multi_source_active">AI + SEED</option>
+              <option value="tier_2_ai_detected">AI NEW</option>
+              <option value="tier_1_open_satellite_seed">SEED</option>
+              <option value="tier_4_field_verified">VERIFIED</option>
+            </select>
+            <select id="site-match">
+              <option value="">MATCH: ALL</option>
+              <option value="matched_extraction_lease">MATCHED</option>
+              <option value="unmatched_off_cadastre">UNMATCHED</option>
+              <option value="exploration_only_in_lga">EL-ONLY</option>
+              <option value="revoked_or_expired_match">REVOKED/EXP</option>
+            </select>
+          </div>
+          <div class="filter-range">
+            <span class="micro-label">MIN HA: <b id="site-min-area-val">0</b></span>
+            <input type="range" id="site-min-area" min="0" max="60" step="1" value="0" />
+            <button type="button" class="mini-btn" id="btn-fit-sites">FIT</button>
+          </div>
+        </div>
+        <div class="ledger-meta">
+          <span id="site-count-label">—</span>
+          <span>ID / SECTOR / HA / ACT</span>
+        </div>
+        <div class="ledger-list" id="site-list"></div>
+      </section>
+
+      <!-- 02 / CADASTRE -->
+      <section class="panel" id="panel-cadastre">
+        <div class="filters">
+          <input type="search" id="lic-q" placeholder="FILTER HOLDER / CODE / MINERAL / LGA..." />
+          <div class="filter-2col">
+            <select id="lic-state"><option value="">STATE: ALL</option></select>
+            <select id="lic-type">
+              <option value="">TYPE: ALL</option>
+              <option value="QL">QL / QLS</option>
+              <option value="ML">ML</option>
+              <option value="SSML">SSML</option>
+              <option value="EL">EL</option>
+            </select>
+          </div>
+          <div class="filter-2col">
+            <select id="lic-commodity">
+              <option value="">MINERAL: ALL</option>
+              <option value="limestone">LIMESTONE</option>
+              <option value="granite">GRANITE</option>
+              <option value="coal">COAL</option>
+              <option value="marble_dolomite">MARBLE / DOLOMITE</option>
+              <option value="iron_laterite">IRON / LATERITE</option>
+              <option value="gold">GOLD</option>
+              <option value="lithium_pegmatite">LITHIUM</option>
+              <option value="tin_columbite">TIN / COLUMBITE</option>
+            </select>
+            <label class="check-box"><input type="checkbox" id="lic-ind-only" /> PRIORITY ONLY</label>
+          </div>
+        </div>
+        <div class="ledger-meta">
+          <span id="lic-count-label">—</span>
+          <span>CODE / AREA / STATUS</span>
+        </div>
+        <div class="ledger-list" id="lic-list"></div>
+      </section>
+
+      <!-- 03 / LIVE SWEEP -->
+      <section class="panel" id="panel-sweep">
+        <div class="sweep-summary">
+          <div class="sweep-row">
+            <div>
+              <div class="micro-label">ACTIVE SECTOR RETICLE</div>
+              <div class="sweep-sector-name" id="active-sector-name">STANDBY</div>
+            </div>
+            <button type="button" class="mini-btn is-accent-btn" id="btn-step-sweep">STEP NOW</button>
+          </div>
+          <div class="progress-rule"><div class="progress-fill" id="coverage-bar" style="width:0%"></div></div>
+          <div class="sweep-foot">
+            <span id="coverage-summary">—</span>
+            <span id="batch-poll-note">CI POLL: 60S</span>
+          </div>
+          <div class="preview-frame hidden" id="stac-preview-box">
+            <img id="stac-preview-img" alt="Sentinel-2 preview" />
+            <div class="preview-meta" id="stac-preview-meta"></div>
+          </div>
+        </div>
+        <div class="ledger-meta">
+          <span>CONTINUOUS STAC PASS LOG</span>
+          <span id="sweep-pass-count">0 PASSES</span>
+        </div>
+        <div class="ledger-list" id="sweep-log"></div>
+        <div class="ledger-meta">
+          <span>RECENT SERVER BATCH SWEEP</span>
+          <span id="ci-log-date">—</span>
+        </div>
+        <div class="ledger-list ledger-list-compact" id="ci-log"></div>
+      </section>
+
+      <!-- 04 / EXPORT -->
+      <section class="panel" id="panel-export">
+        <div class="export-block">
+          <div class="micro-label">TOP 100 PRIORITY COORDINATES</div>
+          <h3>VECTOR EXPORT PACK</h3>
+          <p class="plain-copy">Ranked by confidence, 2021–2026 surface clearing delta, area, and cadastre gap status.</p>
+          <div class="export-actions">
+            <a class="action-btn primary" href="./data/priority_targets_top100.kml" download>KML</a>
+            <a class="action-btn" href="./data/priority_targets_top100.geojson" download>GEOJSON</a>
+            <a class="action-btn" href="./data/priority_targets_top100.csv" download>CSV</a>
+          </div>
+        </div>
+        <div class="export-block">
+          <div class="micro-label">FULL STATIC SHARDS</div>
+          <h3>RAW JSON / GEOJSON</h3>
+          <div class="export-actions">
+            <a class="action-btn" href="./data/sites.geojson" download>SITES.GEOJSON</a>
+            <a class="action-btn" href="./data/licenses_registry.json" download>CADASTRE.JSON</a>
+            <a class="action-btn" href="./data/lga_priority_queue.json" download>QUEUE.JSON</a>
+          </div>
+        </div>
+        <div class="export-block">
+          <div class="micro-label">MODEL VALIDATION</div>
+          <div class="kv-grid" id="model-kv"></div>
+        </div>
+        <div class="ledger-meta"><span>TOP PRIORITY LEDGER</span><span>SCORE</span></div>
+        <div class="ledger-list" id="priority-list"></div>
+      </section>
+    </aside>
+
+    <section class="map-pane">
+      <div id="map"></div>
+      <div class="map-index-strip">
+        <span><i class="sq sq-ai"></i>AI + SEED</span>
+        <span><i class="sq sq-new"></i>AI NEW</span>
+        <span><i class="sq sq-off"></i>OFF-GRID / REV</span>
+        <span><i class="sq sq-seed"></i>SEED</span>
+        <span><i class="sq sq-ret"></i>LIVE RETICLE</span>
+      </div>
+      <div class="detail-sheet hidden" id="site-drawer">
+        <button class="sheet-close" id="drawer-close" aria-label="Close">×</button>
+        <div id="drawer-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>

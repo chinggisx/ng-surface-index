@@ -1,0 +1,60 @@
+name: Continuous Sector Sweep
+
+on:
+  schedule:
+    # Run every 30 minutes continuously across all 774 LGAs
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Number of queued LGA sectors to scan"
+        required: false
+        default: "15"
+      state:
+        description: "Optional state filter"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "continuous-sweep"
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: |
+          pip install --upgrade pip
+          pip install -e .
+
+      - name: Execute batch sweep
+        run: |
+          python -m ngindex update-batch \
+            --batch-size "${{ github.event.inputs.batch_size || '15' }}" \
+            --state "${{ github.event.inputs.state || '' }}"
+
+      - name: Commit updated data shards
+        run: |
+          if [ -n "$(git status --porcelain docs/data)" ]; then
+            git config user.name "index-bot[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/data
+            git commit -m "chore(data): automated 30m satellite sector sweep"
+            git push
+          else
+            echo "No shard updates."
+          fi

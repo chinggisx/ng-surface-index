@@ -1,0 +1,25 @@
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw downloaded data & large caches (never commit >25MB binaries)
+data/raw/
+data/cache/
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+*.zip
+*.tif
+*.tiff
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
