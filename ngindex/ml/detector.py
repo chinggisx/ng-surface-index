@@ -333,8 +333,9 @@ def train_nigeria_detector(
         )
         if too_close:
             continue
+        sid = feat["properties"].get("seed_id") or feat["properties"].get("site_id") or f"seed_{len(selected_pos_chips)}"
         selected_pos_chips.append(
-            (f"nga_{feat['properties']['seed_id']}", bbox_from_center(c_lat, c_lon, 2.2), seed_geoms)
+            (f"nga_{sid}", bbox_from_center(c_lat, c_lon, 2.2), seed_geoms)
         )
         used_states[st] = used_states.get(st, 0) + 1
         if len(selected_pos_chips) >= max_pos_chips:

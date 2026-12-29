@@ -121,11 +121,24 @@ def cmd_train(
     max_label_pos: int = 24,
     max_label_neg: int = 36,
     max_site_eval: int = 60,
+    refresh_seeds: bool = False,
 ) -> dict[str, Any]:
     seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", None)
     if not seed_gj:
-        ingest_spatial_seeds()
-        seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", {"features": []})
+        if refresh_seeds:
+            ingest_spatial_seeds()
+            seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", {"features": []})
+        else:
+            # Offline fallback: reuse tracked seed/confirmed polygons from docs/data/sites.geojson (no external seed downloads)
+            local_sites = _load_json(DOCS_DATA_DIR / "sites.geojson", {"features": []})
+            seed_feats = [
+                f
+                for f in local_sites.get("features", [])
+                if f.get("properties", {}).get("verification_tier")
+                in {"tier_1_open_satellite_seed", "tier_3_multi_source_active", "tier_4_field_verified"}
+            ]
+            logger.info("Using %d local tracked seed polygons from docs/data/sites.geojson (no external seed download)", len(seed_feats))
+            seed_gj = {"features": seed_feats}
     return train_nigeria_detector(
         seed_gj["features"],
         max_pos_chips=max_pos,
@@ -328,6 +341,7 @@ def main() -> None:
     p_tr.add_argument("--max-label-pos", type=int, default=24)
     p_tr.add_argument("--max-label-neg", type=int, default=36)
     p_tr.add_argument("--max-site-eval", type=int, default=60)
+    p_tr.add_argument("--refresh-seeds", action="store_true", help="Re-download external academic/OSM seed archives if cache missing")
 
     p_all = sub.add_parser("run-all", help="Run ingestion, training, mineral-belt sweep, and export")
     p_all.add_argument("--force", action="store_true")
@@ -348,6 +362,7 @@ def main() -> None:
             max_label_pos=args.max_label_pos,
             max_label_neg=args.max_label_neg,
             max_site_eval=args.max_site_eval,
+            refresh_seeds=args.refresh_seeds,
         )
     elif args.command == "run-all":
         res = cmd_run_all(force=args.force, max_hotspots=args.max_hotspots, pixel_size_m=args.pixel_size)
