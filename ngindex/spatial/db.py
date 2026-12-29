@@ -52,6 +52,12 @@ CREATE TABLE IF NOT EXISTS mining_sites (
     spectral_mineral_class TEXT,
     inferred_commodities_json TEXT,
     license_match_status TEXT,
+    match_confidence REAL,
+    match_margin REAL,
+    match_basis TEXT,
+    candidate_pool_size INTEGER,
+    cu_grid_cells_json TEXT,
+    cu_count_est INTEGER,
     matched_license_codes_json TEXT,
     matched_holders_json TEXT,
     matched_license_detail_json TEXT,
@@ -116,6 +122,18 @@ def connect_db(db_path: Path = SQLITE_PATH) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_SQL)
+    existing_cols = {row[1] for row in conn.execute("PRAGMA table_info(mining_sites)").fetchall()}
+    for col, col_type in (
+        ("match_confidence", "REAL"),
+        ("match_margin", "REAL"),
+        ("match_basis", "TEXT"),
+        ("candidate_pool_size", "INTEGER"),
+        ("cu_grid_cells_json", "TEXT"),
+        ("cu_count_est", "INTEGER"),
+    ):
+        if col not in existing_cols:
+            conn.execute(f"ALTER TABLE mining_sites ADD COLUMN {col} {col_type}")
+    conn.commit()
     return conn
 
 
@@ -165,10 +183,12 @@ def upsert_sites(conn: sqlite3.Connection, sites: list[dict[str, Any]]) -> None:
             geometry_json, detection_source, verification_tier, confidence,
             activity_score, is_active, expansion_2021_2026_pct, has_sump_water,
             spectral_mineral_class, inferred_commodities_json,
-            license_match_status, matched_license_codes_json, matched_holders_json,
+            license_match_status, match_confidence, match_margin, match_basis,
+            candidate_pool_size, cu_grid_cells_json, cu_count_est,
+            matched_license_codes_json, matched_holders_json,
             matched_license_detail_json, priority_score,
             first_observed, last_observed, scene_id, aoi_name
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         [
             (
@@ -190,6 +210,12 @@ def upsert_sites(conn: sqlite3.Connection, sites: list[dict[str, Any]]) -> None:
                 s.get("spectral_mineral_class", "industrial_quarry_pit"),
                 json.dumps(s.get("inferred_commodities", [])),
                 s["license_match_status"],
+                float(s.get("match_confidence", 0.0)),
+                float(s.get("match_margin", 0.0)),
+                str(s.get("match_basis", "none")),
+                int(s.get("candidate_pool_size", 0)),
+                json.dumps(s.get("cu_grid_cells", [])),
+                int(s.get("cu_count_est", 0)),
                 json.dumps(s.get("matched_license_codes", [])),
                 json.dumps(s.get("matched_holders", [])),
                 json.dumps(s.get("matched_license_details", [])),
@@ -276,6 +302,12 @@ def export_static_shards(
             "spectral_mineral_class": s.get("spectral_mineral_class", "industrial_quarry_pit"),
             "inferred_commodities": s.get("inferred_commodities", []),
             "license_match_status": s["license_match_status"],
+            "match_confidence": round(float(s.get("match_confidence", 0.0)), 3),
+            "match_margin": round(float(s.get("match_margin", 0.0)), 3),
+            "match_basis": s.get("match_basis", "none"),
+            "candidate_pool_size": int(s.get("candidate_pool_size", 0)),
+            "cu_grid_cells": s.get("cu_grid_cells", []),
+            "cu_count_est": int(s.get("cu_count_est", 0)),
             "matched_license_codes": s.get("matched_license_codes", []),
             "matched_holders": s.get("matched_holders", []),
             "matched_license_details": s.get("matched_license_details", []),

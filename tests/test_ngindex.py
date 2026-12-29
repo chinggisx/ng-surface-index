@@ -221,7 +221,7 @@ def test_kml_export_is_valid_xml():
         "spectral_mineral_class": "carbonate_or_granite_quarry",
         "activity_score": 0.88,
         "expansion_2021_2026_pct": 14.2,
-        "license_match_status": "matched_extraction_lease",
+        "license_match_status": "candidate_extraction_titles",
         "matched_license_codes": ["ML-12345"],
         "matched_holders": ["Example Cement PLC"],
         "priority_score": 78.4,
@@ -231,6 +231,76 @@ def test_kml_export_is_valid_xml():
     root = ET.fromstring(kml_text)
     assert root.tag.endswith("kml")
     assert "NG-000001" in kml_text
+
+
+def test_matcher_v2_scoring_confidence_and_cu_grid():
+    from datetime import date
+    from ngindex.spatial.matcher import (
+        compute_match_confidence,
+        score_license_candidate,
+        snap_geom_to_cu_grid,
+    )
+
+    today = date(2026, 12, 29)
+    lic_match = {
+        "license_id": "ML-100",
+        "title_type": "ML",
+        "status": "valid",
+        "holder": "Ashaka Cement PLC Limited",
+        "mineral_raw": "Limestone",
+        "commodity_tags": ["limestone"],
+        "area_sqkm": 2.0,
+        "expiry_date": "2032-12-31",
+    }
+    lic_mismatch = {
+        "license_id": "QL-200",
+        "title_type": "QL",
+        "status": "valid",
+        "holder": "Other Stone Co Ltd",
+        "mineral_raw": "Coal",
+        "commodity_tags": ["coal"],
+        "area_sqkm": 0.21,
+        "expiry_date": "2026-01-01",
+    }
+
+    s1, bd1 = score_license_candidate(
+        lic_match,
+        area_ha=40.0,
+        spectral_class="carbonate_or_granite_quarry",
+        holder_evidence_text="Ashaka Quarry",
+        resource_tag="limestone",
+        today=today,
+    )
+    s2, bd2 = score_license_candidate(
+        lic_mismatch,
+        area_ha=40.0,
+        spectral_class="carbonate_or_granite_quarry",
+        holder_evidence_text="Ashaka Quarry",
+        resource_tag="limestone",
+        today=today,
+    )
+    assert bd1["holder"] >= 7.5
+    assert bd2["commodity"] < 0
+    assert s1 > s2 + 12.0
+
+    # Holder-corroborated confidence must stay <= 0.88; LGA-only must stay <= 0.62; geometry-confirmed == 0.98
+    conf_holder, margin_h, basis_h = compute_match_confidence(
+        [(lic_match, s1, bd1, 0.0), (lic_mismatch, s2, bd2, 0.0)], pool_size=6, has_geometry_match=False
+    )
+    assert basis_h == "holder_evidence+lga" and 0.65 <= conf_holder <= 0.88 and margin_h > 10.0
+
+    s1_lga, bd1_lga = score_license_candidate(lic_match, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
+    s2_lga, bd2_lga = score_license_candidate(lic_mismatch, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
+    conf_lga, _, basis_lga = compute_match_confidence(
+        [(lic_match, s1_lga, bd1_lga, 0.0), (lic_mismatch, s2_lga, bd2_lga, 0.0)], pool_size=12, has_geometry_match=False
+    )
+    assert basis_lga == "lga_attribute_rank" and conf_lga <= 0.62
+
+    conf_geom, _, basis_geom = compute_match_confidence([(lic_match, 20.0, {"geometry": 20.0}, 0.0)], pool_size=1, has_geometry_match=True)
+    assert basis_geom == "geometry_intersection" and conf_geom == 0.98
+
+    cells = snap_geom_to_cu_grid(Polygon([(3.208, 6.896), (3.212, 6.896), (3.212, 6.900), (3.208, 6.900), (3.208, 6.896)]))
+    assert len(cells) >= 1 and all(c.startswith("CU-") for c in cells)
 
 
 def test_cli_uses_stdlib_only():

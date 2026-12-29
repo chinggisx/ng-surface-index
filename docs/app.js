@@ -67,7 +67,8 @@
   };
 
   const MATCH_SHORT = {
-    matched_extraction_lease: ["LEASE MATCH", ""],
+    title_confirmed: ["TITLE CONFIRMED", "emerald"],
+    candidate_extraction_titles: ["CANDIDATE TITLES", ""],
     unmatched_off_cadastre: ["OFF-GRID", "accent"],
     exploration_only_in_lga: ["EL-ONLY", "accent"],
     revoked_or_expired_match: ["REVOKED/EXP", "accent"],
@@ -610,16 +611,20 @@
     const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
     const gmaps = `https://www.google.com/maps/@?api=1&map_action=map&center=${p.centroid_lat},${p.centroid_lon}&zoom=16&basemap=satellite`;
     const provText = (p.source || "multi_source").replaceAll("_", " ").toUpperCase();
+    const matchConfPct = Math.round((p.match_confidence || 0) * 100);
+    const matchBasis = (p.match_basis || "lga_attribute_rank").replaceAll("_", " ").toUpperCase();
+    const poolSize = Number(p.candidate_pool_size || 0);
+    const cuCount = Number(p.cu_count_est || 0);
     const licsHtml =
       (p.matched_license_details || [])
         .map(
-          (l) => `
+          (l, idx) => `
       <div class="sheet-lic ${l.status !== "valid" ? "alert" : ""}">
-        <strong>${esc(l.id)}</strong> [${esc(l.status.toUpperCase())}] — ${esc(l.holder)}<br/>
-        <span class="micro-label" style="margin-top:2px">${esc(l.mineral)} · ${Number(l.area_sqkm || 0).toFixed(2)} KM² ${l.expiry ? "· EXP " + esc(l.expiry) : ""}</span>
+        <strong>#${idx + 1} ${esc(l.id)}</strong> [${esc(l.status.toUpperCase())}${l.neighbor_lga ? " · ADJ LGA" : ""}] — ${esc(l.holder)}<br/>
+        <span class="micro-label" style="margin-top:2px">${esc(l.mineral)} · ${Number(l.area_sqkm || 0).toFixed(2)} KM² ${l.expiry ? "· EXP " + esc(l.expiry) : ""}${l.rank_score != null ? " · RANK " + Number(l.rank_score).toFixed(1) : ""}</span>
       </div>`
         )
-        .join("") || `<div class="sheet-lic alert">NO MATCHING TITLE RECORDED IN ${esc(p.lga || "SECTOR")}.</div>`;
+        .join("") || `<div class="sheet-lic alert">NO CANDIDATE TITLE RECORDED IN ${esc(p.lga || "SECTOR")}.</div>`;
 
     document.getElementById("site-drawer").classList.remove("hidden");
     document.getElementById("drawer-body").innerHTML = `
@@ -632,11 +637,11 @@
       <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
       <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)}</div>
       <div class="sheet-grid">
-        <div><span class="micro-label">AREA</span><strong>${Number(p.area_ha).toFixed(2)} HA</strong></div>
+        <div><span class="micro-label">AREA / CU EST</span><strong>${Number(p.area_ha).toFixed(2)} HA (${cuCount} CU)</strong></div>
         <div><span class="micro-label">PRIORITY</span><strong>${Math.round(p.priority_score || 0)} / 100</strong></div>
-        <div><span class="micro-label">CONFIDENCE</span><strong>${Math.round((p.confidence || 0) * 100)}%</strong></div>
+        <div><span class="micro-label">PIT SCORE</span><strong>${Math.round((p.confidence || 0) * 100)}%</strong></div>
+        <div><span class="micro-label">TITLE MATCH CONF</span><strong>${matchConfPct}% (${poolSize} IN LGA)</strong></div>
         <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
-        <div><span class="micro-label">ACTIVITY</span><strong>${Math.round((p.activity_score || 0) * 100)}%</strong></div>
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>
       <div class="export-actions" style="margin-bottom:6px">
@@ -648,7 +653,7 @@
         <button class="action-btn" id="btn-copy-gps">COPY GPS</button>
         <a class="action-btn" href="${gmaps}" target="_blank" rel="noopener">MAPS</a>
       </div>
-      <div class="micro-label">CANDIDATE CADASTRE TITLES</div>
+      <div class="micro-label">RANKED CANDIDATE TITLES (${esc(matchBasis)} — NOT GEOMETRY-VERIFIED)</div>
       ${licsHtml}
     `;
 
