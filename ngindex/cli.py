@@ -115,12 +115,25 @@ def cmd_ingest(force: bool = False) -> dict[str, Any]:
     return {"mco": mco_res, "seeds": seed_res}
 
 
-def cmd_train(max_pos: int = 15, max_neg: int = 18) -> dict[str, Any]:
+def cmd_train(
+    max_pos: int = 15,
+    max_neg: int = 18,
+    max_label_pos: int = 24,
+    max_label_neg: int = 36,
+    max_site_eval: int = 60,
+) -> dict[str, Any]:
     seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", None)
     if not seed_gj:
         ingest_spatial_seeds()
         seed_gj = _load_json(CACHE_DIR / "nigeria_seed_polygons.geojson", {"features": []})
-    return train_nigeria_detector(seed_gj["features"], max_pos_chips=max_pos, max_neg_chips=max_neg)
+    return train_nigeria_detector(
+        seed_gj["features"],
+        max_pos_chips=max_pos,
+        max_neg_chips=max_neg,
+        max_label_pos_chips=max_label_pos,
+        max_label_neg_chips=max_label_neg,
+        max_site_eval_per_split=max_site_eval,
+    )
 
 
 def cmd_run_all(
@@ -309,9 +322,12 @@ def main() -> None:
     p_ing = sub.add_parser("ingest", help="Download and normalize cadastre and multi-source academic/OSM seeds")
     p_ing.add_argument("--force", action="store_true")
 
-    p_tr = sub.add_parser("train", help="Train 80-feature Foundation-Embedding + Sentinel-2 detector")
+    p_tr = sub.add_parser("train", help="Train 80-feature Foundation-Embedding + Sentinel-2 detector + Stage-2 verifier")
     p_tr.add_argument("--max-pos", type=int, default=15)
     p_tr.add_argument("--max-neg", type=int, default=18)
+    p_tr.add_argument("--max-label-pos", type=int, default=24)
+    p_tr.add_argument("--max-label-neg", type=int, default=36)
+    p_tr.add_argument("--max-site-eval", type=int, default=60)
 
     p_all = sub.add_parser("run-all", help="Run ingestion, training, mineral-belt sweep, and export")
     p_all.add_argument("--force", action="store_true")
@@ -326,7 +342,13 @@ def main() -> None:
     if args.command == "ingest":
         res = cmd_ingest(force=args.force)
     elif args.command == "train":
-        res = cmd_train(max_pos=args.max_pos, max_neg=args.max_neg)
+        res = cmd_train(
+            max_pos=args.max_pos,
+            max_neg=args.max_neg,
+            max_label_pos=args.max_label_pos,
+            max_label_neg=args.max_label_neg,
+            max_site_eval=args.max_site_eval,
+        )
     elif args.command == "run-all":
         res = cmd_run_all(force=args.force, max_hotspots=args.max_hotspots, pixel_size_m=args.pixel_size)
     elif args.command == "update-batch":

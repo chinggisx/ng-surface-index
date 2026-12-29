@@ -508,9 +508,82 @@ def _ensure_local_osm_exclusion_index() -> tuple[list[Any], STRtree | None]:
         return _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
 
 
+def _query_osm_exclusion_dir(bbox_wgs84: tuple[float, float, float, float]) -> list[Any] | None:
+    """Memory-safe bbox query across multi-layer GeoParquet dir (NGINDEX_OSM_EXCLUSION_DIR) via PyArrow pushdown."""
+    import os
+
+    dir_env = os.environ.get("NGINDEX_OSM_EXCLUSION_DIR", "").strip()
+    if not dir_env:
+        return None
+    osm_dir = Path(dir_env).expanduser()
+    if not osm_dir.is_dir():
+        return None
+
+    import pyarrow.dataset as ds
+
+    min_lon, min_lat, max_lon, max_lat = bbox_wgs84
+    bb_poly = box(min_lon, min_lat, max_lon, max_lat)
+    geoms: list[Any] = []
+    # Query residential, buildings, and roads_buffered layers (skip point-only places layer)
+    pq_files = sorted(
+        p for p in osm_dir.glob("*.parquet") if "place" not in p.stem.lower()
+    )
+    if not pq_files:
+        return None
+
+    for pq_path in pq_files:
+        try:
+            dataset = ds.dataset(str(pq_path), format="parquet")
+            names = set(dataset.schema.names)
+            geom_col = next((c for c in ("geometry", "wkb", "geom") if c in names), None)
+            if geom_col is None:
+                continue
+            filt = None
+            if {"xmin", "ymin", "xmax", "ymax"}.issubset(names):
+                filt = (
+                    (ds.field("xmax") >= min_lon)
+                    & (ds.field("xmin") <= max_lon)
+                    & (ds.field("ymax") >= min_lat)
+                    & (ds.field("ymin") <= max_lat)
+                )
+            elif {"minx", "miny", "maxx", "maxy"}.issubset(names):
+                filt = (
+                    (ds.field("maxx") >= min_lon)
+                    & (ds.field("minx") <= max_lon)
+                    & (ds.field("maxy") >= min_lat)
+                    & (ds.field("miny") <= max_lat)
+                )
+            elif "bbox" in names:
+                # GeoParquet 1.1 struct bbox column
+                try:
+                    filt = (
+                        (ds.field(("bbox", "xmax")) >= min_lon)
+                        & (ds.field(("bbox", "xmin")) <= max_lon)
+                        & (ds.field(("bbox", "ymax")) >= min_lat)
+                        & (ds.field(("bbox", "ymin")) <= max_lat)
+                    )
+                except Exception:
+                    filt = None
+
+            tbl = dataset.to_table(columns=[geom_col], filter=filt) if filt is not None else dataset.to_table(columns=[geom_col])
+            for val in tbl[geom_col].to_pylist():
+                if not val:
+                    continue
+                g = wkb.loads(val) if isinstance(val, (bytes, bytearray)) else None
+                if g is not None and not g.is_empty and g.intersects(bb_poly):
+                    geoms.append(g)
+        except Exception as exc:
+            logger.debug("OSM GeoParquet layer %s query failed: %s", pq_path.name, exc)
+    return geoms
+
+
 def fetch_osm_exclusion_geoms(bbox_wgs84: tuple[float, float, float, float]) -> list[Any]:
     """Fetch OSM residential estates, commercial zones, buildings, farmland, and roads inside bbox to veto false positives."""
     global _LAST_OVERPASS_TS
+    dir_geoms = _query_osm_exclusion_dir(bbox_wgs84)
+    if dir_geoms is not None:
+        return dir_geoms
+
     local_geoms, local_tree = _ensure_local_osm_exclusion_index()
     if local_tree is not None and local_geoms:
         bb_poly = box(*bbox_wgs84)

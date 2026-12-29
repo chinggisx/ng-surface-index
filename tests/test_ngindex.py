@@ -62,6 +62,9 @@ def test_anonymization_audit_public_files():
         ROOT / ".github/workflows/continuous_sweep.yml",
         ROOT / "ngindex/api/server.py",
         ROOT / "ngindex/spatial/export_targets.py",
+        ROOT / "ngindex/spatial/matcher.py",
+        ROOT / "ngindex/ml/site_verifier.py",
+        ROOT / "ngindex/ml/detector.py",
     ]
     for path in check_files:
         text = path.read_text(encoding="utf-8").lower()
@@ -410,3 +413,176 @@ def test_api_health_and_cli_runtime():
             check=True,
         )
         assert "NG Surface Extraction Index" in res.stdout
+
+
+def test_master_labels_split_dedupe_and_conflict_drop(tmp_path: Path):
+    """Verify master-labels.csv preference, conflict dropping, ~150m dedupe, and zero test leakage into all_fp_coords."""
+    from ngindex.ml.site_verifier import load_master_labels
+
+    # Legacy file should be ignored once master-labels.csv exists
+    (tmp_path / "legacy_old.csv").write_text(
+        "site_id,lat,lon,label,fp_reason,boundary_quality,split\n"
+        "OLD-1,8.0000,7.0000,CONFIRMED,,tight,train\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "conflicts.csv").write_text(
+        "conflict_type,lat,lon,notes\n"
+        "mine_vs_not_disagreement,9.5000,8.5000,label conflict at same pit\n"
+        "id_collision,10.1000,7.1000,benign site_id collision across versions\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "master-labels.csv").write_text(
+        "site_id,lat,lon,label,fp_reason,boundary_quality,split\n"
+        # Implicit mine-vs-not conflict within 150m -> both dropped
+        "C-POS,7.1000,6.2000,CONFIRMED,,tight,train\n"
+        "C-NEG,7.1005,6.2004,NOT_MINE,farmland,mostly_wrong,train\n"
+        # Explicit conflicts.csv coordinate -> dropped
+        "EXP-1,9.5002,8.5001,CONFIRMED,,tight,val\n"
+        # Benign id_collision in conflicts.csv -> NOT dropped
+        "OK-1,10.1000,7.1000,CONFIRMED,,tight,train\n"
+        # Duplicate CONFIRMED within 150m -> keep tight over point_only
+        "DUP-A,8.4200,7.8900,CONFIRMED,,point_only,train\n"
+        "DUP-B,8.4205,7.8903,CONFIRMED,,tight,train\n"
+        # PROBABLE & UNCERTAIN ignored for binary training
+        "PRB-1,8.9000,7.4000,PROBABLE,,oversegmented,train\n"
+        "UNC-1,8.9500,7.4500,UNCERTAIN,,mostly_wrong,val\n"
+        # Split-safe negatives: train & val go to all_fp_coords; test MUST NOT leak into all_fp_coords
+        "NEG-TR,11.1000,4.6000,NOT_MINE,bare_savanna,mostly_wrong,train\n"
+        "NEG-VA,11.5000,4.8000,NOT_MINE,river_sand,tight,val\n"
+        "NEG-TE,12.2000,8.3000,NOT_MINE,settlement,tight,test\n"
+        "POS-TE,7.5500,4.6100,CONFIRMED,,tight,test\n",
+        encoding="utf-8",
+    )
+
+    pack = load_master_labels(labels_dir=tmp_path)
+    assert pack["source"] == "master-labels.csv"
+    assert pack["dropped_conflicts"] == 3  # C-POS, C-NEG, EXP-1
+    assert pack["deduped_dropped"] == 1  # DUP-A dropped in favor of DUP-B (tight)
+
+    train_pos_ids = {r["site_id"] for r in pack["splits"]["train"]["pos"]}
+    assert train_pos_ids == {"OK-1", "DUP-B"}
+    assert "OLD-1" not in train_pos_ids
+    assert {r["site_id"] for r in pack["splits"]["test"]["pos"]} == {"POS-TE"}
+    assert {r["site_id"] for r in pack["splits"]["test"]["neg"]} == {"NEG-TE"}
+
+    # Test negative must NEVER appear in deterministic all_fp_coords veto list
+    fp_coords = pack["all_fp_coords"]
+    assert (11.1, 4.6) in fp_coords and (11.5, 4.8) in fp_coords
+    assert (12.2, 8.3) not in fp_coords
+    assert (12.2, 8.3) in pack["val_test_coords"]
+
+
+def test_stage2_calibrated_site_verifier_and_bins():
+    """Verify Stage-2 calibrated verifier reaches >=0.80 test precision on separable 18-dim site object vectors."""
+    from ngindex.ml.site_verifier import (
+        SITE_OBJECT_FEATURE_NAMES,
+        build_site_object_vector,
+        fit_calibrated_site_verifier,
+    )
+
+    rng = np.random.default_rng(7)
+
+    def _make_split(n_pos: int, n_neg: int) -> tuple[np.ndarray, np.ndarray]:
+        xs, ys = [], []
+        for _ in range(n_pos):
+            xs.append(
+                build_site_object_vector(
+                    mean_conf=float(rng.uniform(0.84, 0.95)),
+                    p90_conf=float(rng.uniform(0.90, 0.98)),
+                    p50_conf=float(rng.uniform(0.83, 0.94)),
+                    emb_sim_mine=float(rng.uniform(0.68, 0.85)),
+                    emb_sim_nonmine=float(rng.uniform(0.25, 0.45)),
+                    emb_margin=float(rng.uniform(0.20, 0.42)),
+                    bare_frac=float(rng.uniform(0.75, 0.96)),
+                    ndvi_med=float(rng.uniform(0.03, 0.14)),
+                    ndvi_p75=float(rng.uniform(0.07, 0.19)),
+                    bsi_med=float(rng.uniform(0.10, 0.28)),
+                    water_frac=float(rng.uniform(0.0, 0.08)),
+                    ring_water_frac=float(rng.uniform(0.0, 0.06)),
+                    swir_tex_med=float(rng.uniform(0.04, 0.12)),
+                    delta_ndvi_p25=float(rng.uniform(-0.35, -0.05)),
+                    compactness=float(rng.uniform(0.35, 0.78)),
+                    elongation=float(rng.uniform(1.1, 2.8)),
+                    area_ha=float(rng.uniform(4.0, 65.0)),
+                    osm_overlap_frac=float(rng.uniform(0.0, 0.03)),
+                )
+            )
+            ys.append(1)
+        for _ in range(n_neg):
+            xs.append(
+                build_site_object_vector(
+                    mean_conf=float(rng.uniform(0.68, 0.86)),
+                    p90_conf=float(rng.uniform(0.74, 0.90)),
+                    p50_conf=float(rng.uniform(0.65, 0.84)),
+                    emb_sim_mine=float(rng.uniform(0.40, 0.62)),
+                    emb_sim_nonmine=float(rng.uniform(0.55, 0.78)),
+                    emb_margin=float(rng.uniform(-0.20, 0.04)),
+                    bare_frac=float(rng.uniform(0.25, 0.68)),
+                    ndvi_med=float(rng.uniform(0.18, 0.42)),
+                    ndvi_p75=float(rng.uniform(0.24, 0.52)),
+                    bsi_med=float(rng.uniform(-0.08, 0.08)),
+                    water_frac=float(rng.uniform(0.02, 0.35)),
+                    ring_water_frac=float(rng.uniform(0.05, 0.45)),
+                    swir_tex_med=float(rng.uniform(0.005, 0.03)),
+                    delta_ndvi_p25=float(rng.uniform(-0.05, 0.10)),
+                    compactness=float(rng.uniform(0.08, 0.32)),
+                    elongation=float(rng.uniform(3.5, 14.0)),
+                    area_ha=float(rng.uniform(1.5, 15.0)),
+                    osm_overlap_frac=float(rng.uniform(0.12, 0.75)),
+                )
+            )
+            ys.append(0)
+        return np.vstack(xs), np.array(ys, dtype=np.uint8)
+
+    X_val, y_val = _make_split(20, 30)
+    X_test, y_test = _make_split(18, 28)
+    assert X_val.shape[1] == len(SITE_OBJECT_FEATURE_NAMES) == 18
+
+    model, thr, metrics = fit_calibrated_site_verifier(X_val, y_val, X_test, y_test, target_precision=0.80)
+    assert model is not None
+    assert 0.45 <= thr <= 0.92
+    assert metrics["status"] == "trained"
+    assert metrics["val_precision"] >= 0.80
+    assert metrics["test_precision"] >= 0.80
+    assert len(metrics["test_calibration_bins"]) >= 2
+
+
+def test_osm_exclusion_dir_pyarrow_pushdown(tmp_path: Path, monkeypatch):
+    """Verify NGINDEX_OSM_EXCLUSION_DIR queries intersecting WKB polygons via bbox pushdown and skips places.parquet."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from ngindex.ingest.spatial_seeds import fetch_osm_exclusion_geoms
+
+    g_in = box(7.40, 9.05, 7.41, 9.06)
+    g_out = box(3.30, 6.40, 3.31, 6.41)
+    tbl = pa.table(
+        {
+            "geometry": [g_in.wkb, g_out.wkb],
+            "xmin": [7.40, 3.30],
+            "ymin": [9.05, 6.40],
+            "xmax": [7.41, 3.31],
+            "ymax": [9.06, 6.41],
+        }
+    )
+    pq.write_table(tbl, tmp_path / "residential.parquet")
+
+    # Point-only places.parquet inside bbox should be skipped
+    g_place = box(7.402, 9.052, 7.405, 9.055)
+    pq.write_table(
+        pa.table(
+            {
+                "geometry": [g_place.wkb],
+                "xmin": [7.402],
+                "ymin": [9.052],
+                "xmax": [7.405],
+                "ymax": [9.055],
+            }
+        ),
+        tmp_path / "places.parquet",
+    )
+
+    monkeypatch.setenv("NGINDEX_OSM_EXCLUSION_DIR", str(tmp_path))
+    geoms = fetch_osm_exclusion_geoms((7.39, 9.04, 7.42, 9.07))
+    assert len(geoms) == 1
+    assert geoms[0].equals(g_in)
+

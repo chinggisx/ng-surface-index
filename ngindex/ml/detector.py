@@ -34,6 +34,13 @@ from ngindex.config import (
     ensure_dirs,
 )
 from ngindex.ingest.spatial_seeds import NigeriaAdminIndex, fetch_osm_exclusion_geoms, geodesic_area_ha
+from ngindex.ml.site_verifier import (
+    SITE_OBJECT_FEATURE_NAMES,
+    build_site_object_vector,
+    fit_calibrated_site_verifier,
+    load_master_labels,
+    select_diverse_label_chips,
+)
 from ngindex.satellite.earth_embeddings import (
     AEF_EMBEDDING_DIMS,
     AEF_FEATURE_NAMES,
@@ -156,16 +163,152 @@ def _fit_embedding_prototypes(X: np.ndarray, y: np.ndarray, rng_seed: int = 42) 
     return p_centers, n_centers
 
 
+def _extract_object_vector_for_label_row(
+    row: dict[str, Any],
+    bundle_stage1: dict[str, Any],
+) -> tuple[np.ndarray, int] | None:
+    """Fetch a tight 1.0 km chip around a labelled site and compute its 18-dim Stage-2 object vector."""
+    lat, lon = float(row["lat"]), float(row["lon"])
+    bbox = bbox_from_center(lat, lon, 0.9)
+    chip = fetch_multitemporal_chip(bbox, pixel_size_m=20.0, max_cloud=30.0)
+    if chip is None:
+        return None
+    prob_map, full_feats = predict_chip_probabilities(chip, bundle_stage1)
+
+    # Evaluate the core ~160 m pit footprint (or connected component near centroid if detected)
+    from shapely.geometry import Point
+
+    core_geom_wgs = Point(lon, lat).buffer(0.0014)
+    core_mask = _rasterize_seed_mask(chip, [core_geom_wgs], buffer_deg=0.0).astype(bool) & chip.valid_mask
+    if int(core_mask.sum()) < 4:
+        return None
+
+    # If a high-confidence component overlaps the core, measure that component; else measure the core footprint itself
+    eff_t = float(bundle_stage1.get("threshold", 0.79))
+    raw_mask = (prob_map >= max(0.55, eff_t - 0.15)) & chip.valid_mask
+    labeled, n_comp = nd_label(raw_mask)
+    comp_mask = core_mask
+    if n_comp > 0:
+        overlap_ids = np.unique(labeled[core_mask])
+        overlap_ids = overlap_ids[overlap_ids > 0]
+        if len(overlap_ids) > 0:
+            best_id = max(overlap_ids, key=lambda cid: int(((labeled == cid) & core_mask).sum()))
+            cand_m = labeled == best_id
+            if int(cand_m.sum()) >= 4:
+                comp_mask = cand_m
+
+    probs = prob_map[comp_mask]
+    mean_conf = float(np.mean(probs))
+    p90_conf = float(np.percentile(probs, 90))
+    p50_conf = float(np.median(probs))
+
+    mine_protos = bundle_stage1.get("mine_prototypes")
+    nonmine_protos = bundle_stage1.get("nonmine_prototypes")
+    emb_sim_mine = 0.0
+    emb_sim_nonmine = 0.0
+    emb_margin = 0.0
+    if (
+        full_feats is not None
+        and full_feats.shape[0] >= len(ALL_FEATURE_NAMES)
+        and mine_protos is not None
+        and nonmine_protos is not None
+        and mine_protos.shape[0] >= 2
+    ):
+        if float(np.mean(full_feats[HAS_EMB_IDX, comp_mask] > 0.5)) >= 0.5:
+            mean_emb = np.mean(full_feats[EMB_START:EMB_END, comp_mask], axis=1)
+            norm = float(np.linalg.norm(mean_emb))
+            if norm > 1e-5:
+                mean_emb = mean_emb / norm
+                emb_sim_mine = float(np.max(mine_protos @ mean_emb))
+                emb_sim_nonmine = float(np.max(nonmine_protos @ mean_emb))
+                emb_margin = emb_sim_mine - emb_sim_nonmine
+
+    ndvi_arr = chip.features[FEAT_IDX["ndvi_now"]]
+    bsi_arr = chip.features[FEAT_IDX["bsi_now"]]
+    mndwi_arr = chip.features[FEAT_IDX["mndwi_now"]]
+    tex_arr = chip.features[FEAT_IDX["swir_texture_3x3"]]
+    dndvi_arr = chip.features[FEAT_IDX["delta_ndvi"]]
+
+    pit_ndvi = ndvi_arr[comp_mask]
+    bare_frac = float(np.mean(pit_ndvi < 0.185))
+    ndvi_med = float(np.median(pit_ndvi))
+    ndvi_p75 = float(np.percentile(pit_ndvi, 75))
+    bsi_med = float(np.median(bsi_arr[comp_mask]))
+    water_frac = float(np.mean(mndwi_arr[comp_mask] > 0.05))
+    ring_pre = binary_dilation(comp_mask, iterations=3) & (~comp_mask) & chip.valid_mask
+    ring_water_frac = float(np.mean(mndwi_arr[ring_pre] > 0.02)) if ring_pre.any() else 0.0
+    swir_tex_med = float(np.median(tex_arr[comp_mask]))
+    delta_ndvi_p25 = float(np.percentile(dndvi_arr[comp_mask], 25))
+
+    geoms_utm = [
+        shape(g)
+        for g, v in rio_features.shapes(comp_mask.astype(np.uint8), mask=comp_mask, transform=chip.transform)
+        if v == 1
+    ]
+    if geoms_utm:
+        main_utm = max(geoms_utm, key=lambda g: g.area)
+        compactness, elongation = _compute_shape_compactness_and_elongation(main_utm)
+        transformer = Transformer.from_crs(chip.crs, "EPSG:4326", always_xy=True)
+        geom_wgs = shp_transform(transformer.transform, main_utm)
+        if not geom_wgs.is_valid:
+            geom_wgs = geom_wgs.buffer(0)
+        area_ha = geodesic_area_ha(geom_wgs)
+    else:
+        compactness, elongation = 0.78, 1.1
+        geom_wgs = core_geom_wgs
+        area_ha = geodesic_area_ha(core_geom_wgs)
+
+    osm_overlap_frac = 0.0
+    osm_excl = fetch_osm_exclusion_geoms(bbox)
+    if osm_excl and geom_wgs.area > 0:
+        et = STRtree(osm_excl)
+        hits = et.query(geom_wgs)
+        inter_g = [osm_excl[int(i)] for i in hits if geom_wgs.intersects(osm_excl[int(i)])]
+        if inter_g:
+            osm_overlap_frac = float(unary_union(inter_g).intersection(geom_wgs).area / geom_wgs.area)
+
+    vec = build_site_object_vector(
+        mean_conf=mean_conf,
+        p90_conf=p90_conf,
+        p50_conf=p50_conf,
+        emb_sim_mine=emb_sim_mine,
+        emb_sim_nonmine=emb_sim_nonmine,
+        emb_margin=emb_margin,
+        bare_frac=bare_frac,
+        ndvi_med=ndvi_med,
+        ndvi_p75=ndvi_p75,
+        bsi_med=bsi_med,
+        water_frac=water_frac,
+        ring_water_frac=ring_water_frac,
+        swir_tex_med=swir_tex_med,
+        delta_ndvi_p25=delta_ndvi_p25,
+        compactness=compactness,
+        elongation=elongation,
+        area_ha=area_ha,
+        osm_overlap_frac=osm_overlap_frac,
+    )
+    y_lbl = 1 if row["label"] == "CONFIRMED" else 0
+    return vec, y_lbl
+
+
 def train_nigeria_detector(
     seed_features: list[dict[str, Any]],
     max_pos_chips: int = 15,
     max_neg_chips: int = 18,
     max_ghana_chips: int = 5,
     rng_seed: int = 42,
+    max_label_pos_chips: int = 24,
+    max_label_neg_chips: int = 36,
+    max_site_eval_per_split: int = 60,
 ) -> dict[str, Any]:
-    """Train 80-feature Foundation-Embedding + Sentinel-2 detector on Nigerian + Ghanaian verified mines vs 18 hard negative traps."""
+    """Train Stage-1 80-feature pixel ensemble + Stage-2 calibrated site-level verifier (split-safe, conflict-filtered)."""
     ensure_dirs()
     rng = np.random.default_rng(rng_seed)
+
+    label_pack = load_master_labels()
+    splits = label_pack["splits"]
+    val_test_coords = label_pack["val_test_coords"]
+    audited_fp_coords = label_pack["all_fp_coords"]
 
     seed_geoms = [shape(f["geometry"]) for f in seed_features]
     ranked_seeds = sorted(seed_features, key=lambda f: f["properties"]["area_ha"], reverse=True)
@@ -181,6 +324,9 @@ def train_nigeria_detector(
             continue
         c_lat = float(feat["properties"]["centroid_lat"])
         c_lon = float(feat["properties"]["centroid_lon"])
+        # Prevent spatial leakage into val/test label splits!
+        if any(abs(c_lat - vlat) < 0.025 and abs(c_lon - vlon) < 0.025 for vlat, vlon in val_test_coords):
+            continue
         too_close = any(
             abs(c_lat - 0.5 * (b[1] + b[3])) < 0.14 and abs(c_lon - 0.5 * (b[0] + b[2])) < 0.14
             for _, b, _ in selected_pos_chips
@@ -194,7 +340,7 @@ def train_nigeria_detector(
         if len(selected_pos_chips) >= max_pos_chips:
             break
 
-    # Add verified Ghanaian artisanal & industrial mine tiles from IIASA 2024 academic dataset!
+    # Add verified Ghanaian artisanal & industrial mine tiles from IIASA 2024 academic dataset
     waf_path = CACHE_DIR / "west_africa_reference_mines.geojson"
     ghana_chips_added = 0
     if waf_path.exists() and max_ghana_chips > 0:
@@ -216,7 +362,7 @@ def train_nigeria_detector(
             if ghana_chips_added >= max_ghana_chips:
                 break
 
-    # Add visually verified artisanal/critical-mineral positive polygons from data/labels/*.geojson or *artisanal*.csv
+    # Add visually verified train-split positives (master-labels.csv or legacy CSVs + optional GeoJSONs)
     labels_dir = DATA_DIR / "labels"
     artisanal_chips_added = 0
     if labels_dir.exists():
@@ -229,47 +375,35 @@ def train_nigeria_detector(
                     if g.is_empty:
                         continue
                     c = g.centroid
+                    if any(abs(c.y - vlat) < 0.02 and abs(c.x - vlon) < 0.02 for vlat, vlon in val_test_coords):
+                        continue
                     selected_pos_chips.append(
                         (f"nga_art_{gj_path.stem}_{idx_a}", bbox_from_center(c.y, c.x, 1.5), gj_geoms + seed_geoms)
                     )
                     artisanal_chips_added += 1
-                    if artisanal_chips_added >= 12:
+                    if artisanal_chips_added >= max_label_pos_chips:
                         break
             except Exception as exc:
                 logger.warning("Failed reading artisanal label GeoJSON %s: %s", gj_path, exc)
 
-        if artisanal_chips_added < 16:
-            from shapely.geometry import Point
+    train_pos_rows = splits["train"]["pos"]
+    if train_pos_rows and artisanal_chips_added < max_label_pos_chips:
+        from shapely.geometry import Point
 
-            csv_art_geoms: list[Any] = []
-            csv_art_rows: list[tuple[str, float, float]] = []
-            for csv_path in sorted(labels_dir.glob("*.csv")):
-                try:
-                    with csv_path.open("r", encoding="utf-8", newline="") as fh:
-                        for row in csv.DictReader(fh):
-                            if str(row.get("label", "")).strip().upper() != "CONFIRMED":
-                                continue
-                            lat = float(row["lat"])
-                            lon = float(row["lon"])
-                            sid = str(row.get("site_id") or f"conf_{len(csv_art_rows)}")
-                            csv_art_geoms.append(Point(lon, lat).buffer(0.0010))
-                            csv_art_rows.append((f"{csv_path.stem}_{sid}", lat, lon))
-                except Exception as exc:
-                    logger.warning("Failed reading confirmed CSV %s: %s", csv_path, exc)
-
-            for sid, lat, lon in csv_art_rows:
-                if artisanal_chips_added >= 16:
-                    break
-                too_close = any(
-                    abs(lat - 0.5 * (b[1] + b[3])) < 0.08 and abs(lon - 0.5 * (b[0] + b[2])) < 0.08
-                    for _, b, _ in selected_pos_chips
-                )
-                if too_close:
-                    continue
-                selected_pos_chips.append(
-                    (f"nga_conf_{sid}", bbox_from_center(lat, lon, 1.5), csv_art_geoms + seed_geoms)
-                )
-                artisanal_chips_added += 1
+        existing_pos_centers = [(0.5 * (b[1] + b[3]), 0.5 * (b[0] + b[2])) for _, b, _ in selected_pos_chips]
+        chosen_pos = select_diverse_label_chips(
+            train_pos_rows,
+            max_chips=max_label_pos_chips - artisanal_chips_added,
+            min_spacing_deg=0.07,
+            existing_centers=existing_pos_centers,
+            by_fp_reason=False,
+        )
+        all_train_pos_geoms = [Point(r["lon"], r["lat"]).buffer(0.0010) for r in train_pos_rows] + seed_geoms
+        for r in chosen_pos:
+            selected_pos_chips.append(
+                (f"nga_lbl_{r['site_id']}", bbox_from_center(r["lat"], r["lon"], 1.4), all_train_pos_geoms)
+            )
+            artisanal_chips_added += 1
 
     X_chunks: list[np.ndarray] = []
     y_chunks: list[np.ndarray] = []
@@ -283,7 +417,7 @@ def train_nigeria_detector(
         if chip is None:
             return None
         pos_mask_raw = _rasterize_seed_mask(chip, local_geoms, buffer_deg=0.0).astype(bool)
-        if int(pos_mask_raw.sum()) < 20:
+        if int(pos_mask_raw.sum()) < 16:
             return None
         excl_mask = _rasterize_seed_mask(chip, local_geoms, buffer_deg=0.003).astype(bool)
         full_feats = build_combined_chip_features(chip)
@@ -307,7 +441,7 @@ def train_nigeria_detector(
 
         pos_idx = np.flatnonzero(pos_mask.ravel())
         neg_idx = np.flatnonzero(neg_mask.ravel())
-        if len(pos_idx) < 18 or len(neg_idx) < 50:
+        if len(pos_idx) < 14 or len(neg_idx) < 50:
             continue
 
         n_pos = min(len(pos_idx), 650)
@@ -327,77 +461,34 @@ def train_nigeria_detector(
         emb_cov = float(flat_f[p_sel, HAS_EMB_IDX].mean()) * 100.0
         logger.info("Sampled mine chip %s (%s, emb=%.0f%%): +%d / -%d px", chip_name, chip.current_date, emb_cov, n_pos, n_neg)
 
-    def _load_audited_label_anchors(max_extra: int = 16) -> tuple[list[dict[str, Any]], list[tuple[float, float]]]:
-        """Load versioned visual-audit NOT_MINE rows from data/labels/*.csv as spatially diverse hard-negative chips."""
-        labels_dir = DATA_DIR / "labels"
-        if not labels_dir.exists():
-            return [], []
-        by_reason: dict[str, list[dict[str, Any]]] = {}
-        all_fp_coords: list[tuple[float, float]] = []
-        for csv_path in sorted(labels_dir.glob("*.csv")):
-            try:
-                with csv_path.open("r", encoding="utf-8", newline="") as fh:
-                    for row in csv.DictReader(fh):
-                        if str(row.get("label", "")).strip().upper() != "NOT_MINE":
-                            continue
-                        lat = float(row["lat"])
-                        lon = float(row["lon"])
-                        reason = str(row.get("fp_reason") or "other").strip().lower()
-                        all_fp_coords.append((lat, lon))
-                        by_reason.setdefault(reason, []).append(
-                            {
-                                "name": f"Audited FP {row.get('site_id', '')} ({reason})",
-                                "lat": lat,
-                                "lon": lon,
-                                "radius_km": 0.9,
-                                "kind": f"audited_{reason}",
-                            }
-                        )
-            except Exception as exc:
-                logger.warning("Failed reading label file %s: %s", csv_path, exc)
-
-        # Round-robin prioritizing residual hard FP classes (river_sand, bare_savanna, vegetation, road, industrial_non_mine, water)
-        priority_order = [
-            "river_sand",
-            "bare_savanna",
-            "vegetation",
-            "road",
-            "industrial_non_mine",
-            "water",
-            "farmland",
-            "settlement",
-            "other",
-        ]
-        selected: list[dict[str, Any]] = []
-        reason_keys = [k for k in priority_order if k in by_reason] + [k for k in sorted(by_reason.keys()) if k not in priority_order]
-        round_idx = 0
-        while len(selected) < max_extra and reason_keys:
-            added_any = False
-            for rk in list(reason_keys):
-                bucket = by_reason[rk]
-                if round_idx >= len(bucket):
-                    reason_keys.remove(rk)
-                    continue
-                cand = bucket[round_idx]
-                too_close = any(
-                    abs(cand["lat"] - s["lat"]) < 0.10 and abs(cand["lon"] - s["lon"]) < 0.10
-                    for s in selected
-                )
-                if not too_close:
-                    selected.append(cand)
-                    added_any = True
-                    if len(selected) >= max_extra:
-                        break
-            round_idx += 1
-            if not added_any and round_idx > 140:
-                break
-        return selected, all_fp_coords
-
-    audited_neg_anchors, audited_fp_coords = _load_audited_label_anchors(max_extra=30)
-    all_neg_anchors = list(HARD_NEGATIVE_ANCHORS[:max_neg_chips]) + audited_neg_anchors
+    # Select diverse train-split hard-negative chips (never leaking val/test splits!)
+    train_neg_rows = splits["train"]["neg"]
+    chosen_neg = select_diverse_label_chips(
+        train_neg_rows,
+        max_chips=max_label_neg_chips,
+        min_spacing_deg=0.09,
+        by_fp_reason=True,
+    )
+    audited_neg_anchors = [
+        {
+            "name": f"Audited FP {r['site_id']} ({r['fp_reason']})",
+            "lat": r["lat"],
+            "lon": r["lon"],
+            "radius_km": 0.9,
+            "kind": f"audited_{r['fp_reason']}",
+        }
+        for r in chosen_neg
+    ]
+    builtin_neg_anchors = [
+        a
+        for a in HARD_NEGATIVE_ANCHORS[:max_neg_chips]
+        if not any(abs(a["lat"] - vlat) < 0.025 and abs(a["lon"] - vlon) < 0.025 for vlat, vlon in val_test_coords)
+    ]
+    all_neg_anchors = builtin_neg_anchors + audited_neg_anchors
     logger.info(
-        "Hard-negative pool: %d built-in traps + %d visually audited FP chips (%d audited FP coords indexed, %d artisanal pos chips)",
-        min(len(HARD_NEGATIVE_ANCHORS), max_neg_chips),
+        "Hard-negative pool (%s): %d built-in traps + %d train-split FP chips (%d train+val FP coords indexed, %d label pos chips)",
+        label_pack["source"],
+        len(builtin_neg_anchors),
         len(audited_neg_anchors),
         len(audited_fp_coords),
         artisanal_chips_added,
@@ -424,7 +515,6 @@ def train_nigeria_detector(
         neg_idx = np.flatnonzero(neg_mask.ravel())
         if len(neg_idx) < 80:
             continue
-        # Oversample low-NDVI bare hard-negative pixels (dry farmland, housing roofs, roads, sandbars)
         ndvi_flat = chip.features[FEAT_IDX["ndvi_now"]].ravel()
         bare_neg_idx = np.flatnonzero(neg_mask.ravel() & (ndvi_flat < 0.25))
         other_neg_idx = np.flatnonzero(neg_mask.ravel() & (ndvi_flat >= 0.25))
@@ -462,7 +552,6 @@ def train_nigeria_detector(
         split = int(0.75 * len(y))
         train_idx, test_idx = rng_idx[:split], rng_idx[split:]
 
-    # High-precision class weights (penalize false positives on bare farmland & housing estates!)
     def _build_models():
         hgb = HistGradientBoostingClassifier(
             max_iter=200,
@@ -488,9 +577,68 @@ def train_nigeria_detector(
     threshold = 0.79
     pred_eval = (p_eval >= threshold).astype(np.uint8)
 
+    hgb_final, rf_final = _build_models()
+    hgb_final.fit(X, y)
+    rf_final.fit(X, y)
+    mine_protos, nonmine_protos = _fit_embedding_prototypes(X, y, rng_seed=rng_seed)
+
+    stage1_bundle = {
+        "hgb": hgb_final,
+        "rf": rf_final,
+        "feature_names": ALL_FEATURE_NAMES,
+        "threshold": threshold,
+        "mine_prototypes": mine_protos,
+        "nonmine_prototypes": nonmine_protos,
+    }
+
+    # --- STAGE 2: Site-Level Calibrated Object Verifier (trained on held-out val split, evaluated on test split) ---
+    site_verifier = None
+    site_threshold = 0.65
+    site_verifier_metrics: dict[str, Any] = {"status": "skipped_no_val_split"}
+
+    val_pos = splits["val"]["pos"]
+    val_neg = splits["val"]["neg"]
+    if len(val_pos) >= 6 and len(val_neg) >= 6:
+        val_rows = select_diverse_label_chips(val_pos, max_site_eval_per_split // 2, min_spacing_deg=0.01) + select_diverse_label_chips(
+            val_neg, max_site_eval_per_split // 2, min_spacing_deg=0.02, by_fp_reason=True
+        )
+        test_pos = splits["test"]["pos"]
+        test_neg = splits["test"]["neg"]
+        test_rows = (
+            select_diverse_label_chips(test_pos, max_site_eval_per_split // 2, min_spacing_deg=0.01)
+            + select_diverse_label_chips(test_neg, max_site_eval_per_split // 2, min_spacing_deg=0.02, by_fp_reason=True)
+            if (len(test_pos) >= 4 and len(test_neg) >= 4)
+            else []
+        )
+        logger.info("Extracting Stage-2 site-level features: val=%d sites, test=%d sites", len(val_rows), len(test_rows))
+
+        def _extract_one(r: dict[str, Any]):
+            try:
+                return _extract_object_vector_for_label_row(r, stage1_bundle)
+            except Exception as exc:
+                logger.debug("Stage-2 site feature extraction failed for %s: %s", r.get("site_id"), exc)
+                return None
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            val_out = [res for res in pool.map(_extract_one, val_rows) if res is not None]
+            test_out = [res for res in pool.map(_extract_one, test_rows) if res is not None] if test_rows else []
+
+        if len(val_out) >= 12:
+            X_val_s = np.vstack([v for v, _ in val_out])
+            y_val_s = np.array([lbl for _, lbl in val_out], dtype=np.uint8)
+            X_test_s = np.vstack([v for v, _ in test_out]) if test_out else None
+            y_test_s = np.array([lbl for _, lbl in test_out], dtype=np.uint8) if test_out else None
+            site_verifier, site_threshold, site_verifier_metrics = fit_calibrated_site_verifier(
+                X_val_s, y_val_s, X_test_s, y_test_s, target_precision=0.80, rng_seed=rng_seed
+            )
+            logger.info("Stage-2 site verifier: %s", site_verifier_metrics)
+
     metrics = {
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
-        "architecture": "AlphaEarth-64d-Foundation-Embeddings + Sentinel2-15d-MultiTemporal + 4Gate-OSM-Shape-Veto",
+        "architecture": "AlphaEarth-64d + Sentinel2-15d Stage1 + Calibrated-18d-SiteVerifier + 4Gate-OSM-Veto",
+        "label_source": label_pack["source"],
+        "dropped_label_conflicts": label_pack["dropped_conflicts"],
+        "deduped_label_rows": label_pack["deduped_dropped"],
         "n_features": len(ALL_FEATURE_NAMES),
         "positive_chips_nga_gha": pos_chips_used,
         "ghana_reference_chips": ghana_chips_added,
@@ -509,13 +657,8 @@ def train_nigeria_detector(
         "precision": round(float(precision_score(y[test_idx], pred_eval, zero_division=0)), 4),
         "recall": round(float(recall_score(y[test_idx], pred_eval, zero_division=0)), 4),
         "f1": round(float(f1_score(y[test_idx], pred_eval, zero_division=0)), 4),
+        "site_verifier": site_verifier_metrics,
     }
-
-    hgb_final, rf_final = _build_models()
-    hgb_final.fit(X, y)
-    rf_final.fit(X, y)
-
-    mine_protos, nonmine_protos = _fit_embedding_prototypes(X, y, rng_seed=rng_seed)
 
     importances = sorted(
         zip(ALL_FEATURE_NAMES, [round(float(v), 4) for v in rf_final.feature_importances_]),
@@ -531,16 +674,20 @@ def train_nigeria_detector(
         "mine_prototypes": mine_protos,
         "nonmine_prototypes": nonmine_protos,
         "audited_fp_coords": audited_fp_coords,
+        "site_verifier": site_verifier,
+        "site_threshold": site_threshold,
+        "site_object_features": SITE_OBJECT_FEATURE_NAMES,
         "metrics": metrics,
     }
     joblib.dump(bundle, MODEL_PATH, compress=3)
     (DOCS_DATA_DIR / "model_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     logger.info(
-        "80-feature detector trained (ROC-AUC=%.4f, PR-AUC=%.4f, Prec=%.4f, F1=%.4f)",
+        "80-feature detector trained (ROC-AUC=%.4f, PR-AUC=%.4f, Prec=%.4f, F1=%.4f, Stage2=%s)",
         metrics["roc_auc"],
         metrics["pr_auc"],
         metrics["precision"],
         metrics["f1"],
+        site_verifier_metrics.get("status"),
     )
     return metrics
 
@@ -660,6 +807,7 @@ def vectorize_detections(
 
         # --- GATE 2: Earth-Index 64-dim Foundation Embedding Similarity Margin ---
         emb_sim_mine = 0.0
+        emb_sim_nonmine = 0.0
         emb_margin = 0.0
         if (
             full_features is not None
@@ -716,7 +864,7 @@ def vectorize_detections(
         if area_ha > 120.0 and not overlaps_known_seed:
             continue
 
-        # Deterministic veto for previously visually-audited NOT_MINE coordinates
+        # Deterministic veto for previously visually-audited NOT_MINE coordinates (train+val only)
         centroid_pre = geom_wgs.centroid
         if not overlaps_known_seed and audited_fp_coords:
             near_fp = any(
@@ -726,21 +874,53 @@ def vectorize_detections(
             if near_fp:
                 continue
 
-        # --- GATE 4: Live OpenStreetMap Housing Estate / Building / Road / Farmland Veto ---
-        if not overlaps_known_seed and excl_tree is not None and osm_exclusion_geoms is not None:
+        # --- GATE 4: Live/Local OpenStreetMap Housing Estate / Building / Road / Farmland Veto ---
+        osm_overlap_frac = 0.0
+        if excl_tree is not None and osm_exclusion_geoms is not None:
             hit_idxs = excl_tree.query(geom_wgs)
             if len(hit_idxs) > 0:
                 inter_geoms = [osm_exclusion_geoms[int(i)] for i in hit_idxs if geom_wgs.intersects(osm_exclusion_geoms[int(i)])]
-                if inter_geoms:
+                if inter_geoms and geom_wgs.area > 0:
                     overlap_union = unary_union(inter_geoms).intersection(geom_wgs)
-                    if geom_wgs.area > 0 and (overlap_union.area / geom_wgs.area) >= 0.16:
+                    osm_overlap_frac = float(overlap_union.area / geom_wgs.area)
+                    if not overlaps_known_seed and osm_overlap_frac >= 0.16:
                         continue
+
+        pit_dndvi = delta_ndvi_arr[comp_mask]
+        pit_bsi = bsi_arr[comp_mask]
+
+        # --- STAGE 2: Calibrated Site-Level Object Verifier (if trained in bundle) ---
+        site_verifier = bundle.get("site_verifier") if bundle else None
+        site_thr = float(bundle.get("site_threshold", 0.65)) if bundle else 0.65
+        calibrated_conf = mean_conf
+        if site_verifier is not None:
+            obj_vec = build_site_object_vector(
+                mean_conf=mean_conf,
+                p90_conf=p90_conf,
+                p50_conf=float(np.median(comp_probs)),
+                emb_sim_mine=emb_sim_mine,
+                emb_sim_nonmine=emb_sim_nonmine,
+                emb_margin=emb_margin,
+                bare_frac=bare_frac,
+                ndvi_med=ndvi_med,
+                ndvi_p75=ndvi_p75,
+                bsi_med=bsi_med,
+                water_frac=water_frac,
+                ring_water_frac=ring_water_frac,
+                swir_tex_med=float(np.median(pit_tex)),
+                delta_ndvi_p25=float(np.percentile(pit_dndvi, 25)),
+                compactness=compactness,
+                elongation=elongation,
+                area_ha=area_ha,
+                osm_overlap_frac=osm_overlap_frac,
+            )
+            calibrated_conf = float(site_verifier.predict_proba(obj_vec.reshape(1, -1))[0, 1])
+            if not overlaps_known_seed and calibrated_conf < site_thr:
+                continue
 
         ring = binary_dilation(comp_mask, iterations=2) & (~comp_mask) & chip.valid_mask
         has_sump = bool((ring.any() and np.mean(mndwi_arr[ring] > 0.05) > 0.04) or water_frac > 0.15)
 
-        pit_dndvi = delta_ndvi_arr[comp_mask]
-        pit_bsi = bsi_arr[comp_mask]
         expanded_frac = float(np.mean(pit_dndvi < -0.08))
         expansion_pct = round(expanded_frac * 100.0, 1)
 
@@ -778,10 +958,12 @@ def vectorize_detections(
                     "centroid_lat": round(centroid.y, 5),
                     "centroid_lon": round(centroid.x, 5),
                     "area_ha": area_ha,
-                    "confidence": round(mean_conf, 3),
+                    "confidence": round(calibrated_conf, 3),
+                    "raw_pixel_confidence": round(mean_conf, 3),
                     "confidence_p90": round(p90_conf, 3),
                     "emb_similarity": round(emb_sim_mine, 3),
                     "emb_margin": round(emb_margin, 3),
+                    "osm_overlap_frac": round(osm_overlap_frac, 3),
                     "activity_score": activity_score,
                     "is_active": activity_score >= 0.58,
                     "bare_surface_pct": round(bare_frac * 100.0, 1),
