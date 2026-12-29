@@ -1,0 +1,9 @@
+site_id,lga,state,lat,lon,area_ha,spectral_mineral_class,known_holder_group
+NG-000001,Atakunmosa West,Osun,7.55164,4.63120,91.46,iron_laterite_cut,thor_segilola
+NG-000015,Lokoja,Kogi,8.00189,6.44221,690.98,carbonate_or_granite_quarry,dangote
+NG-000043,Funakaye,Gombe,10.93721,11.45154,66.86,industrial_quarry_pit,lafarge_ashaka
+NG-000041,Ewekoro,Ogun,6.98445,3.07365,135.58,industrial_quarry_pit,lafarge_wapco
+NG-000023,Etsako East,Edo,7.32298,6.35616,216.64,industrial_quarry_pit,bua
+NG-000042,Gboko,Benue,7.40465,8.97607,77.13,industrial_quarry_pit,dangote
+NG-000044,Yewa North,Ogun,6.99331,3.02959,63.11,industrial_quarry_pit,dangote
+NG-000040,Akamkpa,Cross River,5.07497,8.53236,23.54,industrial_quarry_pit,lafarge_unicem

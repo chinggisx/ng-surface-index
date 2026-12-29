@@ -464,7 +464,7 @@ def reconcile_spatial_index(
         ag = shape(ai_feat["geometry"])
         overlapping_seeds: list[int] = []
         if seed_tree is not None:
-            buf_ag = ag.buffer(0.0018)
+            buf_ag = ag.buffer(0.0030)
             for cand in seed_tree.query(buf_ag):
                 if buf_ag.intersects(seed_geoms[int(cand)]):
                     overlapping_seeds.append(int(cand))

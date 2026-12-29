@@ -648,3 +648,45 @@ html, body {
   .ledger { border-right: none; border-top: 2px solid var(--rule); }
   .ledger-list { max-height: 460px; }
 }
+
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  .id-titles .micro-label { display: none; }
+  .id-titles { padding: 6px 10px; }
+  .id-titles h1 { font-size: 17px; white-space: nowrap; }
+  .id-block { padding: 8px 10px; font-size: 12px; }
+  .masthead-controls { min-height: 44px; }
+  .sweep-clock-box { min-width: 0; padding: 4px 10px; }
+  .clock-num { font-size: 17px; }
+  .ctrl-btn { padding: 0 10px; min-height: 44px; }
+  .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-cell { padding: 6px 10px; border-bottom: 1px solid var(--rule); min-width: 0; }
+  .spec-cell:nth-child(2n) { border-right: none; }
+  .spec-cell:last-child { grid-column: span 2; border-bottom: none; }
+  .spec-num { font-size: 20px; }
+  .hazard-stripes { width: 48px; }
+  .workspace { grid-template-rows: 62vh auto; }
+  .map-pane { height: 62vh; }
+  .map-index-strip {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 6px 8px;
+  }
+  .map-index-strip span { white-space: nowrap; }
+  .tab { min-height: 44px; font-size: 10px; padding: 6px 2px; }
+  .filter-2col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filters input[type="search"], .filters select {
+    font-size: 16px;
+    min-height: 44px;
+    padding: 8px;
+  }
+  .mini-btn, .action-btn { min-height: 44px; padding: 8px 12px; }
+  .sheet-close { width: 44px; height: 44px; }
+  .detail-sheet { left: 8px; right: 8px; width: auto; top: 8px; }
+  .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+  .ledger-list { max-height: none; }
+}

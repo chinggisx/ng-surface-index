@@ -1,0 +1,9 @@
+site_id,lat,lon,evidence_type,holder_name,distance_m,strength
+NG-000001,7.55164,4.63120,web_known_operation,Segilola Resources Operating Limited (Thor Explorations),0,strong
+NG-000015,8.00189,6.44221,web_known_operation,Obajana Cement Plc / Dangote Industries Limited,0,strong
+NG-000023,7.32298,6.35616,web_known_operation,Bua International Limited / BUA Cement (Obu),0,strong
+NG-000040,5.07497,8.53236,web_known_operation,"United Cement Company Limited (Lafarge Africa, Mfamosing)",0,strong
+NG-000041,6.98445,3.07365,web_known_operation,West African Portland Cement Plc (Lafarge Africa),0,strong
+NG-000042,7.40465,8.97607,web_known_operation,Dangote Cement Plc (Gboko plant),0,strong
+NG-000043,10.93721,11.45154,web_known_operation,Ashaka Cement PLC Limited (Lafarge Africa),0,strong
+NG-000044,6.99331,3.02959,web_known_operation,Dangote Cement Plc (Ibese plant),0,strong

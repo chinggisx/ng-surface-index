@@ -34,19 +34,19 @@
 
   <section class="spec-grid" aria-label="Index metrics">
     <div class="spec-cell">
-      <span class="micro-label">01 / POLYGONS</span>
+      <span class="micro-label">01 / SITES</span>
       <strong class="spec-num" id="kpi-sites">—</strong>
     </div>
     <div class="spec-cell">
-      <span class="micro-label">02 / CONFIRMED PITS</span>
+      <span class="micro-label">02 / AI+SEED</span>
       <strong class="spec-num is-accent" id="kpi-ai">—</strong>
     </div>
     <div class="spec-cell">
-      <span class="micro-label">03 / AREA (HA)</span>
+      <span class="micro-label">03 / AREA HA</span>
       <strong class="spec-num" id="kpi-area">—</strong>
     </div>
     <div class="spec-cell">
-      <span class="micro-label">04 / VALID TITLES</span>
+      <span class="micro-label">04 / TITLES</span>
       <strong class="spec-num" id="kpi-lic">—</strong>
     </div>
     <div class="spec-cell">
@@ -101,11 +101,11 @@
           <div class="filter-2col">
             <select id="site-tier">
               <option value="">PROVENANCE: ALL</option>
-              <option value="confirmed_only">CONFIRMED PITS ONLY</option>
-              <option value="tier_3_multi_source_active">MULTI-SOURCE + AI</option>
-              <option value="tier_1_open_satellite_seed">ACADEMIC / OSM SEED</option>
-              <option value="tier_2_ai_detected">64D AI DISCOVERY</option>
-              <option value="tier_4_field_verified">USER VERIFIED</option>
+              <option value="confirmed_only">KNOWN SEEDS (NO AI LEADS)</option>
+              <option value="tier_3_multi_source_active">AI + SEED ACTIVE</option>
+              <option value="tier_1_open_satellite_seed">OPEN DATASET SEED</option>
+              <option value="tier_2_ai_detected">64D AI LEAD (UNVERIFIED)</option>
+              <option value="tier_4_field_verified">FIELD VERIFIED</option>
             </select>
             <select id="site-match">
               <option value="">CADASTRE: ALL</option>
@@ -243,9 +243,9 @@
     <section class="map-pane">
       <div id="map"></div>
       <div class="map-index-strip">
-        <span><i class="sq sq-ai"></i>CONFIRMED PIT</span>
-        <span><i class="sq sq-seed"></i>OPEN DATASET SEED</span>
-        <span><i class="sq sq-new"></i>64D AI LEAD</span>
+        <span><i class="sq sq-ai"></i>AI + SEED ACTIVE</span>
+        <span><i class="sq sq-seed"></i>OPEN SEED</span>
+        <span><i class="sq sq-new"></i>64D AI LEAD (UNVER.)</span>
         <span><i class="sq sq-off"></i>OFF-GRID / REVOKED</span>
         <span><i class="sq sq-ret"></i>LIVE RETICLE</span>
       </div>

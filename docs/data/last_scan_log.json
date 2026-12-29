@@ -21,7 +21,7 @@
     "baseline_date": "2022-04-06",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 5
+    "detections": 1
   },
   {
     "aoi": "Song Belt (multi_academic_osm_verified)",
@@ -45,7 +45,7 @@
     "baseline_date": "2021-01-16",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Alkaleri Kaolin & Pegmatite Belt",
@@ -57,7 +57,7 @@
     "baseline_date": "2020-11-30",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 0
+    "detections": 2
   },
   {
     "aoi": "Gboko / Yandev Limestone Pit",
@@ -96,6 +96,18 @@
     "detections": 0
   },
   {
+    "aoi": "Gwoza Belt (multi_academic_osm_verified)",
+    "state": "Borno",
+    "lga": "Gwoza",
+    "status": "scanned",
+    "scene_id": "S2B_33PUN_20261213_1_L2A",
+    "scene_date": "2026-12-13",
+    "baseline_date": null,
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Mfamosing / Akamkpa Limestone & Granite",
     "state": "Cross River",
     "lga": "Akamkpa",
@@ -120,6 +132,30 @@
     "detections": 0
   },
   {
+    "aoi": "Ikom Belt (osm_2026_quarry)",
+    "state": "Cross River",
+    "lga": "Ikom",
+    "status": "scanned",
+    "scene_id": "S2B_32NMM_20261219_0_L2A",
+    "scene_date": "2026-12-19",
+    "baseline_date": "2022-01-24",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
+    "aoi": "Aniocha South Belt (multi_academic_osm_verified)",
+    "state": "Delta",
+    "lga": "Aniocha South",
+    "status": "scanned",
+    "scene_id": "S2A_31NHG_20261209_0_L2A",
+    "scene_date": "2026-12-09",
+    "baseline_date": "2022-01-22",
+    "cloud_cover": 0.24,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Oshimili North Belt (multi_academic_osm_verified)",
     "state": "Delta",
     "lga": "Oshimili North",
@@ -129,7 +165,7 @@
     "baseline_date": "2022-01-22",
     "cloud_cover": 0.24,
     "osm_veto_features": 0,
-    "detections": 4
+    "detections": 3
   },
   {
     "aoi": "Ikwo Belt (multi_academic_osm_verified)",
@@ -141,7 +177,19 @@
     "baseline_date": "2022-01-24",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 3
+  },
+  {
+    "aoi": "Ikwo Belt (multi_academic_osm_verified)",
+    "state": "Ebonyi",
+    "lga": "Ikwo",
+    "status": "scanned",
+    "scene_id": "S2B_32NMM_20261219_0_L2A",
+    "scene_date": "2026-12-19",
+    "baseline_date": "2022-01-24",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
   },
   {
     "aoi": "Ishiagu / Ivo Lead-Zinc & Granite Quarries",
@@ -177,7 +225,7 @@
     "baseline_date": "2021-12-13",
     "cloud_cover": 0.22,
     "osm_veto_features": 0,
-    "detections": 6
+    "detections": 5
   },
   {
     "aoi": "Ekiti West Belt (multi_academic_osm_verified)",
@@ -204,6 +252,18 @@
     "detections": 0
   },
   {
+    "aoi": "Enugu East Belt (multi_academic_osm_verified)",
+    "state": "Enugu",
+    "lga": "Enugu East",
+    "status": "scanned",
+    "scene_id": "S2B_32NLN_20261222_0_L2A",
+    "scene_date": "2026-12-22",
+    "baseline_date": "2021-02-06",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 1
+  },
+  {
     "aoi": "Abuja Municipal Belt (multi_academic_osm_verified)",
     "state": "FCT",
     "lga": "Abuja Municipal",
@@ -225,7 +285,7 @@
     "baseline_date": "2021-01-17",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Abuja Municipal Belt (multi_academic_osm_verified)",
@@ -285,7 +345,7 @@
     "baseline_date": "2020-11-27",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Ashaka Limestone Quarry",
@@ -297,7 +357,7 @@
     "baseline_date": "2020-11-27",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 4
+    "detections": 1
   },
   {
     "aoi": "Chikun Belt (multi_academic_osm_verified)",
@@ -324,6 +384,18 @@
     "detections": 0
   },
   {
+    "aoi": "Bagwai Belt (multi_academic_osm_verified)",
+    "state": "Kano",
+    "lga": "Bagwai",
+    "status": "scanned",
+    "scene_id": "S2C_32PLU_20260101_0_L2A",
+    "scene_date": "2026-01-01",
+    "baseline_date": "2021-01-02",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Bebeji Belt (osm_2026_quarry)",
     "state": "Kano",
     "lga": "Bebeji",
@@ -333,7 +405,7 @@
     "baseline_date": "2020-12-13",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Dawakin Kudu Belt (osm_2026_quarry)",
@@ -372,6 +444,30 @@
     "detections": 0
   },
   {
+    "aoi": "Katsina Belt (osm_2026_quarry)",
+    "state": "Katsina",
+    "lga": "Katsina",
+    "status": "scanned",
+    "scene_id": "S2B_32PLV_20260106_0_L2A",
+    "scene_date": "2026-01-06",
+    "baseline_date": "2021-01-02",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
+    "aoi": "Rimi Belt (multi_academic_osm_verified)",
+    "state": "Katsina",
+    "lga": "Rimi",
+    "status": "scanned",
+    "scene_id": "S2B_32PLV_20260106_0_L2A",
+    "scene_date": "2026-01-06",
+    "baseline_date": "2021-01-02",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Bagudu Belt (maus_osm_academic)",
     "state": "Kebbi",
     "lga": "Bagudu",
@@ -381,7 +477,7 @@
     "baseline_date": "2021-11-26",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Bagudu Belt (multi_academic_osm_verified)",
@@ -405,7 +501,19 @@
     "baseline_date": "2021-11-26",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
+  },
+  {
+    "aoi": "Shanga Belt (multi_academic_osm_verified)",
+    "state": "Kebbi",
+    "lga": "Shanga",
+    "status": "scanned",
+    "scene_id": "S2B_31PFN_20251230_0_L2A",
+    "scene_date": "2025-12-30",
+    "baseline_date": "2021-11-26",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
   },
   {
     "aoi": "Wasagu-Danko Gold Belt",
@@ -429,7 +537,7 @@
     "baseline_date": "2022-02-11",
     "cloud_cover": 0.12,
     "osm_veto_features": 0,
-    "detections": 2
+    "detections": 0
   },
   {
     "aoi": "Ajaokuta Belt (multi_academic_osm_verified)",
@@ -453,7 +561,19 @@
     "baseline_date": "2022-02-11",
     "cloud_cover": 0.13,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
+  },
+  {
+    "aoi": "Ajaokuta Belt (multi_academic_osm_verified)",
+    "state": "Kogi",
+    "lga": "Ajaokuta",
+    "status": "scanned",
+    "scene_id": "S2B_31NHJ_20260126_0_L2A",
+    "scene_date": "2026-01-26",
+    "baseline_date": "2022-02-11",
+    "cloud_cover": 0.12,
+    "osm_veto_features": 0,
+    "detections": 0
   },
   {
     "aoi": "Okaba / Ankpa Coal Mine Belt",
@@ -489,7 +609,7 @@
     "baseline_date": "2022-02-11",
     "cloud_cover": 0.12,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Obajana South Quarry",
@@ -525,7 +645,7 @@
     "baseline_date": "2022-02-11",
     "cloud_cover": 0.13,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Irepodun Belt (multi_academic_osm_verified)",
@@ -645,7 +765,7 @@
     "baseline_date": "2022-01-25",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
   },
   {
     "aoi": "Abeokuta South Belt (osm_2026_quarry)",
@@ -660,18 +780,6 @@
     "detections": 0
   },
   {
-    "aoi": "Ewekoro Main Limestone Pit",
-    "state": "Ogun",
-    "lga": "Ewekoro",
-    "status": "scanned",
-    "scene_id": "S2C_31NEH_20261220_0_L2A",
-    "scene_date": "2026-12-20",
-    "baseline_date": "2022-01-25",
-    "cloud_cover": 0.1,
-    "osm_veto_features": 0,
-    "detections": 0
-  },
-  {
     "aoi": "Ibese-Ewekoro Cement Quarry Belt",
     "state": "Ogun",
     "lga": "Ewekoro",
@@ -680,6 +788,18 @@
     "scene_date": "2026-12-20",
     "baseline_date": "2022-01-25",
     "cloud_cover": 0.07,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
+    "aoi": "Ewekoro Main Limestone Pit",
+    "state": "Ogun",
+    "lga": "Ewekoro",
+    "status": "scanned",
+    "scene_id": "S2C_31NEH_20261220_0_L2A",
+    "scene_date": "2026-12-20",
+    "baseline_date": "2022-01-25",
+    "cloud_cover": 0.1,
     "osm_veto_features": 0,
     "detections": 0
   },
@@ -741,7 +861,7 @@
     "baseline_date": "2022-01-25",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 2
+    "detections": 1
   },
   {
     "aoi": "Barkin Ladi Cassiterite & Monazite Pits",
@@ -777,7 +897,19 @@
     "baseline_date": "2021-11-25",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
+  },
+  {
+    "aoi": "Jos South Belt (maus_osm_academic)",
+    "state": "Plateau",
+    "lga": "Jos South",
+    "status": "scanned",
+    "scene_id": "S2C_32PMR_20251229_0_L2A",
+    "scene_date": "2025-12-29",
+    "baseline_date": "2021-11-25",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
   },
   {
     "aoi": "Eleme Belt (multi_academic_osm_verified)",
@@ -816,6 +948,30 @@
     "detections": 0
   },
   {
+    "aoi": "Gudu Belt (multi_academic_osm_verified)",
+    "state": "Sokoto",
+    "lga": "Gudu",
+    "status": "scanned",
+    "scene_id": "S2C_31PFQ_20261031_0_L2A",
+    "scene_date": "2026-10-31",
+    "baseline_date": "2022-03-01",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
+    "aoi": "Illela Belt (multi_academic_osm_verified)",
+    "state": "Sokoto",
+    "lga": "Illela",
+    "status": "scanned",
+    "scene_id": "S2B_31PGR_20251230_0_L2A",
+    "scene_date": "2025-12-30",
+    "baseline_date": "2020-12-16",
+    "cloud_cover": 0.01,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Gashaka Belt (multi_academic_osm_verified)",
     "state": "Taraba",
     "lga": "Gashaka",
@@ -837,7 +993,19 @@
     "baseline_date": "2020-12-02",
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 1
+    "detections": 0
+  },
+  {
+    "aoi": "Bursari Belt (multi_academic_osm_verified)",
+    "state": "Yobe",
+    "lga": "Bursari",
+    "status": "scanned",
+    "scene_id": "S2B_32PQV_20260103_0_L2A",
+    "scene_date": "2026-01-03",
+    "baseline_date": "2021-01-09",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
   },
   {
     "aoi": "Gujba Belt (multi_academic_osm_verified)",
@@ -876,6 +1044,18 @@
     "detections": 0
   },
   {
+    "aoi": "Yunusari Belt (multi_academic_osm_verified)",
+    "state": "Yobe",
+    "lga": "Yunusari",
+    "status": "scanned",
+    "scene_id": "S2A_32PRV_20251128_0_L2A",
+    "scene_date": "2025-11-28",
+    "baseline_date": "2021-01-31",
+    "cloud_cover": 0.0,
+    "osm_veto_features": 0,
+    "detections": 0
+  },
+  {
     "aoi": "Maru / Anka Gold & Schist Belt",
     "state": "Zamfara",
     "lga": "Anka",
@@ -897,6 +1077,6 @@
     "baseline_date": null,
     "cloud_cover": 0.0,
     "osm_veto_features": 0,
-    "detections": 3
+    "detections": 1
   }
 ]

@@ -238,12 +238,12 @@ def train_nigeria_detector(
             except Exception as exc:
                 logger.warning("Failed reading artisanal label GeoJSON %s: %s", gj_path, exc)
 
-        if artisanal_chips_added < 12:
+        if artisanal_chips_added < 16:
             from shapely.geometry import Point
 
             csv_art_geoms: list[Any] = []
             csv_art_rows: list[tuple[str, float, float]] = []
-            for csv_path in sorted(labels_dir.glob("*artisanal*.csv")):
+            for csv_path in sorted(labels_dir.glob("*.csv")):
                 try:
                     with csv_path.open("r", encoding="utf-8", newline="") as fh:
                         for row in csv.DictReader(fh):
@@ -251,15 +251,14 @@ def train_nigeria_detector(
                                 continue
                             lat = float(row["lat"])
                             lon = float(row["lon"])
-                            sid = str(row.get("site_id") or f"art_{len(csv_art_rows)}")
-                            # ~110 m pit core radius; pos_mask still enforces exposed bare rock (ndvi<0.19, bsi>0.02)
+                            sid = str(row.get("site_id") or f"conf_{len(csv_art_rows)}")
                             csv_art_geoms.append(Point(lon, lat).buffer(0.0010))
-                            csv_art_rows.append((sid, lat, lon))
+                            csv_art_rows.append((f"{csv_path.stem}_{sid}", lat, lon))
                 except Exception as exc:
-                    logger.warning("Failed reading artisanal CSV %s: %s", csv_path, exc)
+                    logger.warning("Failed reading confirmed CSV %s: %s", csv_path, exc)
 
             for sid, lat, lon in csv_art_rows:
-                if artisanal_chips_added >= 12:
+                if artisanal_chips_added >= 16:
                     break
                 too_close = any(
                     abs(lat - 0.5 * (b[1] + b[3])) < 0.08 and abs(lon - 0.5 * (b[0] + b[2])) < 0.08
@@ -268,7 +267,7 @@ def train_nigeria_detector(
                 if too_close:
                     continue
                 selected_pos_chips.append(
-                    (f"nga_art_{sid}", bbox_from_center(lat, lon, 1.5), csv_art_geoms + seed_geoms)
+                    (f"nga_conf_{sid}", bbox_from_center(lat, lon, 1.5), csv_art_geoms + seed_geoms)
                 )
                 artisanal_chips_added += 1
 
@@ -357,9 +356,20 @@ def train_nigeria_detector(
             except Exception as exc:
                 logger.warning("Failed reading label file %s: %s", csv_path, exc)
 
-        # Round-robin across failure reasons with >=0.12 deg spacing so every FP class is well-represented
+        # Round-robin prioritizing residual hard FP classes (river_sand, bare_savanna, vegetation, road, industrial_non_mine, water)
+        priority_order = [
+            "river_sand",
+            "bare_savanna",
+            "vegetation",
+            "road",
+            "industrial_non_mine",
+            "water",
+            "farmland",
+            "settlement",
+            "other",
+        ]
         selected: list[dict[str, Any]] = []
-        reason_keys = sorted(by_reason.keys())
+        reason_keys = [k for k in priority_order if k in by_reason] + [k for k in sorted(by_reason.keys()) if k not in priority_order]
         round_idx = 0
         while len(selected) < max_extra and reason_keys:
             added_any = False
@@ -370,7 +380,7 @@ def train_nigeria_detector(
                     continue
                 cand = bucket[round_idx]
                 too_close = any(
-                    abs(cand["lat"] - s["lat"]) < 0.12 and abs(cand["lon"] - s["lon"]) < 0.12
+                    abs(cand["lat"] - s["lat"]) < 0.10 and abs(cand["lon"] - s["lon"]) < 0.10
                     for s in selected
                 )
                 if not too_close:
@@ -379,11 +389,11 @@ def train_nigeria_detector(
                     if len(selected) >= max_extra:
                         break
             round_idx += 1
-            if not added_any and round_idx > 120:
+            if not added_any and round_idx > 140:
                 break
         return selected, all_fp_coords
 
-    audited_neg_anchors, audited_fp_coords = _load_audited_label_anchors(max_extra=24)
+    audited_neg_anchors, audited_fp_coords = _load_audited_label_anchors(max_extra=30)
     all_neg_anchors = list(HARD_NEGATIVE_ANCHORS[:max_neg_chips]) + audited_neg_anchors
     logger.info(
         "Hard-negative pool: %d built-in traps + %d visually audited FP chips (%d audited FP coords indexed, %d artisanal pos chips)",
@@ -475,7 +485,7 @@ def train_nigeria_detector(
     rf_eval.fit(X[train_idx], y[train_idx])
 
     p_eval = 0.65 * hgb_eval.predict_proba(X[test_idx])[:, 1] + 0.35 * rf_eval.predict_proba(X[test_idx])[:, 1]
-    threshold = 0.76
+    threshold = 0.79
     pred_eval = (p_eval >= threshold).astype(np.uint8)
 
     metrics = {
@@ -581,7 +591,7 @@ def vectorize_detections(
     aoi_name: str = "",
 ) -> list[dict[str, Any]]:
     """Vectorize high-confidence mine polygons and apply 4-Gate Veto (Confidence, Earth-Embedding Margin, Road Shape, OSM Urban/Farm)."""
-    eff_thresh = max(float(threshold), 0.75)
+    eff_thresh = max(float(threshold), 0.79)
     raw_mask = (prob_map >= eff_thresh) & chip.valid_mask
     if not raw_mask.any():
         return []
@@ -614,33 +624,39 @@ def vectorize_detections(
         if px_count < min_pixels:
             continue
 
-        # --- GATE 1: High Ensemble Confidence & Pit Surface Physics ---
+        # --- GATE 1: High Ensemble Confidence (above noisy 0.81-0.85 bin) & Pit Surface Physics ---
         comp_probs = prob_map[comp_mask]
         mean_conf = float(np.mean(comp_probs))
         p90_conf = float(np.percentile(comp_probs, 90))
-        if mean_conf < max(eff_thresh, 0.78) or p90_conf < 0.84:
+        if mean_conf < max(eff_thresh, 0.84) or p90_conf < 0.89:
             continue
 
         pit_ndvi = ndvi_arr[comp_mask]
         pit_red = red_arr[comp_mask]
         pit_tex = tex_arr[comp_mask]
         pit_bsi_pre = bsi_arr[comp_mask]
-        # Stricter dry-season bare-rock threshold (<0.19) to block savanna scrub/wetland grass
-        bare_frac = float(np.mean(pit_ndvi < 0.19))
+        # Strict bare-rock interior: blocks vegetated clearings, dry savanna scrub, and oversegmented margins
+        bare_frac = float(np.mean(pit_ndvi < 0.185))
         ndvi_med = float(np.median(pit_ndvi))
+        ndvi_p75 = float(np.percentile(pit_ndvi, 75))
         bsi_med = float(np.median(pit_bsi_pre))
         water_frac = float(np.mean(mndwi_arr[comp_mask] > 0.05))
-        # No pure-water bypass: even flooded quarry sumps must include exposed benches/shores (bare >= 0.42)
-        if water_frac >= 0.65:
+        if water_frac >= 0.60:
             continue
         if water_frac >= 0.18:
-            if bare_frac < 0.42:
+            if bare_frac < 0.48:
                 continue
         else:
-            if bare_frac < 0.62 or ndvi_med >= 0.185 or bsi_med < 0.025:
+            if bare_frac < 0.70 or ndvi_med >= 0.175 or ndvi_p75 >= 0.21 or bsi_med < 0.03:
                 continue
         if float(np.median(pit_red)) < 0.05 and water_frac < 0.20:
             continue  # cloud/topographic shadow veto
+
+        # Braided river-sandbar veto: smooth low-texture sand ringed extensively by river channels
+        ring_pre = binary_dilation(comp_mask, iterations=3) & (~comp_mask) & chip.valid_mask
+        ring_water_frac = float(np.mean(mndwi_arr[ring_pre] > 0.02)) if ring_pre.any() else 0.0
+        if ring_water_frac >= 0.20 and float(np.median(pit_tex)) < 0.024:
+            continue
 
         # --- GATE 2: Earth-Index 64-dim Foundation Embedding Similarity Margin ---
         emb_sim_mine = 0.0
@@ -662,7 +678,7 @@ def vectorize_detections(
                     emb_sim_nonmine = float(np.max(nonmine_protos @ mean_emb))
                     emb_margin = emb_sim_mine - emb_sim_nonmine
                     # Require 12-month+SAR foundation embedding to clearly beat hard-negative prototypes
-                    if emb_margin < 0.015 or emb_sim_mine < 0.58:
+                    if emb_margin < 0.030 or emb_sim_mine < 0.60:
                         continue
 
         geoms_utm = [

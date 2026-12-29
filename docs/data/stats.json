@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-12-29T22:36:17.664252+00:00",
-  "total_sites": 199,
-  "confirmed_sites": 180,
-  "multi_source_confirmed_sites": 25,
-  "ai_candidate_leads": 19,
-  "active_sites": 199,
-  "total_area_ha": 4949.89,
+  "updated_at_utc": "2026-12-29T22:54:52.008888+00:00",
+  "total_sites": 185,
+  "confirmed_sites": 176,
+  "multi_source_confirmed_sites": 14,
+  "ai_candidate_leads": 9,
+  "active_sites": 185,
+  "total_area_ha": 4135.93,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
   "industrial_priority_licenses": 3785,
@@ -17,26 +17,26 @@
     "ML": 408
   },
   "sites_by_tier": {
-    "tier_3_multi_source_active": 25,
-    "tier_1_open_satellite_seed": 155,
-    "tier_2_ai_detected": 19
+    "tier_3_multi_source_active": 14,
+    "tier_1_open_satellite_seed": 162,
+    "tier_2_ai_detected": 9
   },
   "sites_by_match_status": {
-    "candidate_extraction_titles": 188,
+    "candidate_extraction_titles": 175,
     "revoked_or_expired_match": 3,
     "exploration_only_in_lga": 1,
-    "unmatched_off_cadastre": 7
+    "unmatched_off_cadastre": 6
   },
   "sites_by_spectral_class": {
-    "iron_laterite_cut": 21,
-    "industrial_quarry_pit": 89,
-    "carbonate_or_granite_quarry": 22,
-    "open_seed_site": 67
+    "iron_laterite_cut": 10,
+    "industrial_quarry_pit": 97,
+    "carbonate_or_granite_quarry": 12,
+    "open_seed_site": 66
   },
   "top_states": [
     [
       "Kogi",
-      34
+      31
     ],
     [
       "Kano",
@@ -55,7 +55,11 @@
       11
     ],
     [
-      "Adamawa",
+      "Ebonyi",
+      9
+    ],
+    [
+      "Edo",
       9
     ],
     [
@@ -63,28 +67,24 @@
       9
     ],
     [
-      "Ebonyi",
-      8
-    ],
-    [
       "FCT",
       8
     ],
     [
-      "Edo",
-      8
-    ],
-    [
-      "Gombe",
-      8
-    ],
-    [
-      "Delta",
+      "Bauchi",
       6
+    ],
+    [
+      "Yobe",
+      6
+    ],
+    [
+      "Osun",
+      5
     ]
   ],
   "lgas_total": 774,
-  "lgas_scanned": 60,
-  "model_roc_auc": 0.9422,
-  "model_f1": 0.4301
+  "lgas_scanned": 70,
+  "model_roc_auc": 0.9768,
+  "model_f1": 0.311
 }

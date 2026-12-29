@@ -1,0 +1,20 @@
+site_id,lat,lon,label,fp_reason,boundary_quality,notes,confidence
+NG-000156,9.00041,11.31024,PROBABLE,,oversegmented,bare scraped ground with dark pit cluster near centroid; likely borrow pit or small quarry; polygon includes road and vegetation to east,0.826
+NG-000159,7.50143,7.70395,NOT_MINE,vegetation,mostly_wrong,tree cover and small clearings inside polygon with no workings; large mine and pond lie north outside polygon; offset near-miss,0.838
+NG-000183,10.91911,11.46076,PROBABLE,,oversegmented,large bare excavated depression with central track and ponded areas; no clear benches or plant; polygon fragmented around interior,0.833
+NG-000184,7.43158,6.71606,NOT_MINE,vegetation,mostly_wrong,hazy imagery; polygon interior mostly dark vegetation with small clearings; industrial buildings lie southwest outside polygon,0.844
+NG-000185,9.95047,11.97612,NOT_MINE,river_sand,mostly_wrong,smooth natural sand bar within braided river channels; no extraction workings visible,0.823
+NG-000186,9.95411,11.97497,NOT_MINE,river_sand,mostly_wrong,smooth natural sand bar between river channels; no pits spoil or haul roads visible,0.845
+NG-000187,7.13151,6.2707,CONFIRMED,,tight,clear quarry pit with benches and internal haul roads substantially inside polygon; minor reddish spoil extends east outside,0.907
+NG-000188,10.015,11.17629,NOT_MINE,bare_savanna,mostly_wrong,bare eroded savanna inside polygon; no pit benches spoil or plant,0.812
+NG-000189,9.32536,12.36332,NOT_MINE,bare_savanna,mostly_wrong,sparse scrub and bare ground among farmland; no workings visible,0.825
+NG-000190,10.94008,11.47472,PROBABLE,,oversegmented,haul road and bare spoil yard inside; flooded pit lies just south outside polygon; offset near-miss,0.877
+NG-000191,7.1698,6.26957,CONFIRMED,,tight,grey quarry faces benches and spoil piles substantially inside polygon; haul tracks present,0.883
+NG-000192,7.67806,6.71073,PROBABLE,,oversegmented,large bare scraped clearing beside highway; possible borrow pit but no clear benches or spoil piles,0.839
+NG-000193,12.40615,6.19866,NOT_MINE,bare_savanna,mostly_wrong,rocky scrub hillside with tracks; no pit benches spoil or plant,0.878
+NG-000194,10.93566,11.46448,NOT_MINE,road,mostly_wrong,polygon mainly covers road junction and bare ground; quarry lake lies southwest outside polygon,0.915
+NG-000195,6.24133,6.6171,PROBABLE,,oversegmented,graded bare earth adjoining larger excavation to west; no clear pit or benches inside polygon,0.891
+NG-000196,10.936,11.47657,NOT_MINE,industrial_non_mine,tight,elongated stockpile yard and conveyor beside cement plant; no extraction workings inside,0.881
+NG-000197,12.39842,6.21995,CONFIRMED,,oversegmented,crushing plant conveyors and spoil piles inside; polygon covers only part of wider workings,0.872
+NG-000198,7.13702,6.24647,CONFIRMED,,tight,grey quarry floor with stockpiles and crushing plant substantially inside polygon,0.905
+NG-000199,11.81501,8.71629,CONFIRMED,,oversegmented,blue-grey pit and spoil inside; polygon covers only eastern part of larger workings,0.814
