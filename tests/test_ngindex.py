@@ -263,7 +263,7 @@ def test_matcher_v2_scoring_confidence_and_cu_grid():
         "expiry_date": "2026-01-01",
     }
 
-    s1, bd1 = score_license_candidate(
+    s1, bd1, mm1 = score_license_candidate(
         lic_match,
         area_ha=40.0,
         spectral_class="carbonate_or_granite_quarry",
@@ -271,7 +271,7 @@ def test_matcher_v2_scoring_confidence_and_cu_grid():
         resource_tag="limestone",
         today=today,
     )
-    s2, bd2 = score_license_candidate(
+    s2, bd2, mm2 = score_license_candidate(
         lic_mismatch,
         area_ha=40.0,
         spectral_class="carbonate_or_granite_quarry",
@@ -279,28 +279,107 @@ def test_matcher_v2_scoring_confidence_and_cu_grid():
         resource_tag="limestone",
         today=today,
     )
-    assert bd1["holder"] >= 7.5
-    assert bd2["commodity"] < 0
-    assert s1 > s2 + 12.0
+    assert bd1["holder"] >= 10.0 and not mm1
+    assert bd2["commodity"] <= -5.0 and mm2
+    assert s1 > s2 + 15.0
 
-    # Holder-corroborated confidence must stay <= 0.88; LGA-only must stay <= 0.62; geometry-confirmed == 0.98
-    conf_holder, margin_h, basis_h = compute_match_confidence(
-        [(lic_match, s1, bd1, 0.0), (lic_mismatch, s2, bd2, 0.0)], pool_size=6, has_geometry_match=False
+    # Holder-corroborated with margin >= 4 -> title_probable (conf <= 0.88); LGA-only <= 0.62; geom == 0.98
+    conf_holder, margin_h, basis_h, is_prob = compute_match_confidence(
+        [(lic_match, s1, bd1, "same_lga", mm1), (lic_mismatch, s2, bd2, "same_lga", mm2)],
+        pool_size=6,
+        has_geometry_match=False,
     )
-    assert basis_h == "holder_evidence+lga" and 0.65 <= conf_holder <= 0.88 and margin_h > 10.0
+    assert is_prob and basis_h == "holder_evidence+lga" and 0.68 <= conf_holder <= 0.88 and margin_h >= 4.0
 
-    s1_lga, bd1_lga = score_license_candidate(lic_match, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
-    s2_lga, bd2_lga = score_license_candidate(lic_mismatch, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
-    conf_lga, _, basis_lga = compute_match_confidence(
-        [(lic_match, s1_lga, bd1_lga, 0.0), (lic_mismatch, s2_lga, bd2_lga, 0.0)], pool_size=12, has_geometry_match=False
+    s1_lga, bd1_lga, m1_l = score_license_candidate(lic_match, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
+    s2_lga, bd2_lga, m2_l = score_license_candidate(lic_mismatch, area_ha=40.0, spectral_class="carbonate_or_granite_quarry", today=today)
+    conf_lga, _, basis_lga, is_prob_lga = compute_match_confidence(
+        [(lic_match, s1_lga, bd1_lga, "same_lga", m1_l), (lic_mismatch, s2_lga, bd2_lga, "same_lga", m2_l)],
+        pool_size=12,
+        has_geometry_match=False,
     )
-    assert basis_lga == "lga_attribute_rank" and conf_lga <= 0.62
+    assert not is_prob_lga and basis_lga == "lga_attribute_rank" and conf_lga <= 0.62
 
-    conf_geom, _, basis_geom = compute_match_confidence([(lic_match, 20.0, {"geometry": 20.0}, 0.0)], pool_size=1, has_geometry_match=True)
+    conf_geom, _, basis_geom, _ = compute_match_confidence(
+        [(lic_match, 20.0, {"geometry": 20.0}, "geometry", False)], pool_size=1, has_geometry_match=True
+    )
     assert basis_geom == "geometry_intersection" and conf_geom == 0.98
 
     cells = snap_geom_to_cu_grid(Polygon([(3.208, 6.896), (3.212, 6.896), (3.212, 6.900), (3.208, 6.900), (3.208, 6.896)]))
     assert len(cells) >= 1 and all(c.startswith("CU-") for c in cells)
+
+
+def test_matcher_v21_eight_cluster_calibration():
+    """Verify Matcher v2.1 achieves hit@1 >= 6/8 and hit@4 == 8/8 across the 8 known-holder industrial clusters."""
+    import csv as _csv
+    from shapely import STRtree
+    from shapely.geometry import Point
+    from ngindex.config import CACHE_DIR, DATA_DIR
+    from ngindex.ingest.spatial_seeds import NigeriaAdminIndex, download_admin_boundaries
+    from ngindex.spatial.matcher import (
+        _index_licenses_by_lga_and_state,
+        extract_brand_groups,
+        load_holder_evidence,
+        match_site_candidates,
+    )
+
+    lic_cache = CACHE_DIR / "mco_licenses_normalized.json"
+    cal_csv = DATA_DIR / "labels" / "calibration_known_holder_8.csv"
+    if not lic_cache.exists() or not cal_csv.exists():
+        return
+
+    licenses = json.loads(lic_cache.read_text(encoding="utf-8"))
+    adm1, adm2 = download_admin_boundaries()
+    admin_index = NigeriaAdminIndex(adm1, adm2)
+    lic_by_lga, lic_by_state = _index_licenses_by_lga_and_state(licenses, admin_index)
+    lga_tree = STRtree([r["geometry"] for r in admin_index.lgas])
+    ext_ev = load_holder_evidence()
+
+    group_map = {
+        "thor_segilola": "thor_segilola",
+        "dangote": "dangote_cement",
+        "lafarge_ashaka": "lafarge_africa",
+        "lafarge_wapco": "lafarge_africa",
+        "lafarge_unicem": "lafarge_africa",
+        "bua": "bua_cement",
+    }
+
+    hit1 = 0
+    hit4 = 0
+    total = 0
+    with cal_csv.open("r", encoding="utf-8", newline="") as fh:
+        for row in _csv.DictReader(fh):
+            total += 1
+            lat, lon = float(row["lat"]), float(row["lon"])
+            rec = {
+                "state": row["state"],
+                "lga": row["lga"],
+                "centroid_lat": lat,
+                "centroid_lon": lon,
+                "area_ha": float(row["area_ha"]),
+                "spectral_mineral_class": row["spectral_mineral_class"],
+                "site_label": "",
+                "resource_tag": "",
+            }
+            out = match_site_candidates(
+                site_rec=rec,
+                site_geom=Point(lon, lat).buffer(0.004),
+                lic_by_lga=lic_by_lga,
+                lic_by_state=lic_by_state,
+                admin_index=admin_index,
+                lga_tree=lga_tree,
+                external_evidence=ext_ev,
+            )
+            expected_group = group_map[row["known_holder_group"]]
+            top_details = out["matched_license_details"]
+            if top_details and expected_group in extract_brand_groups(top_details[0]["holder"]):
+                hit1 += 1
+            if any(expected_group in extract_brand_groups(d["holder"]) for d in top_details[:4]):
+                hit4 += 1
+
+    assert total == 8
+    assert hit1 >= 6, f"Expected hit@1 >= 6/8, got {hit1}/{total}"
+    assert hit4 == 8, f"Expected hit@4 == 8/8, got {hit4}/{total}"
 
 
 def test_cli_uses_stdlib_only():

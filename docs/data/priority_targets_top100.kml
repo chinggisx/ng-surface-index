@@ -19,14 +19,14 @@
         <name>NG-000001 (P92.1)</name>
         <description>ID: NG-000001
 Location: Atakunmosa West, Osun
-Area: 92.136 ha
+Area: 92.14 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.945
 2021-2026 Cleared: 94.7%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-7, SSML-32736, SSML-32737, SSML-32738
-Holders: Omoluabi Mineral Promotion Company Limited, Gladwyn Investment Company Ltd
+Cadastre Status: title_probable
+Titles: ML-41, SSML-66768, EL-29977, ML-7
+Holders: Segilola Resources Operating Ltd, SEGILOLA GOLD LIMITED, Omoluabi Mineral Promotion Company Limited
 Priority: 92.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.63114,7.55166,0</coordinates></Point>
@@ -35,14 +35,14 @@ Priority: 92.1/100</description>
         <name>NG-000001 Perimeter</name>
         <description>ID: NG-000001
 Location: Atakunmosa West, Osun
-Area: 92.136 ha
+Area: 92.14 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.945
 2021-2026 Cleared: 94.7%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-7, SSML-32736, SSML-32737, SSML-32738
-Holders: Omoluabi Mineral Promotion Company Limited, Gladwyn Investment Company Ltd
+Cadastre Status: title_probable
+Titles: ML-41, SSML-66768, EL-29977, ML-7
+Holders: Segilola Resources Operating Ltd, SEGILOLA GOLD LIMITED, Omoluabi Mineral Promotion Company Limited
 Priority: 92.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -57,7 +57,7 @@ Priority: 92.1/100</description>
         <name>NG-000002 (P90.6)</name>
         <description>ID: NG-000002
 Location: Awe, Nasarawa
-Area: 119.136 ha
+Area: 119.14 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.853
@@ -73,7 +73,7 @@ Priority: 90.6/100</description>
         <name>NG-000002 Perimeter</name>
         <description>ID: NG-000002
 Location: Awe, Nasarawa
-Area: 119.136 ha
+Area: 119.14 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.853
@@ -95,14 +95,14 @@ Priority: 90.6/100</description>
         <name>NG-000003 (P86.7)</name>
         <description>ID: NG-000003
 Location: Ikwo, Ebonyi
-Area: 45.036 ha
+Area: 45.04 ha
 Tier: tier_3_multi_source_active
 Signature: industrial_quarry_pit
 Activity Score: 0.77
 2021-2026 Cleared: 26.9%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-60923, ML-40881, SSML-58242, SSML-58245
-Holders: UMUOGHARA EZZA NORTH STONE DEALERS LTD, Courage Energy Limited, CEADAD GLOBAL CONCEPTS LTD
+Titles: ML-40881, SSML-65707, SSML-59868, SSML-54672
+Holders: Courage Energy Limited, GOLDENSOUL INDUSTRIES LIMITED, OGWO IKECHUKWU AWA
 Priority: 86.7/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.13907,6.17756,0</coordinates></Point>
@@ -111,14 +111,14 @@ Priority: 86.7/100</description>
         <name>NG-000003 Perimeter</name>
         <description>ID: NG-000003
 Location: Ikwo, Ebonyi
-Area: 45.036 ha
+Area: 45.04 ha
 Tier: tier_3_multi_source_active
 Signature: industrial_quarry_pit
 Activity Score: 0.77
 2021-2026 Cleared: 26.9%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-60923, ML-40881, SSML-58242, SSML-58245
-Holders: UMUOGHARA EZZA NORTH STONE DEALERS LTD, Courage Energy Limited, CEADAD GLOBAL CONCEPTS LTD
+Titles: ML-40881, SSML-65707, SSML-59868, SSML-54672
+Holders: Courage Energy Limited, GOLDENSOUL INDUSTRIES LIMITED, OGWO IKECHUKWU AWA
 Priority: 86.7/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -133,14 +133,14 @@ Priority: 86.7/100</description>
         <name>NG-000004 (P84.5)</name>
         <description>ID: NG-000004
 Location: Enugu East, Enugu
-Area: 39.355 ha
+Area: 39.35 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.858
 2021-2026 Cleared: 98.2%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-41882, SSML-63574, SSML-41236, ML-25711
-Holders: AKA AJAJA (ENUGU) MULTI-PURPOSE CO-OPERATIVE SOCIETY LIMITED, EDEH SUNDAY CRESCENT, Milhouse Energy Services Limited
+Titles: ML-41882, SSML-63574, SSML-41236, SSML-66057
+Holders: AKA AJAJA (ENUGU) MULTI-PURPOSE CO-OPERATIVE SOCIETY LIMITED, EDEH SUNDAY CRESCENT, FLOURISH MALLS LTD
 Priority: 84.5/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.44932,6.52976,0</coordinates></Point>
@@ -149,14 +149,14 @@ Priority: 84.5/100</description>
         <name>NG-000004 Perimeter</name>
         <description>ID: NG-000004
 Location: Enugu East, Enugu
-Area: 39.355 ha
+Area: 39.35 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.858
 2021-2026 Cleared: 98.2%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-41882, SSML-63574, SSML-41236, ML-25711
-Holders: AKA AJAJA (ENUGU) MULTI-PURPOSE CO-OPERATIVE SOCIETY LIMITED, EDEH SUNDAY CRESCENT, Milhouse Energy Services Limited
+Titles: ML-41882, SSML-63574, SSML-41236, SSML-66057
+Holders: AKA AJAJA (ENUGU) MULTI-PURPOSE CO-OPERATIVE SOCIETY LIMITED, EDEH SUNDAY CRESCENT, FLOURISH MALLS LTD
 Priority: 84.5/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -171,7 +171,7 @@ Priority: 84.5/100</description>
         <name>NG-000005 (P80.5)</name>
         <description>ID: NG-000005
 Location: Alkaleri, Bauchi
-Area: 45.658 ha
+Area: 45.66 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.696
@@ -187,7 +187,7 @@ Priority: 80.5/100</description>
         <name>NG-000005 Perimeter</name>
         <description>ID: NG-000005
 Location: Alkaleri, Bauchi
-Area: 45.658 ha
+Area: 45.66 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.696
@@ -209,7 +209,7 @@ Priority: 80.5/100</description>
         <name>NG-000006 (P80.3)</name>
         <description>ID: NG-000006
 Location: Alkaleri, Bauchi
-Area: 39.222 ha
+Area: 39.22 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.704
@@ -225,7 +225,7 @@ Priority: 80.3/100</description>
         <name>NG-000006 Perimeter</name>
         <description>ID: NG-000006
 Location: Alkaleri, Bauchi
-Area: 39.222 ha
+Area: 39.22 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.704
@@ -247,7 +247,7 @@ Priority: 80.3/100</description>
         <name>NG-000007 (P79.9)</name>
         <description>ID: NG-000007
 Location: Guyuk, Adamawa
-Area: 341.113 ha
+Area: 341.11 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.673
@@ -263,7 +263,7 @@ Priority: 79.9/100</description>
         <name>NG-000007 Perimeter</name>
         <description>ID: NG-000007
 Location: Guyuk, Adamawa
-Area: 341.113 ha
+Area: 341.11 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.673
@@ -285,13 +285,13 @@ Priority: 79.9/100</description>
         <name>NG-000008 (P75.3)</name>
         <description>ID: NG-000008
 Location: Etsako West, Edo
-Area: 44.157 ha
+Area: 44.16 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.683
 2021-2026 Cleared: 6.8%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-71, QL-58589, QL-57700, ML-729
+Titles: ML-71, QL-58589, ML-72, QL-57700
 Holders: Freedom Industries Limited, SETRACO NIGERIA LIMITED, BABA ROCKS NIGERIA LIMITED
 Priority: 75.3/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -301,13 +301,13 @@ Priority: 75.3/100</description>
         <name>NG-000008 Perimeter</name>
         <description>ID: NG-000008
 Location: Etsako West, Edo
-Area: 44.157 ha
+Area: 44.16 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.683
 2021-2026 Cleared: 6.8%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-71, QL-58589, QL-57700, ML-729
+Titles: ML-71, QL-58589, ML-72, QL-57700
 Holders: Freedom Industries Limited, SETRACO NIGERIA LIMITED, BABA ROCKS NIGERIA LIMITED
 Priority: 75.3/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -329,7 +329,7 @@ Signature: carbonate_or_granite_quarry
 Activity Score: 0.702
 2021-2026 Cleared: 3.6%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-71, QL-58589, QL-57700, ML-729
+Titles: ML-71, QL-58589, ML-72, QL-57700
 Holders: Freedom Industries Limited, SETRACO NIGERIA LIMITED, BABA ROCKS NIGERIA LIMITED
 Priority: 75.0/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -345,7 +345,7 @@ Signature: carbonate_or_granite_quarry
 Activity Score: 0.702
 2021-2026 Cleared: 3.6%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-71, QL-58589, QL-57700, ML-729
+Titles: ML-71, QL-58589, ML-72, QL-57700
 Holders: Freedom Industries Limited, SETRACO NIGERIA LIMITED, BABA ROCKS NIGERIA LIMITED
 Priority: 75.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -361,14 +361,14 @@ Priority: 75.0/100</description>
         <name>NG-000010 (P74.2)</name>
         <description>ID: NG-000010
 Location: Oshimili North, Delta
-Area: 82.639 ha
+Area: 82.64 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-59297, SSML-31136, SSML-44670, SSML-59533
-Holders: PETOKEMP ESTATE SOLUTION LTD, Onwudinjo Francis Nnamdi, RIGHT ANGLE INTEGRATED SERVICES LIMITED
+Titles: SSML-59297, SSML-62296, SSML-31136, SSML-44670
+Holders: PETOKEMP ESTATE SOLUTION LTD, IJELE AIKA &amp; SONS, Onwudinjo Francis Nnamdi
 Priority: 74.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.64809,6.21027,0</coordinates></Point>
@@ -377,14 +377,14 @@ Priority: 74.2/100</description>
         <name>NG-000010 Perimeter</name>
         <description>ID: NG-000010
 Location: Oshimili North, Delta
-Area: 82.639 ha
+Area: 82.64 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-59297, SSML-31136, SSML-44670, SSML-59533
-Holders: PETOKEMP ESTATE SOLUTION LTD, Onwudinjo Francis Nnamdi, RIGHT ANGLE INTEGRATED SERVICES LIMITED
+Titles: SSML-59297, SSML-62296, SSML-31136, SSML-44670
+Holders: PETOKEMP ESTATE SOLUTION LTD, IJELE AIKA &amp; SONS, Onwudinjo Francis Nnamdi
 Priority: 74.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -399,14 +399,14 @@ Priority: 74.2/100</description>
         <name>NG-000011 (P74.0)</name>
         <description>ID: NG-000011
 Location: Funakaye, Gombe
-Area: 66.855 ha
+Area: 66.86 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.688
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-20262, ML-20264, ML-223, SSML-43338
-Holders: Ashaka Cement PLC Limited, IQRAA UNIVERSAL VENTURES
+Cadastre Status: title_probable
+Titles: ML-20262, ML-20264, ML-223, ML-6
+Holders: Ashaka Cement PLC Limited
 Priority: 74.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>11.45157,10.93720,0</coordinates></Point>
@@ -415,14 +415,14 @@ Priority: 74.0/100</description>
         <name>NG-000011 Perimeter</name>
         <description>ID: NG-000011
 Location: Funakaye, Gombe
-Area: 66.855 ha
+Area: 66.86 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.688
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-20262, ML-20264, ML-223, SSML-43338
-Holders: Ashaka Cement PLC Limited, IQRAA UNIVERSAL VENTURES
+Cadastre Status: title_probable
+Titles: ML-20262, ML-20264, ML-223, ML-6
+Holders: Ashaka Cement PLC Limited
 Priority: 74.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -437,7 +437,7 @@ Priority: 74.0/100</description>
         <name>NG-000012 (P71.2)</name>
         <description>ID: NG-000012
 Location: Lokoja, Kogi
-Area: 355.336 ha
+Area: 355.34 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -453,7 +453,7 @@ Priority: 71.2/100</description>
         <name>NG-000012 Perimeter</name>
         <description>ID: NG-000012
 Location: Lokoja, Kogi
-Area: 355.336 ha
+Area: 355.34 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -475,14 +475,14 @@ Priority: 71.2/100</description>
         <name>NG-000013 (P71.2)</name>
         <description>ID: NG-000013
 Location: Pategi, Kwara
-Area: 103.593 ha
+Area: 103.59 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-67787, SSML-40475, SSML-38630, SSML-40717
-Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, ASHMALBIR NIGERIA LTD, agindi Mines Limited
+Titles: ML-41022, ML-70265, ML-67787, SSML-65787
+Holders: El-tahdam Kakakfu Mines Ltd, RAYCORP NIGERIA LIMITED, RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD
 Priority: 71.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>5.83409,8.44349,0</coordinates></Point>
@@ -491,14 +491,14 @@ Priority: 71.2/100</description>
         <name>NG-000013 Perimeter</name>
         <description>ID: NG-000013
 Location: Pategi, Kwara
-Area: 103.593 ha
+Area: 103.59 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-67787, SSML-40475, SSML-38630, SSML-40717
-Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, ASHMALBIR NIGERIA LTD, agindi Mines Limited
+Titles: ML-41022, ML-70265, ML-67787, SSML-65787
+Holders: El-tahdam Kakakfu Mines Ltd, RAYCORP NIGERIA LIMITED, RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD
 Priority: 71.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -513,14 +513,14 @@ Priority: 71.2/100</description>
         <name>NG-000014 (P71.2)</name>
         <description>ID: NG-000014
 Location: Yola South, Adamawa
-Area: 62.352 ha
+Area: 62.35 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-14893, SSML-63757, SSML-63758, SSML-63759
-Holders: A.S Yadin Nig Ltd, ALHAJI MAIWADA BABA ALHAJI
+Titles: SSML-14893, SSML-67540, EL-70192, SSML-63757
+Holders: A.S Yadin Nig Ltd, HYDRO SOURCE AND RESOURCE NIGERIA LIMITED, TERRAFORGE MINING LIMITED
 Priority: 71.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>12.38615,9.30127,0</coordinates></Point>
@@ -529,14 +529,14 @@ Priority: 71.2/100</description>
         <name>NG-000014 Perimeter</name>
         <description>ID: NG-000014
 Location: Yola South, Adamawa
-Area: 62.352 ha
+Area: 62.35 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-14893, SSML-63757, SSML-63758, SSML-63759
-Holders: A.S Yadin Nig Ltd, ALHAJI MAIWADA BABA ALHAJI
+Titles: SSML-14893, SSML-67540, EL-70192, SSML-63757
+Holders: A.S Yadin Nig Ltd, HYDRO SOURCE AND RESOURCE NIGERIA LIMITED, TERRAFORGE MINING LIMITED
 Priority: 71.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -551,7 +551,7 @@ Priority: 71.2/100</description>
         <name>NG-000015 (P71.2)</name>
         <description>ID: NG-000015
 Location: Lokoja, Kogi
-Area: 44.981 ha
+Area: 44.98 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -567,7 +567,7 @@ Priority: 71.2/100</description>
         <name>NG-000015 Perimeter</name>
         <description>ID: NG-000015
 Location: Lokoja, Kogi
-Area: 44.981 ha
+Area: 44.98 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -589,7 +589,7 @@ Priority: 71.2/100</description>
         <name>NG-000016 (P70.9)</name>
         <description>ID: NG-000016
 Location: Abuja Municipal, FCT
-Area: 33.678 ha
+Area: 33.68 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -605,7 +605,7 @@ Priority: 70.9/100</description>
         <name>NG-000016 Perimeter</name>
         <description>ID: NG-000016
 Location: Abuja Municipal, FCT
-Area: 33.678 ha
+Area: 33.68 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -627,14 +627,14 @@ Priority: 70.9/100</description>
         <name>NG-000017 (P70.2)</name>
         <description>ID: NG-000017
 Location: Bebeji, Kano
-Area: 37.156 ha
+Area: 37.16 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-69375, QL-64768, SSML-57309, SSML-45020
-Holders: IUM DYNAMIC CONCEPT LTD, RAHAMA INTERGRATED FARMS LTD, MARAFA KUDAFI
+Titles: QL-69375, SSML-57309, SSML-45020, SSML-54556
+Holders: IUM DYNAMIC CONCEPT LTD, MARAFA KUDAFI, GUIDED BIZ SOLUTIONS NIG. LTD
 Priority: 70.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.31152,11.60733,0</coordinates></Point>
@@ -643,14 +643,14 @@ Priority: 70.2/100</description>
         <name>NG-000017 Perimeter</name>
         <description>ID: NG-000017
 Location: Bebeji, Kano
-Area: 37.156 ha
+Area: 37.16 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-69375, QL-64768, SSML-57309, SSML-45020
-Holders: IUM DYNAMIC CONCEPT LTD, RAHAMA INTERGRATED FARMS LTD, MARAFA KUDAFI
+Titles: QL-69375, SSML-57309, SSML-45020, SSML-54556
+Holders: IUM DYNAMIC CONCEPT LTD, MARAFA KUDAFI, GUIDED BIZ SOLUTIONS NIG. LTD
 Priority: 70.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -665,7 +665,7 @@ Priority: 70.2/100</description>
         <name>NG-000018 (P69.5)</name>
         <description>ID: NG-000018
 Location: Guyuk, Adamawa
-Area: 35.303 ha
+Area: 35.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -681,7 +681,7 @@ Priority: 69.5/100</description>
         <name>NG-000018 Perimeter</name>
         <description>ID: NG-000018
 Location: Guyuk, Adamawa
-Area: 35.303 ha
+Area: 35.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -703,7 +703,7 @@ Priority: 69.5/100</description>
         <name>NG-000019 (P69.5)</name>
         <description>ID: NG-000019
 Location: Song, Adamawa
-Area: 10.267 ha
+Area: 10.27 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.672
@@ -719,7 +719,7 @@ Priority: 69.5/100</description>
         <name>NG-000019 Perimeter</name>
         <description>ID: NG-000019
 Location: Song, Adamawa
-Area: 10.267 ha
+Area: 10.27 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.672
@@ -741,14 +741,14 @@ Priority: 69.5/100</description>
         <name>NG-000020 (P69.2)</name>
         <description>ID: NG-000020
 Location: Lokoja, Kogi
-Area: 34.481 ha
+Area: 34.48 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-18533, ML-2348, QL-71523, ML-2349
-Holders: PREMIUM AICO MINES LIMITED, Niomco, MINING SIGNATURE CONSULT LTD
+Titles: ML-45625, QL-71523, QL-66679, ML-18533
+Holders: TRIAX COMPANY NIGERIA LIMITED, MINING SIGNATURE CONSULT LTD, CONSAL GENESYS LIMITED
 Priority: 69.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.46128,7.88710,0</coordinates></Point>
@@ -757,14 +757,14 @@ Priority: 69.2/100</description>
         <name>NG-000020 Perimeter</name>
         <description>ID: NG-000020
 Location: Lokoja, Kogi
-Area: 34.481 ha
+Area: 34.48 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-18533, ML-2348, QL-71523, ML-2349
-Holders: PREMIUM AICO MINES LIMITED, Niomco, MINING SIGNATURE CONSULT LTD
+Titles: ML-45625, QL-71523, QL-66679, ML-18533
+Holders: TRIAX COMPANY NIGERIA LIMITED, MINING SIGNATURE CONSULT LTD, CONSAL GENESYS LIMITED
 Priority: 69.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -779,7 +779,7 @@ Priority: 69.2/100</description>
         <name>NG-000021 (P68.0)</name>
         <description>ID: NG-000021
 Location: Wasagu-Danko, Kebbi
-Area: 30.946 ha
+Area: 30.95 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -795,7 +795,7 @@ Priority: 68.0/100</description>
         <name>NG-000021 Perimeter</name>
         <description>ID: NG-000021
 Location: Wasagu-Danko, Kebbi
-Area: 30.946 ha
+Area: 30.95 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -817,14 +817,14 @@ Priority: 68.0/100</description>
         <name>NG-000022 (P67.9)</name>
         <description>ID: NG-000022
 Location: Alkaleri, Bauchi
-Area: 30.632 ha
+Area: 30.63 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-31406, SSML-54470, SSML-56908, SSML-54034
-Holders: Adahally Mining &amp; General Business Ltd, ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD
+Titles: ML-29075, ML-36200, ML-27599, SSML-31406
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, BAUCHI MINING SYNERGY AND EXPLORATION LIMITED, Adahally Mining &amp; General Business Ltd
 Priority: 67.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>10.81610,9.60416,0</coordinates></Point>
@@ -833,14 +833,14 @@ Priority: 67.9/100</description>
         <name>NG-000022 Perimeter</name>
         <description>ID: NG-000022
 Location: Alkaleri, Bauchi
-Area: 30.632 ha
+Area: 30.63 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-31406, SSML-54470, SSML-56908, SSML-54034
-Holders: Adahally Mining &amp; General Business Ltd, ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD
+Titles: ML-29075, ML-36200, ML-27599, SSML-31406
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, BAUCHI MINING SYNERGY AND EXPLORATION LIMITED, Adahally Mining &amp; General Business Ltd
 Priority: 67.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -855,14 +855,14 @@ Priority: 67.9/100</description>
         <name>NG-000023 (P67.5)</name>
         <description>ID: NG-000023
 Location: Gujba, Yobe
-Area: 29.478 ha
+Area: 29.48 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-61546, SSML-34148, SSML-57623, EL-68641
-Holders: MAUFAS &amp; SONS STANDARD LTD, FIRST SAHEL MINERAL RESOURCES LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED
+Titles: SSML-57623, SSML-61546, SSML-34148, EL-70513
+Holders: HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED, MAUFAS &amp; SONS STANDARD LTD, FIRST SAHEL MINERAL RESOURCES LTD
 Priority: 67.5/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>12.04557,11.16895,0</coordinates></Point>
@@ -871,14 +871,14 @@ Priority: 67.5/100</description>
         <name>NG-000023 Perimeter</name>
         <description>ID: NG-000023
 Location: Gujba, Yobe
-Area: 29.478 ha
+Area: 29.48 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-61546, SSML-34148, SSML-57623, EL-68641
-Holders: MAUFAS &amp; SONS STANDARD LTD, FIRST SAHEL MINERAL RESOURCES LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED
+Titles: SSML-57623, SSML-61546, SSML-34148, EL-70513
+Holders: HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED, MAUFAS &amp; SONS STANDARD LTD, FIRST SAHEL MINERAL RESOURCES LTD
 Priority: 67.5/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -893,7 +893,7 @@ Priority: 67.5/100</description>
         <name>NG-000024 (P66.8)</name>
         <description>ID: NG-000024
 Location: Oshimili North, Delta
-Area: 18.798 ha
+Area: 18.8 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.7
@@ -909,7 +909,7 @@ Priority: 66.8/100</description>
         <name>NG-000024 Perimeter</name>
         <description>ID: NG-000024
 Location: Oshimili North, Delta
-Area: 18.798 ha
+Area: 18.8 ha
 Tier: tier_3_multi_source_active
 Signature: iron_laterite_cut
 Activity Score: 0.7
@@ -931,13 +931,13 @@ Priority: 66.8/100</description>
         <name>NG-000025 (P66.2)</name>
         <description>ID: NG-000025
 Location: Atiba, Oyo
-Area: 25.926 ha
+Area: 25.93 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-66836, SSML-64975, EL-67952, EL-67955
+Titles: QL-66836, SSML-64975, EL-67955, EL-67952
 Holders: OLA JESU NI VENTURES, LASISI RAFIU JIMOH, EAGLE LITHIUM LIMITED
 Priority: 66.2/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -947,13 +947,13 @@ Priority: 66.2/100</description>
         <name>NG-000025 Perimeter</name>
         <description>ID: NG-000025
 Location: Atiba, Oyo
-Area: 25.926 ha
+Area: 25.93 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-66836, SSML-64975, EL-67952, EL-67955
+Titles: QL-66836, SSML-64975, EL-67955, EL-67952
 Holders: OLA JESU NI VENTURES, LASISI RAFIU JIMOH, EAGLE LITHIUM LIMITED
 Priority: 66.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -969,7 +969,7 @@ Priority: 66.2/100</description>
         <name>NG-000026 (P66.2)</name>
         <description>ID: NG-000026
 Location: Lokoja, Kogi
-Area: 25.729 ha
+Area: 25.73 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -985,7 +985,7 @@ Priority: 66.2/100</description>
         <name>NG-000026 Perimeter</name>
         <description>ID: NG-000026
 Location: Lokoja, Kogi
-Area: 25.729 ha
+Area: 25.73 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -1007,7 +1007,7 @@ Priority: 66.2/100</description>
         <name>NG-000027 (P66.1)</name>
         <description>ID: NG-000027
 Location: Jos South, Plateau
-Area: 25.675 ha
+Area: 25.68 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -1023,7 +1023,7 @@ Priority: 66.1/100</description>
         <name>NG-000027 Perimeter</name>
         <description>ID: NG-000027
 Location: Jos South, Plateau
-Area: 25.675 ha
+Area: 25.68 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -1045,14 +1045,14 @@ Priority: 66.1/100</description>
         <name>NG-000028 (P65.2)</name>
         <description>ID: NG-000028
 Location: Lokoja, Kogi
-Area: 691.243 ha
+Area: 691.24 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-20, ML-491, ML-18451, ML-18477
-Holders: Jakura Marble Industries Limited, Obajana Cement Plc Inc, Dangote Industries Limited
+Cadastre Status: title_probable
+Titles: ML-26128, ML-19014, ML-18495, ML-20378
+Holders: Obajana Cement Plc Inc, Dangote Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.44221,8.00189,0</coordinates></Point>
@@ -1061,14 +1061,14 @@ Priority: 65.2/100</description>
         <name>NG-000028 Perimeter</name>
         <description>ID: NG-000028
 Location: Lokoja, Kogi
-Area: 691.243 ha
+Area: 691.24 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-20, ML-491, ML-18451, ML-18477
-Holders: Jakura Marble Industries Limited, Obajana Cement Plc Inc, Dangote Industries Limited
+Cadastre Status: title_probable
+Titles: ML-26128, ML-19014, ML-18495, ML-20378
+Holders: Obajana Cement Plc Inc, Dangote Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1083,14 +1083,14 @@ Priority: 65.2/100</description>
         <name>NG-000029 (P65.2)</name>
         <description>ID: NG-000029
 Location: Etsako East, Edo
-Area: 216.638 ha
+Area: 216.64 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-14010, ML-2541, QL-61885, QL-19143
-Holders: DIBECS INDUSTRIES LIMITED, Dangote Industries Limited, DANGOTE INDUSTRIES LIMITED
+Cadastre Status: title_probable
+Titles: QL-62226, ML-59472, QL-33275, QL-38922
+Holders: OBU CEMENT COMPANY LIMITED, Bua International Limited, BUA INTERNATIONAL LIMITED
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.35616,7.32298,0</coordinates></Point>
@@ -1099,14 +1099,14 @@ Priority: 65.2/100</description>
         <name>NG-000029 Perimeter</name>
         <description>ID: NG-000029
 Location: Etsako East, Edo
-Area: 216.638 ha
+Area: 216.64 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-14010, ML-2541, QL-61885, QL-19143
-Holders: DIBECS INDUSTRIES LIMITED, Dangote Industries Limited, DANGOTE INDUSTRIES LIMITED
+Cadastre Status: title_probable
+Titles: QL-62226, ML-59472, QL-33275, QL-38922
+Holders: OBU CEMENT COMPANY LIMITED, Bua International Limited, BUA INTERNATIONAL LIMITED
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1121,14 +1121,14 @@ Priority: 65.2/100</description>
         <name>NG-000030 (P65.2)</name>
         <description>ID: NG-000030
 Location: Ewekoro, Ogun
-Area: 135.581 ha
+Area: 135.58 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-21606, ML-40544, ML-25272, ML-419
-Holders: Grand Manufacturers Nigeria Limited, Land Afrique Nigeria Ltd, Southport Cement Ltd
+Titles: ML-1, ML-5, ML-8, ML-583
+Holders: West African Portland Cement Plc
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>3.07365,6.98445,0</coordinates></Point>
@@ -1137,14 +1137,14 @@ Priority: 65.2/100</description>
         <name>NG-000030 Perimeter</name>
         <description>ID: NG-000030
 Location: Ewekoro, Ogun
-Area: 135.581 ha
+Area: 135.58 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-21606, ML-40544, ML-25272, ML-419
-Holders: Grand Manufacturers Nigeria Limited, Land Afrique Nigeria Ltd, Southport Cement Ltd
+Titles: ML-1, ML-5, ML-8, ML-583
+Holders: West African Portland Cement Plc
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1159,14 +1159,14 @@ Priority: 65.2/100</description>
         <name>NG-000031 (P65.2)</name>
         <description>ID: NG-000031
 Location: Gboko, Benue
-Area: 77.127 ha
+Area: 77.13 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-53341, QL-72415, ML-31123, QL-68201
-Holders: Barclays Gedi Industries Nigeria Limited, BAUHAUS GLOBAL INVESTMENT NIGERIA LIMITED, Hawka Mning and Engineering Limited
+Cadastre Status: title_probable
+Titles: QL-10724, ML-26861, ML-26862, ML-20378
+Holders: Benue Cement Company Plc Plc, Dangote Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.97607,7.40465,0</coordinates></Point>
@@ -1175,14 +1175,14 @@ Priority: 65.2/100</description>
         <name>NG-000031 Perimeter</name>
         <description>ID: NG-000031
 Location: Gboko, Benue
-Area: 77.127 ha
+Area: 77.13 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-53341, QL-72415, ML-31123, QL-68201
-Holders: Barclays Gedi Industries Nigeria Limited, BAUHAUS GLOBAL INVESTMENT NIGERIA LIMITED, Hawka Mning and Engineering Limited
+Cadastre Status: title_probable
+Titles: QL-10724, ML-26861, ML-26862, ML-20378
+Holders: Benue Cement Company Plc Plc, Dangote Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1197,14 +1197,14 @@ Priority: 65.2/100</description>
         <name>NG-000032 (P65.2)</name>
         <description>ID: NG-000032
 Location: Yewa North, Ogun
-Area: 63.114 ha
+Area: 63.11 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-419, ML-21606, QL-45765, ML-25272
-Holders: Purechem Nigeria Limited, Grand Manufacturers Nigeria Limited, EBENEZER AINA ENTERPRISES
+Cadastre Status: title_probable
+Titles: QL-58085, QL-19225, QL-19223, QL-19224
+Holders: DANGOTE INDUSTRIES LIMITED, Dangote Industries Limited, Dangote Industries Ltd
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>3.02959,6.99331,0</coordinates></Point>
@@ -1213,14 +1213,14 @@ Priority: 65.2/100</description>
         <name>NG-000032 Perimeter</name>
         <description>ID: NG-000032
 Location: Yewa North, Ogun
-Area: 63.114 ha
+Area: 63.11 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
-Cadastre Status: candidate_extraction_titles
-Titles: ML-419, ML-21606, QL-45765, ML-25272
-Holders: Purechem Nigeria Limited, Grand Manufacturers Nigeria Limited, EBENEZER AINA ENTERPRISES
+Cadastre Status: title_probable
+Titles: QL-58085, QL-19225, QL-19223, QL-19224
+Holders: DANGOTE INDUSTRIES LIMITED, Dangote Industries Limited, Dangote Industries Ltd
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1235,13 +1235,13 @@ Priority: 65.2/100</description>
         <name>NG-000033 (P65.2)</name>
         <description>ID: NG-000033
 Location: Ankpa, Kogi
-Area: 45.392 ha
+Area: 45.39 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-60518, ML-39958, ML-9266, ML-9182
+Titles: ML-60518, ML-39958, ML-9266, SSML-62942
 Holders: DANGOTE INDUSTRIES LIMITED, NEXTSTONE WORKS LIMITED, Mining and Carbonisation Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -1251,13 +1251,13 @@ Priority: 65.2/100</description>
         <name>NG-000033 Perimeter</name>
         <description>ID: NG-000033
 Location: Ankpa, Kogi
-Area: 45.392 ha
+Area: 45.39 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-60518, ML-39958, ML-9266, ML-9182
+Titles: ML-60518, ML-39958, ML-9266, SSML-62942
 Holders: DANGOTE INDUSTRIES LIMITED, NEXTSTONE WORKS LIMITED, Mining and Carbonisation Industries Limited
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -1273,13 +1273,13 @@ Priority: 65.2/100</description>
         <name>NG-000034 (P65.2)</name>
         <description>ID: NG-000034
 Location: Umu-Nneochi, Abia
-Area: 43.087 ha
+Area: 43.09 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-58170, QL-63089, QL-62554, QL-65199
+Titles: QL-58170, QL-63089, QL-62554, QL-70335
 Holders: FOUNDATION STONE MINING CO. LTD, GREATWALL CONSTRUCTION COMPANY NIGERIA LIMITED, LIMEI INTERNATIONAL CO. NIGERIA LIMITED
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -1289,13 +1289,13 @@ Priority: 65.2/100</description>
         <name>NG-000034 Perimeter</name>
         <description>ID: NG-000034
 Location: Umu-Nneochi, Abia
-Area: 43.087 ha
+Area: 43.09 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-58170, QL-63089, QL-62554, QL-65199
+Titles: QL-58170, QL-63089, QL-62554, QL-70335
 Holders: FOUNDATION STONE MINING CO. LTD, GREATWALL CONSTRUCTION COMPANY NIGERIA LIMITED, LIMEI INTERNATIONAL CO. NIGERIA LIMITED
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -1311,14 +1311,14 @@ Priority: 65.2/100</description>
         <name>NG-000035 (P65.2)</name>
         <description>ID: NG-000035
 Location: Ivo, Ebonyi
-Area: 42.588 ha
+Area: 42.59 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-29525, QL-55107, QL-27690, QL-61871
-Holders: Crushed Rock Industries Nigeria Limited, CHUBY-ZION INDUSTRY NIGERIA LIMITED, ZOTMANN MINING LIMITED
+Titles: QL-29525, QL-55107, SSML-58278, QL-27690
+Holders: Crushed Rock Industries Nigeria Limited, CHUBY-ZION INDUSTRY NIGERIA LIMITED, CEADAD GLOBAL CONCEPTS LTD
 Priority: 65.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.58025,5.95381,0</coordinates></Point>
@@ -1327,14 +1327,14 @@ Priority: 65.2/100</description>
         <name>NG-000035 Perimeter</name>
         <description>ID: NG-000035
 Location: Ivo, Ebonyi
-Area: 42.588 ha
+Area: 42.59 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-29525, QL-55107, QL-27690, QL-61871
-Holders: Crushed Rock Industries Nigeria Limited, CHUBY-ZION INDUSTRY NIGERIA LIMITED, ZOTMANN MINING LIMITED
+Titles: QL-29525, QL-55107, SSML-58278, QL-27690
+Holders: Crushed Rock Industries Nigeria Limited, CHUBY-ZION INDUSTRY NIGERIA LIMITED, CEADAD GLOBAL CONCEPTS LTD
 Priority: 65.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1355,8 +1355,8 @@ Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-54470, SSML-56908, SSML-31406, SSML-65620
-Holders: ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD, Adahally Mining &amp; General Business Ltd
+Titles: ML-29075, ML-36200, SSML-29363, SSML-54470
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, Twinfield Mining &amp; Investment Ltd, ASHFAHAR GLOBAL SERVICES LTD
 Priority: 65.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>10.80440,9.60802,0</coordinates></Point>
@@ -1371,8 +1371,8 @@ Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-54470, SSML-56908, SSML-31406, SSML-65620
-Holders: ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD, Adahally Mining &amp; General Business Ltd
+Titles: ML-29075, ML-36200, SSML-29363, SSML-54470
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, Twinfield Mining &amp; Investment Ltd, ASHFAHAR GLOBAL SERVICES LTD
 Priority: 65.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1387,7 +1387,7 @@ Priority: 65.0/100</description>
         <name>NG-000037 (P64.6)</name>
         <description>ID: NG-000037
 Location: Talata Mafara, Zamfara
-Area: 8.559 ha
+Area: 8.56 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.79
@@ -1403,7 +1403,7 @@ Priority: 64.6/100</description>
         <name>NG-000037 Perimeter</name>
         <description>ID: NG-000037
 Location: Talata Mafara, Zamfara
-Area: 8.559 ha
+Area: 8.56 ha
 Tier: tier_3_multi_source_active
 Signature: carbonate_or_granite_quarry
 Activity Score: 0.79
@@ -1425,14 +1425,14 @@ Priority: 64.6/100</description>
         <name>NG-000038 (P64.5)</name>
         <description>ID: NG-000038
 Location: Abuja Municipal, FCT
-Area: 20.962 ha
+Area: 20.96 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-34566, QL-70496, ML-45480, QL-16955
-Holders: MATRIX FERTILIZER LIMITED, LONGZEE INVESTMENT LTD, Hong Yun Sublime International Nigeria Limited
+Titles: ML-45480, QL-34566, QL-70496, ML-64890
+Holders: Hong Yun Sublime International Nigeria Limited, MATRIX FERTILIZER LIMITED, LONGZEE INVESTMENT LTD
 Priority: 64.5/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.32131,8.92168,0</coordinates></Point>
@@ -1441,14 +1441,14 @@ Priority: 64.5/100</description>
         <name>NG-000038 Perimeter</name>
         <description>ID: NG-000038
 Location: Abuja Municipal, FCT
-Area: 20.962 ha
+Area: 20.96 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-34566, QL-70496, ML-45480, QL-16955
-Holders: MATRIX FERTILIZER LIMITED, LONGZEE INVESTMENT LTD, Hong Yun Sublime International Nigeria Limited
+Titles: ML-45480, QL-34566, QL-70496, ML-64890
+Holders: Hong Yun Sublime International Nigeria Limited, MATRIX FERTILIZER LIMITED, LONGZEE INVESTMENT LTD
 Priority: 64.5/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1463,7 +1463,7 @@ Priority: 64.5/100</description>
         <name>NG-000039 (P64.5)</name>
         <description>ID: NG-000039
 Location: Abuja Municipal, FCT
-Area: 16.581 ha
+Area: 16.58 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.729
@@ -1479,7 +1479,7 @@ Priority: 64.5/100</description>
         <name>NG-000039 Perimeter</name>
         <description>ID: NG-000039
 Location: Abuja Municipal, FCT
-Area: 16.581 ha
+Area: 16.58 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.729
@@ -1507,8 +1507,8 @@ Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61221, ML-887, SSML-61222, SSML-65930
-Holders: RAY PAUM INVESTMENT LIMITED, Ashaka Cement PLC Limited, ALH. ADAMU SANI &amp; SONS
+Titles: QL-59725, SSML-30017, SSML-65930, QL-61221
+Holders: LAKWAM INTERNATIONAL LIMITED, KOP AND PATON NIG LTD, ALH. ADAMU SANI &amp; SONS
 Priority: 64.4/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>11.14713,9.98871,0</coordinates></Point>
@@ -1523,8 +1523,8 @@ Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61221, ML-887, SSML-61222, SSML-65930
-Holders: RAY PAUM INVESTMENT LIMITED, Ashaka Cement PLC Limited, ALH. ADAMU SANI &amp; SONS
+Titles: QL-59725, SSML-30017, SSML-65930, QL-61221
+Holders: LAKWAM INTERNATIONAL LIMITED, KOP AND PATON NIG LTD, ALH. ADAMU SANI &amp; SONS
 Priority: 64.4/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1539,7 +1539,7 @@ Priority: 64.4/100</description>
         <name>NG-000041 (P64.1)</name>
         <description>ID: NG-000041
 Location: Odeda, Ogun
-Area: 37.056 ha
+Area: 37.06 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -1555,7 +1555,7 @@ Priority: 64.1/100</description>
         <name>NG-000041 Perimeter</name>
         <description>ID: NG-000041
 Location: Odeda, Ogun
-Area: 37.056 ha
+Area: 37.06 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
@@ -1577,14 +1577,14 @@ Priority: 64.1/100</description>
         <name>NG-000042 (P63.7)</name>
         <description>ID: NG-000042
 Location: Bagudu, Kebbi
-Area: 18.654 ha
+Area: 18.65 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-24406, SSML-42948, EL-61437, EL-61436
-Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PARKA OIL &amp; GAS LIMITED
+Titles: ML-24406, SSML-42948, EL-70253, EL-67064
+Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PRIMECORE MINERALS LTD
 Priority: 63.7/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>3.73166,11.02215,0</coordinates></Point>
@@ -1593,14 +1593,14 @@ Priority: 63.7/100</description>
         <name>NG-000042 Perimeter</name>
         <description>ID: NG-000042
 Location: Bagudu, Kebbi
-Area: 18.654 ha
+Area: 18.65 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-24406, SSML-42948, EL-61437, EL-61436
-Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PARKA OIL &amp; GAS LIMITED
+Titles: ML-24406, SSML-42948, EL-70253, EL-67064
+Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PRIMECORE MINERALS LTD
 Priority: 63.7/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1615,7 +1615,7 @@ Priority: 63.7/100</description>
         <name>NG-000043 (P63.5)</name>
         <description>ID: NG-000043
 Location: Abuja Municipal, FCT
-Area: 14.918 ha
+Area: 14.92 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.704
@@ -1631,7 +1631,7 @@ Priority: 63.5/100</description>
         <name>NG-000043 Perimeter</name>
         <description>ID: NG-000043
 Location: Abuja Municipal, FCT
-Area: 14.918 ha
+Area: 14.92 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.704
@@ -1653,13 +1653,13 @@ Priority: 63.5/100</description>
         <name>NG-000044 (P62.6)</name>
         <description>ID: NG-000044
 Location: Aninri, Enugu
-Area: 32.601 ha
+Area: 32.6 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-59905, QL-55107, QL-29525, QL-27690
+Titles: QL-59905, QL-55107, QL-29525, SSML-58278
 Holders: CHINA ORIENTAL MINING NIG LTD, CHUBY-ZION INDUSTRY NIGERIA LIMITED, Crushed Rock Industries Nigeria Limited
 Priority: 62.6/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -1669,13 +1669,13 @@ Priority: 62.6/100</description>
         <name>NG-000044 Perimeter</name>
         <description>ID: NG-000044
 Location: Aninri, Enugu
-Area: 32.601 ha
+Area: 32.6 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-59905, QL-55107, QL-29525, QL-27690
+Titles: QL-59905, QL-55107, QL-29525, SSML-58278
 Holders: CHINA ORIENTAL MINING NIG LTD, CHUBY-ZION INDUSTRY NIGERIA LIMITED, Crushed Rock Industries Nigeria Limited
 Priority: 62.6/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -1691,14 +1691,14 @@ Priority: 62.6/100</description>
         <name>NG-000045 (P62.5)</name>
         <description>ID: NG-000045
 Location: Atakunmosa West, Osun
-Area: 16.664 ha
+Area: 16.66 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.73
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-30894, SSML-53681, SSML-53682, SSML-63516
-Holders: Kopek Construction Limited, CENTRAL RESEARCH AND DIAGNOSTIC LABORATORY LTD, MOJEC INTERNATIONAL LIMITED
+Titles: QL-30894, SSML-29387, SSML-30732, SSML-63516
+Holders: Kopek Construction Limited, Gladwyn Investment Company Ltd, Mojec International Limited
 Priority: 62.5/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.60706,7.56705,0</coordinates></Point>
@@ -1707,14 +1707,14 @@ Priority: 62.5/100</description>
         <name>NG-000045 Perimeter</name>
         <description>ID: NG-000045
 Location: Atakunmosa West, Osun
-Area: 16.664 ha
+Area: 16.66 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.73
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-30894, SSML-53681, SSML-53682, SSML-63516
-Holders: Kopek Construction Limited, CENTRAL RESEARCH AND DIAGNOSTIC LABORATORY LTD, MOJEC INTERNATIONAL LIMITED
+Titles: QL-30894, SSML-29387, SSML-30732, SSML-63516
+Holders: Kopek Construction Limited, Gladwyn Investment Company Ltd, Mojec International Limited
 Priority: 62.5/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1729,14 +1729,14 @@ Priority: 62.5/100</description>
         <name>NG-000046 (P61.9)</name>
         <description>ID: NG-000046
 Location: Ajaokuta, Kogi
-Area: 30.691 ha
+Area: 30.69 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-725, ML-36464, QL-59447, QL-32874
-Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, AVOOKEE PETROLEUM LIMITED
+Titles: ML-727, ML-725, ML-36464, QL-45291
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, HEBRON CARES NIGERIA LIMITED
 Priority: 61.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.67008,7.52023,0</coordinates></Point>
@@ -1745,14 +1745,14 @@ Priority: 61.9/100</description>
         <name>NG-000046 Perimeter</name>
         <description>ID: NG-000046
 Location: Ajaokuta, Kogi
-Area: 30.691 ha
+Area: 30.69 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-725, ML-36464, QL-59447, QL-32874
-Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, AVOOKEE PETROLEUM LIMITED
+Titles: ML-727, ML-725, ML-36464, QL-45291
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, HEBRON CARES NIGERIA LIMITED
 Priority: 61.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1767,14 +1767,14 @@ Priority: 61.9/100</description>
         <name>NG-000047 (P61.8)</name>
         <description>ID: NG-000047
 Location: Gashaka, Taraba
-Area: 15.411 ha
+Area: 15.41 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.711
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-16520, SSML-60931, SSML-66863, SSML-62480
-Holders: S.C.C Nig Ltd, HARRICK GLOBAL INVESTMENT NIG LTD, AWAL INVESTMENTS LIMITED
+Titles: QL-16520, SSML-66863, SSML-62480, SSML-66834
+Holders: S.C.C Nig Ltd, AWAL INVESTMENTS LIMITED, A.A BALI MINING COMPANY LIMITED
 Priority: 61.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>11.38467,7.50876,0</coordinates></Point>
@@ -1783,14 +1783,14 @@ Priority: 61.8/100</description>
         <name>NG-000047 Perimeter</name>
         <description>ID: NG-000047
 Location: Gashaka, Taraba
-Area: 15.411 ha
+Area: 15.41 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.711
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-16520, SSML-60931, SSML-66863, SSML-62480
-Holders: S.C.C Nig Ltd, HARRICK GLOBAL INVESTMENT NIG LTD, AWAL INVESTMENTS LIMITED
+Titles: QL-16520, SSML-66863, SSML-62480, SSML-66834
+Holders: S.C.C Nig Ltd, AWAL INVESTMENTS LIMITED, A.A BALI MINING COMPANY LIMITED
 Priority: 61.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1805,14 +1805,14 @@ Priority: 61.8/100</description>
         <name>NG-000048 (P61.3)</name>
         <description>ID: NG-000048
 Location: Okehi, Kogi
-Area: 14.633 ha
+Area: 14.63 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-66679, ML-18533, QL-71523, SSML-64004
-Holders: CONSAL GENESYS LIMITED, PREMIUM AICO MINES LIMITED, MINING SIGNATURE CONSULT LTD
+Titles: QL-66679, QL-71523, SSML-64004, SSML-65635
+Holders: CONSAL GENESYS LIMITED, MINING SIGNATURE CONSULT LTD, FLASH MARKETING WEST AFRICA LIMITED
 Priority: 61.3/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.30414,7.63312,0</coordinates></Point>
@@ -1821,14 +1821,14 @@ Priority: 61.3/100</description>
         <name>NG-000048 Perimeter</name>
         <description>ID: NG-000048
 Location: Okehi, Kogi
-Area: 14.633 ha
+Area: 14.63 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-66679, ML-18533, QL-71523, SSML-64004
-Holders: CONSAL GENESYS LIMITED, PREMIUM AICO MINES LIMITED, MINING SIGNATURE CONSULT LTD
+Titles: QL-66679, QL-71523, SSML-64004, SSML-65635
+Holders: CONSAL GENESYS LIMITED, MINING SIGNATURE CONSULT LTD, FLASH MARKETING WEST AFRICA LIMITED
 Priority: 61.3/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1843,14 +1843,14 @@ Priority: 61.3/100</description>
         <name>NG-000049 (P60.0)</name>
         <description>ID: NG-000049
 Location: Awe, Nasarawa
-Area: 12.426 ha
+Area: 12.43 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.666
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-10611, QL-38846, SSML-59148, SSML-68089
-Holders: Triacta Nigeria Limited, Rim Constuction And Transportation Company Limited, AKIRI FARM NIG LIMITED
+Titles: ML-42239, ML-27260, QL-10611, QL-38846
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Synee Alumony Mining Limited, Triacta Nigeria Limited
 Priority: 60.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.09972,8.21425,0</coordinates></Point>
@@ -1859,14 +1859,14 @@ Priority: 60.0/100</description>
         <name>NG-000049 Perimeter</name>
         <description>ID: NG-000049
 Location: Awe, Nasarawa
-Area: 12.426 ha
+Area: 12.43 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.666
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-10611, QL-38846, SSML-59148, SSML-68089
-Holders: Triacta Nigeria Limited, Rim Constuction And Transportation Company Limited, AKIRI FARM NIG LIMITED
+Titles: ML-42239, ML-27260, QL-10611, QL-38846
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Synee Alumony Mining Limited, Triacta Nigeria Limited
 Priority: 60.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1881,14 +1881,14 @@ Priority: 60.0/100</description>
         <name>NG-000050 (P59.7)</name>
         <description>ID: NG-000050
 Location: Awe, Nasarawa
-Area: 11.894 ha
+Area: 11.89 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.658
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-10611, QL-38846, SSML-59148, SSML-68089
-Holders: Triacta Nigeria Limited, Rim Constuction And Transportation Company Limited, AKIRI FARM NIG LIMITED
+Titles: ML-42239, ML-27260, QL-10611, QL-38846
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Synee Alumony Mining Limited, Triacta Nigeria Limited
 Priority: 59.7/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.04193,8.24736,0</coordinates></Point>
@@ -1897,14 +1897,14 @@ Priority: 59.7/100</description>
         <name>NG-000050 Perimeter</name>
         <description>ID: NG-000050
 Location: Awe, Nasarawa
-Area: 11.894 ha
+Area: 11.89 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.658
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-10611, QL-38846, SSML-59148, SSML-68089
-Holders: Triacta Nigeria Limited, Rim Constuction And Transportation Company Limited, AKIRI FARM NIG LIMITED
+Titles: ML-42239, ML-27260, QL-10611, QL-38846
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Synee Alumony Mining Limited, Triacta Nigeria Limited
 Priority: 59.7/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1919,14 +1919,14 @@ Priority: 59.7/100</description>
         <name>NG-000051 (P59.4)</name>
         <description>ID: NG-000051
 Location: Akamkpa, Cross River
-Area: 23.538 ha
+Area: 23.54 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-30290, QL-32359, QL-53452, QL-61409
-Holders: Saturn Mining Company Limited, Hitech Construction Company Limited, GEMROCK INTEGRATED VENTURES LTD
+Titles: ML-643, EL-70448, QL-30290, QL-32359
+Holders: United Cement Company Limited, MONTAGE AFRICA MINES &amp; SOLID MINERALS LIMITED, Saturn Mining Company Limited
 Priority: 59.4/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.53236,5.07497,0</coordinates></Point>
@@ -1935,14 +1935,14 @@ Priority: 59.4/100</description>
         <name>NG-000051 Perimeter</name>
         <description>ID: NG-000051
 Location: Akamkpa, Cross River
-Area: 23.538 ha
+Area: 23.54 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-30290, QL-32359, QL-53452, QL-61409
-Holders: Saturn Mining Company Limited, Hitech Construction Company Limited, GEMROCK INTEGRATED VENTURES LTD
+Titles: ML-643, EL-70448, QL-30290, QL-32359
+Holders: United Cement Company Limited, MONTAGE AFRICA MINES &amp; SOLID MINERALS LIMITED, Saturn Mining Company Limited
 Priority: 59.4/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1957,14 +1957,14 @@ Priority: 59.4/100</description>
         <name>NG-000052 (P58.8)</name>
         <description>ID: NG-000052
 Location: Bagudu, Kebbi
-Area: 10.439 ha
+Area: 10.44 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.637
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-24406, SSML-42948, EL-61437, EL-61436
-Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PARKA OIL &amp; GAS LIMITED
+Titles: ML-24406, SSML-42948, EL-70253, EL-67064
+Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PRIMECORE MINERALS LTD
 Priority: 58.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>3.59783,11.61594,0</coordinates></Point>
@@ -1973,14 +1973,14 @@ Priority: 58.8/100</description>
         <name>NG-000052 Perimeter</name>
         <description>ID: NG-000052
 Location: Bagudu, Kebbi
-Area: 10.439 ha
+Area: 10.44 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.637
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-24406, SSML-42948, EL-61437, EL-61436
-Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PARKA OIL &amp; GAS LIMITED
+Titles: ML-24406, SSML-42948, EL-70253, EL-67064
+Holders: Sino Minmetals Co LTD, HEROES GLOBAL CONCEPTS LIMITED, PRIMECORE MINERALS LTD
 Priority: 58.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -1995,7 +1995,7 @@ Priority: 58.8/100</description>
         <name>NG-000053 (P58.5)</name>
         <description>ID: NG-000053
 Location: Machina, Yobe
-Area: 4.823 ha
+Area: 4.82 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.552
@@ -2011,7 +2011,7 @@ Priority: 58.5/100</description>
         <name>NG-000053 Perimeter</name>
         <description>ID: NG-000053
 Location: Machina, Yobe
-Area: 4.823 ha
+Area: 4.82 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.552
@@ -2033,14 +2033,14 @@ Priority: 58.5/100</description>
         <name>NG-000054 (P58.4)</name>
         <description>ID: NG-000054
 Location: Gujba, Yobe
-Area: 9.727 ha
+Area: 9.73 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.626
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-34148, SSML-61546, SSML-57623, EL-68641
-Holders: FIRST SAHEL MINERAL RESOURCES LTD, MAUFAS &amp; SONS STANDARD LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED
+Titles: SSML-61546, SSML-57623, SSML-34148, EL-70513
+Holders: MAUFAS &amp; SONS STANDARD LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED, FIRST SAHEL MINERAL RESOURCES LTD
 Priority: 58.4/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>12.04574,11.17430,0</coordinates></Point>
@@ -2049,14 +2049,14 @@ Priority: 58.4/100</description>
         <name>NG-000054 Perimeter</name>
         <description>ID: NG-000054
 Location: Gujba, Yobe
-Area: 9.727 ha
+Area: 9.73 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.626
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-34148, SSML-61546, SSML-57623, EL-68641
-Holders: FIRST SAHEL MINERAL RESOURCES LTD, MAUFAS &amp; SONS STANDARD LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED
+Titles: SSML-61546, SSML-57623, SSML-34148, EL-70513
+Holders: MAUFAS &amp; SONS STANDARD LTD, HADIZA M.Z &amp; SONS EDDO NIGERIA MINING LIMITED, FIRST SAHEL MINERAL RESOURCES LTD
 Priority: 58.4/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2071,7 +2071,7 @@ Priority: 58.4/100</description>
         <name>NG-000055 (P58.0)</name>
         <description>ID: NG-000055
 Location: Lokoja, Kogi
-Area: 9.068 ha
+Area: 9.07 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.616
@@ -2087,7 +2087,7 @@ Priority: 58.0/100</description>
         <name>NG-000055 Perimeter</name>
         <description>ID: NG-000055
 Location: Lokoja, Kogi
-Area: 9.068 ha
+Area: 9.07 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.616
@@ -2109,14 +2109,14 @@ Priority: 58.0/100</description>
         <name>NG-000056 (P57.7)</name>
         <description>ID: NG-000056
 Location: Abeokuta South, Ogun
-Area: 18.747 ha
+Area: 18.75 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-208, QL-20034, QL-56700, QL-58632
-Holders: Obasanjo Holdings Limited, XVE Gao Nigeria Ltd, Chronodexia Investment Nigeria Ltd
+Titles: QL-20034, QL-56700, QL-58632, QL-64113
+Holders: XVE Gao Nigeria Ltd, Chronodexia Investment Nigeria Ltd, CRANEBURG CONSTRUCTION COMPANY LIMITED
 Priority: 57.7/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>3.36560,7.18626,0</coordinates></Point>
@@ -2125,14 +2125,14 @@ Priority: 57.7/100</description>
         <name>NG-000056 Perimeter</name>
         <description>ID: NG-000056
 Location: Abeokuta South, Ogun
-Area: 18.747 ha
+Area: 18.75 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.76
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-208, QL-20034, QL-56700, QL-58632
-Holders: Obasanjo Holdings Limited, XVE Gao Nigeria Ltd, Chronodexia Investment Nigeria Ltd
+Titles: QL-20034, QL-56700, QL-58632, QL-64113
+Holders: XVE Gao Nigeria Ltd, Chronodexia Investment Nigeria Ltd, CRANEBURG CONSTRUCTION COMPANY LIMITED
 Priority: 57.7/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2147,14 +2147,14 @@ Priority: 57.7/100</description>
         <name>NG-000057 (P57.6)</name>
         <description>ID: NG-000057
 Location: Pategi, Kwara
-Area: 8.299 ha
+Area: 8.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.604
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-67787, SSML-38630, SSML-40472, SSML-40475
-Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, agindi Mines Limited, SIGNEXT ENERGY NIGERIA LTD
+Titles: ML-67787, SSML-63000, ML-70265, ML-41022
+Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, 99 &amp; CO RESOURCES LIMITED, RAYCORP NIGERIA LIMITED
 Priority: 57.6/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>5.76227,8.45782,0</coordinates></Point>
@@ -2163,14 +2163,14 @@ Priority: 57.6/100</description>
         <name>NG-000057 Perimeter</name>
         <description>ID: NG-000057
 Location: Pategi, Kwara
-Area: 8.299 ha
+Area: 8.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.604
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-67787, SSML-38630, SSML-40472, SSML-40475
-Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, agindi Mines Limited, SIGNEXT ENERGY NIGERIA LTD
+Titles: ML-67787, SSML-63000, ML-70265, ML-41022
+Holders: RAIN-KANA GEOLOGICAL SERVICES NIGERIA LTD, 99 &amp; CO RESOURCES LIMITED, RAYCORP NIGERIA LIMITED
 Priority: 57.6/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2185,7 +2185,7 @@ Priority: 57.6/100</description>
         <name>NG-000058 (P57.5)</name>
         <description>ID: NG-000058
 Location: Lokoja, Kogi
-Area: 8.179 ha
+Area: 8.18 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.603
@@ -2201,7 +2201,7 @@ Priority: 57.5/100</description>
         <name>NG-000058 Perimeter</name>
         <description>ID: NG-000058
 Location: Lokoja, Kogi
-Area: 8.179 ha
+Area: 8.18 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.603
@@ -2223,14 +2223,14 @@ Priority: 57.5/100</description>
         <name>NG-000059 (P56.8)</name>
         <description>ID: NG-000059
 Location: Abuja Municipal, FCT
-Area: 17.167 ha
+Area: 17.17 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.738
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-68948, QL-32148, QL-53506, QL-60714
-Holders: GEOTAIMS ENGINEERING LIMITED, Dai Jin Jia Investment Limited, PREXEA OIL AND GAS SERVICES LIMITED
+Titles: QL-68948, QL-12034, QL-32148, QL-53506
+Holders: GEOTAIMS ENGINEERING LIMITED, RALPH S &amp; S GLOBAL STRUCTURES LIMITED, Dai Jin Jia Investment Limited
 Priority: 56.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.34433,9.12683,0</coordinates></Point>
@@ -2239,14 +2239,14 @@ Priority: 56.8/100</description>
         <name>NG-000059 Perimeter</name>
         <description>ID: NG-000059
 Location: Abuja Municipal, FCT
-Area: 17.167 ha
+Area: 17.17 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.738
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-68948, QL-32148, QL-53506, QL-60714
-Holders: GEOTAIMS ENGINEERING LIMITED, Dai Jin Jia Investment Limited, PREXEA OIL AND GAS SERVICES LIMITED
+Titles: QL-68948, QL-12034, QL-32148, QL-53506
+Holders: GEOTAIMS ENGINEERING LIMITED, RALPH S &amp; S GLOBAL STRUCTURES LIMITED, Dai Jin Jia Investment Limited
 Priority: 56.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2261,14 +2261,14 @@ Priority: 56.8/100</description>
         <name>NG-000060 (P56.8)</name>
         <description>ID: NG-000060
 Location: Akko, Gombe
-Area: 6.934 ha
+Area: 6.93 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.584
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61221, SSML-61222, SSML-65930, ML-20261
-Holders: RAY PAUM INVESTMENT LIMITED, ALH. ADAMU SANI &amp; SONS, Ashaka Cement PLC Limited
+Titles: QL-61221, SSML-65930, SSML-61222, QL-59725
+Holders: RAY PAUM INVESTMENT LIMITED, ALH. ADAMU SANI &amp; SONS, LAKWAM INTERNATIONAL LIMITED
 Priority: 56.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>11.14739,9.98466,0</coordinates></Point>
@@ -2277,14 +2277,14 @@ Priority: 56.8/100</description>
         <name>NG-000060 Perimeter</name>
         <description>ID: NG-000060
 Location: Akko, Gombe
-Area: 6.934 ha
+Area: 6.93 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.584
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61221, SSML-61222, SSML-65930, ML-20261
-Holders: RAY PAUM INVESTMENT LIMITED, ALH. ADAMU SANI &amp; SONS, Ashaka Cement PLC Limited
+Titles: QL-61221, SSML-65930, SSML-61222, QL-59725
+Holders: RAY PAUM INVESTMENT LIMITED, ALH. ADAMU SANI &amp; SONS, LAKWAM INTERNATIONAL LIMITED
 Priority: 56.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2299,14 +2299,14 @@ Priority: 56.8/100</description>
         <name>NG-000061 (P56.6)</name>
         <description>ID: NG-000061
 Location: Ajaokuta, Kogi
-Area: 16.852 ha
+Area: 16.85 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.733
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-36464, ML-725, QL-32874, QL-59447
-Holders: Rabo Investment Limited, AICO Ado Ibrahim &amp; Company Limited, Golden Quarry Nigeria Limited
+Titles: ML-727, ML-36464, QL-32874, ML-725
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, Golden Quarry Nigeria Limited
 Priority: 56.6/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.72507,7.66512,0</coordinates></Point>
@@ -2315,14 +2315,14 @@ Priority: 56.6/100</description>
         <name>NG-000061 Perimeter</name>
         <description>ID: NG-000061
 Location: Ajaokuta, Kogi
-Area: 16.852 ha
+Area: 16.85 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.733
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-36464, ML-725, QL-32874, QL-59447
-Holders: Rabo Investment Limited, AICO Ado Ibrahim &amp; Company Limited, Golden Quarry Nigeria Limited
+Titles: ML-727, ML-36464, QL-32874, ML-725
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, Golden Quarry Nigeria Limited
 Priority: 56.6/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2337,14 +2337,14 @@ Priority: 56.6/100</description>
         <name>NG-000062 (P56.4)</name>
         <description>ID: NG-000062
 Location: Gulani, Yobe
-Area: 6.246 ha
+Area: 6.25 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.574
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-20260, SSML-61546, EL-68415, EL-68639
-Holders: Ashaka Cement PLC Limited, MAUFAS &amp; SONS STANDARD LTD, YOBE MINING DEVELOPMENT COMPANY LTD
+Titles: SSML-61546, ML-20260, EL-68997, EL-68629
+Holders: MAUFAS &amp; SONS STANDARD LTD, Ashaka Cement PLC Limited, BAKABTI RESOURCES LTD
 Priority: 56.4/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>11.75967,11.02698,0</coordinates></Point>
@@ -2353,14 +2353,14 @@ Priority: 56.4/100</description>
         <name>NG-000062 Perimeter</name>
         <description>ID: NG-000062
 Location: Gulani, Yobe
-Area: 6.246 ha
+Area: 6.25 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.574
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-20260, SSML-61546, EL-68415, EL-68639
-Holders: Ashaka Cement PLC Limited, MAUFAS &amp; SONS STANDARD LTD, YOBE MINING DEVELOPMENT COMPANY LTD
+Titles: SSML-61546, ML-20260, EL-68997, EL-68629
+Holders: MAUFAS &amp; SONS STANDARD LTD, Ashaka Cement PLC Limited, BAKABTI RESOURCES LTD
 Priority: 56.4/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2375,14 +2375,14 @@ Priority: 56.4/100</description>
         <name>NG-000063 (P56.1)</name>
         <description>ID: NG-000063
 Location: Etsako West, Edo
-Area: 15.965 ha
+Area: 15.96 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.719
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-57700, ML-729, ML-71, QL-41099
-Holders: BABA ROCKS NIGERIA LIMITED, Goopex Mining &amp; Minerals Processing Limited, Freedom Industries Limited
+Titles: QL-57700, ML-729, QL-33529, QL-41099
+Holders: BABA ROCKS NIGERIA LIMITED, Goopex Mining &amp; Minerals Processing Limited, EL-NAFAJO LIMITED
 Priority: 56.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.23551,7.14905,0</coordinates></Point>
@@ -2391,14 +2391,14 @@ Priority: 56.1/100</description>
         <name>NG-000063 Perimeter</name>
         <description>ID: NG-000063
 Location: Etsako West, Edo
-Area: 15.965 ha
+Area: 15.96 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.719
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-57700, ML-729, ML-71, QL-41099
-Holders: BABA ROCKS NIGERIA LIMITED, Goopex Mining &amp; Minerals Processing Limited, Freedom Industries Limited
+Titles: QL-57700, ML-729, QL-33529, QL-41099
+Holders: BABA ROCKS NIGERIA LIMITED, Goopex Mining &amp; Minerals Processing Limited, EL-NAFAJO LIMITED
 Priority: 56.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2413,14 +2413,14 @@ Priority: 56.1/100</description>
         <name>NG-000064 (P56.1)</name>
         <description>ID: NG-000064
 Location: Alkaleri, Bauchi
-Area: 5.803 ha
+Area: 5.8 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.567
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-54470, SSML-56908, SSML-65620, SSML-31406
-Holders: ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD, MICHMIR CONSULTS LIMITED
+Titles: ML-29075, SSML-65620, SSML-57120, ML-36200
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, MICHMIR CONSULTS LIMITED, INLAND DRILLS LTD
 Priority: 56.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>10.80322,9.59990,0</coordinates></Point>
@@ -2429,14 +2429,14 @@ Priority: 56.1/100</description>
         <name>NG-000064 Perimeter</name>
         <description>ID: NG-000064
 Location: Alkaleri, Bauchi
-Area: 5.803 ha
+Area: 5.8 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.567
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-54470, SSML-56908, SSML-65620, SSML-31406
-Holders: ASHFAHAR GLOBAL SERVICES LTD, JAMIS COMMODITIES &amp; SERVICES INTERNATIONAL LTD, MICHMIR CONSULTS LIMITED
+Titles: ML-29075, SSML-65620, SSML-57120, ML-36200
+Holders: ABY DIAMOND MINES &amp; CONSTRUCTION NIG LTD, MICHMIR CONSULTS LIMITED, INLAND DRILLS LTD
 Priority: 56.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2451,14 +2451,14 @@ Priority: 56.1/100</description>
         <name>NG-000065 (P56.0)</name>
         <description>ID: NG-000065
 Location: Bwari, FCT
-Area: 15.818 ha
+Area: 15.82 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.717
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-68948, QL-32148, QL-53506, QL-60714
-Holders: GEOTAIMS ENGINEERING LIMITED, Dai Jin Jia Investment Limited, PREXEA OIL AND GAS SERVICES LIMITED
+Titles: QL-68948, QL-12034, QL-32148, QL-53506
+Holders: GEOTAIMS ENGINEERING LIMITED, RALPH S &amp; S GLOBAL STRUCTURES LIMITED, Dai Jin Jia Investment Limited
 Priority: 56.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.39911,9.13044,0</coordinates></Point>
@@ -2467,14 +2467,14 @@ Priority: 56.0/100</description>
         <name>NG-000065 Perimeter</name>
         <description>ID: NG-000065
 Location: Bwari, FCT
-Area: 15.818 ha
+Area: 15.82 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.717
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-68948, QL-32148, QL-53506, QL-60714
-Holders: GEOTAIMS ENGINEERING LIMITED, Dai Jin Jia Investment Limited, PREXEA OIL AND GAS SERVICES LIMITED
+Titles: QL-68948, QL-12034, QL-32148, QL-53506
+Holders: GEOTAIMS ENGINEERING LIMITED, RALPH S &amp; S GLOBAL STRUCTURES LIMITED, Dai Jin Jia Investment Limited
 Priority: 56.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2489,7 +2489,7 @@ Priority: 56.0/100</description>
         <name>NG-000066 (P55.9)</name>
         <description>ID: NG-000066
 Location: Jos South, Plateau
-Area: 5.379 ha
+Area: 5.38 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.561
@@ -2505,7 +2505,7 @@ Priority: 55.9/100</description>
         <name>NG-000066 Perimeter</name>
         <description>ID: NG-000066
 Location: Jos South, Plateau
-Area: 5.379 ha
+Area: 5.38 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.561
@@ -2527,14 +2527,14 @@ Priority: 55.9/100</description>
         <name>NG-000067 (P55.7)</name>
         <description>ID: NG-000067
 Location: Awe, Nasarawa
-Area: 5.179 ha
+Area: 5.18 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.558
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-38846, QL-10611, ML-42239, SSML-68089
-Holders: Rim Constuction And Transportation Company Limited, Triacta Nigeria Limited, NADABO LEAD AND ZINC MINING COMPANY LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 55.7/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.09778,8.19647,0</coordinates></Point>
@@ -2543,14 +2543,14 @@ Priority: 55.7/100</description>
         <name>NG-000067 Perimeter</name>
         <description>ID: NG-000067
 Location: Awe, Nasarawa
-Area: 5.179 ha
+Area: 5.18 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.558
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-38846, QL-10611, ML-42239, SSML-68089
-Holders: Rim Constuction And Transportation Company Limited, Triacta Nigeria Limited, NADABO LEAD AND ZINC MINING COMPANY LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 55.7/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2565,14 +2565,14 @@ Priority: 55.7/100</description>
         <name>NG-000068 (P55.4)</name>
         <description>ID: NG-000068
 Location: Madobi, Kano
-Area: 14.787 ha
+Area: 14.79 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.702
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61589, SSML-42391, QL-55443, QL-67448
-Holders: MUKAFZA NIG. LTD., A.A. KARANSI NIGERIA LIMITED, MONKEY ROCK (NIG) LTD
+Titles: QL-61589, SSML-54602, SSML-57118, ML-35205
+Holders: MUKAFZA NIG. LTD., MARAFA KUDAFI, UMARCO GLOBAL INTEGRATION CO. LTD
 Priority: 55.4/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.37898,11.88131,0</coordinates></Point>
@@ -2581,14 +2581,14 @@ Priority: 55.4/100</description>
         <name>NG-000068 Perimeter</name>
         <description>ID: NG-000068
 Location: Madobi, Kano
-Area: 14.787 ha
+Area: 14.79 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.702
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61589, SSML-42391, QL-55443, QL-67448
-Holders: MUKAFZA NIG. LTD., A.A. KARANSI NIGERIA LIMITED, MONKEY ROCK (NIG) LTD
+Titles: QL-61589, SSML-54602, SSML-57118, ML-35205
+Holders: MUKAFZA NIG. LTD., MARAFA KUDAFI, UMARCO GLOBAL INTEGRATION CO. LTD
 Priority: 55.4/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2603,14 +2603,14 @@ Priority: 55.4/100</description>
         <name>NG-000069 (P55.3)</name>
         <description>ID: NG-000069
 Location: Shanga, Kebbi
-Area: 14.624 ha
+Area: 14.62 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65294, QL-69916, QL-39946, QL-65401
-Holders: MATRIX MINERALS EPLORATION AND MINING LIMITED, RIBALKA NIGERIA LIMITED, AXERA ENGINEERING SERVICES LIMITED
+Titles: QL-66463, QL-65294, QL-69916, SSML-63495
+Holders: BAZAAR INVESTMENT LIMITED, MATRIX MINERALS EPLORATION AND MINING LIMITED, RIBALKA NIGERIA LIMITED
 Priority: 55.3/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.74310,11.05557,0</coordinates></Point>
@@ -2619,14 +2619,14 @@ Priority: 55.3/100</description>
         <name>NG-000069 Perimeter</name>
         <description>ID: NG-000069
 Location: Shanga, Kebbi
-Area: 14.624 ha
+Area: 14.62 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.699
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65294, QL-69916, QL-39946, QL-65401
-Holders: MATRIX MINERALS EPLORATION AND MINING LIMITED, RIBALKA NIGERIA LIMITED, AXERA ENGINEERING SERVICES LIMITED
+Titles: QL-66463, QL-65294, QL-69916, SSML-63495
+Holders: BAZAAR INVESTMENT LIMITED, MATRIX MINERALS EPLORATION AND MINING LIMITED, RIBALKA NIGERIA LIMITED
 Priority: 55.3/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2641,14 +2641,14 @@ Priority: 55.3/100</description>
         <name>NG-000070 (P55.3)</name>
         <description>ID: NG-000070
 Location: Ekiti West, Ekiti
-Area: 4.453 ha
+Area: 4.45 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.547
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-61501, EL-35593, EL-56974, EL-36840
-Holders: TICKTOS NIGERIA LIMITED, FERGO CEMENT COY LIMITED, DUKIA GOLD &amp; PRECIOUS METALS REFINING CO. LTD
+Titles: SSML-61501, EL-36840, EL-35593, EL-35154
+Holders: TICKTOS NIGERIA LIMITED, EMR MINING LIMITED, FERGO CEMENT COY LIMITED
 Priority: 55.3/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>5.09844,7.67976,0</coordinates></Point>
@@ -2657,14 +2657,14 @@ Priority: 55.3/100</description>
         <name>NG-000070 Perimeter</name>
         <description>ID: NG-000070
 Location: Ekiti West, Ekiti
-Area: 4.453 ha
+Area: 4.45 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.547
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-61501, EL-35593, EL-56974, EL-36840
-Holders: TICKTOS NIGERIA LIMITED, FERGO CEMENT COY LIMITED, DUKIA GOLD &amp; PRECIOUS METALS REFINING CO. LTD
+Titles: SSML-61501, EL-36840, EL-35593, EL-35154
+Holders: TICKTOS NIGERIA LIMITED, EMR MINING LIMITED, FERGO CEMENT COY LIMITED
 Priority: 55.3/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2679,13 +2679,13 @@ Priority: 55.3/100</description>
         <name>NG-000071 (P55.2)</name>
         <description>ID: NG-000071
 Location: Mokwa, Niger
-Area: 4.237 ha
+Area: 4.24 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.544
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-62931, SSML-59522, SSML-60221, EL-62932
+Titles: SSML-62931, SSML-59522, SSML-60221, EL-64752
 Holders: PACKLAYS NIGERIA LIMITED, ASQ DEVELOPMENT AND TRAINING SERVICES LIMITED, NIGERLITE MINING INDUSTRIES LTD
 Priority: 55.2/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -2695,13 +2695,13 @@ Priority: 55.2/100</description>
         <name>NG-000071 Perimeter</name>
         <description>ID: NG-000071
 Location: Mokwa, Niger
-Area: 4.237 ha
+Area: 4.24 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.544
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-62931, SSML-59522, SSML-60221, EL-62932
+Titles: SSML-62931, SSML-59522, SSML-60221, EL-64752
 Holders: PACKLAYS NIGERIA LIMITED, ASQ DEVELOPMENT AND TRAINING SERVICES LIMITED, NIGERLITE MINING INDUSTRIES LTD
 Priority: 55.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -2717,7 +2717,7 @@ Priority: 55.2/100</description>
         <name>NG-000072 (P55.1)</name>
         <description>ID: NG-000072
 Location: Akamkpa, Cross River
-Area: 14.266 ha
+Area: 14.27 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.694
@@ -2733,7 +2733,7 @@ Priority: 55.1/100</description>
         <name>NG-000072 Perimeter</name>
         <description>ID: NG-000072
 Location: Akamkpa, Cross River
-Area: 14.266 ha
+Area: 14.27 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.694
@@ -2755,14 +2755,14 @@ Priority: 55.1/100</description>
         <name>NG-000073 (P54.9)</name>
         <description>ID: NG-000073
 Location: Odukpani, Cross River
-Area: 13.977 ha
+Area: 13.98 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.69
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-32675, QL-58428, QL-68058, QL-69366
-Holders: ANNGOOD GLOBAL INVESTMENT NIG LTD, J.M.K CONSTRUCTION COMPANY LIMITED, HUAXING QUARRY NIGERIA LTD
+Titles: SSML-55420, SSML-42177, SSML-67474, QL-32675
+Holders: OXYGEN DE OCTOBER LIMITED, SAND &amp; GRAVEL MINERS MPCS, GREEN WATER SHIPPING AND LOGISTICS LIMITED
 Priority: 54.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.34849,5.20134,0</coordinates></Point>
@@ -2771,14 +2771,14 @@ Priority: 54.9/100</description>
         <name>NG-000073 Perimeter</name>
         <description>ID: NG-000073
 Location: Odukpani, Cross River
-Area: 13.977 ha
+Area: 13.98 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.69
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-32675, QL-58428, QL-68058, QL-69366
-Holders: ANNGOOD GLOBAL INVESTMENT NIG LTD, J.M.K CONSTRUCTION COMPANY LIMITED, HUAXING QUARRY NIGERIA LTD
+Titles: SSML-55420, SSML-42177, SSML-67474, QL-32675
+Holders: OXYGEN DE OCTOBER LIMITED, SAND &amp; GRAVEL MINERS MPCS, GREEN WATER SHIPPING AND LOGISTICS LIMITED
 Priority: 54.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2793,14 +2793,14 @@ Priority: 54.9/100</description>
         <name>NG-000074 (P54.9)</name>
         <description>ID: NG-000074
 Location: Magama, Niger
-Area: 3.784 ha
+Area: 3.78 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.537
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-32299, ML-53334, SSML-57516, SSML-61585
-Holders: CRCC Construction Co Ltd, ABU AMMAR, SAHARA MINERAL AND GENERAL INVESTMANT NIG LTD
+Titles: ML-53334, ML-66824, QL-32299, SSML-54256
+Holders: ABU AMMAR, LUKBARA LIMITED, CRCC Construction Co Ltd
 Priority: 54.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.85702,10.18112,0</coordinates></Point>
@@ -2809,14 +2809,14 @@ Priority: 54.9/100</description>
         <name>NG-000074 Perimeter</name>
         <description>ID: NG-000074
 Location: Magama, Niger
-Area: 3.784 ha
+Area: 3.78 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.537
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-32299, ML-53334, SSML-57516, SSML-61585
-Holders: CRCC Construction Co Ltd, ABU AMMAR, SAHARA MINERAL AND GENERAL INVESTMANT NIG LTD
+Titles: ML-53334, ML-66824, QL-32299, SSML-54256
+Holders: ABU AMMAR, LUKBARA LIMITED, CRCC Construction Co Ltd
 Priority: 54.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2831,14 +2831,14 @@ Priority: 54.9/100</description>
         <name>NG-000075 (P54.8)</name>
         <description>ID: NG-000075
 Location: Ajaokuta, Kogi
-Area: 13.744 ha
+Area: 13.74 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.686
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-36464, ML-725, QL-32874, QL-59447
-Holders: Rabo Investment Limited, AICO Ado Ibrahim &amp; Company Limited, Golden Quarry Nigeria Limited
+Titles: ML-727, ML-36464, QL-32874, ML-725
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, Golden Quarry Nigeria Limited
 Priority: 54.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.66750,7.49739,0</coordinates></Point>
@@ -2847,14 +2847,14 @@ Priority: 54.8/100</description>
         <name>NG-000075 Perimeter</name>
         <description>ID: NG-000075
 Location: Ajaokuta, Kogi
-Area: 13.744 ha
+Area: 13.74 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.686
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-36464, ML-725, QL-32874, QL-59447
-Holders: Rabo Investment Limited, AICO Ado Ibrahim &amp; Company Limited, Golden Quarry Nigeria Limited
+Titles: ML-727, ML-36464, QL-32874, ML-725
+Holders: AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited, Golden Quarry Nigeria Limited
 Priority: 54.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2907,14 +2907,14 @@ Priority: 54.7/100</description>
         <name>NG-000077 (P54.6)</name>
         <description>ID: NG-000077
 Location: Odukpani, Cross River
-Area: 3.285 ha
+Area: 3.29 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.529
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-55420, SSML-42177, EL-68989, EL-65498
-Holders: OXYGEN DE OCTOBER LIMITED, SAND &amp; GRAVEL MINERS MPCS, NESTAR CORPORATE SERVICES LIMITED
+Titles: SSML-42177, SSML-55420, SSML-67474, EL-65498
+Holders: SAND &amp; GRAVEL MINERS MPCS, OXYGEN DE OCTOBER LIMITED, GREEN WATER SHIPPING AND LOGISTICS LIMITED
 Priority: 54.6/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.35819,5.17389,0</coordinates></Point>
@@ -2923,14 +2923,14 @@ Priority: 54.6/100</description>
         <name>NG-000077 Perimeter</name>
         <description>ID: NG-000077
 Location: Odukpani, Cross River
-Area: 3.285 ha
+Area: 3.29 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.529
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-55420, SSML-42177, EL-68989, EL-65498
-Holders: OXYGEN DE OCTOBER LIMITED, SAND &amp; GRAVEL MINERS MPCS, NESTAR CORPORATE SERVICES LIMITED
+Titles: SSML-42177, SSML-55420, SSML-67474, EL-65498
+Holders: SAND &amp; GRAVEL MINERS MPCS, OXYGEN DE OCTOBER LIMITED, GREEN WATER SHIPPING AND LOGISTICS LIMITED
 Priority: 54.6/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -2945,7 +2945,7 @@ Priority: 54.6/100</description>
         <name>NG-000078 (P54.6)</name>
         <description>ID: NG-000078
 Location: Lokoja, Kogi
-Area: 3.271 ha
+Area: 3.27 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.529
@@ -2961,7 +2961,7 @@ Priority: 54.6/100</description>
         <name>NG-000078 Perimeter</name>
         <description>ID: NG-000078
 Location: Lokoja, Kogi
-Area: 3.271 ha
+Area: 3.27 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.529
@@ -2983,7 +2983,7 @@ Priority: 54.6/100</description>
         <name>NG-000079 (P54.5)</name>
         <description>ID: NG-000079
 Location: Jalingo, Taraba
-Area: 4.814 ha
+Area: 4.81 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.552
@@ -2999,7 +2999,7 @@ Priority: 54.5/100</description>
         <name>NG-000079 Perimeter</name>
         <description>ID: NG-000079
 Location: Jalingo, Taraba
-Area: 4.814 ha
+Area: 4.81 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.552
@@ -3021,7 +3021,7 @@ Priority: 54.5/100</description>
         <name>NG-000080 (P54.4)</name>
         <description>ID: NG-000080
 Location: Akamkpa, Cross River
-Area: 13.038 ha
+Area: 13.04 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.676
@@ -3037,7 +3037,7 @@ Priority: 54.4/100</description>
         <name>NG-000080 Perimeter</name>
         <description>ID: NG-000080
 Location: Akamkpa, Cross River
-Area: 13.038 ha
+Area: 13.04 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.676
@@ -3059,7 +3059,7 @@ Priority: 54.4/100</description>
         <name>NG-000081 (P54.3)</name>
         <description>ID: NG-000081
 Location: Akamkpa, Cross River
-Area: 12.872 ha
+Area: 12.87 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.673
@@ -3075,7 +3075,7 @@ Priority: 54.3/100</description>
         <name>NG-000081 Perimeter</name>
         <description>ID: NG-000081
 Location: Akamkpa, Cross River
-Area: 12.872 ha
+Area: 12.87 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.673
@@ -3097,7 +3097,7 @@ Priority: 54.3/100</description>
         <name>NG-000082 (P54.2)</name>
         <description>ID: NG-000082
 Location: Lokoja, Kogi
-Area: 2.615 ha
+Area: 2.62 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.519
@@ -3113,7 +3113,7 @@ Priority: 54.2/100</description>
         <name>NG-000082 Perimeter</name>
         <description>ID: NG-000082
 Location: Lokoja, Kogi
-Area: 2.615 ha
+Area: 2.62 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.519
@@ -3135,7 +3135,7 @@ Priority: 54.2/100</description>
         <name>NG-000083 (P54.2)</name>
         <description>ID: NG-000083
 Location: Lokoja, Kogi
-Area: 2.543 ha
+Area: 2.54 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
@@ -3151,7 +3151,7 @@ Priority: 54.2/100</description>
         <name>NG-000083 Perimeter</name>
         <description>ID: NG-000083
 Location: Lokoja, Kogi
-Area: 2.543 ha
+Area: 2.54 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
@@ -3173,7 +3173,7 @@ Priority: 54.2/100</description>
         <name>NG-000084 (P54.2)</name>
         <description>ID: NG-000084
 Location: Atakunmosa West, Osun
-Area: 2.513 ha
+Area: 2.51 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
@@ -3189,7 +3189,7 @@ Priority: 54.2/100</description>
         <name>NG-000084 Perimeter</name>
         <description>ID: NG-000084
 Location: Atakunmosa West, Osun
-Area: 2.513 ha
+Area: 2.51 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
@@ -3211,14 +3211,14 @@ Priority: 54.2/100</description>
         <name>NG-000085 (P54.2)</name>
         <description>ID: NG-000085
 Location: Awe, Nasarawa
-Area: 2.512 ha
+Area: 2.51 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 54.2/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.02841,8.31386,0</coordinates></Point>
@@ -3227,14 +3227,14 @@ Priority: 54.2/100</description>
         <name>NG-000085 Perimeter</name>
         <description>ID: NG-000085
 Location: Awe, Nasarawa
-Area: 2.512 ha
+Area: 2.51 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.518
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 54.2/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3249,14 +3249,14 @@ Priority: 54.2/100</description>
         <name>NG-000086 (P54.1)</name>
         <description>ID: NG-000086
 Location: Akamkpa, Cross River
-Area: 2.436 ha
+Area: 2.44 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.517
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-62054, QL-67765, SSML-65994, QL-35992
-Holders: WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD, FLEXZEE GLOBAL SERVICES LTD
+Titles: QL-62054, QL-67765, QL-35992, QL-54797
+Holders: WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD, ASUOWAN SYNERGY LIMITED
 Priority: 54.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.36252,5.27387,0</coordinates></Point>
@@ -3265,14 +3265,14 @@ Priority: 54.1/100</description>
         <name>NG-000086 Perimeter</name>
         <description>ID: NG-000086
 Location: Akamkpa, Cross River
-Area: 2.436 ha
+Area: 2.44 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.517
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-62054, QL-67765, SSML-65994, QL-35992
-Holders: WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD, FLEXZEE GLOBAL SERVICES LTD
+Titles: QL-62054, QL-67765, QL-35992, QL-54797
+Holders: WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD, ASUOWAN SYNERGY LIMITED
 Priority: 54.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3287,14 +3287,14 @@ Priority: 54.1/100</description>
         <name>NG-000087 (P54.1)</name>
         <description>ID: NG-000087
 Location: Magama, Niger
-Area: 2.405 ha
+Area: 2.4 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.516
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-53334, SSML-54256, ML-65908, ML-66824
-Holders: ABU AMMAR, HANKURI MAGANIN ZAMAN DUNIYA MINERS COOPERATIVE SOCIETY LTD, GALILEO SCIENTIFIC LIMITED
+Titles: ML-53334, ML-66824, QL-32299, SSML-54256
+Holders: ABU AMMAR, LUKBARA LIMITED, CRCC Construction Co Ltd
 Priority: 54.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.86430,10.17802,0</coordinates></Point>
@@ -3303,14 +3303,14 @@ Priority: 54.1/100</description>
         <name>NG-000087 Perimeter</name>
         <description>ID: NG-000087
 Location: Magama, Niger
-Area: 2.405 ha
+Area: 2.4 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.516
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-53334, SSML-54256, ML-65908, ML-66824
-Holders: ABU AMMAR, HANKURI MAGANIN ZAMAN DUNIYA MINERS COOPERATIVE SOCIETY LTD, GALILEO SCIENTIFIC LIMITED
+Titles: ML-53334, ML-66824, QL-32299, SSML-54256
+Holders: ABU AMMAR, LUKBARA LIMITED, CRCC Construction Co Ltd
 Priority: 54.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3325,14 +3325,14 @@ Priority: 54.1/100</description>
         <name>NG-000088 (P54.1)</name>
         <description>ID: NG-000088
 Location: Shanga, Kebbi
-Area: 2.377 ha
+Area: 2.38 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.516
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65401, SSML-63495, SSML-64161, QL-66463
-Holders: A.Y.U &amp; CO NIGERIA LTD, HUBIL GLOBAL SERVICES LTD., SIRAJO ABDULRAUF NASIDI
+Titles: QL-65401, QL-66463, SSML-64161, SSML-63495
+Holders: A.Y.U &amp; CO NIGERIA LTD, BAZAAR INVESTMENT LIMITED, SIRAJO ABDULRAUF NASIDI
 Priority: 54.1/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.75364,11.04862,0</coordinates></Point>
@@ -3341,14 +3341,14 @@ Priority: 54.1/100</description>
         <name>NG-000088 Perimeter</name>
         <description>ID: NG-000088
 Location: Shanga, Kebbi
-Area: 2.377 ha
+Area: 2.38 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.516
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65401, SSML-63495, SSML-64161, QL-66463
-Holders: A.Y.U &amp; CO NIGERIA LTD, HUBIL GLOBAL SERVICES LTD., SIRAJO ABDULRAUF NASIDI
+Titles: QL-65401, QL-66463, SSML-64161, SSML-63495
+Holders: A.Y.U &amp; CO NIGERIA LTD, BAZAAR INVESTMENT LIMITED, SIRAJO ABDULRAUF NASIDI
 Priority: 54.1/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3363,14 +3363,14 @@ Priority: 54.1/100</description>
         <name>NG-000089 (P54.0)</name>
         <description>ID: NG-000089
 Location: Kagarko, Kaduna
-Area: 12.431 ha
+Area: 12.43 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.666
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-33019, QL-66486, QL-58338, QL-45918
-Holders: Mohammed Chubado Dahiru, TOTAL MARBLES LIMITED, SAMEMA INVESTMENT LIMITED
+Titles: QL-33019, SSML-62845, SSML-63826, SSML-63832
+Holders: Mohammed Chubado Dahiru, JJP MINERALS LIMITED, HASETINS COMMODITIES LTD
 Priority: 54.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.46371,9.59626,0</coordinates></Point>
@@ -3379,14 +3379,14 @@ Priority: 54.0/100</description>
         <name>NG-000089 Perimeter</name>
         <description>ID: NG-000089
 Location: Kagarko, Kaduna
-Area: 12.431 ha
+Area: 12.43 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.666
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-33019, QL-66486, QL-58338, QL-45918
-Holders: Mohammed Chubado Dahiru, TOTAL MARBLES LIMITED, SAMEMA INVESTMENT LIMITED
+Titles: QL-33019, SSML-62845, SSML-63826, SSML-63832
+Holders: Mohammed Chubado Dahiru, JJP MINERALS LIMITED, HASETINS COMMODITIES LTD
 Priority: 54.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3401,14 +3401,14 @@ Priority: 54.0/100</description>
         <name>NG-000090 (P54.0)</name>
         <description>ID: NG-000090
 Location: Odukpani, Cross River
-Area: 2.296 ha
+Area: 2.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.514
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-42177, QL-62054, QL-67765, SSML-55420
-Holders: SAND &amp; GRAVEL MINERS MPCS, WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD
+Titles: SSML-42177, SSML-55420, QL-62054, QL-67765
+Holders: SAND &amp; GRAVEL MINERS MPCS, OXYGEN DE OCTOBER LIMITED, WIZCHINO ENGINEERING LIMITED
 Priority: 54.0/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>8.36179,5.18596,0</coordinates></Point>
@@ -3417,14 +3417,14 @@ Priority: 54.0/100</description>
         <name>NG-000090 Perimeter</name>
         <description>ID: NG-000090
 Location: Odukpani, Cross River
-Area: 2.296 ha
+Area: 2.3 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.514
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-42177, QL-62054, QL-67765, SSML-55420
-Holders: SAND &amp; GRAVEL MINERS MPCS, WIZCHINO ENGINEERING LIMITED, XIN YUAN MINING RESOURCES NIGERIA LTD
+Titles: SSML-42177, SSML-55420, QL-62054, QL-67765
+Holders: SAND &amp; GRAVEL MINERS MPCS, OXYGEN DE OCTOBER LIMITED, WIZCHINO ENGINEERING LIMITED
 Priority: 54.0/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3439,14 +3439,14 @@ Priority: 54.0/100</description>
         <name>NG-000091 (P53.9)</name>
         <description>ID: NG-000091
 Location: Ivo, Ebonyi
-Area: 2.149 ha
+Area: 2.15 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.512
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61871, QL-27799, QL-29525, SSML-58278
-Holders: ZOTMANN MINING LIMITED, LANZHANG CONTINENTAL SERVICES LTD, Crushed Rock Industries Nigeria Limited
+Titles: QL-61871, QL-29525, QL-27799, QL-27690
+Holders: ZOTMANN MINING LIMITED, Crushed Rock Industries Nigeria Limited, LANZHANG CONTINENTAL SERVICES LTD
 Priority: 53.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>7.64743,5.93144,0</coordinates></Point>
@@ -3455,14 +3455,14 @@ Priority: 53.9/100</description>
         <name>NG-000091 Perimeter</name>
         <description>ID: NG-000091
 Location: Ivo, Ebonyi
-Area: 2.149 ha
+Area: 2.15 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.512
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-61871, QL-27799, QL-29525, SSML-58278
-Holders: ZOTMANN MINING LIMITED, LANZHANG CONTINENTAL SERVICES LTD, Crushed Rock Industries Nigeria Limited
+Titles: QL-61871, QL-29525, QL-27799, QL-27690
+Holders: ZOTMANN MINING LIMITED, Crushed Rock Industries Nigeria Limited, LANZHANG CONTINENTAL SERVICES LTD
 Priority: 53.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3477,14 +3477,14 @@ Priority: 53.9/100</description>
         <name>NG-000092 (P53.9)</name>
         <description>ID: NG-000092
 Location: Ajaokuta, Kogi
-Area: 2.109 ha
+Area: 2.11 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.512
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-69500, SSML-55316, QL-54155, SSML-59277
-Holders: OJOAJOGWUMI VMR LTD, UDUEHI NIGERIA LIMITED, ONSHORE FRONTIERS LIMITED
+Titles: SSML-69500, ML-727, ML-36464, QL-54155
+Holders: OJOAJOGWUMI VMR LTD, AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.71594,7.66032,0</coordinates></Point>
@@ -3493,14 +3493,14 @@ Priority: 53.9/100</description>
         <name>NG-000092 Perimeter</name>
         <description>ID: NG-000092
 Location: Ajaokuta, Kogi
-Area: 2.109 ha
+Area: 2.11 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.512
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-69500, SSML-55316, QL-54155, SSML-59277
-Holders: OJOAJOGWUMI VMR LTD, UDUEHI NIGERIA LIMITED, ONSHORE FRONTIERS LIMITED
+Titles: SSML-69500, ML-727, ML-36464, QL-54155
+Holders: OJOAJOGWUMI VMR LTD, AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3515,14 +3515,14 @@ Priority: 53.9/100</description>
         <name>NG-000093 (P53.9)</name>
         <description>ID: NG-000093
 Location: Awe, Nasarawa
-Area: 2.039 ha
+Area: 2.04 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.511
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.02476,8.31204,0</coordinates></Point>
@@ -3531,14 +3531,14 @@ Priority: 53.9/100</description>
         <name>NG-000093 Perimeter</name>
         <description>ID: NG-000093
 Location: Awe, Nasarawa
-Area: 2.039 ha
+Area: 2.04 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.511
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3553,13 +3553,13 @@ Priority: 53.9/100</description>
         <name>NG-000094 (P53.9)</name>
         <description>ID: NG-000094
 Location: Irepodun, Kwara
-Area: 2.033 ha
+Area: 2.03 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.51
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-39603, SSML-69154, SSML-65950, ML-46008
+Titles: QL-39603, SSML-69154, SSML-65950, SSML-59474
 Holders: Gbose Quarries Limited, IGWE NA MOON LTD, JOHNDARE NIGERIA LIMITED
 Priority: 53.9/100</description>
         <styleUrl>#ngPin</styleUrl>
@@ -3569,13 +3569,13 @@ Priority: 53.9/100</description>
         <name>NG-000094 Perimeter</name>
         <description>ID: NG-000094
 Location: Irepodun, Kwara
-Area: 2.033 ha
+Area: 2.03 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.51
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-39603, SSML-69154, SSML-65950, ML-46008
+Titles: QL-39603, SSML-69154, SSML-65950, SSML-59474
 Holders: Gbose Quarries Limited, IGWE NA MOON LTD, JOHNDARE NIGERIA LIMITED
 Priority: 53.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
@@ -3591,14 +3591,14 @@ Priority: 53.9/100</description>
         <name>NG-000095 (P53.9)</name>
         <description>ID: NG-000095
 Location: Awe, Nasarawa
-Area: 2.024 ha
+Area: 2.02 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.51
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>9.01465,8.28181,0</coordinates></Point>
@@ -3607,14 +3607,14 @@ Priority: 53.9/100</description>
         <name>NG-000095 Perimeter</name>
         <description>ID: NG-000095
 Location: Awe, Nasarawa
-Area: 2.024 ha
+Area: 2.02 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.51
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: ML-42239, QL-38846, SSML-54332, ML-245
-Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, CITADEL PRO SERVICES LTD
+Titles: ML-42239, QL-38846, ML-27260, QL-10611
+Holders: NADABO LEAD AND ZINC MINING COMPANY LTD, Rim Constuction And Transportation Company Limited, Synee Alumony Mining Limited
 Priority: 53.9/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3629,14 +3629,14 @@ Priority: 53.9/100</description>
         <name>NG-000096 (P53.8)</name>
         <description>ID: NG-000096
 Location: Talata Mafara, Zamfara
-Area: 12.126 ha
+Area: 12.13 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.662
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-63783, QL-67652, QL-485, QL-1929
-Holders: CBC GLOBAL CIVIL AND BUILDING CONSTRUCTION NIGERIA LTD, HITECH CONSTRUCTION COMPANY LIMITED, P. W. NIGERIA LIMITED
+Titles: QL-4829, QL-63783, QL-67652, QL-485
+Holders: Triacta Nigeria Limited, CBC GLOBAL CIVIL AND BUILDING CONSTRUCTION NIGERIA LTD, HITECH CONSTRUCTION COMPANY LIMITED
 Priority: 53.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.21496,12.42245,0</coordinates></Point>
@@ -3645,14 +3645,14 @@ Priority: 53.8/100</description>
         <name>NG-000096 Perimeter</name>
         <description>ID: NG-000096
 Location: Talata Mafara, Zamfara
-Area: 12.126 ha
+Area: 12.13 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.662
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-63783, QL-67652, QL-485, QL-1929
-Holders: CBC GLOBAL CIVIL AND BUILDING CONSTRUCTION NIGERIA LTD, HITECH CONSTRUCTION COMPANY LIMITED, P. W. NIGERIA LIMITED
+Titles: QL-4829, QL-63783, QL-67652, QL-485
+Holders: Triacta Nigeria Limited, CBC GLOBAL CIVIL AND BUILDING CONSTRUCTION NIGERIA LTD, HITECH CONSTRUCTION COMPANY LIMITED
 Priority: 53.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3667,7 +3667,7 @@ Priority: 53.8/100</description>
         <name>NG-000097 (P53.8)</name>
         <description>ID: NG-000097
 Location: Dawakin Kudu, Kano
-Area: 12.053 ha
+Area: 12.05 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.661
@@ -3683,7 +3683,7 @@ Priority: 53.8/100</description>
         <name>NG-000097 Perimeter</name>
         <description>ID: NG-000097
 Location: Dawakin Kudu, Kano
-Area: 12.053 ha
+Area: 12.05 ha
 Tier: tier_1_open_satellite_seed
 Signature: industrial_quarry_pit
 Activity Score: 0.661
@@ -3705,14 +3705,14 @@ Priority: 53.8/100</description>
         <name>NG-000098 (P53.8)</name>
         <description>ID: NG-000098
 Location: Ajaokuta, Kogi
-Area: 1.879 ha
+Area: 1.88 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.508
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-69500, SSML-55316, QL-54155, SSML-36174
-Holders: OJOAJOGWUMI VMR LTD, UDUEHI NIGERIA LIMITED, ONSHORE FRONTIERS LIMITED
+Titles: SSML-69500, ML-727, ML-36464, QL-54155
+Holders: OJOAJOGWUMI VMR LTD, AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited
 Priority: 53.8/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>6.62657,7.60372,0</coordinates></Point>
@@ -3721,14 +3721,14 @@ Priority: 53.8/100</description>
         <name>NG-000098 Perimeter</name>
         <description>ID: NG-000098
 Location: Ajaokuta, Kogi
-Area: 1.879 ha
+Area: 1.88 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.508
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: SSML-69500, SSML-55316, QL-54155, SSML-36174
-Holders: OJOAJOGWUMI VMR LTD, UDUEHI NIGERIA LIMITED, ONSHORE FRONTIERS LIMITED
+Titles: SSML-69500, ML-727, ML-36464, QL-54155
+Holders: OJOAJOGWUMI VMR LTD, AICO Ado Ibrahim &amp; Company Limited, Rabo Investment Limited
 Priority: 53.8/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>
@@ -3743,7 +3743,7 @@ Priority: 53.8/100</description>
         <name>NG-000099 (P53.6)</name>
         <description>ID: NG-000099
 Location: Atakunmosa West, Osun
-Area: 1.565 ha
+Area: 1.56 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.503
@@ -3759,7 +3759,7 @@ Priority: 53.6/100</description>
         <name>NG-000099 Perimeter</name>
         <description>ID: NG-000099
 Location: Atakunmosa West, Osun
-Area: 1.565 ha
+Area: 1.56 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.503
@@ -3781,14 +3781,14 @@ Priority: 53.6/100</description>
         <name>NG-000100 (P53.6)</name>
         <description>ID: NG-000100
 Location: Shanga, Kebbi
-Area: 1.485 ha
+Area: 1.49 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.502
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65401, SSML-63495, SSML-64161, QL-66463
-Holders: A.Y.U &amp; CO NIGERIA LTD, HUBIL GLOBAL SERVICES LTD., SIRAJO ABDULRAUF NASIDI
+Titles: QL-65401, QL-66463, SSML-64161, SSML-63495
+Holders: A.Y.U &amp; CO NIGERIA LTD, BAZAAR INVESTMENT LIMITED, SIRAJO ABDULRAUF NASIDI
 Priority: 53.6/100</description>
         <styleUrl>#ngPin</styleUrl>
         <Point><coordinates>4.75199,11.05451,0</coordinates></Point>
@@ -3797,14 +3797,14 @@ Priority: 53.6/100</description>
         <name>NG-000100 Perimeter</name>
         <description>ID: NG-000100
 Location: Shanga, Kebbi
-Area: 1.485 ha
+Area: 1.49 ha
 Tier: tier_1_open_satellite_seed
 Signature: open_seed_site
 Activity Score: 0.502
 2021-2026 Cleared: 0.0%
 Cadastre Status: candidate_extraction_titles
-Titles: QL-65401, SSML-63495, SSML-64161, QL-66463
-Holders: A.Y.U &amp; CO NIGERIA LTD, HUBIL GLOBAL SERVICES LTD., SIRAJO ABDULRAUF NASIDI
+Titles: QL-65401, QL-66463, SSML-64161, SSML-63495
+Holders: A.Y.U &amp; CO NIGERIA LTD, BAZAAR INVESTMENT LIMITED, SIRAJO ABDULRAUF NASIDI
 Priority: 53.6/100</description>
         <styleUrl>#ngPoly</styleUrl>
         <Polygon>

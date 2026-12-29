@@ -68,6 +68,7 @@
 
   const MATCH_SHORT = {
     title_confirmed: ["TITLE CONFIRMED", "emerald"],
+    title_probable: ["TITLE PROBABLE", "teal"],
     candidate_extraction_titles: ["CANDIDATE TITLES", ""],
     unmatched_off_cadastre: ["OFF-GRID", "accent"],
     exploration_only_in_lga: ["EL-ONLY", "accent"],
@@ -618,7 +619,7 @@
         .map(
           (l, idx) => `
       <div class="sheet-lic ${l.status !== "valid" ? "alert" : ""}">
-        <strong>#${idx + 1} ${esc(l.id)}</strong> [${esc(l.status.toUpperCase())}${l.neighbor_lga ? " · ADJ LGA" : ""}] — ${esc(l.holder)}<br/>
+        <strong>#${idx + 1} ${esc(l.id)}</strong> [${esc(l.status.toUpperCase())}${l.pool_basis && l.pool_basis !== "same_lga" ? " · " + esc(l.pool_basis.replaceAll("_", " ").toUpperCase()) : ""}] — ${esc(l.holder)}<br/>
         <span class="micro-label" style="margin-top:2px">${esc(l.mineral)} · ${Number(l.area_sqkm || 0).toFixed(2)} KM² ${l.expiry ? "· EXP " + esc(l.expiry) : ""}${l.rank_score != null ? " · RANK " + Number(l.rank_score).toFixed(1) : ""}</span>
       </div>`
         )

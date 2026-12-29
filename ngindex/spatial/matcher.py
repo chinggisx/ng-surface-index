@@ -1,4 +1,4 @@
-"""Matcher v2: Honest candidate-title ranking, holder-evidence fusion, CU-grid indexing, and LGA queue."""
+"""Matcher v2.1: Holder-evidence pool widening, brand aliases, title_probable gate, CU-grid schema."""
 
 from __future__ import annotations
 
@@ -21,15 +21,53 @@ CRITICAL_MINERAL_TAGS = frozenset(
     {"rare_earth_critical", "lithium_pegmatite", "tin_columbite", "gold", "lead_zinc"}
 )
 
+# Canonical brand-alias groups mapping Nigerian mining/cement parent brands to MCO subsidiary names
+BRAND_ALIAS_GROUPS: dict[str, tuple[str, ...]] = {
+    "lafarge_africa": (
+        "lafarge africa",
+        "west african portland cement",
+        "wapco",
+        "ashaka cement",
+        "ashakacem",
+        "united cement",
+        "unicem",
+        "lafarge",
+    ),
+    "dangote_cement": (
+        "dangote cement",
+        "dangote industries",
+        "obajana cement",
+        "benue cement",
+        "dangote",
+    ),
+    "thor_segilola": (
+        "thor explorations",
+        "segilola resources operating",
+        "segilola gold",
+        "segilola",
+    ),
+    "bua_cement": (
+        "bua international",
+        "bua cement",
+        "edo cement",
+        "obu cement",
+        "bua",
+    ),
+}
+
+# Narrow sub-brand tokens used to break ties within the same conglomerate (e.g., WAPCO vs Ashaka vs Unicem)
+SUBBRAND_TOKENS = frozenset({"ashaka", "portland", "wapco", "united", "unicem", "obajana", "benue", "segilola", "obu", "edo"})
+
 SPECTRAL_TO_COMMODITY_HINTS: dict[str, set[str]] = {
     "carbonate_or_granite_quarry": {"limestone", "granite", "marble_dolomite", "lithium_pegmatite"},
     "dark_coal_open_cut": {"coal", "lead_zinc"},
     "iron_laterite_cut": {"iron_laterite", "gold", "tin_columbite", "rare_earth_critical", "sand_clay"},
     "water_sump_pit": {"tin_columbite", "gold", "rare_earth_critical", "sand_clay", "limestone"},
-    "industrial_quarry_pit": {"limestone", "granite", "marble_dolomite", "coal", "iron_laterite", "tin_columbite"},
+    "industrial_quarry_pit": set(),  # Unspecified generic quarry: neutral (0.0) unless resource_tag given
+    "open_seed_site": set(),
 }
 
-# Explicit commodity incompatibilities (penalized when pit spectral/resource signature contradicts title)
+# Hard commodity mismatches (-5.0 penalty & blocks title_probable)
 SPECTRAL_MISMATCH_COMMODITIES: dict[str, set[str]] = {
     "dark_coal_open_cut": {"granite", "marble_dolomite", "sand_clay"},
     "carbonate_or_granite_quarry": {"coal"},
@@ -73,6 +111,9 @@ HOLDER_STOPWORDS = frozenset(
         "purpose",
         "cooperative",
         "society",
+        "cement",
+        "plant",
+        "site",
         "and",
         "the",
         "of",
@@ -82,15 +123,34 @@ HOLDER_STOPWORDS = frozenset(
 
 # Nigerian MCO Cadastre Unit (CU) grid is 15 arc-seconds x 15 arc-seconds (~20 ha / 0.21 km^2)
 CU_CELL_DEG = 15.0 / 3600.0
+STRENGTH_WEIGHTS: dict[str, float] = {"strong": 12.0, "medium": 8.0, "weak": 4.0}
 
 
 def _norm_key(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
 
 
+def _norm_space(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
 def _distinctive_tokens(text: str) -> set[str]:
     raw = re.findall(r"[a-z0-9]+", (text or "").lower())
     return {t for t in raw if len(t) >= 3 and t not in HOLDER_STOPWORDS}
+
+
+def extract_brand_groups(text: str) -> set[str]:
+    """Return canonical parent brand group keys matched in text."""
+    norm = _norm_space(text)
+    if not norm:
+        return set()
+    groups: set[str] = set()
+    for group_key, aliases in BRAND_ALIAS_GROUPS.items():
+        for alias in aliases:
+            if alias in norm:
+                groups.add(group_key)
+                break
+    return groups
 
 
 def snap_geom_to_cu_grid(geom: Any) -> list[str]:
@@ -102,7 +162,6 @@ def snap_geom_to_cu_grid(geom: Any) -> list[str]:
     c1 = int(math.floor(maxx / CU_CELL_DEG))
     r0 = int(math.floor(miny / CU_CELL_DEG))
     r1 = int(math.floor(maxy / CU_CELL_DEG))
-    # Cap enumeration for safety on extreme geometries
     if (c1 - c0 + 1) * (r1 - r0 + 1) > 256:
         c = geom.centroid
         return [f"CU-{int(math.floor(c.x / CU_CELL_DEG))}_{int(math.floor(c.y / CU_CELL_DEG))}"]
@@ -114,7 +173,7 @@ def snap_geom_to_cu_grid(geom: Any) -> list[str]:
 
 
 def load_holder_evidence(labels_dir: Path | None = None) -> list[dict[str, Any]]:
-    """Load optional external holder-evidence overrides from data/labels/holder_evidence.{json,csv}."""
+    """Load external holder-evidence overrides from data/labels/*holder_evidence*.{json,csv}."""
     base = labels_dir or (DATA_DIR / "labels")
     if not base.exists():
         return []
@@ -130,84 +189,150 @@ def load_holder_evidence(labels_dir: Path | None = None) -> list[dict[str, Any]]
         try:
             with cp.open("r", encoding="utf-8", newline="") as fh:
                 for row in csv.DictReader(fh):
-                    if row.get("holder") or row.get("operator") or row.get("license_id"):
+                    if row.get("holder_name") or row.get("holder") or row.get("operator") or row.get("license_id"):
                         records.append(dict(row))
         except Exception:
             pass
     return records
 
 
-def _find_holder_evidence_for_site(
+def _find_holder_evidence_entries(
     site_label: str,
     lat: float,
     lon: float,
     external_evidence: list[dict[str, Any]],
-) -> tuple[str, str]:
-    """Return (evidence_holder_text, explicit_license_id) combining OSM label + optional holder-evidence table."""
-    parts: list[str] = []
+) -> list[dict[str, Any]]:
+    """Return weighted holder-evidence entries within 2 km (strong/medium) or 4 km (weak) of site."""
+    entries: list[dict[str, Any]] = []
     if site_label:
-        parts.append(site_label)
-    explicit_lic = ""
+        entries.append(
+            {
+                "holder_name": site_label,
+                "strength": "medium",
+                "distance_m": 0.0,
+                "license_id": "",
+            }
+        )
     for ev in external_evidence:
         try:
             ev_lat = float(ev.get("lat") or ev.get("centroid_lat") or 0.0)
             ev_lon = float(ev.get("lon") or ev.get("centroid_lon") or 0.0)
         except (TypeError, ValueError):
             continue
-        if abs(lat - ev_lat) <= 0.015 and abs(lon - ev_lon) <= 0.015:
-            if ev.get("holder"):
-                parts.append(str(ev["holder"]))
-            if ev.get("operator"):
-                parts.append(str(ev["operator"]))
-            if ev.get("license_id"):
-                explicit_lic = str(ev["license_id"]).strip().upper()
-    return " ".join(parts).strip(), explicit_lic
+        if ev_lat == 0.0 and ev_lon == 0.0:
+            continue
+        # Quick degree distance (~111 km/deg)
+        dist_m = math.hypot(lat - ev_lat, (lon - ev_lon) * math.cos(math.radians(lat))) * 111320.0
+        strength = str(ev.get("strength") or "medium").strip().lower()
+        max_dist = 2200.0 if strength == "strong" else (2500.0 if strength == "medium" else 4500.0)
+        if dist_m <= max_dist:
+            hname = str(ev.get("holder_name") or ev.get("holder") or ev.get("operator") or "").strip()
+            lic_id = str(ev.get("license_id") or "").strip().upper()
+            ev_dist = float(ev.get("distance_m") or 0.0)
+            eff_strength = strength
+            if eff_strength == "strong" and ev_dist > 2000.0:
+                eff_strength = "medium"
+            entries.append(
+                {
+                    "holder_name": hname,
+                    "strength": eff_strength,
+                    "distance_m": max(dist_m, ev_dist),
+                    "license_id": lic_id,
+                }
+            )
+    return entries
 
 
-def score_holder_evidence(evidence_text: str, explicit_lic: str, lic: dict[str, Any]) -> float:
-    """Compute holder-name evidence score (strongest matcher v2 signal, 0.0 to 12.0)."""
-    if explicit_lic and str(lic.get("license_id", "")).strip().upper() == explicit_lic:
-        return 12.0
-    if not evidence_text:
-        return 0.0
-    ev_tokens = _distinctive_tokens(evidence_text)
-    h_tokens = _distinctive_tokens(lic.get("holder", ""))
-    if not ev_tokens or not h_tokens:
-        return 0.0
+def score_holder_evidence_entries(entries: list[dict[str, Any]], lic: dict[str, Any]) -> tuple[float, str]:
+    """Return (best_holder_score, best_strength) across weighted evidence entries using brand aliases (+12/+8/+4)."""
+    if not entries:
+        return 0.0, ""
+    lic_id = str(lic.get("license_id", "")).strip().upper()
+    lic_holder = str(lic.get("holder", ""))
+    lic_groups = extract_brand_groups(lic_holder)
+    lic_tokens = _distinctive_tokens(lic_holder)
+    lic_sub = lic_tokens & SUBBRAND_TOKENS
+    lic_norm = _norm_key(" ".join(sorted(lic_tokens)))
 
-    overlap = ev_tokens & h_tokens
-    if overlap:
-        # Distinctive brand/operator overlap (e.g. Dangote, Lafarge, Ashaka, BUA, Julius, Berger, Setraco)
-        frac = len(overlap) / max(1, min(len(ev_tokens), len(h_tokens)))
-        return round(min(12.0, 7.5 + 4.5 * frac), 3)
+    best_score = 0.0
+    best_strength = ""
 
-    # Fuzzy fallback for spelling variations (e.g., Ashakacem vs Ashaka Cement)
-    ev_norm = _norm_key(" ".join(sorted(ev_tokens)))
-    h_norm = _norm_key(" ".join(sorted(h_tokens)))
-    if len(ev_norm) >= 4 and len(h_norm) >= 4:
-        if ev_norm in h_norm or h_norm in ev_norm:
-            return 8.5
-        sim = difflib.SequenceMatcher(None, ev_norm, h_norm).ratio()
-        if sim >= 0.78:
-            return round(10.0 * sim, 3)
-    return 0.0
+    for ev in entries:
+        strength = ev.get("strength", "medium")
+        base_w = STRENGTH_WEIGHTS.get(strength, 8.0)
+        ev_lic = ev.get("license_id", "")
+        if ev_lic and ev_lic == lic_id:
+            if base_w > best_score:
+                best_score, best_strength = base_w, strength
+            continue
+
+        hname = ev.get("holder_name", "")
+        if not hname:
+            continue
+        ev_groups = extract_brand_groups(hname)
+        ev_tokens = _distinctive_tokens(hname)
+        ev_sub = ev_tokens & SUBBRAND_TOKENS
+
+        matched = False
+        sub_bonus = 0.0
+        # 1. Canonical brand-alias group match (e.g., Thor <-> Segilola, Lafarge <-> WAPCO/Ashaka/Unicem, Dangote <-> Obajana/Benue)
+        if ev_groups and lic_groups and (ev_groups & lic_groups):
+            matched = True
+            # Small tie-breaker (+1.2) when exact sub-brand also matches (e.g., WAPCO vs Ashaka inside Lafarge)
+            if ev_sub and lic_sub and (ev_sub & lic_sub):
+                sub_bonus = 1.2
+            elif ev_sub and lic_sub and not (ev_sub & lic_sub):
+                # Different subsidiary of same conglomerate in another region (e.g. Ashaka vs WAPCO)
+                sub_bonus = -1.5
+        # 2. Direct distinctive token overlap
+        elif ev_tokens and lic_tokens and (ev_tokens & lic_tokens):
+            matched = True
+        # 3. Fuzzy string similarity fallback
+        elif len(lic_norm) >= 5:
+            ev_norm = _norm_key(" ".join(sorted(ev_tokens)))
+            if len(ev_norm) >= 5 and (
+                ev_norm in lic_norm
+                or lic_norm in ev_norm
+                or difflib.SequenceMatcher(None, ev_norm, lic_norm).ratio() >= 0.80
+            ):
+                matched = True
+
+        if matched:
+            sc = round(max(0.0, base_w + sub_bonus), 3)
+            if sc > best_score:
+                best_score = sc
+                best_strength = strength
+
+    return best_score, best_strength
 
 
 def score_license_candidate(
     lic: dict[str, Any],
     area_ha: float,
     spectral_class: str,
-    neighbor_penalty: float = 0.0,
+    pool_basis: str = "same_lga",
+    holder_entries: list[dict[str, Any]] | None = None,
     holder_evidence_text: str = "",
     explicit_license_id: str = "",
     resource_tag: str = "",
     today: date | None = None,
-) -> tuple[float, dict[str, float]]:
-    """Score a candidate cadastre title with transparent factor breakdown (Matcher v2)."""
+) -> tuple[float, dict[str, float], bool]:
+    """Score a candidate cadastre title (Matcher v2.1) -> (total_score, breakdown, has_commodity_mismatch)."""
     today = today or datetime.now(timezone.utc).date()
 
-    # 1. Holder-name evidence (strongest signal)
-    s_holder = score_holder_evidence(holder_evidence_text, explicit_license_id, lic)
+    entries = list(holder_entries or [])
+    if holder_evidence_text or explicit_license_id:
+        entries.append(
+            {
+                "holder_name": holder_evidence_text,
+                "strength": "strong",
+                "distance_m": 0.0,
+                "license_id": explicit_license_id,
+            }
+        )
+
+    # 1. Holder-name evidence (+12 strong / +8 medium / +4 weak + sub-brand tie-break)
+    s_holder, _ = score_holder_evidence_entries(entries, lic)
 
     # 2. Title type + status + expiry dynamics
     tt = lic["title_type"]
@@ -234,88 +359,117 @@ def score_license_candidate(
         except ValueError:
             pass
 
-    # 3. Commodity specificity & mismatch penalties
+    # 3. Commodity specificity (+4 exact / +2 family / 0 unspecified / -5 hard mismatch)
     tags = {t for t in (lic.get("commodity_tags") or []) if t and t != "other"}
     hints = SPECTRAL_TO_COMMODITY_HINTS.get(spectral_class, set())
     mismatches = SPECTRAL_MISMATCH_COMMODITIES.get(spectral_class, set())
     s_comm = 0.0
+    has_mismatch = False
+
     if resource_tag:
         rt_norm = _norm_key(resource_tag)
         min_norm = _norm_key(lic.get("mineral_raw", ""))
         if rt_norm and (rt_norm in min_norm or any(rt_norm in _norm_key(t) for t in tags)):
-            s_comm += 4.5
+            s_comm += 4.0
         elif rt_norm and min_norm:
-            s_comm -= 2.2
-    if tags & hints:
-        # Specificity weighting: single-mineral title beats generic 10-mineral grab-bag title
-        specificity = 1.0 / math.sqrt(max(1, len(tags)))
-        s_comm += 2.8 * specificity + 0.8
-    elif tags and mismatches and tags.issubset(mismatches):
-        s_comm -= 3.0
-    if tags & CRITICAL_MINERAL_TAGS:
-        s_comm += 0.9
-    elif tags & INDUSTRIAL_COMMODITIES:
-        s_comm += 0.5
+            s_comm -= 5.0
+            has_mismatch = True
+    elif hints:
+        if tags & hints:
+            specificity = 1.0 / math.sqrt(max(1, len(tags)))
+            s_comm += round(2.0 + 2.0 * specificity, 2)
+        elif tags and mismatches and tags.issubset(mismatches):
+            s_comm -= 5.0
+            has_mismatch = True
 
-    # 4. Area-ratio scoring (pit footprint vs licensed lease area)
+    if not has_mismatch:
+        if tags & CRITICAL_MINERAL_TAGS:
+            s_comm += 0.6
+        elif tags & INDUSTRIAL_COMMODITIES:
+            s_comm += 0.3
+
+    # 4. Log-ratio area scoring (pit footprint vs licensed lease area)
     lic_area_ha = float(lic.get("area_sqkm") or 0.0) * 100.0
     s_area = 0.0
     if lic_area_ha > 0 and area_ha > 0:
         ratio = area_ha / lic_area_ha
-        if 0.03 <= ratio <= 1.25:
-            # Peak around realistic 10%-65% pit-to-lease utilization
-            dist = abs(math.log10(max(ratio, 0.01) / 0.25))
-            s_area = max(0.4, 2.2 - 1.1 * dist)
-        elif ratio < 0.03:
-            s_area = 0.1  # Huge lease / EL relative to small pit
-        elif ratio <= 2.2:
-            s_area = -0.6
+        log_err = abs(math.log10(max(ratio, 1e-4) / 0.25))
+        if ratio <= 1.35:
+            s_area = max(-0.5, 2.2 - 1.15 * log_err)
+        elif ratio <= 2.4:
+            s_area = -0.8
         else:
-            s_area = -2.0  # Pit far exceeds licensed lease boundary
+            s_area = -2.2
 
-    s_neighbor = -float(neighbor_penalty)
-    total = round(s_holder + s_status + s_expiry + s_comm + s_area + s_neighbor, 3)
+    # 5. Pool-basis spatial penalty (same_lga 0.0, state_holder_widened -1.0, neighbor_lga -2.2)
+    pool_penalty = {
+        "same_lga": 0.0,
+        "state_holder_widened": -1.0,
+        "neighbor_lga": -2.2,
+    }.get(pool_basis, -2.0)
+
+    total = round(s_holder + s_status + s_expiry + s_comm + s_area + pool_penalty, 3)
     breakdown = {
         "holder": round(s_holder, 2),
         "status": round(s_status, 2),
         "expiry": round(s_expiry, 2),
         "commodity": round(s_comm, 2),
         "area": round(s_area, 2),
-        "neighbor": round(s_neighbor, 2),
+        "pool": round(pool_penalty, 2),
     }
-    return total, breakdown
+    return total, breakdown, has_mismatch
 
 
 def compute_match_confidence(
-    ranked_scored: list[tuple[dict[str, Any], float, dict[str, float], float]],
+    ranked_scored: list[tuple[dict[str, Any], float, dict[str, float], str, bool]],
     pool_size: int,
     has_geometry_match: bool = False,
-) -> tuple[float, float, str]:
-    """Compute calibrated match_confidence (0..1), top-2 uniqueness margin, and match_basis."""
+) -> tuple[float, float, str, bool]:
+    """Compute calibrated match_confidence (0..1), top-2 margin, match_basis, and is_title_probable."""
     if has_geometry_match:
-        return 0.98, 10.0, "geometry_intersection"
+        return 0.98, 10.0, "geometry_intersection", False
     if not ranked_scored:
-        return 0.0, 0.0, "none"
+        return 0.0, 0.0, "none", False
 
-    top_lic, top_score, top_bd, _ = ranked_scored[0]
-    second_score = ranked_scored[1][1] if len(ranked_scored) >= 2 else (top_score - 4.0)
-    margin = round(max(0.0, top_score - second_score), 3)
-    has_holder_ev = top_bd.get("holder", 0.0) >= 6.0
+    top_lic, top_score, top_bd, top_pool, top_mismatch = ranked_scored[0]
+    # Compare #1 against #2 from a DIFFERENT holder group (multiple leases of same operator shouldn't shrink margin!)
+    top_groups = extract_brand_groups(top_lic.get("holder", ""))
+    top_holder_norm = _norm_key(top_lic.get("holder", ""))
+    rival_score = None
+    for cand_lic, cand_sc, _, _, _ in ranked_scored[1:]:
+        c_groups = extract_brand_groups(cand_lic.get("holder", ""))
+        c_norm = _norm_key(cand_lic.get("holder", ""))
+        same_org = (top_groups and c_groups and bool(top_groups & c_groups)) or (
+            top_holder_norm and top_holder_norm == c_norm
+        )
+        if not same_org:
+            rival_score = cand_sc
+            break
+    if rival_score is None:
+        rival_score = top_score - 5.0
 
-    # Smooth logistic-like scaling of margin + pool dilution
+    margin = round(max(0.0, top_score - rival_score), 3)
+    holder_score = top_bd.get("holder", 0.0)
+    has_strong_or_med_ev = holder_score >= 7.5
+    is_title_probable = bool(has_strong_or_med_ev and margin >= 4.0 and not top_mismatch and top_lic.get("status") == "valid")
+
     margin_sig = 1.0 / (1.0 + math.exp(-0.55 * (margin - 1.5)))
     pool_factor = 1.0 / math.sqrt(max(1, pool_size))
 
-    if has_holder_ev:
-        # Holder-name corroborated inside same/adjacent LGA (still <0.90 without title geometry!)
-        conf = 0.58 + 0.24 * margin_sig + 0.06 * pool_factor
-        return round(min(0.88, conf), 3), margin, "holder_evidence+lga"
+    if is_title_probable:
+        conf = 0.68 + 0.16 * margin_sig + 0.04 * pool_factor
+        basis = "holder_evidence+state_widened" if top_pool == "state_holder_widened" else "holder_evidence+lga"
+        return round(min(0.88, conf), 3), margin, basis, True
 
-    # Pure LGA attribute ranking — explicitly capped <= 0.62 so guesses never masquerade as confirmed titles
+    if holder_score >= 4.0:
+        conf = 0.45 + 0.22 * margin_sig + 0.05 * pool_factor
+        return round(min(0.72, conf), 3), margin, "holder_evidence_weak", False
+
+    # Pure LGA attribute ranking — strictly capped <= 0.62
     conf = 0.16 + 0.28 * margin_sig + 0.18 * pool_factor
     if top_lic.get("status") != "valid":
         conf *= 0.85
-    return round(min(0.62, max(0.08, conf)), 3), margin, "lga_attribute_rank"
+    return round(min(0.62, max(0.08, conf)), 3), margin, "lga_attribute_rank", False
 
 
 def build_lga_priority_queue(
@@ -397,25 +551,175 @@ def build_lga_priority_queue(
     return rows
 
 
-def _index_licenses_by_lga(
+def _index_licenses_by_lga_and_state(
     licenses: list[dict[str, Any]],
     admin_index: NigeriaAdminIndex,
-) -> dict[tuple[str, str], list[dict[str, Any]]]:
+) -> tuple[dict[tuple[str, str], list[dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
     by_lga: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    by_state: dict[str, list[dict[str, Any]]] = {}
     for r in licenses:
         states = r.get("states") or ([r["primary_state"]] if r.get("primary_state") else [])
         lgas = r.get("lgas") or ([r["primary_lga"]] if r.get("primary_lga") else [])
-        keys: set[tuple[str, str]] = set()
+        lga_keys: set[tuple[str, str]] = set()
+        state_keys: set[str] = set()
+        for st_name in states:
+            sk = _norm_key(st_name)
+            if sk:
+                state_keys.add(sk)
         for lga_name in lgas:
             for st_name in states or [""]:
                 rec = admin_index.match_name(st_name, lga_name)
                 if rec:
-                    keys.add((_norm_key(rec["state_name"]), _norm_key(rec["lga_name"])))
+                    lga_keys.add((_norm_key(rec["state_name"]), _norm_key(rec["lga_name"])))
+                    state_keys.add(_norm_key(rec["state_name"]))
                 else:
-                    keys.add((_norm_key(st_name), _norm_key(lga_name)))
-        for k in keys:
+                    lga_keys.add((_norm_key(st_name), _norm_key(lga_name)))
+        for k in lga_keys:
             by_lga.setdefault(k, []).append(r)
-    return by_lga
+        for sk in state_keys:
+            by_state.setdefault(sk, []).append(r)
+    return by_lga, by_state
+
+
+def match_site_candidates(
+    site_rec: dict[str, Any],
+    site_geom: Any,
+    lic_by_lga: dict[tuple[str, str], list[dict[str, Any]]],
+    lic_by_state: dict[str, list[dict[str, Any]]],
+    admin_index: NigeriaAdminIndex,
+    lga_tree: STRtree,
+    external_evidence: list[dict[str, Any]],
+    title_geom_tree: STRtree | None = None,
+    geom_lic_ids: list[str] | None = None,
+    geom_lic_shapes: list[Any] | None = None,
+    lic_by_id: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Run Matcher v2.1 on a single site (same-LGA + neighbor-LGA + state-wide holder-evidence pool widening)."""
+    cu_cells = snap_geom_to_cu_grid(site_geom)
+
+    # 1. Geometry-verified title intersection (reserved for future official title polygons)
+    geom_matched_lics: list[dict[str, Any]] = []
+    if title_geom_tree is not None and geom_lic_ids and geom_lic_shapes and lic_by_id:
+        for tidx in title_geom_tree.query(site_geom):
+            if site_geom.intersects(geom_lic_shapes[int(tidx)]):
+                lid = geom_lic_ids[int(tidx)]
+                if lid in lic_by_id:
+                    geom_matched_lics.append(lic_by_id[lid])
+
+    st_key = _norm_key(site_rec.get("state", ""))
+    lga_key = _norm_key(site_rec.get("lga", ""))
+    key = (st_key, lga_key)
+
+    # 2. Same-LGA pool
+    local_pairs: list[tuple[dict[str, Any], str]] = [(l, "same_lga") for l in lic_by_lga.get(key, [])]
+    seen_ids = {l["license_id"] for l, _ in local_pairs}
+
+    # 3. Neighbor-LGA pool (~2.5 km buffer for border-straddling pits)
+    buf_geom = site_geom.buffer(0.025)
+    for lidx in lga_tree.query(buf_geom):
+        lrec = admin_index.lgas[int(lidx)]
+        if lrec["geometry"].intersects(buf_geom):
+            nk = (_norm_key(lrec["state_name"]), _norm_key(lrec["lga_name"]))
+            if nk != key:
+                for l in lic_by_lga.get(nk, []):
+                    if l["license_id"] not in seen_ids and l["status"] == "valid" and l["title_type"] in {"QL", "ML", "SSML"}:
+                        local_pairs.append((l, "neighbor_lga"))
+                        seen_ids.add(l["license_id"])
+
+    # 4. State-wide holder-evidence pool widening (fixes MCO LGA-field typos / missing LGA rows like Segilola ML-41 & Gboko!)
+    holder_entries = _find_holder_evidence_entries(
+        site_rec.get("site_label", ""),
+        float(site_rec["centroid_lat"]),
+        float(site_rec["centroid_lon"]),
+        external_evidence,
+    )
+    has_strong_or_med = any(e.get("strength") in {"strong", "medium"} for e in holder_entries)
+    if has_strong_or_med and st_key:
+        for l in lic_by_state.get(st_key, []):
+            if l["license_id"] in seen_ids:
+                continue
+            if l["status"] != "valid" or l["title_type"] not in {"QL", "ML", "SSML"}:
+                continue
+            h_sc, _ = score_holder_evidence_entries(holder_entries, l)
+            if h_sc >= 7.5:
+                local_pairs.append((l, "state_holder_widened"))
+                seen_ids.add(l["license_id"])
+
+    local_lics = [l for l, _ in local_pairs]
+    valid_extraction = [l for l in local_lics if l["status"] == "valid" and l["title_type"] in {"QL", "ML", "SSML"}]
+    valid_exploration = [l for l in local_lics if l["status"] == "valid" and l["title_type"] == "EL"]
+    revoked_or_exp = [l for l in local_lics if l["status"] != "valid"]
+
+    scored: list[tuple[dict[str, Any], float, dict[str, float], str, bool]] = []
+    for lic_obj, p_basis in local_pairs:
+        sc, bd, has_mm = score_license_candidate(
+            lic=lic_obj,
+            area_ha=float(site_rec["area_ha"]),
+            spectral_class=site_rec.get("spectral_mineral_class", "industrial_quarry_pit"),
+            pool_basis=p_basis,
+            holder_entries=holder_entries,
+            resource_tag=site_rec.get("resource_tag", ""),
+        )
+        scored.append((lic_obj, sc, bd, p_basis, has_mm))
+    scored.sort(key=lambda t: (-t[1], -float(t[0].get("area_sqkm") or 0.0), t[0]["license_id"]))
+
+    if geom_matched_lics:
+        match_status = "title_confirmed"
+        top_scored = [(l, 20.0, {"geometry": 20.0}, "geometry", False) for l in geom_matched_lics[:4]]
+        pool_size = len(geom_matched_lics)
+        match_conf, match_margin, match_basis, _ = compute_match_confidence(top_scored, pool_size, has_geometry_match=True)
+    else:
+        top_scored = scored[:4]
+        pool_size = len(valid_extraction) if valid_extraction else len(local_lics)
+        match_conf, match_margin, match_basis, is_prob = compute_match_confidence(scored, pool_size, has_geometry_match=False)
+        if valid_extraction:
+            match_status = "title_probable" if is_prob else "candidate_extraction_titles"
+        elif valid_exploration:
+            match_status = "exploration_only_in_lga"
+        elif revoked_or_exp:
+            match_status = "revoked_or_expired_match"
+        else:
+            match_status = "unmatched_off_cadastre"
+
+    top_cands = [t[0] for t in top_scored]
+    inferred_comms: list[str] = []
+    for l in top_cands:
+        for c in l.get("commodity_tags") or []:
+            if c not in inferred_comms and c != "other":
+                inferred_comms.append(c)
+    if not inferred_comms:
+        inferred_comms = sorted(
+            SPECTRAL_TO_COMMODITY_HINTS.get(site_rec.get("spectral_mineral_class", ""), {"quarry"}) or {"quarry"}
+        )[:2]
+
+    return {
+        "license_match_status": match_status,
+        "match_confidence": match_conf,
+        "match_margin": match_margin,
+        "match_basis": match_basis,
+        "candidate_pool_size": pool_size,
+        "cu_grid_cells": cu_cells[:24],
+        "cu_count_est": len(cu_cells),
+        "matched_license_codes": [l["license_id"] for l in top_cands],
+        "matched_holders": list(dict.fromkeys(l["holder"] for l in top_cands if l.get("holder")))[:3],
+        "matched_license_details": [
+            {
+                "id": l["license_id"],
+                "type": l["title_type"],
+                "holder": l["holder"],
+                "mineral": l["mineral_raw"],
+                "status": l["status"],
+                "area_sqkm": l["area_sqkm"],
+                "expiry": l.get("expiry_date") or "",
+                "rank_score": sc,
+                "pool_basis": p_basis,
+                "neighbor_lga": p_basis != "same_lga",
+                "score_breakdown": bd,
+            }
+            for l, sc, bd, p_basis, _ in top_scored
+        ],
+        "inferred_commodities": inferred_comms[:4],
+    }
 
 
 def reconcile_spatial_index(
@@ -427,7 +731,7 @@ def reconcile_spatial_index(
     title_geometries: dict[str, Any] | None = None,
     holder_evidence: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Fuse multi-source seeds + AI leads and rank candidate cadastre titles (Matcher v2)."""
+    """Fuse multi-source seeds + AI leads and rank candidate cadastre titles (Matcher v2.1)."""
     from shapely.ops import unary_union
     from ngindex.ingest.spatial_seeds import geodesic_area_ha
 
@@ -556,11 +860,9 @@ def reconcile_spatial_index(
             }
         )
 
-    lic_by_lga = _index_licenses_by_lga(licenses, admin_index)
-    lga_geoms = [rec["geometry"] for rec in admin_index.lgas]
-    lga_tree = STRtree(lga_geoms)
+    lic_by_lga, lic_by_state = _index_licenses_by_lga_and_state(licenses, admin_index)
+    lga_tree = STRtree([rec["geometry"] for rec in admin_index.lgas])
 
-    # Optional geometry-verified title spatial index (reserved for future official title polygons / CU-grid polygons)
     geom_lic_ids: list[str] = []
     geom_lic_shapes: list[Any] = []
     if title_geometries:
@@ -574,91 +876,20 @@ def reconcile_spatial_index(
     sites: list[dict[str, Any]] = []
     for rec in merged_records:
         site_geom = shape(rec["geometry"])
-        cu_cells = snap_geom_to_cu_grid(site_geom)
-
-        # Check geometry-verified title intersections first (promotes to title_confirmed ONLY when geometry exists!)
-        geom_matched_lics: list[dict[str, Any]] = []
-        if title_geom_tree is not None:
-            for tidx in title_geom_tree.query(site_geom):
-                if site_geom.intersects(geom_lic_shapes[int(tidx)]):
-                    lid = geom_lic_ids[int(tidx)]
-                    if lid in lic_by_id:
-                        geom_matched_lics.append(lic_by_id[lid])
-
-        key = (_norm_key(rec["state"]), _norm_key(rec["lga"]))
-        local_pairs: list[tuple[dict[str, Any], float]] = [(l, 0.0) for l in lic_by_lga.get(key, [])]
-
-        buf_geom = site_geom.buffer(0.025)
-        neighbor_keys: set[tuple[str, str]] = set()
-        for lidx in lga_tree.query(buf_geom):
-            lrec = admin_index.lgas[int(lidx)]
-            if lrec["geometry"].intersects(buf_geom):
-                nk = (_norm_key(lrec["state_name"]), _norm_key(lrec["lga_name"]))
-                if nk != key:
-                    neighbor_keys.add(nk)
-
-        seen_ids = {l["license_id"] for l, _ in local_pairs}
-        for nk in neighbor_keys:
-            for l in lic_by_lga.get(nk, []):
-                if l["license_id"] not in seen_ids and l["status"] == "valid" and l["title_type"] in {"QL", "ML", "SSML"}:
-                    local_pairs.append((l, 2.2))
-                    seen_ids.add(l["license_id"])
-
-        ev_text, explicit_lic = _find_holder_evidence_for_site(
-            rec.get("site_label", ""),
-            float(rec["centroid_lat"]),
-            float(rec["centroid_lon"]),
-            external_evidence,
+        match_out = match_site_candidates(
+            site_rec=rec,
+            site_geom=site_geom,
+            lic_by_lga=lic_by_lga,
+            lic_by_state=lic_by_state,
+            admin_index=admin_index,
+            lga_tree=lga_tree,
+            external_evidence=external_evidence,
+            title_geom_tree=title_geom_tree,
+            geom_lic_ids=geom_lic_ids,
+            geom_lic_shapes=geom_lic_shapes,
+            lic_by_id=lic_by_id,
         )
-
-        local_lics = [l for l, _ in local_pairs]
-        valid_extraction = [
-            l for l in local_lics if l["status"] == "valid" and l["title_type"] in {"QL", "ML", "SSML"}
-        ]
-        valid_exploration = [l for l in local_lics if l["status"] == "valid" and l["title_type"] == "EL"]
-        revoked_or_exp = [l for l in local_lics if l["status"] != "valid"]
-
-        scored: list[tuple[dict[str, Any], float, dict[str, float], float]] = []
-        for lic_obj, nb_pen in local_pairs:
-            sc, bd = score_license_candidate(
-                lic=lic_obj,
-                area_ha=rec["area_ha"],
-                spectral_class=rec["spectral_mineral_class"],
-                neighbor_penalty=nb_pen,
-                holder_evidence_text=ev_text,
-                explicit_license_id=explicit_lic,
-                resource_tag=rec.get("resource_tag", ""),
-            )
-            scored.append((lic_obj, sc, bd, nb_pen))
-        scored.sort(key=lambda t: (-t[1], -float(t[0].get("area_sqkm") or 0.0), t[0]["license_id"]))
-
-        if geom_matched_lics:
-            match_status = "title_confirmed"
-            top_scored = [(l, 20.0, {"geometry": 20.0}, 0.0) for l in geom_matched_lics[:4]]
-            pool_size = len(geom_matched_lics)
-            match_conf, match_margin, match_basis = compute_match_confidence(top_scored, pool_size, has_geometry_match=True)
-        else:
-            top_scored = scored[:4]
-            pool_size = len(valid_extraction) if valid_extraction else len(local_lics)
-            if valid_extraction:
-                match_status = "candidate_extraction_titles"
-            elif valid_exploration:
-                match_status = "exploration_only_in_lga"
-            elif revoked_or_exp:
-                match_status = "revoked_or_expired_match"
-            else:
-                match_status = "unmatched_off_cadastre"
-            match_conf, match_margin, match_basis = compute_match_confidence(scored, pool_size, has_geometry_match=False)
-
-        top_cands = [t[0] for t in top_scored]
-
-        inferred_comms: list[str] = []
-        for l in top_cands:
-            for c in l.get("commodity_tags") or []:
-                if c not in inferred_comms and c != "other":
-                    inferred_comms.append(c)
-        if not inferred_comms:
-            inferred_comms = sorted(SPECTRAL_TO_COMMODITY_HINTS.get(rec["spectral_mineral_class"], {"quarry"}))[:2]
+        rec.update(match_out)
 
         tier_bonus = {
             "tier_4_field_verified": 52.0,
@@ -666,17 +897,18 @@ def reconcile_spatial_index(
             "tier_1_open_satellite_seed": 34.0,
             "tier_2_ai_detected": 16.0,
         }.get(rec["verification_tier"], 10.0)
-        crit_bonus = 6.0 if (set(inferred_comms) & CRITICAL_MINERAL_TAGS) else 0.0
+        crit_bonus = 6.0 if (set(rec["inferred_commodities"]) & CRITICAL_MINERAL_TAGS) else 0.0
         anomaly_bonus = {
             "unmatched_off_cadastre": 10.0,
             "exploration_only_in_lga": 8.0,
             "revoked_or_expired_match": 7.0,
             "candidate_extraction_titles": 5.0,
+            "title_probable": 5.5,
             "title_confirmed": 6.0,
-        }.get(match_status, 4.0)
+        }.get(rec["license_match_status"], 4.0)
         size_bonus = min(14.0, rec["area_ha"] * 0.35)
         expansion_bonus = min(8.0, rec["expansion_2021_2026_pct"] * 0.20)
-        p_score = round(
+        rec["priority_score"] = round(
             max(
                 5.0,
                 min(
@@ -686,33 +918,6 @@ def reconcile_spatial_index(
             ),
             1,
         )
-
-        rec["license_match_status"] = match_status
-        rec["match_confidence"] = match_conf
-        rec["match_margin"] = match_margin
-        rec["match_basis"] = match_basis
-        rec["candidate_pool_size"] = pool_size
-        rec["cu_grid_cells"] = cu_cells[:24]
-        rec["cu_count_est"] = len(cu_cells)
-        rec["matched_license_codes"] = [l["license_id"] for l in top_cands]
-        rec["matched_holders"] = list(dict.fromkeys(l["holder"] for l in top_cands if l.get("holder")))[:3]
-        rec["matched_license_details"] = [
-            {
-                "id": l["license_id"],
-                "type": l["title_type"],
-                "holder": l["holder"],
-                "mineral": l["mineral_raw"],
-                "status": l["status"],
-                "area_sqkm": l["area_sqkm"],
-                "expiry": l.get("expiry_date") or "",
-                "rank_score": sc,
-                "neighbor_lga": nb_pen > 0,
-                "score_breakdown": bd,
-            }
-            for l, sc, bd, nb_pen in top_scored
-        ]
-        rec["inferred_commodities"] = inferred_comms[:4]
-        rec["priority_score"] = p_score
         sites.append(rec)
 
     sites.sort(key=lambda s: (-s["priority_score"], -s["area_ha"], s["centroid_lat"], s["centroid_lon"]))

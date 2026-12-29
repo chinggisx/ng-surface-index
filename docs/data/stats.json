@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-12-29T22:54:52.008888+00:00",
+  "updated_at_utc": "2026-12-29T22:59:05.710242+00:00",
   "total_sites": 185,
   "confirmed_sites": 176,
   "multi_source_confirmed_sites": 14,
   "ai_candidate_leads": 9,
   "active_sites": 185,
-  "total_area_ha": 4135.93,
+  "total_area_ha": 4135.96,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
   "industrial_priority_licenses": 3785,
@@ -22,7 +22,8 @@
     "tier_2_ai_detected": 9
   },
   "sites_by_match_status": {
-    "candidate_extraction_titles": 175,
+    "title_probable": 6,
+    "candidate_extraction_titles": 169,
     "revoked_or_expired_match": 3,
     "exploration_only_in_lga": 1,
     "unmatched_off_cadastre": 6
