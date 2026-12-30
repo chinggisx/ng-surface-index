@@ -1,99 +1,105 @@
 {
-  "updated_at_utc": "2026-12-30T16:23:08.586683+00:00",
-  "total_sites": 352,
-  "confirmed_sites": 86,
-  "multi_source_confirmed_sites": 86,
-  "open_seed_sites": 36,
-  "ai_candidate_leads": 230,
-  "active_sites": 214,
-  "total_area_ha": 4138.41,
-  "total_mco_licenses": 11645,
-  "valid_mco_licenses": 9064,
-  "industrial_priority_licenses": 3785,
-  "revoked_or_expired_licenses": 2581,
-  "licenses_by_type": {
-    "QL": 1058,
-    "EL": 4192,
-    "SSML": 3406,
-    "ML": 408
-  },
-  "sites_by_tier": {
-    "tier_3_multi_source_active": 86,
-    "tier_1_open_satellite_seed": 36,
-    "tier_2_ai_detected": 230
-  },
-  "sites_by_track": {
-    "industrial": 174,
-    "artisanal": 178
-  },
-  "sites_by_match_status": {
-    "title_probable": 10,
-    "candidate_extraction_titles": 332,
-    "revoked_or_expired_match": 3,
-    "exploration_only_in_lga": 1,
-    "unmatched_off_cadastre": 6
-  },
-  "sites_by_spectral_class": {
-    "iron_laterite_cut": 10,
-    "industrial_quarry_pit": 116,
-    "carbonate_or_granite_quarry": 15,
-    "verified_mine": 160,
-    "open_seed_site": 39,
-    "artisanal_alluvial_candidate": 9,
-    "artisanal_workings_candidate": 3
-  },
-  "top_states": [
-    [
-      "Osun",
-      53
-    ],
-    [
-      "Ogun",
-      34
-    ],
-    [
-      "Plateau",
-      30
-    ],
-    [
-      "Kano",
-      30
-    ],
-    [
-      "Unknown",
-      26
-    ],
-    [
-      "Kogi",
-      25
-    ],
-    [
-      "Cross River",
-      17
-    ],
-    [
-      "Edo",
-      14
-    ],
-    [
-      "Nasarawa",
-      12
-    ],
-    [
-      "Ebonyi",
-      11
-    ],
-    [
-      "FCT",
-      9
-    ],
-    [
-      "Kebbi",
-      8
-    ]
+ "updated_at_utc": "2026-12-30T16:34:06Z",
+ "total_sites": 362,
+ "confirmed_sites": 88,
+ "multi_source_confirmed_sites": 88,
+ "open_seed_sites": 36,
+ "ai_candidate_leads": 238,
+ "active_sites": 216,
+ "total_area_ha": 4148.41,
+ "total_mco_licenses": 11645,
+ "valid_mco_licenses": 9064,
+ "industrial_priority_licenses": 3785,
+ "revoked_or_expired_licenses": 2581,
+ "licenses_by_type": {
+  "QL": 1058,
+  "EL": 4192,
+  "SSML": 3406,
+  "ML": 408
+ },
+ "sites_by_tier": {
+  "tier_3_multi_source_active": 88,
+  "tier_1_open_satellite_seed": 36,
+  "tier_2_ai_detected": 238
+ },
+ "sites_by_track": {
+  "industrial": 177,
+  "artisanal": 185
+ },
+ "sites_by_match_status": {
+  "title_probable": 10,
+  "candidate_extraction_titles": 332,
+  "revoked_or_expired_match": 3,
+  "exploration_only_in_lga": 1,
+  "unmatched_off_cadastre": 16
+ },
+ "sites_by_spectral_class": {
+  "iron_laterite_cut": 10,
+  "industrial_quarry_pit": 117,
+  "carbonate_or_granite_quarry": 15,
+  "verified_mine": 162,
+  "open_seed_site": 39,
+  "artisanal_alluvial_candidate": 9,
+  "artisanal_workings_candidate": 10
+ },
+ "top_states": [
+  [
+   "Osun",
+   53
   ],
-  "lgas_total": 774,
-  "lgas_scanned": 100,
-  "model_roc_auc": 0.9707,
-  "model_f1": 0.5412
+  [
+   "Ogun",
+   34
+  ],
+  [
+   "Plateau",
+   32
+  ],
+  [
+   "Kano",
+   31
+  ],
+  [
+   "Kogi",
+   27
+  ],
+  [
+   "Unknown",
+   26
+  ],
+  [
+   "Cross River",
+   17
+  ],
+  [
+   "Nasarawa",
+   15
+  ],
+  [
+   "Edo",
+   14
+  ],
+  [
+   "Ebonyi",
+   11
+  ],
+  [
+   "FCT",
+   9
+  ],
+  [
+   "Kebbi",
+   8
+  ]
+ ],
+ "lgas_total": 774,
+ "lgas_scanned": 100,
+ "model_roc_auc": 0.9707,
+ "model_f1": 0.5412,
+ "internal_visual_audit_added": 10,
+ "internal_visual_audit_verified": 2,
+ "internal_visual_audit_candidates": 8,
+ "internal_visual_audit_blind_holdout": 4,
+ "internal_visual_audit_hard_positive_queue": 6,
+ "internal_visual_audit_seed": 20261230
 }
