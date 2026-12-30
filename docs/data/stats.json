@@ -1,8 +1,8 @@
 {
- "updated_at_utc": "2026-12-30T16:20:00Z",
- "total_sites": 359,
- "confirmed_sites": 287,
- "multi_source_confirmed_sites": 287,
+ "updated_at_utc": "2026-12-30T16:25:00Z",
+ "total_sites": 361,
+ "confirmed_sites": 289,
+ "multi_source_confirmed_sites": 289,
  "open_seed_sites": 123,
  "ai_candidate_leads": 18,
  "active_sites": 22,
@@ -18,24 +18,24 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 287,
+  "tier_3_multi_source_active": 289,
   "tier_1_open_satellite_seed": 44,
   "tier_2_ai_detected": 19
  },
  "sites_by_track": {
-  "industrial": 224,
+  "industrial": 226,
   "artisanal": 126
  },
  "sites_by_match_status": {
   "title_probable": 7,
-  "candidate_extraction_titles": 154,
+  "candidate_extraction_titles": 156,
   "revoked_or_expired_match": 3,
   "exploration_only_in_lga": 1,
   "unmatched_off_cadastre": 4
  },
  "sites_by_spectral_class": {
   "iron_laterite_cut": 10,
-  "industrial_quarry_pit": 104,
+  "industrial_quarry_pit": 106,
   "carbonate_or_granite_quarry": 11,
   "open_seed_site": 44
  },
@@ -93,8 +93,8 @@
  "lgas_scanned": 85,
  "model_roc_auc": 0.9707,
  "model_f1": 0.5412,
- "verified_nigeria_confirmed": 310,
- "verified_added": 162,
+ "verified_nigeria_confirmed": 312,
+ "verified_added": 164,
  "verified_upgraded_live": 148,
  "southwest_verified": 92,
  "osun_belt_candidates": 9,
@@ -112,5 +112,9 @@
  "kano_zango_verified": 3,
  "kano_zango_candidates": 6,
  "kano_zango_upgraded_live": 1,
- "north_blind_cohort_zango": 3
+ "north_blind_cohort_zango": 3,
+ "jigawa_kazaure_added": 2,
+ "jigawa_kazaure_verified": 2,
+ "jigawa_kazaure_candidates": 0,
+ "north_blind_cohort_kazaure": 1
 }
