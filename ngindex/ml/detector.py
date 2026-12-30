@@ -740,9 +740,9 @@ def evaluate_road_share_veto(
     threshold: float = 0.10,
     enforce: bool | None = None,
 ) -> tuple[float, bool, bool]:
-    """Compute buffered OSM road overlap fraction and audit/veto decision (default audit-only unless NGINDEX_ROAD_SHARE_VETO=1)."""
+    """Compute buffered OSM road overlap fraction and veto decision (default ON for tier_2; disable via NGINDEX_ROAD_SHARE_VETO=0)."""
     if enforce is None:
-        enforce = os.environ.get("NGINDEX_ROAD_SHARE_VETO", "0").strip().lower() in {"1", "true", "yes", "on"}
+        enforce = os.environ.get("NGINDEX_ROAD_SHARE_VETO", "1").strip().lower() not in {"0", "false", "no", "off"}
     if not road_geoms or geom_wgs is None or geom_wgs.is_empty or geom_wgs.area <= 0:
         return 0.0, False, False
 

@@ -192,10 +192,22 @@ def load_master_labels(
         bucket.append(r)
 
     splits = {s: {"pos": [], "neg": []} for s in ("train", "val", "test")}
-    for r in kept_by_label["CONFIRMED"]:
-        splits[r["split"]]["pos"].append(r)
-    for r in kept_by_label["NOT_MINE"]:
-        splits[r["split"]]["neg"].append(r)
+    has_explicit_eval_splits = any(r["split"] in {"val", "test"} for r in kept_by_label["CONFIRMED"] + kept_by_label["NOT_MINE"])
+    if not has_explicit_eval_splits and source_name == "legacy_csvs":
+        import hashlib
+
+        for lbl_key, bucket_key in (("CONFIRMED", "pos"), ("NOT_MINE", "neg")):
+            for r in kept_by_label[lbl_key]:
+                cell_key = f"{int(math.floor(r['lat'] * 10.0))}_{int(math.floor(r['lon'] * 10.0))}"
+                h_val = int(hashlib.sha256(cell_key.encode("utf-8")).hexdigest()[:8], 16) % 100
+                r_split = "test" if h_val < 15 else ("val" if h_val < 30 else "train")
+                r["split"] = r_split
+                splits[r_split][bucket_key].append(r)
+    else:
+        for r in kept_by_label["CONFIRMED"]:
+            splits[r["split"]]["pos"].append(r)
+        for r in kept_by_label["NOT_MINE"]:
+            splits[r["split"]]["neg"].append(r)
 
     # Deterministic veto list uses train + val NOT_MINE only (never leaks test labels into inference veto!)
     all_fp_coords = [(r["lat"], r["lon"]) for r in splits["train"]["neg"] + splits["val"]["neg"]]

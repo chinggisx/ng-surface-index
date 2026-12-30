@@ -689,19 +689,19 @@ def test_road_share_veto_audit_only_and_enforced_switch(tmp_path: Path, monkeypa
     cand_fp = box(4.080, 7.980, 4.090, 7.990)  # 30% road share -> flagged
     cand_ok = box(4.0825, 7.980, 4.0925, 7.990)  # 5% road share -> not flagged
 
-    # Default (env unset): audit-only (flagged=True, vetoed=False)
+    # Default (env unset): enforced ON for non-seed tier_2 (>10% road share -> vetoed=True)
     monkeypatch.delenv("NGINDEX_ROAD_SHARE_VETO", raising=False)
     frac_fp, flagged_fp, vetoed_fp = evaluate_road_share_veto(cand_fp, roads, threshold=0.10)
-    assert 0.28 <= frac_fp <= 0.32 and flagged_fp is True and vetoed_fp is False
+    assert 0.28 <= frac_fp <= 0.32 and flagged_fp is True and vetoed_fp is True
 
     frac_ok, flagged_ok, vetoed_ok = evaluate_road_share_veto(cand_ok, roads, threshold=0.10)
     assert 0.04 <= frac_ok <= 0.06 and flagged_ok is False and vetoed_ok is False
 
-    # Switch enabled via env var -> vetoed=True for >10% road share, False for 5%
-    monkeypatch.setenv("NGINDEX_ROAD_SHARE_VETO", "1")
-    _, flagged_on, vetoed_on = evaluate_road_share_veto(cand_fp, roads, threshold=0.10)
+    # Audit-only switch via NGINDEX_ROAD_SHARE_VETO=0 -> flagged=True, vetoed=False
+    monkeypatch.setenv("NGINDEX_ROAD_SHARE_VETO", "0")
+    _, flagged_aud, vetoed_aud = evaluate_road_share_veto(cand_fp, roads, threshold=0.10)
     _, flagged_ok2, vetoed_ok2 = evaluate_road_share_veto(cand_ok, roads, threshold=0.10)
-    assert flagged_on is True and vetoed_on is True
+    assert flagged_aud is True and vetoed_aud is False
     assert flagged_ok2 is False and vetoed_ok2 is False
 
 
