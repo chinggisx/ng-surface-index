@@ -265,13 +265,14 @@ def _extract_object_vector_for_label_row(
         area_ha = geodesic_area_ha(core_geom_wgs)
 
     osm_overlap_frac = 0.0
-    osm_excl = fetch_osm_exclusion_geoms(bbox)
-    if osm_excl and geom_wgs.area > 0:
-        et = STRtree(osm_excl)
-        hits = et.query(geom_wgs)
-        inter_g = [osm_excl[int(i)] for i in hits if geom_wgs.intersects(osm_excl[int(i)])]
-        if inter_g:
-            osm_overlap_frac = float(unary_union(inter_g).intersection(geom_wgs).area / geom_wgs.area)
+    if os.environ.get("NGINDEX_OSM_EXCLUSION_DIR", "").strip() or os.environ.get("NGINDEX_USE_OVERPASS_IN_TRAIN", "0") == "1":
+        osm_excl = fetch_osm_exclusion_geoms(bbox)
+        if osm_excl and geom_wgs.area > 0:
+            et = STRtree(osm_excl)
+            hits = et.query(geom_wgs)
+            inter_g = [osm_excl[int(i)] for i in hits if geom_wgs.intersects(osm_excl[int(i)])]
+            if inter_g:
+                osm_overlap_frac = float(unary_union(inter_g).intersection(geom_wgs).area / geom_wgs.area)
 
     vec = build_site_object_vector(
         mean_conf=mean_conf,
