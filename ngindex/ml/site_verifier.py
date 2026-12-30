@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import logging
 import math
+import os
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,16 @@ SITE_OBJECT_FEATURE_NAMES: tuple[str, ...] = (
     "elongation",
     "log_area_ha",
     "osm_overlap_frac",
+    # Stage-2 v2 context, persistence, ecoregion & soft geospatial priors
+    "ndvi_ring_diff",
+    "bsi_ring_diff",
+    "emb_ring_contrast",
+    "bsi_base_med",
+    "ndvi_base_med",
+    "lat_norm",
+    "amw_near_500m_log_cells",
+    "in_geology_belt",
+    "osm_road_overlap_frac",
 )
 
 # Priority order for failure classes when selecting spatially diverse hard-negative chips
@@ -145,11 +156,16 @@ def load_master_labels(
                     lon_s = row.get("lon") or row.get("centroid_lon")
                     if not lat_s or not lon_s:
                         continue
+                    lat_f, lon_f = float(lat_s), float(lon_s)
+                    # Default WA-only positive filter keeps domain aligned to Nigerian/West African geology
+                    wa_only = os.environ.get("NGINDEX_WA_ONLY_POSITIVES", "1").strip().lower() not in {"0", "false", "no", "off"}
+                    if wa_only and lbl == "CONFIRMED" and not (3.0 <= lat_f <= 15.5 and -17.5 <= lon_f <= 16.0):
+                        continue
                     raw_rows.append(
                         {
                             "site_id": str(row.get("site_id") or f"{cp.stem}_{len(raw_rows)}"),
-                            "lat": float(lat_s),
-                            "lon": float(lon_s),
+                            "lat": lat_f,
+                            "lon": lon_f,
                             "label": lbl,
                             "fp_reason": str(row.get("fp_reason") or "other").strip().lower(),
                             "boundary_quality": str(row.get("boundary_quality") or "").strip().lower(),
@@ -307,8 +323,17 @@ def build_site_object_vector(
     elongation: float,
     area_ha: float,
     osm_overlap_frac: float,
+    ndvi_ring_diff: float = 0.0,
+    bsi_ring_diff: float = 0.0,
+    emb_ring_contrast: float = 0.0,
+    bsi_base_med: float = 0.0,
+    ndvi_base_med: float = 0.0,
+    lat_norm: float = 0.5,
+    amw_near_500m_log_cells: float = 0.0,
+    in_geology_belt: float = 0.0,
+    osm_road_overlap_frac: float = 0.0,
 ) -> np.ndarray:
-    """Pack the 18 site-level object features in canonical SITE_OBJECT_FEATURE_NAMES order."""
+    """Pack the 27 Stage-2 v2 site-level object features in canonical SITE_OBJECT_FEATURE_NAMES order."""
     return np.array(
         [
             float(mean_conf),
@@ -329,9 +354,30 @@ def build_site_object_vector(
             float(min(elongation, 20.0)),
             float(math.log1p(max(0.0, area_ha))),
             float(np.clip(osm_overlap_frac, 0.0, 1.0)),
+            float(np.clip(ndvi_ring_diff, -1.5, 1.5)),
+            float(np.clip(bsi_ring_diff, -1.5, 1.5)),
+            float(np.clip(emb_ring_contrast, 0.0, 2.0)),
+            float(np.clip(bsi_base_med, -1.5, 1.5)),
+            float(np.clip(ndvi_base_med, -1.5, 1.5)),
+            float(np.clip(lat_norm, -1.0, 2.0)),
+            float(max(0.0, amw_near_500m_log_cells)),
+            float(1.0 if in_geology_belt >= 0.5 else 0.0),
+            float(np.clip(osm_road_overlap_frac, 0.0, 1.0)),
         ],
         dtype=np.float32,
     )
+
+
+def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Compute Wilson 95% binomial confidence interval (lo, hi) in [0, 1]."""
+    if n <= 0:
+        return 0.0, 0.0
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * n)) / n)) / denom
+    return round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)
 
 
 def _calibration_bins(y_true: np.ndarray, probs: np.ndarray) -> list[dict[str, Any]]:
@@ -353,15 +399,32 @@ def _calibration_bins(y_true: np.ndarray, probs: np.ndarray) -> list[dict[str, A
     return bins
 
 
+def _track_eval_block(y_true: np.ndarray, preds: np.ndarray) -> dict[str, Any]:
+    tp = int(((preds == 1) & (y_true == 1)).sum())
+    n_pred = int((preds == 1).sum())
+    n_pos = int((y_true == 1).sum())
+    ci_lo, ci_hi = wilson_ci(tp, n_pred)
+    return {
+        "n": int(len(y_true)),
+        "pos": n_pos,
+        "predicted_pos": n_pred,
+        "tp": tp,
+        "precision": round(tp / n_pred, 4) if n_pred > 0 else 0.0,
+        "precision_ci95": [ci_lo, ci_hi],
+        "recall": round(tp / n_pos, 4) if n_pos > 0 else 0.0,
+    }
+
+
 def fit_calibrated_site_verifier(
     X_val: np.ndarray,
     y_val: np.ndarray,
     X_test: np.ndarray | None = None,
     y_test: np.ndarray | None = None,
+    test_tracks: list[str] | None = None,
     target_precision: float = 0.80,
     rng_seed: int = 42,
 ) -> tuple[Any | None, float, dict[str, Any]]:
-    """Train & calibrate Stage-2 site-level verifier on val split and report unbiased test metrics."""
+    """Train & calibrate Stage-2 v2 site-level verifier on val split and report unbiased test metrics + Wilson CI."""
     if X_val is None or len(X_val) < 12 or len(np.unique(y_val)) < 2:
         return None, 0.65, {"status": "skipped_insufficient_val_sites", "val_n": int(len(y_val) if y_val is not None else 0)}
 
@@ -407,8 +470,12 @@ def fit_calibrated_site_verifier(
             chosen_thr = round(float(thr), 3)
 
     val_preds = (val_probs >= chosen_thr).astype(np.uint8)
+    val_tp = int(((val_preds == 1) & (yv == 1)).sum())
+    val_n_pred = int((val_preds == 1).sum())
+    val_ci = list(wilson_ci(val_tp, val_n_pred))
     metrics: dict[str, Any] = {
         "status": "trained",
+        "version": "v2",
         "feature_names": list(SITE_OBJECT_FEATURE_NAMES),
         "target_precision": target_precision,
         "site_threshold": chosen_thr,
@@ -417,6 +484,7 @@ def fit_calibrated_site_verifier(
         "val_roc_auc": round(float(roc_auc_score(yv, val_probs)), 4),
         "val_pr_auc": round(float(average_precision_score(yv, val_probs)), 4),
         "val_precision": round(float(precision_score(yv, val_preds, zero_division=0)), 4),
+        "val_precision_ci95": val_ci,
         "val_recall": round(float(recall_score(yv, val_preds, zero_division=0)), 4),
         "val_f1": round(float(f1_score(yv, val_preds, zero_division=0)), 4),
         "val_calibration_bins": _calibration_bins(yv, val_probs),
@@ -427,6 +495,16 @@ def fit_calibrated_site_verifier(
         yt = np.asarray(y_test, dtype=np.uint8)
         test_probs = model.predict_proba(Xt)[:, 1]
         test_preds = (test_probs >= chosen_thr).astype(np.uint8)
+        test_tp = int(((test_preds == 1) & (yt == 1)).sum())
+        test_n_pred = int((test_preds == 1).sum())
+        test_ci = list(wilson_ci(test_tp, test_n_pred))
+        by_track: dict[str, Any] = {}
+        if test_tracks and len(test_tracks) == len(yt):
+            tr_arr = np.asarray(test_tracks)
+            for tr_name in ("industrial", "artisanal"):
+                m = tr_arr == tr_name
+                if int(m.sum()) > 0:
+                    by_track[tr_name] = _track_eval_block(yt[m], test_preds[m])
         metrics.update(
             {
                 "test_n": int(len(yt)),
@@ -434,9 +512,11 @@ def fit_calibrated_site_verifier(
                 "test_roc_auc": round(float(roc_auc_score(yt, test_probs)), 4),
                 "test_pr_auc": round(float(average_precision_score(yt, test_probs)), 4),
                 "test_precision": round(float(precision_score(yt, test_preds, zero_division=0)), 4),
+                "test_precision_ci95": test_ci,
                 "test_recall": round(float(recall_score(yt, test_preds, zero_division=0)), 4),
                 "test_f1": round(float(f1_score(yt, test_preds, zero_division=0)), 4),
                 "test_calibration_bins": _calibration_bins(yt, test_probs),
+                "test_by_track": by_track,
             }
         )
 
@@ -506,4 +586,54 @@ def compute_amw_proximity_features(
         "amw_near_500m_cells": float(near_cells),
         "amw_near_500m_log_cells": round(math.log1p(near_cells), 4),
     }
+
+
+_BELTS_CACHE: list[Any] | None = None
+
+
+def load_geology_belts(geojson_path: Path | None = None) -> list[Any]:
+    """Load optional approximate geology-belt polygons from NGINDEX_GEOLOGY_BELTS_GEOJSON (soft feature only, never a fence)."""
+    import json
+    import os
+    from shapely.geometry import shape
+
+    global _BELTS_CACHE
+    if geojson_path is None and _BELTS_CACHE is not None:
+        return _BELTS_CACHE
+    raw = str(geojson_path) if geojson_path is not None else os.environ.get("NGINDEX_GEOLOGY_BELTS_GEOJSON", "").strip()
+    if not raw:
+        if geojson_path is None:
+            _BELTS_CACHE = []
+        return []
+    p = Path(raw).expanduser()
+    if not p.exists():
+        if geojson_path is None:
+            _BELTS_CACHE = []
+        return []
+    geoms: list[Any] = []
+    try:
+        gj = json.loads(p.read_text(encoding="utf-8"))
+        for f in gj.get("features", []):
+            g = f.get("geometry")
+            if g:
+                shp = shape(g)
+                if not shp.is_empty:
+                    geoms.append(shp)
+    except Exception as exc:
+        logger.warning("Failed reading geology belts GeoJSON %s: %s", p, exc)
+    if geojson_path is None:
+        _BELTS_CACHE = geoms
+    return geoms
+
+
+def point_in_geology_belt(lat: float, lon: float, belts: list[Any] | None = None) -> float:
+    """Return 1.0 if (lat, lon) falls inside any configured approximate geology belt, else 0.0."""
+    from shapely.geometry import Point
+
+    geoms = belts if belts is not None else load_geology_belts()
+    if not geoms:
+        return 0.0
+    pt = Point(lon, lat)
+    return 1.0 if any(g.contains(pt) for g in geoms) else 0.0
+
 

@@ -43,8 +43,10 @@ from ngindex.ingest.spatial_seeds import (
 from ngindex.ml.site_verifier import (
     SITE_OBJECT_FEATURE_NAMES,
     build_site_object_vector,
+    compute_amw_proximity_features,
     fit_calibrated_site_verifier,
     load_master_labels,
+    point_in_geology_belt,
     select_diverse_label_chips,
 )
 from ngindex.satellite.earth_embeddings import (
@@ -169,13 +171,57 @@ def _fit_embedding_prototypes(X: np.ndarray, y: np.ndarray, rng_seed: int = 42) 
     return p_centers, n_centers
 
 
+def _compute_ring_context_and_persistence(
+    chip: SentinelChip,
+    comp_mask: np.ndarray,
+    full_feats: np.ndarray | None,
+    ndvi_med: float,
+    bsi_med: float,
+    ring_px: int = 24,
+) -> tuple[float, float, float, float, float]:
+    """Compute (ndvi_ring_diff, bsi_ring_diff, emb_ring_contrast, bsi_base_med, ndvi_base_med) over a ~480m ring."""
+    ndvi_arr = chip.features[FEAT_IDX["ndvi_now"]]
+    bsi_arr = chip.features[FEAT_IDX["bsi_now"]]
+    dndvi_arr = chip.features[FEAT_IDX["delta_ndvi"]]
+    dbsi_arr = chip.features[FEAT_IDX["delta_bsi"]]
+
+    # Approximate 480 m context ring around the polygon (at 20 m/px => ~24 px, excluding immediate 2 px edge)
+    eff_px = max(8, int(round((ring_px * 20.0) / max(5.0, float(chip.pixel_size_m)))))
+    inner = binary_dilation(comp_mask, iterations=2)
+    outer = binary_dilation(comp_mask, iterations=eff_px)
+    ring_mask = outer & (~inner) & chip.valid_mask
+    if int(ring_mask.sum()) >= 8:
+        ndvi_ring_diff = float(np.median(ndvi_arr[ring_mask]) - ndvi_med)
+        bsi_ring_diff = float(bsi_med - np.median(bsi_arr[ring_mask]))
+    else:
+        ndvi_ring_diff = 0.0
+        bsi_ring_diff = 0.0
+
+    emb_ring_contrast = 0.0
+    if full_feats is not None and full_feats.shape[0] >= len(ALL_FEATURE_NAMES) and ring_mask.any():
+        if float(np.mean(full_feats[HAS_EMB_IDX, comp_mask] > 0.5)) >= 0.4 and float(
+            np.mean(full_feats[HAS_EMB_IDX, ring_mask] > 0.5)
+        ) >= 0.4:
+            pit_e = np.mean(full_feats[EMB_START:EMB_END, comp_mask], axis=1)
+            rng_e = np.mean(full_feats[EMB_START:EMB_END, ring_mask], axis=1)
+            npit = float(np.linalg.norm(pit_e))
+            nrng = float(np.linalg.norm(rng_e))
+            if npit > 1e-5 and nrng > 1e-5:
+                cos_sim = float(np.dot(pit_e / npit, rng_e / nrng))
+                emb_ring_contrast = float(np.clip(1.0 - cos_sim, 0.0, 2.0))
+
+    ndvi_base_med = float(ndvi_med - float(np.median(dndvi_arr[comp_mask])))
+    bsi_base_med = float(bsi_med - float(np.median(dbsi_arr[comp_mask])))
+    return ndvi_ring_diff, bsi_ring_diff, emb_ring_contrast, bsi_base_med, ndvi_base_med
+
+
 def _extract_object_vector_for_label_row(
     row: dict[str, Any],
     bundle_stage1: dict[str, Any],
-) -> tuple[np.ndarray, int] | None:
-    """Fetch a tight 1.0 km chip around a labelled site and compute its 18-dim Stage-2 object vector."""
+) -> tuple[np.ndarray, int, str] | None:
+    """Fetch a tight 1.1 km chip around a labelled site and compute its 27-dim Stage-2 v2 object vector + track."""
     lat, lon = float(row["lat"]), float(row["lon"])
-    bbox = bbox_from_center(lat, lon, 0.9)
+    bbox = bbox_from_center(lat, lon, 1.0)
     chip = fetch_multitemporal_chip(bbox, pixel_size_m=20.0, max_cloud=30.0)
     if chip is None:
         return None
@@ -246,6 +292,10 @@ def _extract_object_vector_for_label_row(
     swir_tex_med = float(np.median(tex_arr[comp_mask]))
     delta_ndvi_p25 = float(np.percentile(dndvi_arr[comp_mask], 25))
 
+    ndvi_ring_diff, bsi_ring_diff, emb_ring_contrast, bsi_base_med, ndvi_base_med = (
+        _compute_ring_context_and_persistence(chip, comp_mask, full_feats, ndvi_med, bsi_med)
+    )
+
     geoms_utm = [
         shape(g)
         for g, v in rio_features.shapes(comp_mask.astype(np.uint8), mask=comp_mask, transform=chip.transform)
@@ -265,6 +315,7 @@ def _extract_object_vector_for_label_row(
         area_ha = geodesic_area_ha(core_geom_wgs)
 
     osm_overlap_frac = 0.0
+    osm_road_overlap_frac = 0.0
     if os.environ.get("NGINDEX_OSM_EXCLUSION_DIR", "").strip() or os.environ.get("NGINDEX_USE_OVERPASS_IN_TRAIN", "0") == "1":
         osm_excl = fetch_osm_exclusion_geoms(bbox)
         if osm_excl and geom_wgs.area > 0:
@@ -273,6 +324,13 @@ def _extract_object_vector_for_label_row(
             inter_g = [osm_excl[int(i)] for i in hits if geom_wgs.intersects(osm_excl[int(i)])]
             if inter_g:
                 osm_overlap_frac = float(unary_union(inter_g).intersection(geom_wgs).area / geom_wgs.area)
+        osm_roads = fetch_osm_road_geoms(bbox)
+        if osm_roads and geom_wgs.area > 0:
+            osm_road_overlap_frac, _, _ = evaluate_road_share_veto(geom_wgs, osm_roads, enforce=False)
+
+    amw_feats = compute_amw_proximity_features(lat, lon)
+    in_belt = point_in_geology_belt(lat, lon)
+    lat_norm = (lat - 4.0) / 10.0
 
     vec = build_site_object_vector(
         mean_conf=mean_conf,
@@ -293,9 +351,19 @@ def _extract_object_vector_for_label_row(
         elongation=elongation,
         area_ha=area_ha,
         osm_overlap_frac=osm_overlap_frac,
+        ndvi_ring_diff=ndvi_ring_diff,
+        bsi_ring_diff=bsi_ring_diff,
+        emb_ring_contrast=emb_ring_contrast,
+        bsi_base_med=bsi_base_med,
+        ndvi_base_med=ndvi_base_med,
+        lat_norm=lat_norm,
+        amw_near_500m_log_cells=amw_feats["amw_near_500m_log_cells"],
+        in_geology_belt=in_belt,
+        osm_road_overlap_frac=osm_road_overlap_frac,
     )
     y_lbl = 1 if row["label"] == "CONFIRMED" else 0
-    return vec, y_lbl
+    track = "industrial" if area_ha >= 3.5 else "artisanal"
+    return vec, y_lbl, track
 
 
 def train_nigeria_detector(
@@ -634,18 +702,25 @@ def train_nigeria_detector(
             test_out = [res for res in pool.map(_extract_one, test_rows) if res is not None] if test_rows else []
 
         if len(val_out) >= 12:
-            X_val_s = np.vstack([v for v, _ in val_out])
-            y_val_s = np.array([lbl for _, lbl in val_out], dtype=np.uint8)
-            X_test_s = np.vstack([v for v, _ in test_out]) if test_out else None
-            y_test_s = np.array([lbl for _, lbl in test_out], dtype=np.uint8) if test_out else None
+            X_val_s = np.vstack([v for v, _, _ in val_out])
+            y_val_s = np.array([lbl for _, lbl, _ in val_out], dtype=np.uint8)
+            X_test_s = np.vstack([v for v, _, _ in test_out]) if test_out else None
+            y_test_s = np.array([lbl for _, lbl, _ in test_out], dtype=np.uint8) if test_out else None
+            test_tracks = [trk for _, _, trk in test_out] if test_out else None
             site_verifier, site_threshold, site_verifier_metrics = fit_calibrated_site_verifier(
-                X_val_s, y_val_s, X_test_s, y_test_s, target_precision=0.80, rng_seed=rng_seed
+                X_val_s,
+                y_val_s,
+                X_test_s,
+                y_test_s,
+                test_tracks=test_tracks,
+                target_precision=0.80,
+                rng_seed=rng_seed,
             )
-            logger.info("Stage-2 site verifier: %s", site_verifier_metrics)
+            logger.info("Stage-2 v2 site verifier: %s", site_verifier_metrics)
 
     metrics = {
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
-        "architecture": "AlphaEarth-64d + Sentinel2-15d Stage1 + Calibrated-18d-SiteVerifier + 4Gate-OSM-Veto",
+        "architecture": "AlphaEarth-64d + Sentinel2-15d Stage1 + Calibrated-27d-SiteVerifier-v2 + 4Gate-OSM-Road-Veto",
         "label_source": label_pack["source"],
         "dropped_label_conflicts": label_pack["dropped_conflicts"],
         "deduped_label_rows": label_pack["deduped_dropped"],
@@ -941,11 +1016,17 @@ def vectorize_detections(
         pit_dndvi = delta_ndvi_arr[comp_mask]
         pit_bsi = bsi_arr[comp_mask]
 
-        # --- STAGE 2: Calibrated Site-Level Object Verifier (if trained in bundle) ---
+        # --- STAGE 2: Calibrated Site-Level Object Verifier (v2 27-dim; backwards-compat 18-dim) ---
         site_verifier = bundle.get("site_verifier") if bundle else None
         site_thr = float(bundle.get("site_threshold", 0.65)) if bundle else 0.65
         calibrated_conf = mean_conf
         if site_verifier is not None:
+            ndvi_ring_diff, bsi_ring_diff, emb_ring_contrast, bsi_base_med, ndvi_base_med = (
+                _compute_ring_context_and_persistence(chip, comp_mask, full_features, ndvi_med, bsi_med)
+            )
+            amw_feats = compute_amw_proximity_features(centroid_pre.y, centroid_pre.x)
+            in_belt = point_in_geology_belt(centroid_pre.y, centroid_pre.x)
+            lat_norm = (centroid_pre.y - 4.0) / 10.0
             obj_vec = build_site_object_vector(
                 mean_conf=mean_conf,
                 p90_conf=p90_conf,
@@ -965,8 +1046,18 @@ def vectorize_detections(
                 elongation=elongation,
                 area_ha=area_ha,
                 osm_overlap_frac=osm_overlap_frac,
+                ndvi_ring_diff=ndvi_ring_diff,
+                bsi_ring_diff=bsi_ring_diff,
+                emb_ring_contrast=emb_ring_contrast,
+                bsi_base_med=bsi_base_med,
+                ndvi_base_med=ndvi_base_med,
+                lat_norm=lat_norm,
+                amw_near_500m_log_cells=amw_feats["amw_near_500m_log_cells"],
+                in_geology_belt=in_belt,
+                osm_road_overlap_frac=road_overlap_frac,
             )
-            calibrated_conf = float(site_verifier.predict_proba(obj_vec.reshape(1, -1))[0, 1])
+            expected_dims = len(bundle.get("site_object_features") or SITE_OBJECT_FEATURE_NAMES)
+            calibrated_conf = float(site_verifier.predict_proba(obj_vec[:expected_dims].reshape(1, -1))[0, 1])
             if not overlaps_known_seed and calibrated_conf < site_thr:
                 continue
 

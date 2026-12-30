@@ -537,14 +537,20 @@ def test_stage2_calibrated_site_verifier_and_bins():
 
     X_val, y_val = _make_split(20, 30)
     X_test, y_test = _make_split(18, 28)
-    assert X_val.shape[1] == len(SITE_OBJECT_FEATURE_NAMES) == 18
+    assert X_val.shape[1] == len(SITE_OBJECT_FEATURE_NAMES) == 27
+    test_tracks = ["industrial" if i % 2 == 0 else "artisanal" for i in range(len(y_test))]
 
-    model, thr, metrics = fit_calibrated_site_verifier(X_val, y_val, X_test, y_test, target_precision=0.80)
+    model, thr, metrics = fit_calibrated_site_verifier(
+        X_val, y_val, X_test, y_test, test_tracks=test_tracks, target_precision=0.80
+    )
     assert model is not None
     assert 0.45 <= thr <= 0.92
     assert metrics["status"] == "trained"
+    assert metrics["version"] == "v2"
     assert metrics["val_precision"] >= 0.80
     assert metrics["test_precision"] >= 0.80
+    assert len(metrics["test_precision_ci95"]) == 2
+    assert "industrial" in metrics["test_by_track"] and "artisanal" in metrics["test_by_track"]
     assert len(metrics["test_calibration_bins"]) >= 2
 
 
