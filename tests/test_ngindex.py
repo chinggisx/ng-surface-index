@@ -1003,6 +1003,55 @@ def test_phase2_patch_export_and_ablation():
         assert "recommend_separate_models" in res[key]["oof_per_region_thresholds"]
 
 
+def test_terrain_hand_and_temporal_light_features():
+    """Verify sunken pit vs flat floodplain HAND/TPI/TRI and active clearing vs static bare rock temporal-light."""
+    from ngindex.ml.terrain_features import compute_temporal_light_features, compute_terrain_and_hand_features
+    from ngindex.satellite.sentinel2_cog import FEATURE_NAMES
+
+    yy, xx = np.mgrid[0:48, 0:48]
+    r = np.hypot(yy - 23.5, xx - 23.5)
+
+    # Upland terraced quarry pit: sunken bowl inside a 260m plateau with a deep drainage valley at the edge
+    dem_pit = np.full((48, 48), 260.0, dtype=np.float32)
+    dem_pit[r < 7] = 240.0
+    dem_pit[r < 4] = 228.0
+    dem_pit[:4, :] = 195.0
+    f_pit = compute_terrain_and_hand_features(dem_pit, pixel_size_m=30.0)
+    assert f_pit["dem_valid"] == 1.0
+    assert f_pit["dem_tpi_m"] < -15.0
+    assert f_pit["dem_tri_m"] > 0.5
+    assert f_pit["dem_hand_approx_m"] > 20.0
+    assert f_pit["dem_is_floodplain"] == 0.0
+
+    # Flat riverbank floodplain: near-zero relief, low HAND
+    dem_river = np.full((48, 48), 100.0, dtype=np.float32) + np.linspace(0.0, 2.0, 48, dtype=np.float32)[:, None]
+    f_river = compute_terrain_and_hand_features(dem_river, pixel_size_m=30.0)
+    assert f_river["dem_hand_approx_m"] <= 3.0
+    assert f_river["dem_is_floodplain"] == 1.0
+    assert f_river["dem_tri_m"] < f_pit["dem_tri_m"]
+
+    # Temporal-light: active clearing vs static bare rock
+    idx = {n: i for i, n in enumerate(FEATURE_NAMES)}
+    c_active = np.zeros((len(FEATURE_NAMES), 32, 32), dtype=np.float32)
+    c_active[idx["ndvi_now"]] = 0.09
+    c_active[idx["bsi_now"]] = 0.18
+    c_active[idx["delta_ndvi"]] = -0.22
+    c_active[idx["delta_bsi"]] = 0.14
+
+    c_static = np.zeros((len(FEATURE_NAMES), 32, 32), dtype=np.float32)
+    c_static[idx["ndvi_now"]] = 0.10
+    c_static[idx["bsi_now"]] = 0.16
+    c_static[idx["delta_ndvi"]] = -0.01
+    c_static[idx["delta_bsi"]] = 0.01
+
+    t_act = compute_temporal_light_features(c_active)
+    t_sta = compute_temporal_light_features(c_static)
+    assert t_act["temp_new_clearing_frac"] > 0.90
+    assert t_sta["temp_new_clearing_frac"] == 0.0
+    assert t_act["temp_abs_change_energy"] > t_sta["temp_abs_change_energy"] * 5.0
+
+
+
 
 
 
