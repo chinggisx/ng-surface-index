@@ -923,6 +923,87 @@ def test_harvest_queue_and_refinement_tags():
     assert states.count("Nasarawa") == 4
 
 
+def test_phase2_patch_export_and_ablation():
+    """Verify Phase 2 patch extraction, stats embedding fallback, Spatial GroupKFold ablation, and per-region thresholds."""
+    from rasterio.transform import from_bounds
+    from ngindex.ml.phase2_patch_encoder import (
+        compute_spatial_radial_stats_embeddings,
+        evaluate_phase2_ablation_spatial_cv,
+        extract_proposal_patch,
+    )
+    from ngindex.satellite.sentinel2_cog import FEATURE_NAMES, SentinelChip
+
+    fake_chip = SentinelChip(
+        bbox_wgs84=(7.40, 9.05, 7.42, 9.07),
+        crs="EPSG:32632",
+        transform=from_bounds(324000, 1000000, 326000, 1002000, 40, 40),
+        height=40,
+        width=40,
+        pixel_size_m=50.0,
+        current_scene_id="S2A_P2_TEST",
+        current_date="2026-01-15",
+        current_cloud=1.0,
+        baseline_scene_id="S2A_P2_BASE",
+        baseline_date="2021-01-15",
+        features=np.full((len(FEATURE_NAMES), 40, 40), 0.2, dtype=np.float32),
+        valid_mask=np.ones((40, 40), dtype=bool),
+    )
+    prob = np.full((40, 40), 0.72, dtype=np.float32)
+    mask = np.zeros((40, 40), dtype=np.uint8)
+    mask[15:25, 15:25] = 1
+    patch = extract_proposal_patch(fake_chip, 9.055, 7.405, prob_map=prob, proposal_mask=mask, patch_size=64)
+    assert patch.shape == (8, 64, 64)
+    assert float(patch[6].max()) > 0.70
+
+    rng = np.random.default_rng(13)
+    n = 96
+    patches = rng.normal(0.0, 0.05, size=(n, 8, 32, 32)).astype(np.float32)
+    y = np.zeros(n, dtype=np.uint8)
+    lats = np.zeros(n, dtype=np.float64)
+    lons = np.zeros(n, dtype=np.float64)
+    X_tab = rng.normal(0.0, 0.1, size=(n, 27)).astype(np.float32)
+    blocks = [(7.5, 4.7), (8.2, 7.6), (8.9, 9.2), (11.8, 8.7), (12.1, 6.4), (10.5, 8.1)]
+    for i in range(n):
+        b_lat, b_lon = blocks[i % len(blocks)]
+        lats[i] = b_lat + float(rng.uniform(-0.02, 0.02))
+        lons[i] = b_lon + float(rng.uniform(-0.02, 0.02))
+        is_pos = (i // len(blocks)) % 2 == 0
+        y[i] = 1 if is_pos else 0
+        if is_pos:
+            patches[i, 5, 12:20, 12:20] += 0.35
+            patches[i, 6, 12:20, 12:20] += 0.45
+            X_tab[i, 0] += 0.25
+
+    emb = compute_spatial_radial_stats_embeddings(patches)
+    assert emb.shape == (n, 49)
+
+    res = evaluate_phase2_ablation_spatial_cv(
+        X_tab,
+        emb,
+        y,
+        lats,
+        lons,
+        block_deg=0.5,
+        n_splits=5,
+        backend="hgb",
+        depth=4,
+        n_pca=8,
+        recall_denom=48,
+        total_confirmed_ref=532,
+    )
+    assert res["status"] == "ok"
+    assert res["recall_denominator_holdout"] == 48
+    assert res["total_confirmed_corpus_ref"] == 532
+    assert res["tabular_only"]["oof_roc_auc"] >= 0.78
+    assert res["embed_probe_only"]["oof_roc_auc"] >= 0.90
+    assert res["tabular_plus_embed_oof"]["oof_roc_auc"] >= res["tabular_only"]["oof_roc_auc"]
+    for key in ("tabular_only", "embed_probe_only", "tabular_plus_embed_oof"):
+        assert "north" in res[key]["oof_per_region_thresholds"]
+        assert "south" in res[key]["oof_per_region_thresholds"]
+        assert "recommend_separate_models" in res[key]["oof_per_region_thresholds"]
+
+
+
 
 
 

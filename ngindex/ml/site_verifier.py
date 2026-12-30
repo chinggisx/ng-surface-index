@@ -908,6 +908,78 @@ def _compute_lr_plus(y_true: np.ndarray, preds: np.ndarray) -> float:
     return round(float(tpr / max(fpr, 1e-6)), 3)
 
 
+def _sweep_threshold(
+    yv: np.ndarray,
+    pv: np.ndarray,
+    target_precision: float = 0.80,
+    min_preds: int = 5,
+) -> float:
+    """Sweep probability thresholds to maximize recall subject to precision >= target_precision, else best F0.5."""
+    chosen_thr = 0.80
+    best_rec_at_target = -1.0
+    best_f05 = -1.0
+    found_target = False
+    for thr in np.linspace(0.35, 0.95, 121):
+        preds = (pv >= thr).astype(np.uint8)
+        if int(preds.sum()) < min_preds:
+            continue
+        prec = float(precision_score(yv, preds, zero_division=0))
+        rec = float(recall_score(yv, preds, zero_division=0))
+        if prec >= target_precision:
+            if not found_target or rec > best_rec_at_target:
+                found_target = True
+                best_rec_at_target = rec
+                chosen_thr = round(float(thr), 4)
+        if not found_target:
+            beta2 = 0.25
+            f05 = ((1.0 + beta2) * prec * rec) / max(1e-9, beta2 * prec + rec)
+            if f05 > best_f05:
+                best_f05 = f05
+                chosen_thr = round(float(thr), 4)
+    return chosen_thr
+
+
+def _evaluate_per_region_thresholds(
+    yv: np.ndarray,
+    pv: np.ndarray,
+    lat_v: np.ndarray,
+    *,
+    split_lat: float = 10.0,
+    target_precision: float = 0.80,
+) -> dict[str, Any]:
+    """Evaluate separate north/south thresholds on OOF probabilities before deciding on split models."""
+    out: dict[str, Any] = {"split_lat": float(split_lat)}
+    for reg_name, mask in (("north", lat_v >= split_lat), ("south", lat_v < split_lat)):
+        n_reg = int(mask.sum())
+        if n_reg == 0:
+            continue
+        yr = yv[mask]
+        pr = pv[mask]
+        pos_r = int((yr == 1).sum())
+        min_preds = 3 if n_reg < 60 else 5
+        thr_r = _sweep_threshold(yr, pr, target_precision=target_precision, min_preds=min_preds)
+        preds_r = (pr >= thr_r).astype(np.uint8)
+        blk = _track_eval_block(yr, preds_r)
+        blk["threshold"] = thr_r
+        blk["lr_plus"] = _compute_lr_plus(yr, preds_r)
+        blk["roc_auc"] = round(float(roc_auc_score(yr, pr)), 4) if len(np.unique(yr)) >= 2 else None
+        blk["median_pos_score"] = round(float(np.median(pr[yr == 1])), 4) if pos_r > 0 else None
+        blk["median_neg_score"] = round(float(np.median(pr[yr == 0])), 4) if int((yr == 0).sum()) > 0 else None
+        out[reg_name] = blk
+
+    north_blk = out.get("north")
+    recommend_split = bool(
+        north_blk
+        and north_blk.get("pos", 0) >= 5
+        and (
+            north_blk.get("recall", 0.0) <= 0.0
+            or (north_blk.get("roc_auc") is not None and north_blk["roc_auc"] < 0.65)
+        )
+    )
+    out["recommend_separate_models"] = recommend_split
+    return out
+
+
 def fit_proposal_verifier_spatial_cv(
     X: np.ndarray,
     y: np.ndarray,
@@ -922,6 +994,7 @@ def fit_proposal_verifier_spatial_cv(
     target_precision: float = 0.80,
     backend: str = "auto",
     depth: int = 4,
+    split_lat: float = 10.0,
     rng_seed: int = 42,
 ) -> tuple[Any | None, float, dict[str, Any]]:
     """Train Phase 1 proposal-level Stage-2 verifier using Spatial GroupKFold.
@@ -929,8 +1002,7 @@ def fit_proposal_verifier_spatial_cv(
     - Uses CatBoost (depth 3-4, L2 regularized, balanced weights) on Kaggle when available,
       falling back cleanly to HistGradientBoostingClassifier otherwise.
     - Evaluates strictly on leak-free Spatial GroupKFold blocks (~25 km at block_deg=0.25).
-    - Selects threshold maximizing recall subject to OOF precision >= target_precision (min 5 preds),
-      else best F0.5.
+    - Sweeps both global and per-region (north/south) thresholds on OOF probabilities.
     """
     from sklearn.model_selection import GroupKFold
 
@@ -984,40 +1056,22 @@ def fit_proposal_verifier_spatial_cv(
     yv = y_arr[oof_valid]
     pv = oof_probs[oof_valid]
 
-    # Threshold sweep: maximize recall subject to precision >= target_precision (min 5 preds), else best F0.5
-    chosen_thr = 0.80
-    best_rec_at_target = -1.0
-    best_f05 = -1.0
-    found_target = False
-    for thr in np.linspace(0.35, 0.95, 121):
-        preds = (pv >= thr).astype(np.uint8)
-        if int(preds.sum()) < 5:
-            continue
-        prec = float(precision_score(yv, preds, zero_division=0))
-        rec = float(recall_score(yv, preds, zero_division=0))
-        if prec >= target_precision:
-            if not found_target or rec > best_rec_at_target:
-                found_target = True
-                best_rec_at_target = rec
-                chosen_thr = round(float(thr), 4)
-        if not found_target:
-            beta2 = 0.25
-            f05 = ((1.0 + beta2) * prec * rec) / max(1e-9, beta2 * prec + rec)
-            if f05 > best_f05:
-                best_f05 = f05
-                chosen_thr = round(float(thr), 4)
+    chosen_thr = _sweep_threshold(yv, pv, target_precision=target_precision, min_preds=5)
 
     oof_preds = (pv >= chosen_thr).astype(np.uint8)
     oof_tp = int(((oof_preds == 1) & (yv == 1)).sum())
     oof_n_pred = int((oof_preds == 1).sum())
     oof_ci = list(wilson_ci(oof_tp, oof_n_pred))
 
-    # Region breakdown: north savanna (>= 10.0 N) vs south (< 10.0 N)
+    # Region breakdown under global threshold AND per-region thresholds (eval before splitting models!)
     lat_v = lat_arr[oof_valid]
     by_region: dict[str, Any] = {}
-    for reg_name, mask in (("north", lat_v >= 10.0), ("south", lat_v < 10.0)):
+    for reg_name, mask in (("north", lat_v >= split_lat), ("south", lat_v < split_lat)):
         if int(mask.sum()) > 0:
             by_region[reg_name] = _track_eval_block(yv[mask], oof_preds[mask])
+    per_region_thr = _evaluate_per_region_thresholds(
+        yv, pv, lat_v, split_lat=split_lat, target_precision=target_precision
+    )
 
     by_track: dict[str, Any] = {}
     if mine_tracks and len(mine_tracks) == len(y_arr):
@@ -1071,6 +1125,7 @@ def fit_proposal_verifier_spatial_cv(
         "oof_predicted_pos": oof_n_pred,
         "oof_calibration_bins": _calibration_bins(yv, pv),
         "oof_by_region": by_region,
+        "oof_per_region_thresholds": per_region_thr,
         "oof_by_track": by_track,
         "oof_by_component": by_component,
         "top_feature_importances": top_importances,
