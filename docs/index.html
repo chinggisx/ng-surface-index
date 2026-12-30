@@ -23,11 +23,11 @@
 
     <div class="masthead-controls">
       <div class="sweep-clock-box">
-        <div class="micro-label" id="sweep-state-label">SWEEP: LIVE</div>
-        <div class="clock-num" id="sweep-clock">00:15<sup>S</sup></div>
+        <div class="micro-label" id="sweep-state-label">SCENE CHECK: MANUAL</div>
+        <div class="clock-num" id="sweep-clock">IDLE</div>
       </div>
-      <button type="button" class="ctrl-btn active" id="btn-sweep-toggle" title="Pause or resume continuous STAC sector sweep">RUN</button>
-      <button type="button" class="ctrl-btn" id="btn-probe-mode" title="Click anywhere on map to query live Sentinel-2 pass">PROBE</button>
+      <button type="button" class="ctrl-btn" id="btn-sweep-toggle" title="Toggle periodic Sentinel-2 latest scene date check">AUTO</button>
+      <button type="button" class="ctrl-btn" id="btn-probe-mode" title="Click anywhere on map for latest Sentinel-2 scene check">PROBE</button>
       <button type="button" class="ctrl-btn" id="btn-theme-toggle" title="Invert paper white / carbon black">INVERT</button>
     </div>
   </header>
@@ -57,15 +57,11 @@
       <span class="micro-label">06 / SECTORS</span>
       <strong class="spec-num" id="kpi-sectors">—</strong>
     </div>
-    <div class="spec-cell">
-      <span class="micro-label">07 / ROC-AUC</span>
-      <strong class="spec-num" id="kpi-auc">—</strong>
-    </div>
   </section>
 
   <div class="hazard-bar">
     <div class="hazard-stripes" aria-hidden="true"></div>
-    <div class="ticker-text" id="live-ticker">INITIALIZING CONTINUOUS SECTOR SWEEP...</div>
+    <div class="ticker-text" id="live-ticker">LOADING SURFACE EXTRACTION INDEX...</div>
   </div>
 
   <main class="workspace">
@@ -73,7 +69,7 @@
       <nav class="tab-bar" role="tablist">
         <button class="tab active" data-tab="sites" role="tab">01 / SITES</button>
         <button class="tab" data-tab="cadastre" role="tab">02 / CADASTRE</button>
-        <button class="tab" data-tab="sweep" role="tab">03 / LIVE SWEEP</button>
+        <button class="tab" data-tab="sweep" role="tab">03 / SCENES</button>
         <button class="tab" data-tab="export" role="tab">04 / EXPORT</button>
       </nav>
 
@@ -178,20 +174,20 @@
         <div class="ledger-list" id="lic-list"></div>
       </section>
 
-      <!-- 03 / LIVE SWEEP -->
+      <!-- 03 / SCENES -->
       <section class="panel" id="panel-sweep">
         <div class="sweep-summary">
           <div class="sweep-row">
             <div>
-              <div class="micro-label">ACTIVE SECTOR RETICLE (S2-L2A + AEF-64D + OSM VETO)</div>
+              <div class="micro-label">LATEST SCENE CHECK (SENTINEL-2 L2A CATALOG METADATA)</div>
               <div class="sweep-sector-name" id="active-sector-name">STANDBY</div>
             </div>
-            <button type="button" class="mini-btn is-accent-btn" id="btn-step-sweep">STEP NOW</button>
+            <button type="button" class="mini-btn is-accent-btn" id="btn-step-sweep">CHECK NEXT</button>
           </div>
           <div class="progress-rule"><div class="progress-fill" id="coverage-bar" style="width:0%"></div></div>
           <div class="sweep-foot">
             <span id="coverage-summary">—</span>
-            <span id="batch-poll-note">CI POLL: 60S</span>
+            <span id="batch-poll-note">DATA POLL: 60S</span>
           </div>
           <div class="preview-frame hidden" id="stac-preview-box">
             <img id="stac-preview-img" alt="Sentinel-2 preview" />
@@ -199,8 +195,8 @@
           </div>
         </div>
         <div class="ledger-meta">
-          <span>CONTINUOUS STAC PASS LOG</span>
-          <span id="sweep-pass-count">0 PASSES</span>
+          <span>LATEST SCENE CHECK LOG</span>
+          <span id="sweep-pass-count">0 CHECKS</span>
         </div>
         <div class="ledger-list" id="sweep-log"></div>
         <div class="ledger-meta">
@@ -244,11 +240,10 @@
     <section class="map-pane">
       <div id="map"></div>
       <div class="map-index-strip">
-        <span><i class="sq sq-ai"></i>AI + SEED ACTIVE</span>
+        <span><i class="sq sq-ai"></i>AI+SEED</span>
         <span><i class="sq sq-seed"></i>OPEN SEED</span>
-        <span><i class="sq sq-new"></i>64D AI LEAD (UNVER.)</span>
-        <span><i class="sq sq-off"></i>OFF-GRID / REVOKED</span>
-        <span><i class="sq sq-ret"></i>LIVE RETICLE</span>
+        <span><i class="sq sq-new"></i>AI LEAD (UNVER.)</span>
+        <span><i class="sq sq-off"></i>OFF-GRID</span>
       </div>
       <div class="detail-sheet hidden" id="site-drawer">
         <button class="sheet-close" id="drawer-close" aria-label="Close">×</button>

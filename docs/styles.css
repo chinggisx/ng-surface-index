@@ -155,7 +155,7 @@ html, body {
 /* SPEC GRID */
 .spec-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-bottom: 2px solid var(--rule);
   background: var(--surface);
 }
@@ -575,7 +575,7 @@ html, body {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 700;
+  z-index: 1200;
   width: min(350px, calc(100% - 24px));
   max-height: calc(100% - 56px);
   overflow-y: auto;
@@ -637,7 +637,10 @@ html, body {
   .masthead { flex-direction: column; }
   .masthead-controls { border-top: 1px solid var(--rule); }
   .sweep-clock-box { flex: 1; border-left: none; }
-  .spec-grid { grid-template-columns: repeat(4, 1fr); }
+  .spec-grid { grid-template-columns: repeat(3, 1fr); }
+  .spec-cell { border-bottom: 1px solid var(--rule); }
+  .spec-cell:nth-child(3n) { border-right: none; }
+  .spec-cell:nth-last-child(-n + 3) { border-bottom: none; }
   .spec-num { font-size: 19px; }
   .workspace {
     grid-template-columns: 1fr;
@@ -660,9 +663,9 @@ html, body {
   .clock-num { font-size: 17px; }
   .ctrl-btn { padding: 0 10px; min-height: 44px; min-width: 44px; }
   .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec-cell { padding: 6px 10px; border-bottom: 1px solid var(--rule); min-width: 0; }
+  .spec-cell { padding: 6px 10px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-width: 0; }
   .spec-cell:nth-child(2n) { border-right: none; }
-  .spec-cell:last-child { grid-column: span 2; border-bottom: none; }
+  .spec-cell:nth-last-child(-n + 2) { border-bottom: none; }
   .spec-num { font-size: 20px; }
   .hazard-stripes { width: 48px; }
   .workspace { grid-template-rows: 62vh auto; }
@@ -671,10 +674,11 @@ html, body {
     left: 8px;
     right: 8px;
     bottom: 8px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 12px;
-    padding: 6px 8px;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 4px;
+    column-gap: 10px;
+    padding: 5px 8px;
   }
   .map-index-strip span { white-space: nowrap; }
   .tab { min-height: 44px; font-size: 9.5px; letter-spacing: 0; padding: 6px 2px; white-space: nowrap; }
@@ -687,7 +691,7 @@ html, body {
   .filters input[type="range"] { min-height: 44px; width: 100%; }
   .mini-btn, .action-btn { min-height: 44px; padding: 8px 12px; }
   .sheet-close { width: 44px; height: 44px; }
-  .detail-sheet { left: 8px; right: 8px; width: auto; top: 8px; }
+  .detail-sheet { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); z-index: 1200; }
   .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
   .ledger-list { max-height: none; }
 }

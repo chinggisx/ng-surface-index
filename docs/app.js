@@ -49,7 +49,7 @@
     siteLayer: null,
     reticleLayer: null,
     layerById: new Map(),
-    sweepRunning: true,
+    sweepRunning: false,
     sweepIdx: 0,
     sweepCountdown: SWEEP_INTERVAL_SEC,
     sweepPasses: [],
@@ -235,12 +235,17 @@
       (m.revoked_or_expired_match || 0);
     document.getElementById("kpi-unmatched").textContent = anomalies.toLocaleString();
     document.getElementById("kpi-sectors").textContent = `${st.lgas_scanned || 0}/${st.lgas_total || 774}`;
-    document.getElementById("kpi-auc").textContent = st.model_roc_auc != null ? Number(st.model_roc_auc).toFixed(3) : "—";
+    const aucEl = document.getElementById("kpi-auc");
+    if (aucEl) aucEl.textContent = st.model_roc_auc != null ? Number(st.model_roc_auc).toFixed(3) : "—";
 
     const pct = st.lgas_total ? Math.min(100, Math.round((100 * (st.lgas_scanned || 0)) / st.lgas_total)) : 0;
     document.getElementById("coverage-bar").style.width = `${Math.max(1, pct)}%`;
     document.getElementById("coverage-summary").textContent = `${st.lgas_scanned || 0} / ${st.lgas_total || 774} SECTORS SWEPT (${pct}%)`;
     document.getElementById("ci-log-date").textContent = (st.updated_at_utc || "").slice(0, 16).replace("T", " ") + " UTC";
+    if (!app.sweepPasses.length && !app.probeMode) {
+      document.getElementById("live-ticker").textContent =
+        `INDEX READY // ${(visibleCount || st.total_sites || 0).toLocaleString()} SITES · ${st.lgas_scanned || 0}/${st.lgas_total || 774} SECTORS SCANNED · USE [PROBE] FOR LATEST SENTINEL-2 SCENE CHECK`;
+    }
 
     const kv = document.getElementById("model-kv");
     if (app.metrics) {
@@ -472,11 +477,15 @@
       .addTo(app.reticleLayer);
   }
 
-  async function runLiveStacProbe(target) {
+  async function runLiveStacProbe(target, syncMap) {
     const ts = new Date().toISOString().slice(11, 19);
     document.getElementById("active-sector-name").textContent = target.label.toUpperCase();
-    document.getElementById("live-ticker").textContent = `[${ts}Z] QUERYING SENTINEL-2 L2A + AEF-64D // ${target.label.toUpperCase()}...`;
+    document.getElementById("live-ticker").textContent = `[${ts}Z] LATEST SCENE CHECK // ${target.label.toUpperCase()}...`;
     drawReticle(target.bbox, target.label);
+    const drawerHidden = document.getElementById("site-drawer").classList.contains("hidden");
+    if (syncMap && drawerHidden && app.map && target.center) {
+      app.map.setView(target.center, Math.max(app.map.getZoom(), 11), { animate: true });
+    }
 
     const localSites = app.sitesFeatures.filter((f) => {
       const p = f.properties;
@@ -514,23 +523,24 @@
       if (app.sweepPasses.length > 50) app.sweepPasses.pop();
 
       document.getElementById("live-ticker").textContent =
-        `[${entry.time}Z] ${entry.label.toUpperCase()} · ${entry.sceneId} · ${entry.date} · CLOUD ${entry.cloud} · ${localSites} INDEXED PIT(S)`;
+        `[${entry.time}Z] LATEST SCENE CHECK · ${entry.label.toUpperCase()} · ${entry.date} · CLOUD ${entry.cloud} · ${localSites} INDEXED SITE(S) NEARBY`;
 
       if (entry.thumb) {
         document.getElementById("stac-preview-box").classList.remove("hidden");
         document.getElementById("stac-preview-img").src = entry.thumb;
         document.getElementById("stac-preview-meta").innerHTML =
-          `<b>${esc(entry.label)}</b><br/>${esc(entry.sceneId)}<br/>DATE: ${esc(entry.date)} · CLOUD: ${esc(entry.cloud)}<br/>INDEXED PITS NEARBY: ${localSites}`;
+          `<b>${esc(entry.label)}</b><br/>${esc(entry.sceneId)}<br/>DATE: ${esc(entry.date)} · CLOUD: ${esc(entry.cloud)}<br/>INDEXED SITES NEARBY: ${localSites}`;
       }
       renderSweepLog();
-    } catch (err) {
-      document.getElementById("live-ticker").textContent = `[${ts}Z] STAC PASS ERR // ${target.label}: ${err.message}`;
+    } catch (_err) {
+      document.getElementById("live-ticker").textContent =
+        `[${ts}Z] LATEST SCENE CHECK · ${target.label.toUpperCase()} · IMAGERY CATALOG TEMPORARILY UNAVAILABLE`;
     }
   }
 
   function renderSweepLog() {
     const n = app.sweepPasses.length;
-    document.getElementById("sweep-pass-count").textContent = `${n} ${n === 1 ? "PASS" : "PASSES"}`;
+    document.getElementById("sweep-pass-count").textContent = `${n} ${n === 1 ? "CHECK" : "CHECKS"}`;
     const box = document.getElementById("sweep-log");
     box.innerHTML = "";
     app.sweepPasses.forEach((e) => {
@@ -539,25 +549,28 @@
       el.innerHTML = `
         <div class="row-top">
           <span class="row-id">[${esc(e.time)}Z] ${esc(e.label)}</span>
-          <span class="row-metric">${e.localSites} PIT(S)</span>
+          <span class="row-metric">${e.localSites} SITE(S)</span>
         </div>
         <div class="row-sub">${esc(e.sceneId)} · ${esc(e.date)} · CLOUD ${esc(e.cloud)}</div>`;
       box.appendChild(el);
     });
   }
 
-  function stepNextSector() {
+  function stepNextSector(syncMap) {
     if (!app.queue.length) return;
     const q = app.queue[app.sweepIdx % app.queue.length];
     app.sweepIdx = (app.sweepIdx + 1) % app.queue.length;
     const pad = 0.045;
-    runLiveStacProbe({
-      label: `${q.lga_name}, ${q.state_name}`,
-      state: q.state_name,
-      lga: q.lga_name,
-      bbox: [q.centroid_lon - pad, q.centroid_lat - pad, q.centroid_lon + pad, q.centroid_lat + pad],
-      center: [q.centroid_lat, q.centroid_lon],
-    });
+    runLiveStacProbe(
+      {
+        label: `${q.lga_name}, ${q.state_name}`,
+        state: q.state_name,
+        lga: q.lga_name,
+        bbox: [q.centroid_lon - pad, q.centroid_lat - pad, q.centroid_lon + pad, q.centroid_lat + pad],
+        center: [q.centroid_lat, q.centroid_lon],
+      },
+      Boolean(syncMap)
+    );
   }
 
   function startSweepTimer() {
@@ -567,7 +580,7 @@
       app.sweepCountdown -= 1;
       if (app.sweepCountdown <= 0) {
         app.sweepCountdown = SWEEP_INTERVAL_SEC;
-        stepNextSector();
+        stepNextSector(true);
       }
       document.getElementById("sweep-clock").innerHTML =
         `00:${String(app.sweepCountdown).padStart(2, "0")}<sup>S</sup>`;
@@ -737,20 +750,29 @@
     document.getElementById("btn-sweep-toggle").addEventListener("click", (ev) => {
       app.sweepRunning = !app.sweepRunning;
       ev.currentTarget.classList.toggle("active", app.sweepRunning);
-      ev.currentTarget.textContent = app.sweepRunning ? "RUN" : "HOLD";
-      document.getElementById("sweep-state-label").textContent = app.sweepRunning ? "SWEEP: LIVE" : "SWEEP: HOLD";
+      ev.currentTarget.textContent = app.sweepRunning ? "STOP" : "AUTO";
+      document.getElementById("sweep-state-label").textContent = app.sweepRunning
+        ? "SCENE CHECK: AUTO"
+        : "SCENE CHECK: MANUAL";
+      if (app.sweepRunning) {
+        app.sweepCountdown = SWEEP_INTERVAL_SEC;
+        document.getElementById("sweep-clock").innerHTML = `00:${String(app.sweepCountdown).padStart(2, "0")}<sup>S</sup>`;
+        stepNextSector(true);
+      } else {
+        document.getElementById("sweep-clock").textContent = "IDLE";
+      }
     });
     document.getElementById("btn-probe-mode").addEventListener("click", (ev) => {
       app.probeMode = !app.probeMode;
       ev.currentTarget.classList.toggle("active", app.probeMode);
       document.getElementById("map").classList.toggle("probe-cursor", app.probeMode);
       document.getElementById("live-ticker").textContent = app.probeMode
-        ? "PROBE MODE ACTIVE // CLICK ANY COORDINATE ON MAP FOR LIVE SENTINEL-2 PASS"
-        : "PROBE MODE OFF // CONTINUOUS SECTOR SWEEP ENGAGED";
+        ? "PROBE MODE ACTIVE // CLICK ANY COORDINATE ON MAP FOR LATEST SENTINEL-2 SCENE CHECK"
+        : "PROBE MODE OFF // CLICK ANY SITE OR USE [03 / SCENES] FOR LATEST SENTINEL-2 SCENE CHECK";
     });
     document.getElementById("btn-step-sweep").addEventListener("click", () => {
       app.sweepCountdown = SWEEP_INTERVAL_SEC;
-      stepNextSector();
+      stepNextSector(true);
     });
 
     document.getElementById("btn-export-feedback").addEventListener("click", () => {
@@ -783,13 +805,11 @@
     });
 
     await loadAllData(false);
-    stepNextSector();
     startSweepTimer();
     setInterval(() => loadAllData(true).catch(() => {}), DATA_POLL_MS);
   }
 
-  boot().catch((err) => {
-    console.error(err);
-    document.getElementById("live-ticker").textContent = `BOOT ERROR: ${err.message}`;
+  boot().catch(() => {
+    document.getElementById("live-ticker").textContent = "INDEX DATA TEMPORARILY UNAVAILABLE — RETRY SHORTLY";
   });
 })();
