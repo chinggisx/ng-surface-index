@@ -1,8 +1,8 @@
 {
-  "updated_at_utc": "2026-12-30T14:40:00Z",
-  "total_sites": 318,
-  "confirmed_sites": 258,
-  "multi_source_confirmed_sites": 258,
+  "updated_at_utc": "2026-12-30T14:55:00Z",
+  "total_sites": 333,
+  "confirmed_sites": 273,
+  "multi_source_confirmed_sites": 273,
   "open_seed_sites": 123,
   "ai_candidate_leads": 18,
   "active_sites": 22,
@@ -18,24 +18,24 @@
     "ML": 408
   },
   "sites_by_tier": {
-    "tier_3_multi_source_active": 258,
+    "tier_3_multi_source_active": 273,
     "tier_1_open_satellite_seed": 44,
     "tier_2_ai_detected": 16
   },
   "sites_by_track": {
-    "industrial": 192,
+    "industrial": 207,
     "artisanal": 126
   },
   "sites_by_match_status": {
     "title_probable": 7,
-    "candidate_extraction_titles": 130,
+    "candidate_extraction_titles": 145,
     "revoked_or_expired_match": 3,
     "exploration_only_in_lga": 1,
     "unmatched_off_cadastre": 4
   },
   "sites_by_spectral_class": {
     "iron_laterite_cut": 10,
-    "industrial_quarry_pit": 80,
+    "industrial_quarry_pit": 95,
     "carbonate_or_granite_quarry": 11,
     "open_seed_site": 44
   },
@@ -96,7 +96,8 @@
   "verified_nigeria_confirmed": 309,
   "verified_added": 161,
   "verified_upgraded_live": 148,
-  "southwest_verified": 69,
+  "southwest_verified": 84,
   "osun_belt_candidates": 9,
-  "ewekoro_west_candidates": 3
+  "ewekoro_west_candidates": 3,
+  "ogun_kajola_odedda_granite_added": 15
 }
