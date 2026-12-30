@@ -63,7 +63,7 @@
     tier_4_field_verified: ["VERIFIED", "emerald"],
     tier_3_multi_source_active: ["CONFIRMED+AI", "emerald"],
     tier_1_open_satellite_seed: ["OPEN SEED", "teal"],
-    tier_2_ai_detected: ["64D AI LEAD · UNVERIFIED", "amber"],
+    tier_2_ai_detected: ["CANDIDATE · UNVERIFIED", "amber"],
   };
 
   const MATCH_SHORT = {
@@ -244,7 +244,7 @@
     document.getElementById("ci-log-date").textContent = (st.updated_at_utc || "").slice(0, 16).replace("T", " ") + " UTC";
     if (!app.sweepPasses.length && !app.probeMode) {
       document.getElementById("live-ticker").textContent =
-        `INDEX READY // ${(visibleCount || st.total_sites || 0).toLocaleString()} SITES · ${st.lgas_scanned || 0}/${st.lgas_total || 774} SECTORS SCANNED · USE [PROBE] FOR LATEST SENTINEL-2 SCENE CHECK`;
+        `INDEX READY // ${(visibleCount || st.total_sites || 0).toLocaleString()} SITES · ${st.lgas_scanned || 0}/${st.lgas_total || 774} SECTORS`;
     }
 
     const kv = document.getElementById("model-kv");
@@ -635,7 +635,7 @@
         : tier === "tier_3_multi_source_active"
           ? "ACTIVE (AI + SEED)"
           : tier === "tier_2_ai_detected"
-            ? "UNVERIFIED AI LEAD"
+            ? "UNVERIFIED CANDIDATE"
             : p.is_active
               ? "ACTIVE (AUDITED SEED)"
               : "ARCHIVAL SEED (UNAUDITED)";
@@ -665,7 +665,7 @@
         ${compTag}
         ${formatCommodityBadges(p.inferred_commodities)}
       </div>
-      <div class="sheet-title">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
+      <div class="sheet-title">${esc(p.name || p.lga || "—")}</div><div class="micro-label">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
       <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
       <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)} · STATUS: ${esc(activityText)}</div>
       <div class="sheet-grid">
