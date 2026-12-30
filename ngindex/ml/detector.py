@@ -430,7 +430,8 @@ def train_nigeria_detector(
         full_feats = build_combined_chip_features(chip)
         return g_idx, chip_name, chip, full_feats, pos_mask_raw, excl_mask
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    fetch_workers = max(1, int(os.environ.get("NGINDEX_FETCH_WORKERS", "5")))
+    with ThreadPoolExecutor(max_workers=fetch_workers) as pool:
         pos_results = list(pool.map(_fetch_pos, enumerate(selected_pos_chips)))
 
     for item in pos_results:
@@ -511,7 +512,7 @@ def train_nigeria_detector(
         full_feats = build_combined_chip_features(chip)
         return n_i, anc, chip, full_feats, excl_mask
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=fetch_workers) as pool:
         neg_results = list(pool.map(_fetch_neg, enumerate(all_neg_anchors)))
 
     for item in neg_results:
@@ -617,7 +618,7 @@ def train_nigeria_detector(
             if (len(test_pos) >= 4 and len(test_neg) >= 4)
             else []
         )
-        logger.info("Extracting Stage-2 site-level features: val=%d sites, test=%d sites", len(val_rows), len(test_rows))
+        logger.info("Extracting Stage-2 site-level features (%d workers): val=%d sites, test=%d sites", fetch_workers, len(val_rows), len(test_rows))
 
         def _extract_one(r: dict[str, Any]):
             try:
@@ -626,7 +627,7 @@ def train_nigeria_detector(
                 logger.debug("Stage-2 site feature extraction failed for %s: %s", r.get("site_id"), exc)
                 return None
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=fetch_workers) as pool:
             val_out = [res for res in pool.map(_extract_one, val_rows) if res is not None]
             test_out = [res for res in pool.map(_extract_one, test_rows) if res is not None] if test_rows else []
 
