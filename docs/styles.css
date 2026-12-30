@@ -508,6 +508,35 @@ html, body {
 }
 .action-btn:hover { background: var(--ink); color: var(--bg); }
 .action-btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.vote-status {
+  margin: 8px 0 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.vote-actions { flex-wrap: nowrap; }
+.vote-actions .action-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+.action-btn.vote-active {
+  background: var(--ink);
+  color: var(--bg);
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+#btn-unsure-site.vote-active {
+  background: #f59e0b;
+  color: #0a0a0a;
+  border-color: #f59e0b;
+  outline-color: #0a0a0a;
+}
 
 .kv-grid {
   display: grid;

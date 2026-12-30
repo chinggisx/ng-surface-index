@@ -83,9 +83,20 @@
       .replaceAll('"', "&quot;");
   }
 
+  function feedbackVerdict(siteId) {
+    const fb = app.feedback[siteId];
+    return fb && ["confirmed", "rejected", "unsure"].includes(fb.verdict) ? fb.verdict : "";
+  }
+
+  function isHiddenByFeedback(siteId) {
+    const verdict = feedbackVerdict(siteId);
+    // Rejected sites are removed locally. Unsure sites are also withheld
+    // from the published map/list until a second reviewer decides.
+    return verdict === "rejected" || verdict === "unsure";
+  }
+
   function effectiveTier(p) {
-    const fb = app.feedback[p.site_id];
-    if (fb && fb.verdict === "confirmed") return "tier_4_field_verified";
+    if (feedbackVerdict(p.site_id) === "confirmed") return "tier_4_field_verified";
     return p.verification_tier;
   }
 
@@ -119,6 +130,7 @@
   }
 
   async function recordSiteFeedback(siteId, verdict) {
+    if (!["confirmed", "rejected", "unsure"].includes(verdict)) return;
     app.feedback[siteId] = {
       site_id: siteId,
       verdict,
@@ -129,16 +141,20 @@
     } catch (_) {}
     updateFeedbackCounter();
 
-    // Best-effort sync if running against local FastAPI server
-    fetch("./api/v1/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        site_id: siteId,
-        confirmed_active: verdict === "confirmed",
-        notes: verdict === "rejected" ? "user_rejected_false_positive" : "user_confirmed_pit",
-      }),
-    }).catch(() => {});
+    // Best-effort sync if running against local FastAPI server. That
+    // endpoint is binary, so never send "unsure" through it: doing so
+    // would misrecord the site as inactive instead of second-review.
+    if (verdict !== "unsure") {
+      fetch("./api/v1/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          site_id: siteId,
+          confirmed_active: verdict === "confirmed",
+          notes: verdict === "rejected" ? "user_rejected_false_positive" : "user_confirmed_pit",
+        }),
+      }).catch(() => {});
+    }
 
     if (verdict === "rejected") {
       document.getElementById("site-drawer").classList.add("hidden");
@@ -146,7 +162,10 @@
     }
     applySiteFilters();
     renderPriorityList();
-    if (verdict === "confirmed") {
+    renderTelemetry();
+    if (verdict === "confirmed" || verdict === "unsure") {
+      // Keep the drawer open for unsure so the vote can be changed; the
+      // site itself is already withheld from map/list/telemetry above.
       selectSite(siteId, false);
     }
   }
@@ -215,10 +234,9 @@
 
   function renderTelemetry() {
     const st = app.stats || {};
-    const visibleCount = app.sitesFeatures.filter((f) => {
-      const fb = app.feedback[f.properties.site_id];
-      return !(fb && fb.verdict === "rejected");
-    }).length;
+    const visibleCount = app.sitesFeatures.filter(
+      (f) => !isHiddenByFeedback(f.properties.site_id)
+    ).length;
     document.getElementById("kpi-sites").textContent = (visibleCount || st.total_sites || 0).toLocaleString();
     const tiers = st.sites_by_tier || {};
     const multiActive =
@@ -310,8 +328,7 @@
 
     app.filteredSites = app.sitesFeatures.filter((f) => {
       const p = f.properties;
-      const fb = app.feedback[p.site_id];
-      if (fb && fb.verdict === "rejected") return false;
+      if (isHiddenByFeedback(p.site_id)) return false;
 
       const tier = effectiveTier(p);
       const track = p.mine_track || "industrial";
@@ -423,10 +440,7 @@
     const list = document.getElementById("priority-list");
     list.innerHTML = "";
     app.sitesFeatures
-      .filter((f) => {
-        const fb = app.feedback[f.properties.site_id];
-        return !(fb && fb.verdict === "rejected");
-      })
+      .filter((f) => !isHiddenByFeedback(f.properties.site_id))
       .slice(0, 60)
       .forEach((f) => {
         const p = f.properties;
@@ -495,7 +509,10 @@
 
     const localSites = app.sitesFeatures.filter((f) => {
       const p = f.properties;
-      return haversineKm(target.center[0], target.center[1], p.centroid_lat, p.centroid_lon) <= 12;
+      return (
+        !isHiddenByFeedback(p.site_id) &&
+        haversineKm(target.center[0], target.center[1], p.centroid_lat, p.centroid_lon) <= 12
+      );
     }).length;
 
     try {
@@ -657,6 +674,15 @@
     const compTag = p.component_class
       ? `<span class="row-tag">${esc(String(p.component_class).toUpperCase())}</span>`
       : "";
+    const voteVerdict = feedbackVerdict(p.site_id);
+    const voteStatus =
+      voteVerdict === "unsure"
+        ? "YOUR VOTE: UNSURE — SECOND REVIEWER · NOT PUBLISHED"
+        : voteVerdict === "confirmed"
+          ? "YOUR VOTE: CONFIRMED PIT"
+          : voteVerdict === "rejected"
+            ? "YOUR VOTE: REJECTED SITE"
+            : "VOTE: CONFIRM PIT · UNSURE · REJECT SITE";
     document.getElementById("site-drawer").classList.remove("hidden");
     document.getElementById("drawer-body").innerHTML = `
       <div class="row-tags" style="margin-top:0">
@@ -679,9 +705,11 @@
         <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>
-      <div class="export-actions" style="margin-bottom:6px">
-        <button class="action-btn" id="btn-confirm-site" title="Confirm pit — saved locally in your browser">CONFIRM PIT</button>
-        <button class="action-btn primary" id="btn-reject-site" title="Reject site — saved locally, hides site">REJECT SITE</button>
+      <div class="vote-status" id="vote-status">${esc(voteStatus)}</div>
+      <div class="export-actions vote-actions" style="margin-bottom:6px">
+        <button type="button" class="action-btn${voteVerdict === "confirmed" ? " vote-active" : ""}" id="btn-confirm-site" aria-pressed="${voteVerdict === "confirmed"}" title="Confirm pit — saved locally in your browser">CONFIRM PIT</button>
+        <button type="button" class="action-btn${voteVerdict === "unsure" ? " vote-active" : ""}" id="btn-unsure-site" aria-pressed="${voteVerdict === "unsure"}" title="Unsure — saved locally, withheld from the published map/list for a second reviewer">UNSURE</button>
+        <button type="button" class="action-btn primary${voteVerdict === "rejected" ? " vote-active" : ""}" id="btn-reject-site" aria-pressed="${voteVerdict === "rejected"}" title="Reject site — saved locally, hides site">REJECT SITE</button>
       </div>
       <div class="export-actions" style="margin-bottom:8px">
         <button class="action-btn" id="btn-dl-kml">KML</button>
@@ -693,6 +721,7 @@
     `;
 
     document.getElementById("btn-confirm-site").onclick = () => recordSiteFeedback(p.site_id, "confirmed");
+    document.getElementById("btn-unsure-site").onclick = () => recordSiteFeedback(p.site_id, "unsure");
     document.getElementById("btn-reject-site").onclick = () => recordSiteFeedback(p.site_id, "rejected");
     document.getElementById("btn-copy-gps").onclick = () => {
       navigator.clipboard?.writeText(`${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}`);
@@ -789,7 +818,14 @@
     });
 
     document.getElementById("btn-export-feedback").addEventListener("click", () => {
-      const payload = JSON.stringify(Object.values(app.feedback || {}), null, 2);
+      const labels = Object.values(app.feedback || {})
+        .filter((row) => row && ["confirmed", "rejected", "unsure"].includes(row.verdict))
+        .sort(
+          (a, b) =>
+            String(a.timestamp_utc || "").localeCompare(String(b.timestamp_utc || "")) ||
+            String(a.site_id || "").localeCompare(String(b.site_id || ""))
+        );
+      const payload = JSON.stringify(labels, null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
