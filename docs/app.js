@@ -299,6 +299,8 @@
   function applySiteFilters() {
     const q = document.getElementById("site-q").value.trim().toLowerCase();
     const stF = document.getElementById("site-state").value;
+    const trEl = document.getElementById("site-track");
+    const trF = trEl ? trEl.value : "";
     const commF = document.getElementById("site-commodity").value;
     const clsF = document.getElementById("site-class").value;
     const tierF = document.getElementById("site-tier").value;
@@ -312,7 +314,9 @@
       if (fb && fb.verdict === "rejected") return false;
 
       const tier = effectiveTier(p);
+      const track = p.mine_track || "industrial";
       if (stF && p.state !== stF) return false;
+      if (trF && track !== trF) return false;
       if (commF) {
         const comms = p.inferred_commodities || [];
         if (commF === "__critical__") {
@@ -330,7 +334,7 @@
       if (matchF && p.license_match_status !== matchF) return false;
       if (Number(p.area_ha || 0) < minArea) return false;
       if (q) {
-        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.detection_source || p.source || ""}`.toLowerCase();
+        const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${track} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.detection_source || p.source || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -346,6 +350,7 @@
     app.filteredSites.slice(0, 150).forEach((f) => {
       const p = f.properties;
       const tier = effectiveTier(p);
+      const trackLbl = (p.mine_track || "industrial") === "artisanal" ? "ASM" : "IND";
       const [tLbl, tCls] = TIER_SHORT[tier] || ["SITE", ""];
       const [mLbl, mCls] = MATCH_SHORT[p.license_match_status] || ["—", ""];
       const el = document.createElement("div");
@@ -358,6 +363,7 @@
         </div>
         <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · CONF ${Math.round((p.confidence || 0) * 100)}% · P${Math.round(p.priority_score || 0)}</div>
         <div class="row-tags">
+          <span class="row-tag">${trackLbl}</span>
           <span class="row-tag ${tCls}">${esc(tLbl)}</span>
           <span class="row-tag ${mCls}">${esc(mLbl)}</span>
           ${formatCommodityBadges(p.inferred_commodities)}
@@ -797,7 +803,7 @@
       renderPriorityList();
     });
 
-    ["site-q", "site-state", "site-commodity", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
+    ["site-q", "site-state", "site-track", "site-commodity", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
       document.getElementById(id).addEventListener(id === "site-q" || id === "site-min-area" ? "input" : "change", applySiteFilters);
     });
     ["lic-q", "lic-state", "lic-type", "lic-commodity", "lic-ind-only"].forEach((id) => {

@@ -441,3 +441,69 @@ def fit_calibrated_site_verifier(
         )
 
     return model, chosen_thr, metrics
+
+
+_AMW_CLUSTERS_CACHE: list[tuple[float, float, int]] | None = None
+
+
+def load_amw_clusters(csv_path: Path | None = None) -> list[tuple[float, float, int]]:
+    """Load optional Africa Mining Watch Nigeria cluster centroids (lat, lon, cell_count) from NGINDEX_AMW_CLUSTERS_CSV."""
+    import os
+
+    global _AMW_CLUSTERS_CACHE
+    if csv_path is None and _AMW_CLUSTERS_CACHE is not None:
+        return _AMW_CLUSTERS_CACHE
+
+    raw_path = str(csv_path) if csv_path is not None else os.environ.get("NGINDEX_AMW_CLUSTERS_CSV", "").strip()
+    if not raw_path:
+        if csv_path is None:
+            _AMW_CLUSTERS_CACHE = []
+        return []
+    p = Path(raw_path).expanduser()
+    if not p.exists():
+        if csv_path is None:
+            _AMW_CLUSTERS_CACHE = []
+        return []
+
+    rows: list[tuple[float, float, int]] = []
+    try:
+        with p.open("r", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                lat_s = r.get("lat") or r.get("centroid_lat")
+                lon_s = r.get("lon") or r.get("centroid_lon")
+                if not lat_s or not lon_s:
+                    continue
+                cells_s = r.get("cell_count") or r.get("n_cells") or r.get("cells") or "1"
+                rows.append((float(lat_s), float(lon_s), max(1, int(float(cells_s)))))
+    except Exception as exc:
+        logger.warning("Failed reading AMW clusters CSV %s: %s", p, exc)
+    if csv_path is None:
+        _AMW_CLUSTERS_CACHE = rows
+    return rows
+
+
+def compute_amw_proximity_features(
+    lat: float,
+    lon: float,
+    clusters: list[tuple[float, float, int]] | None = None,
+    near_m: float = 500.0,
+) -> dict[str, float]:
+    """Compute soft size-weighted AMW proximity features (never used as a veto)."""
+    pts = clusters if clusters is not None else load_amw_clusters()
+    if not pts:
+        return {"amw_dist_km": 99.0, "amw_near_500m_cells": 0.0, "amw_near_500m_log_cells": 0.0}
+    cos_lat = max(0.2, math.cos(math.radians(lat)))
+    min_d_m = 99999.0
+    near_cells = 0
+    for clat, clon, c_n in pts:
+        d_m = math.hypot(lat - clat, (lon - clon) * cos_lat) * 111320.0
+        if d_m < min_d_m:
+            min_d_m = d_m
+        if d_m <= near_m:
+            near_cells += c_n
+    return {
+        "amw_dist_km": round(min(99.0, min_d_m / 1000.0), 3),
+        "amw_near_500m_cells": float(near_cells),
+        "amw_near_500m_log_cells": round(math.log1p(near_cells), 4),
+    }
+

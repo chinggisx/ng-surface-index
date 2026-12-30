@@ -294,6 +294,7 @@ def export_static_shards(
             "area_ha": round(float(s["area_ha"]), 2),
             "detection_source": s["detection_source"],
             "verification_tier": s["verification_tier"],
+            "mine_track": s.get("mine_track", "industrial"),
             "confidence": s["confidence"],
             "activity_score": s["activity_score"],
             "is_active": bool(s["is_active"]),
@@ -398,6 +399,10 @@ def export_static_shards(
         "revoked_or_expired_licenses": sum(1 for r in licenses if r["status"] != "valid"),
         "licenses_by_type": lic_by_type,
         "sites_by_tier": tier_counts,
+        "sites_by_track": {
+            "industrial": sum(1 for s in sites if s.get("mine_track", "industrial") == "industrial"),
+            "artisanal": sum(1 for s in sites if s.get("mine_track") == "artisanal"),
+        },
         "sites_by_match_status": match_counts,
         "sites_by_spectral_class": class_counts,
         "top_states": sorted(state_counts.items(), key=lambda kv: -kv[1])[:12],

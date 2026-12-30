@@ -949,6 +949,7 @@ def reconcile_spatial_index(
             ),
             1,
         )
+        rec["mine_track"] = classify_mine_track(rec)
         sites.append(rec)
 
     sites.sort(key=lambda s: (-s["priority_score"], -s["area_ha"], s["centroid_lat"], s["centroid_lon"]))
@@ -959,3 +960,20 @@ def reconcile_spatial_index(
         custom_lbl = s.get("site_label", "")
         s["name"] = f"{loc} — {custom_lbl}" if custom_lbl else f"{loc} — {label_cls}"
     return sites
+
+
+def classify_mine_track(rec: dict[str, Any]) -> str:
+    """Classify a site/cluster as 'artisanal' (ASM) or 'industrial' without overclaiming."""
+    explicit = str(rec.get("mine_track") or "").strip().lower()
+    if explicit in {"artisanal", "industrial"}:
+        return explicit
+    src = str(rec.get("detection_source") or "").lower()
+    if any(tok in src for tok in ("amw", "artisanal", "asm", "small_scale")):
+        return "artisanal"
+    area_ha = float(rec.get("area_ha") or 0.0)
+    comms = set(rec.get("inferred_commodities") or [])
+    asm_comms = {"gold", "tin_columbite", "lithium_pegmatite", "rare_earth_critical"}
+    if area_ha < 3.5 and (comms & asm_comms or rec.get("spectral_mineral_class") == "open_seed_site"):
+        return "artisanal"
+    return "industrial"
+

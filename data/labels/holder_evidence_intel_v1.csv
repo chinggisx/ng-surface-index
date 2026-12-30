@@ -1,0 +1,12 @@
+origin_id,lat,lon,evidence_type,holder_name,license_id,distance_m,strength,geo_precision,event_date,commodity_hint,activity_signal
+a2ea8e6123d1,10.50442,7.47436,company_report,Jiuling Lithium Mining Company / Three Crown Mines,,4469,strong,village,2025-05-26,lithium,company_project
+9bcd791aa499,5.95381,7.58025,company_report,Greenfield Metals Ltd,,1560,strong,village,2025-08-15,lead_zinc,production
+ddae8c6ebf8d,5.95381,7.58025,official_holder,Greenfield Metals Ltd,,1560,strong,village,2025-08-21,lead_zinc,accident
+d2e7507d66e2,5.07497,8.53236,company_report,Lafarge Africa Plc (HBM Nigeria) / UniCem,,4168,strong,village,2025-09-01,limestone,production
+9dffa2f6b89b,9.12683,7.34433,company_report,Zeberced Ltd,,2896,strong,village,2025-09-01,granite,production
+a9f1995f5c44,7.63312,6.30414,company_report,National Iron Ore Mining Company (NIOMCO),,3011,strong,village,2025-10-14,iron_ore,company_project
+8c796ea32e6e,7.49739,6.6675,company_report,Ajaokuta Steel Company Ltd,,4774,strong,village,2025-10-14,iron_ore,company_project
+8c796ea32e6e,7.42533,6.71723,company_report,Ajaokuta Steel Company Ltd,,4946,strong,village,2025-10-14,iron_ore,company_project
+040e66593238,7.63312,6.30414,company_report,Chinese Government Company (CGC),,3011,strong,village,2026-01-01,granite,production
+cbf63ee9a9ef,7.18626,3.3656,company_report,HOY Quarry and Mining (HOYGLOBAL),,3415,strong,village,2026-04-16,granite,production
+5f49786c10d0,5.95381,7.58025,company_report,Palladium Mining Company,,1560,strong,village,2026-10-18,lead_zinc,production

@@ -79,21 +79,26 @@
           <input type="search" id="site-q" placeholder="FILTER ID / STATE / LGA / MINERAL / HOLDER..." />
           <div class="filter-2col">
             <select id="site-state"><option value="">STATE: ALL</option></select>
-            <select id="site-commodity">
-              <option value="">MINERAL: ALL</option>
-              <option value="__critical__">CRITICAL + RARE EARTH (ALL)</option>
-              <option value="rare_earth_critical">RARE EARTH / MONAZITE / ZIRCON</option>
-              <option value="lithium_pegmatite">LITHIUM / PEGMATITE</option>
-              <option value="tin_columbite">TIN / COLUMBITE / TANTALITE</option>
-              <option value="gold">GOLD</option>
-              <option value="lead_zinc_barite">LEAD / ZINC / BARITE</option>
-              <option value="limestone">LIMESTONE</option>
-              <option value="marble_dolomite">MARBLE / DOLOMITE</option>
-              <option value="granite">GRANITE</option>
-              <option value="coal">COAL</option>
-              <option value="iron_laterite">IRON / LATERITE</option>
+            <select id="site-track">
+              <option value="">TRACK: ALL</option>
+              <option value="industrial">INDUSTRIAL</option>
+              <option value="artisanal">ARTISANAL (ASM)</option>
             </select>
           </div>
+          <select id="site-commodity">
+            <option value="">MINERAL: ALL</option>
+            <option value="__critical__">CRITICAL + RARE EARTH (ALL)</option>
+            <option value="rare_earth_critical">RARE EARTH / MONAZITE / ZIRCON</option>
+            <option value="lithium_pegmatite">LITHIUM / PEGMATITE</option>
+            <option value="tin_columbite">TIN / COLUMBITE / TANTALITE</option>
+            <option value="gold">GOLD</option>
+            <option value="lead_zinc_barite">LEAD / ZINC / BARITE</option>
+            <option value="limestone">LIMESTONE</option>
+            <option value="marble_dolomite">MARBLE / DOLOMITE</option>
+            <option value="granite">GRANITE</option>
+            <option value="coal">COAL</option>
+            <option value="iron_laterite">IRON / LATERITE</option>
+          </select>
           <div class="filter-2col">
             <select id="site-tier">
               <option value="">PROVENANCE: ALL</option>

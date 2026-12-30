@@ -1,11 +1,12 @@
 {
-  "updated_at_utc": "2026-12-29T22:59:05.710242+00:00",
-  "total_sites": 185,
+  "updated_at_utc": "2026-12-30T04:35:14.337849+00:00",
+  "total_sites": 147,
   "confirmed_sites": 14,
   "multi_source_confirmed_sites": 14,
+  "open_seed_sites": 124,
   "ai_candidate_leads": 9,
   "active_sites": 23,
-  "total_area_ha": 4135.96,
+  "total_area_ha": 3617.24,
   "total_mco_licenses": 11645,
   "valid_mco_licenses": 9064,
   "industrial_priority_licenses": 3785,
@@ -18,34 +19,34 @@
   },
   "sites_by_tier": {
     "tier_3_multi_source_active": 14,
-    "tier_1_open_satellite_seed": 162,
+    "tier_1_open_satellite_seed": 124,
     "tier_2_ai_detected": 9
   },
+  "sites_by_track": {
+    "industrial": 99,
+    "artisanal": 48
+  },
   "sites_by_match_status": {
-    "title_probable": 6,
-    "candidate_extraction_titles": 169,
+    "title_probable": 7,
+    "candidate_extraction_titles": 132,
     "revoked_or_expired_match": 3,
     "exploration_only_in_lga": 1,
-    "unmatched_off_cadastre": 6
+    "unmatched_off_cadastre": 4
   },
   "sites_by_spectral_class": {
     "iron_laterite_cut": 10,
-    "industrial_quarry_pit": 97,
+    "industrial_quarry_pit": 81,
     "carbonate_or_granite_quarry": 12,
-    "open_seed_site": 66
+    "open_seed_site": 44
   },
   "top_states": [
     [
       "Kogi",
-      31
+      25
     ],
     [
       "Kano",
-      14
-    ],
-    [
-      "Nasarawa",
-      12
+      11
     ],
     [
       "Kebbi",
@@ -61,19 +62,11 @@
     ],
     [
       "Edo",
-      9
-    ],
-    [
-      "Plateau",
-      9
-    ],
-    [
-      "FCT",
       8
     ],
     [
-      "Bauchi",
-      6
+      "FCT",
+      7
     ],
     [
       "Yobe",
@@ -82,11 +75,22 @@
     [
       "Osun",
       5
+    ],
+    [
+      "Delta",
+      5
+    ],
+    [
+      "Nasarawa",
+      4
+    ],
+    [
+      "Bauchi",
+      4
     ]
   ],
   "lgas_total": 774,
   "lgas_scanned": 70,
-  "model_roc_auc": 0.9768,
-  "model_f1": 0.311,
-  "open_seed_sites": 162
+  "model_roc_auc": 0.9707,
+  "model_f1": 0.5412
 }
