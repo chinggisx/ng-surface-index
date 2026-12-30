@@ -728,4 +728,347 @@ def classify_component_class(
     return "ancillary"
 
 
+# --- Phase 1 Proposal-Level Verifier (CatBoost depth 3-4 / HGB fallback + Spatial GroupKFold) ---
+
+
+def spatial_block_groups(lats: np.ndarray, lons: np.ndarray, block_deg: float = 0.25) -> np.ndarray:
+    """Assign deterministic spatial grid block IDs (~25 km at block_deg=0.25) for leak-free GroupKFold."""
+    step = max(0.01, float(block_deg))
+    la = np.floor(np.asarray(lats, dtype=np.float64) / step).astype(np.int64)
+    lo = np.floor(np.asarray(lons, dtype=np.float64) / step).astype(np.int64)
+    return np.array([f"{y}_{x}" for y, x in zip(la, lo)], dtype=object)
+
+
+def _parse_binary_label(raw: Any) -> int | None:
+    """Parse binary proposal label (1=CONFIRMED pit/mine, 0=NOT_MINE); return None for UNCERTAIN/blank."""
+    if raw is None:
+        return None
+    s = str(raw).strip().upper()
+    if s in {"1", "TRUE", "YES", "CONFIRMED", "PIT", "MINE"}:
+        return 1
+    if s in {"0", "FALSE", "NO", "NOT_MINE", "NEGATIVE", "HARD_NEGATIVE", "FP"}:
+        return 0
+    return None
+
+
+def load_proposal_dataset(
+    path: Path,
+    *,
+    feature_names: tuple[str, ...] = SITE_OBJECT_FEATURE_NAMES,
+    pit_only_positives: bool = True,
+) -> dict[str, Any]:
+    """Load audited dense-proposal features from GeoJSON or CSV for Phase 1 Stage-2 training.
+
+    - Supports `properties.stage2_features` nested dict in GeoJSON or flat feature columns in CSV/GeoJSON.
+    - Drops `UNCERTAIN` / unlabeled rows.
+    - When `pit_only_positives=True`, excludes positive rows tagged as `plant`, `pond`, or `ancillary`
+      so industrial halos do not contaminate pit-class positives.
+    """
+    import json
+
+    p = Path(path).expanduser()
+    if not p.exists():
+        raise FileNotFoundError(f"Proposal dataset not found: {p}")
+
+    records: list[dict[str, Any]] = []
+    if p.suffix.lower() in {".geojson", ".json"}:
+        payload = json.loads(p.read_text(encoding="utf-8"))
+        feats = payload.get("features", payload if isinstance(payload, list) else [])
+        for feat in feats:
+            props = feat.get("properties", feat) if isinstance(feat, dict) else {}
+            if not isinstance(props, dict):
+                continue
+            merged = dict(props)
+            nested = props.get("stage2_features")
+            if isinstance(nested, dict):
+                for k, v in nested.items():
+                    merged.setdefault(k, v)
+            records.append(merged)
+    else:
+        with p.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                records.append(dict(row))
+
+    X_rows: list[list[float]] = []
+    y_rows: list[int] = []
+    lats: list[float] = []
+    lons: list[float] = []
+    tracks: list[str] = []
+    components: list[str] = []
+    skipped_unlabeled = 0
+    skipped_non_pit_pos = 0
+
+    for rec in records:
+        y_val = _parse_binary_label(rec.get("label") or rec.get("audit_label") or rec.get("verdict"))
+        if y_val is None:
+            skipped_unlabeled += 1
+            continue
+        comp = str(rec.get("component_class") or "pit").strip().lower()
+        if pit_only_positives and y_val == 1 and comp in {"plant", "pond", "ancillary"}:
+            skipped_non_pit_pos += 1
+            continue
+        lat_raw = rec.get("centroid_lat") or rec.get("lat")
+        lon_raw = rec.get("centroid_lon") or rec.get("lon")
+        if lat_raw in (None, "") or lon_raw in (None, ""):
+            skipped_unlabeled += 1
+            continue
+        vec: list[float] = []
+        for fn in feature_names:
+            val = rec.get(fn)
+            if val in (None, ""):
+                # Convenience aliases for legacy/flattened CSV exports
+                if fn == "mean_conf":
+                    val = rec.get("raw_pixel_confidence")
+                elif fn == "p90_conf":
+                    val = rec.get("confidence_p90")
+                elif fn == "log_area_ha" and rec.get("area_ha") not in (None, ""):
+                    val = math.log1p(max(0.0, float(rec["area_ha"])))
+                elif fn == "lat_norm":
+                    val = (float(lat_raw) - 4.0) / 10.0
+            try:
+                fval = float(val) if val not in (None, "") else 0.0
+            except (TypeError, ValueError):
+                fval = 0.0
+            if not math.isfinite(fval):
+                fval = 0.0
+            vec.append(fval)
+        X_rows.append(vec)
+        y_rows.append(y_val)
+        lats.append(float(lat_raw))
+        lons.append(float(lon_raw))
+        tr = str(rec.get("mine_track") or rec.get("track") or "").strip().lower()
+        tracks.append(tr if tr in {"industrial", "artisanal"} else "unknown")
+        components.append(comp or "unknown")
+
+    return {
+        "X": np.asarray(X_rows, dtype=np.float32) if X_rows else np.zeros((0, len(feature_names)), dtype=np.float32),
+        "y": np.asarray(y_rows, dtype=np.uint8),
+        "lats": np.asarray(lats, dtype=np.float64),
+        "lons": np.asarray(lons, dtype=np.float64),
+        "mine_tracks": tracks,
+        "component_classes": components,
+        "feature_names": tuple(feature_names),
+        "skipped_unlabeled": skipped_unlabeled,
+        "skipped_non_pit_pos": skipped_non_pit_pos,
+    }
+
+
+def _make_phase1_estimator(backend: str, rng_seed: int, depth: int = 4) -> tuple[Any, str]:
+    """Instantiate CatBoost depth 3-4 classifier if installed, else HGB fallback."""
+    use_backend = str(backend or "auto").strip().lower()
+    if use_backend in {"auto", "catboost"}:
+        try:
+            from catboost import CatBoostClassifier
+
+            clf = CatBoostClassifier(
+                depth=int(max(3, min(6, depth))),
+                iterations=500,
+                learning_rate=0.04,
+                l2_leaf_reg=8.0,
+                auto_class_weights="Balanced",
+                eval_metric="Logloss",
+                random_seed=rng_seed,
+                verbose=0,
+            )
+            return clf, "catboost"
+        except Exception:
+            if use_backend == "catboost":
+                raise
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
+    clf = HistGradientBoostingClassifier(
+        max_depth=int(max(3, min(6, depth))),
+        max_iter=300,
+        learning_rate=0.05,
+        l2_regularization=5.0,
+        min_samples_leaf=10,
+        class_weight="balanced",
+        random_state=rng_seed,
+    )
+    return clf, "hgb"
+
+
+def _compute_lr_plus(y_true: np.ndarray, preds: np.ndarray) -> float:
+    pos = int((y_true == 1).sum())
+    neg = int((y_true == 0).sum())
+    if pos == 0 or neg == 0:
+        return 0.0
+    tp = int(((preds == 1) & (y_true == 1)).sum())
+    fp = int(((preds == 1) & (y_true == 0)).sum())
+    tpr = tp / pos
+    fpr = fp / neg
+    return round(float(tpr / max(fpr, 1e-6)), 3)
+
+
+def fit_proposal_verifier_spatial_cv(
+    X: np.ndarray,
+    y: np.ndarray,
+    lats: np.ndarray,
+    lons: np.ndarray,
+    *,
+    feature_names: tuple[str, ...] | list[str] = SITE_OBJECT_FEATURE_NAMES,
+    mine_tracks: list[str] | None = None,
+    component_classes: list[str] | None = None,
+    block_deg: float = 0.25,
+    n_splits: int = 5,
+    target_precision: float = 0.80,
+    backend: str = "auto",
+    depth: int = 4,
+    rng_seed: int = 42,
+) -> tuple[Any | None, float, dict[str, Any]]:
+    """Train Phase 1 proposal-level Stage-2 verifier using Spatial GroupKFold.
+
+    - Uses CatBoost (depth 3-4, L2 regularized, balanced weights) on Kaggle when available,
+      falling back cleanly to HistGradientBoostingClassifier otherwise.
+    - Evaluates strictly on leak-free Spatial GroupKFold blocks (~25 km at block_deg=0.25).
+    - Selects threshold maximizing recall subject to OOF precision >= target_precision (min 5 preds),
+      else best F0.5.
+    """
+    from sklearn.model_selection import GroupKFold
+
+    X_raw = np.nan_to_num(np.asarray(X, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+    y_arr = np.asarray(y, dtype=np.uint8)
+    lat_arr = np.asarray(lats, dtype=np.float64)
+    lon_arr = np.asarray(lons, dtype=np.float64)
+
+    if len(X_raw) < 12 or len(np.unique(y_arr)) < 2:
+        return None, 0.80, {"status": "skipped_insufficient_proposals", "oof_n": int(len(y_arr))}
+
+    cand_names = list(feature_names)
+    if len(cand_names) != X_raw.shape[1]:
+        cand_names = [f"f_{i}" for i in range(X_raw.shape[1])]
+
+    col_std = np.std(X_raw, axis=0)
+    keep_mask = col_std > 1e-8
+    if not keep_mask.any():
+        return None, 0.80, {"status": "skipped_zero_variance_features", "oof_n": int(len(y_arr))}
+    active_names = [n for n, k in zip(cand_names, keep_mask) if k]
+    X_use = X_raw[:, keep_mask]
+
+    # Pick largest feasible spatial block size with >= 2 unique groups containing both classes where possible
+    eff_block = float(block_deg)
+    groups = spatial_block_groups(lat_arr, lon_arr, block_deg=eff_block)
+    for fallback_deg in (block_deg, 0.10, 0.05, 0.02):
+        g_try = spatial_block_groups(lat_arr, lon_arr, block_deg=fallback_deg)
+        if len(np.unique(g_try)) >= 2:
+            eff_block = float(fallback_deg)
+            groups = g_try
+            break
+
+    n_groups = len(np.unique(groups))
+    eff_splits = max(2, min(int(n_splits), n_groups))
+    gkf = GroupKFold(n_splits=eff_splits)
+
+    oof_probs = np.zeros(len(y_arr), dtype=np.float32)
+    oof_valid = np.zeros(len(y_arr), dtype=bool)
+    used_backend = "hgb"
+    for tr_i, te_i in gkf.split(X_use, y_arr, groups):
+        if len(np.unique(y_arr[tr_i])) < 2:
+            continue
+        fold_clf, used_backend = _make_phase1_estimator(backend, rng_seed, depth=depth)
+        fold_clf.fit(X_use[tr_i], y_arr[tr_i])
+        oof_probs[te_i] = fold_clf.predict_proba(X_use[te_i])[:, 1].astype(np.float32)
+        oof_valid[te_i] = True
+
+    if int(oof_valid.sum()) < 6 or len(np.unique(y_arr[oof_valid])) < 2:
+        return None, 0.80, {"status": "skipped_degenerate_spatial_folds", "oof_n": int(len(y_arr)), "n_groups": n_groups}
+
+    yv = y_arr[oof_valid]
+    pv = oof_probs[oof_valid]
+
+    # Threshold sweep: maximize recall subject to precision >= target_precision (min 5 preds), else best F0.5
+    chosen_thr = 0.80
+    best_rec_at_target = -1.0
+    best_f05 = -1.0
+    found_target = False
+    for thr in np.linspace(0.35, 0.95, 121):
+        preds = (pv >= thr).astype(np.uint8)
+        if int(preds.sum()) < 5:
+            continue
+        prec = float(precision_score(yv, preds, zero_division=0))
+        rec = float(recall_score(yv, preds, zero_division=0))
+        if prec >= target_precision:
+            if not found_target or rec > best_rec_at_target:
+                found_target = True
+                best_rec_at_target = rec
+                chosen_thr = round(float(thr), 4)
+        if not found_target:
+            beta2 = 0.25
+            f05 = ((1.0 + beta2) * prec * rec) / max(1e-9, beta2 * prec + rec)
+            if f05 > best_f05:
+                best_f05 = f05
+                chosen_thr = round(float(thr), 4)
+
+    oof_preds = (pv >= chosen_thr).astype(np.uint8)
+    oof_tp = int(((oof_preds == 1) & (yv == 1)).sum())
+    oof_n_pred = int((oof_preds == 1).sum())
+    oof_ci = list(wilson_ci(oof_tp, oof_n_pred))
+
+    # Region breakdown: north savanna (>= 10.0 N) vs south (< 10.0 N)
+    lat_v = lat_arr[oof_valid]
+    by_region: dict[str, Any] = {}
+    for reg_name, mask in (("north", lat_v >= 10.0), ("south", lat_v < 10.0)):
+        if int(mask.sum()) > 0:
+            by_region[reg_name] = _track_eval_block(yv[mask], oof_preds[mask])
+
+    by_track: dict[str, Any] = {}
+    if mine_tracks and len(mine_tracks) == len(y_arr):
+        tr_v = np.asarray(mine_tracks)[oof_valid]
+        for tr_name in ("industrial", "artisanal"):
+            m = tr_v == tr_name
+            if int(m.sum()) > 0:
+                by_track[tr_name] = _track_eval_block(yv[m], oof_preds[m])
+
+    by_component: dict[str, Any] = {}
+    if component_classes and len(component_classes) == len(y_arr):
+        comp_v = np.asarray(component_classes)[oof_valid]
+        for label_key, m in (("pit", comp_v == "pit"), ("non_pit", comp_v != "pit")):
+            if int(m.sum()) > 0:
+                by_component[label_key] = _track_eval_block(yv[m], oof_preds[m])
+
+    # Final fit on all valid proposal rows
+    final_clf, used_backend = _make_phase1_estimator(backend, rng_seed, depth=depth)
+    final_clf.fit(X_use, y_arr)
+
+    top_importances: list[dict[str, Any]] = []
+    if hasattr(final_clf, "feature_importances_"):
+        raw_imp = np.asarray(final_clf.feature_importances_, dtype=np.float64)
+        top_importances = [
+            {"feature": k, "importance": round(float(v), 4)}
+            for k, v in sorted(zip(active_names, raw_imp), key=lambda kv: -kv[1])[:15]
+        ]
+
+    metrics: dict[str, Any] = {
+        "status": "trained",
+        "version": "phase1_proposal_spatial_cv",
+        "backend": used_backend,
+        "depth": int(depth),
+        "block_deg": eff_block,
+        "n_spatial_groups": n_groups,
+        "oof_folds": eff_splits,
+        "feature_names": active_names,
+        "dropped_zero_variance": [n for n, k in zip(cand_names, keep_mask) if not k],
+        "target_precision": float(target_precision),
+        "site_threshold": chosen_thr,
+        "oof_n": int(len(yv)),
+        "oof_pos": int(yv.sum()),
+        "oof_neg": int((yv == 0).sum()),
+        "oof_roc_auc": round(float(roc_auc_score(yv, pv)), 4),
+        "oof_pr_auc": round(float(average_precision_score(yv, pv)), 4),
+        "oof_precision": round(float(precision_score(yv, oof_preds, zero_division=0)), 4),
+        "oof_precision_ci95": oof_ci,
+        "oof_recall": round(float(recall_score(yv, oof_preds, zero_division=0)), 4),
+        "oof_f1": round(float(f1_score(yv, oof_preds, zero_division=0)), 4),
+        "oof_lr_plus": _compute_lr_plus(yv, oof_preds),
+        "oof_predicted_pos": oof_n_pred,
+        "oof_calibration_bins": _calibration_bins(yv, pv),
+        "oof_by_region": by_region,
+        "oof_by_track": by_track,
+        "oof_by_component": by_component,
+        "top_feature_importances": top_importances,
+    }
+    return final_clf, chosen_thr, metrics
+
+
+
 

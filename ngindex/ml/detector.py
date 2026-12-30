@@ -16,7 +16,7 @@ import joblib
 import numpy as np
 from pyproj import Transformer
 from rasterio import features as rio_features
-from scipy.ndimage import binary_closing, binary_dilation, label as nd_label
+from scipy.ndimage import binary_closing, binary_dilation, gaussian_filter, label as nd_label, maximum_filter
 from shapely import STRtree
 from shapely.geometry import box, mapping, shape
 from shapely.ops import transform as shp_transform, unary_union
@@ -841,6 +841,76 @@ def evaluate_road_share_veto(
     return road_frac, flagged, bool(enforce and flagged)
 
 
+def _split_hysteresis_components(
+    raw_mask: np.ndarray,
+    prob_map: np.ndarray,
+    min_pixels: int,
+    peak_min_dist_px: int = 4,
+    peak_min_prob: float = 0.55,
+) -> tuple[np.ndarray, int]:
+    """Split merged hysteresis blobs containing >=2 distinct probability peaks via peak-Voronoi assignment.
+
+    Preserves single-peak blobs untouched and avoids any dependency on scikit-image watershed.
+    """
+    labeled_base, n_base = nd_label(raw_mask)
+    if n_base == 0:
+        return labeled_base, 0
+
+    smooth = gaussian_filter(prob_map.astype(np.float32), sigma=1.0)
+    win = max(3, int(peak_min_dist_px) * 2 + 1)
+    local_max = (smooth == maximum_filter(smooth, size=win)) & raw_mask & (prob_map >= float(peak_min_prob))
+
+    out_labels = np.zeros_like(labeled_base, dtype=np.int32)
+    next_id = 1
+
+    for comp_id in range(1, n_base + 1):
+        comp_mask = labeled_base == comp_id
+        px_count = int(comp_mask.sum())
+        if px_count < min_pixels:
+            continue
+
+        peak_ys, peak_xs = np.where(local_max & comp_mask)
+        if len(peak_ys) < 2 or px_count < 2 * min_pixels:
+            out_labels[comp_mask] = next_id
+            next_id += 1
+            continue
+
+        # Greedy NMS by smoothed peak probability to enforce minimum Euclidean separation
+        order = np.argsort(-smooth[peak_ys, peak_xs])
+        kept_peaks: list[tuple[int, int]] = []
+        min_d2 = float(peak_min_dist_px * peak_min_dist_px)
+        for idx in order:
+            py, px = int(peak_ys[idx]), int(peak_xs[idx])
+            if all((py - ky) * (py - ky) + (px - kx) * (px - kx) >= min_d2 for ky, kx in kept_peaks):
+                kept_peaks.append((py, px))
+
+        if len(kept_peaks) < 2:
+            out_labels[comp_mask] = next_id
+            next_id += 1
+            continue
+
+        ys, xs = np.where(comp_mask)
+        p_arr = np.asarray(kept_peaks, dtype=np.float32)  # (K, 2)
+        dy = ys[:, None].astype(np.float32) - p_arr[None, :, 0]
+        dx = xs[:, None].astype(np.float32) - p_arr[None, :, 1]
+        assign = np.argmin(dy * dy + dx * dx, axis=1)
+
+        assigned_any = False
+        for k in range(len(kept_peaks)):
+            sel = assign == k
+            if int(sel.sum()) < min_pixels:
+                continue
+            out_labels[ys[sel], xs[sel]] = next_id
+            next_id += 1
+            assigned_any = True
+
+        if not assigned_any:
+            out_labels[comp_mask] = next_id
+            next_id += 1
+
+    return out_labels, next_id - 1
+
+
 def vectorize_detections(
     chip: SentinelChip,
     prob_map: np.ndarray,
@@ -859,10 +929,16 @@ def vectorize_detections(
     """Vectorize high-confidence mine polygons and apply 4-Gate Veto (Confidence, Earth-Embedding Margin, Road Shape, OSM Urban/Farm)."""
     dense_mode = os.environ.get("NGINDEX_DENSE_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
     recall_mode = (not dense_mode) and os.environ.get("NGINDEX_RECALL_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+    dense_split = dense_mode and os.environ.get("NGINDEX_DENSE_SPLIT", "1").strip().lower() not in {"0", "false", "no", "off"}
+    bypass_stage2 = os.environ.get("NGINDEX_DENSE_BYPASS_STAGE2", "1" if dense_mode else "0").strip().lower() in {"1", "true", "yes", "on"}
+    emit_proposal_features = os.environ.get("NGINDEX_EMIT_PROPOSAL_FEATURES", "1" if dense_mode else "0").strip().lower() in {"1", "true", "yes", "on"}
+    min_pixels = max(4 if dense_mode else 5, int(round((min_area_ha * 10000.0) / (chip.pixel_size_m**2))))
     if dense_mode:
-        # Earth-Genome-style dual hysteresis: low grow threshold (0.40) kept if connected to a core >= max(threshold, 0.72)
-        grow_thresh = min(float(threshold), 0.40)
-        core_thresh = max(float(threshold), 0.72)
+        # Phase 1 dual hysteresis: relaxed core default 0.55 (configurable via NGINDEX_DENSE_CORE_THR) + peak splitting
+        grow_default = float(os.environ.get("NGINDEX_DENSE_GROW_THR", "0.40"))
+        core_default = float(os.environ.get("NGINDEX_DENSE_CORE_THR", "0.55"))
+        grow_thresh = min(float(threshold), grow_default)
+        core_thresh = max(float(threshold), core_default)
         grow_mask = (prob_map >= grow_thresh) & chip.valid_mask
         if not grow_mask.any():
             return []
@@ -878,7 +954,17 @@ def vectorize_detections(
     if not raw_mask.any():
         return []
 
-    labeled, n_comp = nd_label(raw_mask)
+    if dense_split:
+        peak_dist = max(2, int(os.environ.get("NGINDEX_DENSE_PEAK_DIST_PX", "4")))
+        labeled, n_comp = _split_hysteresis_components(
+            raw_mask,
+            prob_map,
+            min_pixels=min_pixels,
+            peak_min_dist_px=peak_dist,
+            peak_min_prob=core_thresh,
+        )
+    else:
+        labeled, n_comp = nd_label(raw_mask)
     if n_comp == 0:
         return []
 
@@ -1046,11 +1132,12 @@ def vectorize_detections(
         pit_dndvi = delta_ndvi_arr[comp_mask]
         pit_bsi = bsi_arr[comp_mask]
 
-        # --- STAGE 2: Calibrated Site-Level Object Verifier (v2 27-dim; backwards-compat 18-dim) ---
+        # --- STAGE 2: Calibrated Site-Level Object Verifier (v2 27-dim; Phase 1 proposal-feature emission) ---
         site_verifier = bundle.get("site_verifier") if bundle else None
         site_thr = float(bundle.get("site_threshold", 0.65)) if bundle else 0.65
         calibrated_conf = mean_conf
-        if site_verifier is not None:
+        stage2_features_out: dict[str, float] | None = None
+        if site_verifier is not None or emit_proposal_features:
             ndvi_ring_diff, bsi_ring_diff, emb_ring_contrast, bsi_base_med, ndvi_base_med = (
                 _compute_ring_context_and_persistence(chip, comp_mask, full_features, ndvi_med, bsi_med)
             )
@@ -1086,15 +1173,21 @@ def vectorize_detections(
                 in_geology_belt=in_belt,
                 osm_road_overlap_frac=road_overlap_frac,
             )
-            feat_names = list(bundle.get("site_object_features") or SITE_OBJECT_FEATURE_NAMES)
-            if all(fn in SITE_OBJECT_FEATURE_NAMES for fn in feat_names):
-                sel_idx = [SITE_OBJECT_FEATURE_NAMES.index(fn) for fn in feat_names]
-                vec_in = obj_vec[sel_idx]
-            else:
-                vec_in = obj_vec[: len(feat_names)]
-            calibrated_conf = float(site_verifier.predict_proba(vec_in.reshape(1, -1))[0, 1])
-            if not overlaps_known_seed and calibrated_conf < site_thr:
-                continue
+            if emit_proposal_features:
+                stage2_features_out = {
+                    name: round(float(val), 6)
+                    for name, val in zip(SITE_OBJECT_FEATURE_NAMES, obj_vec)
+                }
+            if site_verifier is not None:
+                feat_names = list(bundle.get("site_object_features") or SITE_OBJECT_FEATURE_NAMES)
+                if all(fn in SITE_OBJECT_FEATURE_NAMES for fn in feat_names):
+                    sel_idx = [SITE_OBJECT_FEATURE_NAMES.index(fn) for fn in feat_names]
+                    vec_in = obj_vec[sel_idx]
+                else:
+                    vec_in = obj_vec[: len(feat_names)]
+                calibrated_conf = float(site_verifier.predict_proba(vec_in.reshape(1, -1))[0, 1])
+                if not bypass_stage2 and not overlaps_known_seed and calibrated_conf < site_thr:
+                    continue
 
         ring = binary_dilation(comp_mask, iterations=2) & (~comp_mask) & chip.valid_mask
         has_sump = bool((ring.any() and np.mean(mndwi_arr[ring] > 0.05) > 0.04) or water_frac > 0.15)
@@ -1131,39 +1224,43 @@ def vectorize_detections(
         centroid = geom_wgs.centroid
         lga_rec = admin_index.lookup_lga(centroid.y, centroid.x)
 
+        props_out: dict[str, Any] = {
+            "detection_source": "sentinel2_aef_ai",
+            "aoi_name": aoi_name,
+            "state": lga_rec["state_name"] if lga_rec else "",
+            "lga": lga_rec["lga_name"] if lga_rec else "",
+            "centroid_lat": round(centroid.y, 5),
+            "centroid_lon": round(centroid.x, 5),
+            "area_ha": area_ha,
+            "confidence": round(calibrated_conf, 3),
+            "raw_pixel_confidence": round(mean_conf, 3),
+            "confidence_p90": round(p90_conf, 3),
+            "emb_similarity": round(emb_sim_mine, 3),
+            "emb_margin": round(emb_margin, 3),
+            "osm_overlap_frac": round(osm_overlap_frac, 3),
+            "osm_road_overlap_frac": round(road_overlap_frac, 3),
+            "road_share_veto_flagged": bool(road_veto_flagged),
+            "component_class": component_class,
+            "activity_score": activity_score,
+            "is_active": activity_score >= 0.58,
+            "bare_surface_pct": round(bare_frac * 100.0, 1),
+            "bsi_median": round(float(np.median(pit_bsi)), 3),
+            "expansion_2021_2026_pct": expansion_pct,
+            "has_sump_water": has_sump,
+            "spectral_mineral_class": spectral_class,
+            "first_observed": chip.baseline_date or chip.current_date,
+            "last_observed": chip.current_date,
+            "scene_id": chip.current_scene_id,
+            "baseline_scene_id": chip.baseline_scene_id or "",
+        }
+        if stage2_features_out is not None:
+            props_out["stage2_features"] = stage2_features_out
+
         detections.append(
             {
                 "type": "Feature",
                 "geometry": mapping(geom_wgs),
-                "properties": {
-                    "detection_source": "sentinel2_aef_ai",
-                    "aoi_name": aoi_name,
-                    "state": lga_rec["state_name"] if lga_rec else "",
-                    "lga": lga_rec["lga_name"] if lga_rec else "",
-                    "centroid_lat": round(centroid.y, 5),
-                    "centroid_lon": round(centroid.x, 5),
-                    "area_ha": area_ha,
-                    "confidence": round(calibrated_conf, 3),
-                    "raw_pixel_confidence": round(mean_conf, 3),
-                    "confidence_p90": round(p90_conf, 3),
-                    "emb_similarity": round(emb_sim_mine, 3),
-                    "emb_margin": round(emb_margin, 3),
-                    "osm_overlap_frac": round(osm_overlap_frac, 3),
-                    "osm_road_overlap_frac": round(road_overlap_frac, 3),
-                    "road_share_veto_flagged": bool(road_veto_flagged),
-                    "component_class": component_class,
-                    "activity_score": activity_score,
-                    "is_active": activity_score >= 0.58,
-                    "bare_surface_pct": round(bare_frac * 100.0, 1),
-                    "bsi_median": round(float(np.median(pit_bsi)), 3),
-                    "expansion_2021_2026_pct": expansion_pct,
-                    "has_sump_water": has_sump,
-                    "spectral_mineral_class": spectral_class,
-                    "first_observed": chip.baseline_date or chip.current_date,
-                    "last_observed": chip.current_date,
-                    "scene_id": chip.current_scene_id,
-                    "baseline_scene_id": chip.baseline_scene_id or "",
-                },
+                "properties": props_out,
             }
         )
     return detections

@@ -739,5 +739,115 @@ def test_component_class_pit_plant_pond_ancillary():
     assert classify_component_class(bare_frac=0.20, ndvi_med=0.38, water_frac=0.02, osm_overlap_frac=0.02, bsi_med=-0.05) == "ancillary"
 
 
+def test_split_hysteresis_components_two_peaks():
+    """Verify merged dual-hysteresis blobs with two clear peaks split into two separate components."""
+    from ngindex.ml.detector import _split_hysteresis_components
+
+    prob = np.zeros((24, 32), dtype=np.float32)
+    yy, xx = np.mgrid[0:24, 0:32]
+    p1 = 0.85 * np.exp(-((yy - 12) ** 2 + (xx - 9) ** 2) / 14.0)
+    p2 = 0.82 * np.exp(-((yy - 12) ** 2 + (xx - 22) ** 2) / 14.0)
+    prob = np.maximum(p1, p2)
+    # Bridge them above grow threshold so nd_label alone sees one connected blob
+    prob[11:14, 12:19] = np.maximum(prob[11:14, 12:19], 0.44)
+    raw_mask = prob >= 0.40
+
+    labels, n_comp = _split_hysteresis_components(
+        raw_mask, prob, min_pixels=8, peak_min_dist_px=4, peak_min_prob=0.55
+    )
+    assert n_comp == 2
+    assert labels[12, 9] > 0 and labels[12, 22] > 0
+    assert labels[12, 9] != labels[12, 22]
+
+
+def test_proposal_loader_and_spatial_groupkfold_verifier(tmp_path: Path):
+    """Verify GeoJSON/CSV proposal loading drops UNCERTAIN/plant positives and runs Spatial GroupKFold."""
+    import json
+    from ngindex.ml.site_verifier import (
+        SITE_OBJECT_FEATURE_NAMES,
+        fit_proposal_verifier_spatial_cv,
+        load_proposal_dataset,
+    )
+
+    rng = np.random.default_rng(7)
+    features = []
+    # 6 distinct spatial blocks across south (<10 N) and north (>=10 N)
+    blocks = [(7.5, 4.7), (8.2, 7.6), (8.9, 9.2), (11.8, 8.7), (12.1, 6.4), (10.5, 8.1)]
+    for b_idx, (blat, blon) in enumerate(blocks):
+        for j in range(16):
+            is_pos = j < 8
+            s2_feats = {fn: float(rng.normal(0.0, 0.05)) for fn in SITE_OBJECT_FEATURE_NAMES}
+            s2_feats["mean_conf"] = float(rng.normal(0.74 if is_pos else 0.56, 0.05))
+            s2_feats["p90_conf"] = float(rng.normal(0.84 if is_pos else 0.65, 0.05))
+            s2_feats["bsi_ring_diff"] = float(rng.normal(0.10 if is_pos else -0.02, 0.03))
+            s2_feats["ndvi_ring_diff"] = float(rng.normal(-0.18 if is_pos else -0.02, 0.04))
+            s2_feats["osm_road_overlap_frac"] = float(rng.uniform(0.0, 0.03) if is_pos else rng.uniform(0.05, 0.30))
+            s2_feats["lat_norm"] = (blat - 4.0) / 10.0
+            features.append(
+                {
+                    "type": "Feature",
+                    "geometry": None,
+                    "properties": {
+                        "centroid_lat": blat + float(rng.uniform(-0.02, 0.02)),
+                        "centroid_lon": blon + float(rng.uniform(-0.02, 0.02)),
+                        "label": "CONFIRMED" if is_pos else "NOT_MINE",
+                        "component_class": "pit",
+                        "mine_track": "industrial" if (b_idx + j) % 2 == 0 else "artisanal",
+                        "stage2_features": s2_feats,
+                    },
+                }
+            )
+    # Add UNCERTAIN row and CONFIRMED plant halo row that must be skipped
+    features.append(
+        {
+            "type": "Feature",
+            "geometry": None,
+            "properties": {"centroid_lat": 11.82, "centroid_lon": 8.70, "label": "UNCERTAIN", "component_class": "pit"},
+        }
+    )
+    features.append(
+        {
+            "type": "Feature",
+            "geometry": None,
+            "properties": {"centroid_lat": 7.92, "centroid_lon": 6.43, "label": "CONFIRMED", "component_class": "plant"},
+        }
+    )
+
+    gj_path = tmp_path / "proposals.geojson"
+    gj_path.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
+
+    ds = load_proposal_dataset(gj_path, pit_only_positives=True)
+    assert len(ds["y"]) == 96
+    assert ds["skipped_unlabeled"] == 1
+    assert ds["skipped_non_pit_pos"] == 1
+
+    clf, thr, metrics = fit_proposal_verifier_spatial_cv(
+        ds["X"],
+        ds["y"],
+        ds["lats"],
+        ds["lons"],
+        feature_names=ds["feature_names"],
+        mine_tracks=ds["mine_tracks"],
+        component_classes=ds["component_classes"],
+        block_deg=0.25,
+        n_splits=5,
+        target_precision=0.80,
+        backend="hgb",
+        depth=4,
+    )
+    assert clf is not None
+    assert 0.35 <= thr <= 0.95
+    assert metrics["status"] == "trained"
+    assert metrics["n_spatial_groups"] >= 5
+    assert metrics["oof_roc_auc"] >= 0.90
+    assert metrics["oof_precision"] >= 0.80
+    assert metrics["oof_lr_plus"] >= 4.0
+    assert len(metrics["oof_precision_ci95"]) == 2
+    assert "north" in metrics["oof_by_region"] and "south" in metrics["oof_by_region"]
+    assert "industrial" in metrics["oof_by_track"] and "artisanal" in metrics["oof_by_track"]
+    assert "pit" in metrics["oof_by_component"]
+
+
+
 
 
