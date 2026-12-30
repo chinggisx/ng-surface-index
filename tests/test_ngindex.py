@@ -1051,6 +1051,63 @@ def test_terrain_hand_and_temporal_light_features():
     assert t_act["temp_abs_change_energy"] > t_sta["temp_abs_change_energy"] * 5.0
 
 
+def test_texture_gate0_and_transfer_weights():
+    """Verify 2D bench-texture anisotropy, Gate 0 Stage-1 recall split, and train-only transfer weights."""
+    from ngindex.ml.gate0_ablation import compute_stage1_proposal_recall
+    from ngindex.ml.phase2_patch_encoder import evaluate_phase2_ablation_spatial_cv
+    from ngindex.ml.texture_features import TEXTURE_FEATURE_NAMES, compute_patch_texture_features
+
+    patches = np.zeros((2, 8, 48, 48), dtype=np.float32)
+    yy, xx = np.mgrid[0:48, 0:48]
+    # Sample 0: parallel quarry bench stripes inside center; Sample 1: flat surface
+    stripes = 0.20 * np.sin(2.0 * np.pi * xx / 6.0)
+    r = np.hypot(yy - 23.5, xx - 23.5)
+    for ch in (0, 1, 2, 3, 5):
+        patches[0, ch] = np.where(r <= 14.0, stripes + 0.3, 0.25)
+        patches[1, ch] = 0.25
+
+    tex = compute_patch_texture_features(patches)
+    assert tex.shape == (2, len(TEXTURE_FEATURE_NAMES))
+    tmap = {n: i for i, n in enumerate(TEXTURE_FEATURE_NAMES)}
+    assert tex[0, tmap["tex_sobel_core_ring_diff"]] > tex[1, tmap["tex_sobel_core_ring_diff"]]
+    assert tex[0, tmap["tex_gabor_orient_anisotropy"]] > 1.2
+    assert tex[0, tmap["tex_glcm_contrast_core"]] > tex[1, tmap["tex_glcm_contrast_core"]]
+
+    # Gate 0 Stage-1 proposal recall (North vs South)
+    confirmed = [
+        {"id": "N1", "lat": 11.82, "lon": 8.70},
+        {"id": "N2", "lat": 12.10, "lon": 6.40},
+        {"id": "S1", "lat": 7.50, "lon": 4.70},
+    ]
+    proposals = [
+        {"lat": 11.8205, "lon": 8.7005},
+        {"lat": 7.5008, "lon": 4.7003},
+    ]
+    rec = compute_stage1_proposal_recall(confirmed, proposals, match_radius_m=300.0, split_lat=10.0)
+    assert rec["north"]["stage1_recall"] == 0.5
+    assert rec["south"]["stage1_recall"] == 1.0
+    assert len(rec["missed_sample"]) == 1 and rec["missed_sample"][0]["id"] == "N2"
+
+    # Train-only regional transfer weights: transfer rows never appear in Nigeria oof_n
+    rng = np.random.default_rng(21)
+    n_ng, n_tx = 60, 12
+    X_tab = rng.normal(0.0, 0.2, size=(n_ng + n_tx, 10)).astype(np.float32)
+    E_emb = rng.normal(0.0, 0.2, size=(n_ng + n_tx, 12)).astype(np.float32)
+    y = np.array(([0, 1] * ((n_ng + n_tx) // 2)), dtype=np.uint8)
+    X_tab[y == 1, 0] += 0.8
+    E_emb[y == 1, 0] += 0.8
+    lats = np.concatenate([rng.uniform(7.0, 12.5, n_ng), rng.uniform(-12.0, -5.0, n_tx)])
+    lons = np.concatenate([rng.uniform(4.0, 9.5, n_ng), rng.uniform(-50.0, -45.0, n_tx)])
+    is_tx = np.array([False] * n_ng + [True] * n_tx, dtype=bool)
+    res = evaluate_phase2_ablation_spatial_cv(
+        X_tab, E_emb, y, lats, lons, is_transfer=is_tx, transfer_weight=0.4, backend="hgb", block_deg=0.5, n_pca=4
+    )
+    assert res["status"] == "ok"
+    assert res["transfer_rows_train_only"] == n_tx
+    assert res["tabular_only"]["oof_n"] == n_ng
+
+
+
 
 
 

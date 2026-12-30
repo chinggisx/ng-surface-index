@@ -179,6 +179,14 @@ def compute_frozen_backbone_embeddings(
             net = tvm.convnext_tiny(weights=tvm.ConvNeXt_Tiny_Weights.DEFAULT)
             net.classifier[2] = torch.nn.Identity()
             model = net
+        elif name == "swin_t":
+            net = tvm.swin_t(weights=tvm.Swin_T_Weights.DEFAULT)
+            net.head = torch.nn.Identity()
+            model = net
+        elif name == "swin_s":
+            net = tvm.swin_s(weights=tvm.Swin_S_Weights.DEFAULT)
+            net.head = torch.nn.Identity()
+            model = net
         else:
             name = "resnet50"
             net = tvm.resnet50(weights=tvm.ResNet50_Weights.DEFAULT)
@@ -266,6 +274,8 @@ def evaluate_phase2_ablation_spatial_cv(
     lons: np.ndarray,
     *,
     mine_tracks: list[str] | None = None,
+    is_transfer: np.ndarray | None = None,
+    transfer_weight: float = 0.4,
     block_deg: float = 0.5,
     n_splits: int = 5,
     target_precision: float = 0.80,
@@ -277,17 +287,31 @@ def evaluate_phase2_ablation_spatial_cv(
     total_confirmed_ref: int = 532,
     rng_seed: int = 42,
 ) -> dict[str, Any]:
-    """Compare tabular_only vs embed_probe_only vs tabular_plus_embed_oof with strict inside-fold fitting."""
+    """Compare tabular_only vs embed_probe_only vs tabular_plus_embed_oof with strict inside-fold fitting.
+
+    When `is_transfer` is provided (bool array marking Ghana/CI/Brazil/DRC transfer rows),
+    those rows are injected ONLY into training folds with weight `transfer_weight` (0.3-0.5)
+    and NEVER enter Nigeria validation/test folds.
+    """
     Xt = np.nan_to_num(np.asarray(X_tab, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
     Ee = np.nan_to_num(np.asarray(E_emb, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
     y_arr = np.asarray(y, dtype=np.uint8)
     lat_arr = np.asarray(lats, dtype=np.float64)
     lon_arr = np.asarray(lons, dtype=np.float64)
 
+    n_all = len(y_arr)
+    if is_transfer is not None and len(is_transfer) == n_all:
+        tr_mask = np.asarray(is_transfer, dtype=bool)
+    else:
+        tr_mask = np.zeros(n_all, dtype=bool)
+    ng_idx = np.where(~tr_mask)[0]
+    tx_idx = np.where(tr_mask)[0]
+    tw = float(np.clip(transfer_weight, 0.0, 1.0))
+
     eff_block = float(block_deg)
-    groups = spatial_block_groups(lat_arr, lon_arr, block_deg=eff_block)
+    groups = spatial_block_groups(lat_arr[ng_idx], lon_arr[ng_idx], block_deg=eff_block)
     for fb in (block_deg, 0.25, 0.10, 0.05):
-        g_try = spatial_block_groups(lat_arr, lon_arr, block_deg=fb)
+        g_try = spatial_block_groups(lat_arr[ng_idx], lon_arr[ng_idx], block_deg=fb)
         if len(np.unique(g_try)) >= 2:
             eff_block = float(fb)
             groups = g_try
@@ -297,20 +321,26 @@ def evaluate_phase2_ablation_spatial_cv(
     eff_splits = max(2, min(int(n_splits), n_groups))
     gkf = GroupKFold(n_splits=eff_splits)
 
-    oof_tab = np.zeros(len(y_arr), dtype=np.float32)
-    oof_emb = np.zeros(len(y_arr), dtype=np.float32)
-    oof_fused = np.zeros(len(y_arr), dtype=np.float32)
-    valid = np.zeros(len(y_arr), dtype=bool)
+    oof_tab = np.zeros(len(ng_idx), dtype=np.float32)
+    oof_emb = np.zeros(len(ng_idx), dtype=np.float32)
+    oof_fused = np.zeros(len(ng_idx), dtype=np.float32)
+    valid = np.zeros(len(ng_idx), dtype=bool)
     used_backend = "hgb"
 
-    for tr_i, te_i in gkf.split(Xt, y_arr, groups):
+    for rel_tr, rel_te in gkf.split(Xt[ng_idx], y_arr[ng_idx], groups):
+        tr_i = np.concatenate([ng_idx[rel_tr], tx_idx]) if len(tx_idx) > 0 and tw > 0.0 else ng_idx[rel_tr]
+        te_i = ng_idx[rel_te]
         if len(np.unique(y_arr[tr_i])) < 2:
             continue
+        sw = np.concatenate([np.ones(len(rel_tr), dtype=np.float32), np.full(len(tx_idx), tw, dtype=np.float32)]) if len(tx_idx) > 0 and tw > 0.0 else None
 
         # 1) Tabular-only Phase 1 baseline
         clf_t, used_backend = _make_phase1_estimator(backend, rng_seed, depth=depth)
-        clf_t.fit(Xt[tr_i], y_arr[tr_i])
-        oof_tab[te_i] = clf_t.predict_proba(Xt[te_i])[:, 1].astype(np.float32)
+        if sw is not None:
+            clf_t.fit(Xt[tr_i], y_arr[tr_i], sample_weight=sw)
+        else:
+            clf_t.fit(Xt[tr_i], y_arr[tr_i])
+        oof_tab[rel_te] = clf_t.predict_proba(Xt[te_i])[:, 1].astype(np.float32)
 
         # 2) Frozen embedding L2 linear probe (fit strictly inside fold)
         probe = Pipeline(
@@ -319,10 +349,13 @@ def evaluate_phase2_ablation_spatial_cv(
                 ("clf", LogisticRegression(C=0.05, class_weight="balanced", max_iter=1000, random_state=rng_seed)),
             ]
         )
-        probe.fit(Ee[tr_i], y_arr[tr_i])
+        if sw is not None:
+            probe.fit(Ee[tr_i], y_arr[tr_i], clf__sample_weight=sw)
+        else:
+            probe.fit(Ee[tr_i], y_arr[tr_i])
         p_emb_te = probe.predict_proba(Ee[te_i])[:, 1].astype(np.float32)
         p_emb_tr = probe.predict_proba(Ee[tr_i])[:, 1].astype(np.float32)
-        oof_emb[te_i] = p_emb_te
+        oof_emb[rel_te] = p_emb_te
 
         # 3) Inside-fold PCA + embedding probe score fused with tabular features into CatBoost/HGB
         scaler_e = StandardScaler()
@@ -336,16 +369,19 @@ def evaluate_phase2_ablation_spatial_cv(
         X_tr_f = np.hstack([Xt[tr_i], p_emb_tr[:, None], Z_tr])
         X_te_f = np.hstack([Xt[te_i], p_emb_te[:, None], Z_te])
         clf_f, used_backend = _make_phase1_estimator(backend, rng_seed, depth=depth)
-        clf_f.fit(X_tr_f, y_arr[tr_i])
-        oof_fused[te_i] = clf_f.predict_proba(X_te_f)[:, 1].astype(np.float32)
-        valid[te_i] = True
+        if sw is not None:
+            clf_f.fit(X_tr_f, y_arr[tr_i], sample_weight=sw)
+        else:
+            clf_f.fit(X_tr_f, y_arr[tr_i])
+        oof_fused[rel_te] = clf_f.predict_proba(X_te_f)[:, 1].astype(np.float32)
+        valid[rel_te] = True
 
-    if int(valid.sum()) < 6 or len(np.unique(y_arr[valid])) < 2:
+    if int(valid.sum()) < 6 or len(np.unique(y_arr[ng_idx][valid])) < 2:
         return {"status": "skipped_degenerate_spatial_folds", "n_spatial_groups": n_groups}
 
-    yv = y_arr[valid]
-    lv = lat_arr[valid]
-    tr_v = np.asarray(mine_tracks)[valid] if mine_tracks and len(mine_tracks) == len(y_arr) else None
+    yv = y_arr[ng_idx][valid]
+    lv = lat_arr[ng_idx][valid]
+    tr_v = np.asarray(mine_tracks)[ng_idx][valid] if mine_tracks and len(mine_tracks) == n_all else None
 
     return {
         "status": "ok",
@@ -357,6 +393,8 @@ def evaluate_phase2_ablation_spatial_cv(
         "oof_folds": eff_splits,
         "n_pca": int(n_pca),
         "embed_dim": int(Ee.shape[1]),
+        "transfer_rows_train_only": int(len(tx_idx)),
+        "transfer_weight": tw,
         "recall_denominator_holdout": int(recall_denom),
         "total_confirmed_corpus_ref": int(total_confirmed_ref),
         "tabular_only": _summarize_oof(yv, oof_tab[valid], lv, target_precision=target_precision, split_lat=split_lat, mine_tracks=tr_v),
@@ -445,6 +483,7 @@ def _cmd_embed(args: argparse.Namespace) -> int:
 
 def _cmd_eval(args: argparse.Namespace) -> int:
     data = np.load(Path(args.embeddings_npz).expanduser(), allow_pickle=True)
+    is_tx = data["is_transfer"] if "is_transfer" in data else None
     metrics = evaluate_phase2_ablation_spatial_cv(
         data["X_tab"],
         data["embeddings"],
@@ -452,6 +491,8 @@ def _cmd_eval(args: argparse.Namespace) -> int:
         data["lats"],
         data["lons"],
         mine_tracks=[str(x) for x in data["mine_tracks"].tolist()],
+        is_transfer=is_tx,
+        transfer_weight=args.transfer_weight,
         block_deg=args.block_deg,
         n_splits=args.splits,
         target_precision=args.target_precision,
@@ -486,7 +527,7 @@ def build_parser() -> argparse.ArgumentParser:
     pm = sub.add_parser("embed", help="Compute frozen dual-view backbone embeddings on patches .npz")
     pm.add_argument("--patches-npz", required=True)
     pm.add_argument("--out-npz", required=True)
-    pm.add_argument("--backbone", choices=("resnet50", "convnext_tiny", "dinov2_vits14", "stats"), default="resnet50")
+    pm.add_argument("--backbone", choices=("resnet50", "convnext_tiny", "swin_t", "swin_s", "dinov2_vits14", "stats"), default="swin_t")
     pm.add_argument("--batch-size", type=int, default=32)
     pm.add_argument("--device", default="auto")
 
@@ -499,6 +540,7 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--backend", choices=("auto", "catboost", "hgb"), default="auto")
     pv.add_argument("--depth", type=int, default=4)
     pv.add_argument("--n-pca", type=int, default=16)
+    pv.add_argument("--transfer-weight", type=float, default=0.4, help="Train-only weight for Ghana/CI/Brazil/DRC rows (0.3-0.5).")
     pv.add_argument("--split-lat", type=float, default=10.0)
     pv.add_argument("--recall-denom", type=int, default=48)
     pv.add_argument("--total-confirmed-ref", type=int, default=532)
