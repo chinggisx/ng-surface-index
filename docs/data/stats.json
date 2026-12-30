@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T17:45:00Z",
- "total_sites": 219,
- "confirmed_sites": 181,
- "multi_source_confirmed_sites": 181,
+ "updated_at_utc": "2026-12-30T18:10:00Z",
+ "total_sites": 220,
+ "confirmed_sites": 182,
+ "multi_source_confirmed_sites": 182,
  "open_seed_sites": 25,
  "ai_candidate_leads": 13,
- "active_sites": 133,
- "total_area_ha": 2145.24,
+ "active_sites": 134,
+ "total_area_ha": 2155.24,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,24 +18,24 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 181,
+  "tier_3_multi_source_active": 182,
   "tier_1_open_satellite_seed": 25,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 157,
+  "industrial": 158,
   "artisanal": 62
  },
  "sites_by_match_status": {
   "candidate_extraction_titles": 195,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 16
+  "unmatched_off_cadastre": 17
  },
  "sites_by_spectral_class": {
   "verified_mine": 84,
   "iron_laterite_cut": 7,
-  "industrial_quarry_pit": 89,
+  "industrial_quarry_pit": 90,
   "carbonate_or_granite_quarry": 11,
   "open_seed_site": 23,
   "artisanal_alluvial_candidate": 5
@@ -264,5 +264,22 @@
   "south_split_seed": 20261230,
   "holder_coswen": "reported_pending_legal_corroboration",
   "audit_file": "docs/data/ore_ondo_2026-12-30.json"
+ },
+ "adamawa_cgc_2026_12_30": {
+  "base_live_total": 219,
+  "base_commit": "a2f6512ac326dab59beb25d76785a612e09585af",
+  "pin": "9.446500,12.095569",
+  "captured_already": 0,
+  "nearest_live_km": 61,
+  "added_verified": 1,
+  "added_candidates": 0,
+  "held_named": 5,
+  "new_total": 220,
+  "north_training": 1,
+  "north_blind_holdout": 0,
+  "north_split_seed": 20261230,
+  "holder_cgc": "reported_pending_legal_corroboration",
+  "component": "pit_with_plant_pond_components",
+  "audit_file": "docs/data/adamawa_cgc_2026-12-30.json"
  }
 }

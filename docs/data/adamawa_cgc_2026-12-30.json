@@ -1,0 +1,93 @@
+{
+ "audit": "adamawa_cgc_eye_sweep_2026-12-30",
+ "base_commit": "a2f6512ac326dab59beb25d76785a612e09585af",
+ "base_live_total": 219,
+ "pin": {
+  "lat": 9.4465,
+  "lon": 12.095569,
+  "place": "CGC Quarry (Chinese Quarry), Yola-Numan Rd, Nzifei/Dwam, Adamawa",
+  "verdict": "pin is plant compound south of E-W road (Google screenshot rotated); published workings pointer 277m SW of pin, south of ponds"
+ },
+ "captured_already": {
+  "count": 0,
+  "nearest_live_site": "NG-000018 Guyuk, Adamawa",
+  "nearest_dist_km": 61,
+  "verdict": "no live site within 10km in 219; nothing captured, not a duplicate"
+ },
+ "method": "Esri World Imagery z14/z15 3-5km sweep + z16/z17/z18 eye-check 2026-12-30 around Mustafa pin 9.446500,12.095569 CGC Quarry (Chinese Quarry), Yola-Numan Rd, Adamawa; deduped against latest live 219 @a2f6512 (nearest live site NG-000018 Guyuk 61km away, none captured); publish only spoil/bench/haul/track workings seen at pointer per merge_guard.assert_publishable, publishing frozen for uneyed algorithm/water/plant pointers. Google screenshots rotated (road vertical, north to right); Esri north-up: Yola-Numan Rd runs E-W, plant compound south of road at pin, elongated green pit-pond + smaller oval pond south of plant, pale spoil/track pit workings south/south-east of ponds. Plant and pond are components only, never published alone. North industrial track; Mustafa-seen example = training, never blind holdout.",
+ "sweep": "Esri z14 12km frame + z15 8.4km + z16 4.2km + z17/z18 eye-check; 3-5km radius checked: north Benue floodplain/sandbars, east settlement, west farm plots, south farm/stream gullies - no other spoil/bench/haul workings.",
+ "added_verified": [
+  {
+   "site_id": "ADAMAWA-CGC-01",
+   "direction": "pit workings south of ponds",
+   "centroid_lat": 9.4441,
+   "centroid_lon": 12.0949,
+   "area_ha_approx": 10.0,
+   "dist_pin_m": 277,
+   "north_split": "training",
+   "component_class": "pit",
+   "components": {
+    "pit": "pale spoil/track workings south of ponds (published pointer)",
+    "plant": "compound/buildings/stockpile yard north at pin, south of Yola-Numan Rd (component only)",
+    "pond": "elongated green pit-pond + smaller oval pond between plant and workings (component only, water never publishes alone)"
+   },
+   "note": "Pointer on pale spoil/track pit workings south of elongated green pit-pond and oval pond; dark pit lobes east/south-east, haul tracks to plant compound north (buildings/stockpile yard at Mustafa pin, south of Yola-Numan Rd). Component: pit (published workings) with plant + pond components noted, not separate pointers. Holder CGC reported from screenshot label 'CGC Quarry (Chinese Quarry)', pending legal corroboration; not asserted as title holder. Area_ha workings approx. on Esri z17/z18 + Google screenshot, not surveyed polygon. No holder/title/commodity asserted."
+  }
+ ],
+ "added_candidates": [],
+ "candidate_rule": "Candidate only where workings seen; pale colour/water/plant/farm alone held, never candidate. Published lobe had spoil/track/pit at pointer, so verified, candidate 0.",
+ "held": [
+  {
+   "label": "Plant compound at pin (buildings/stockpile yard)",
+   "centroid_lat": 9.4465,
+   "centroid_lon": 12.095569,
+   "verdict": "held_not_published_as_pointer",
+   "reason": "Plant component only; freeze guard blocks plant-alone pointers. Noted in ADAMAWA-CGC-01 components."
+  },
+  {
+   "label": "Elongated green pit-pond + oval pond south of plant",
+   "centroid_lat": 9.4452,
+   "centroid_lon": 12.0947,
+   "verdict": "held_not_published_as_pointer",
+   "reason": "Pond/water component only; water alone never publishes. Pointer placed on spoil/track workings south of ponds."
+  },
+  {
+   "label": "West dark rectangular plots ~1.8km W, south of road",
+   "centroid_lat": 9.4452,
+   "centroid_lon": 12.0791,
+   "verdict": "held_not_published",
+   "reason": "Farm plot grid at z17, no spoil/bench/haul workings."
+  },
+  {
+   "label": "North Benue floodplain, sandbars and channels 2-4km N",
+   "centroid_lat": 9.47,
+   "centroid_lon": 12.095,
+   "verdict": "held_not_published",
+   "reason": "River/floodplain water and sand, no quarry workings."
+  },
+  {
+   "label": "East settlement + SE patterned farm plot",
+   "centroid_lat": 9.444,
+   "centroid_lon": 12.11,
+   "verdict": "held_not_published",
+   "reason": "Settlement/farm clearings, no bench/spoil/haul."
+  }
+ ],
+ "counts": {
+  "captured_already": 0,
+  "new_verified": 1,
+  "new_candidates": 0,
+  "held_named": 5,
+  "new_total": 220
+ },
+ "split": {
+  "seed": 20261230,
+  "method": "Mustafa-seen screenshot: north industrial training (train/dev only, never blind holdout)",
+  "blind_holdout": [],
+  "training": [
+   "ADAMAWA-CGC-01"
+  ]
+ },
+ "panel": "~/workspace/your_files/sprnt-one/adamawa-cgc-2026-12-30.jpg",
+ "holder_title": "CGC reported from screenshot label only, pending legal corroboration; no holder/title/commodity asserted; unmatched_off_cadastre."
+}
