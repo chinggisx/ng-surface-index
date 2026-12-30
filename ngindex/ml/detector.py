@@ -856,9 +856,24 @@ def vectorize_detections(
     enforce_road_share_veto: bool | None = None,
 ) -> list[dict[str, Any]]:
     """Vectorize high-confidence mine polygons and apply 4-Gate Veto (Confidence, Earth-Embedding Margin, Road Shape, OSM Urban/Farm)."""
-    recall_mode = os.environ.get("NGINDEX_RECALL_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
-    eff_thresh = max(float(threshold), 0.62) if recall_mode else max(float(threshold), 0.79)
-    raw_mask = (prob_map >= eff_thresh) & chip.valid_mask
+    dense_mode = os.environ.get("NGINDEX_DENSE_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+    recall_mode = (not dense_mode) and os.environ.get("NGINDEX_RECALL_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+    if dense_mode:
+        # Earth-Genome-style dual hysteresis: low grow threshold (0.40) kept if connected to a core >= max(threshold, 0.72)
+        grow_thresh = min(float(threshold), 0.40)
+        core_thresh = max(float(threshold), 0.72)
+        grow_mask = (prob_map >= grow_thresh) & chip.valid_mask
+        if not grow_mask.any():
+            return []
+        labeled_all, n_all = nd_label(grow_mask)
+        if n_all == 0:
+            return []
+        core_ids = set(np.unique(labeled_all[(prob_map >= core_thresh) & grow_mask]).tolist()) - {0}
+        raw_mask = np.isin(labeled_all, list(core_ids)) if core_ids else np.zeros_like(grow_mask)
+        eff_thresh = grow_thresh
+    else:
+        eff_thresh = max(float(threshold), 0.62) if recall_mode else max(float(threshold), 0.79)
+        raw_mask = (prob_map >= eff_thresh) & chip.valid_mask
     if not raw_mask.any():
         return []
 
@@ -883,7 +898,7 @@ def vectorize_detections(
     seed_tree = STRtree(seed_geoms_wgs84) if seed_geoms_wgs84 else None
 
     detections: list[dict[str, Any]] = []
-    min_pixels = max(5, int(round((min_area_ha * 10000.0) / (chip.pixel_size_m**2))))
+    min_pixels = max(4 if dense_mode else 5, int(round((min_area_ha * 10000.0) / (chip.pixel_size_m**2))))
 
     for comp_id in range(1, n_comp + 1):
         comp_mask = labeled == comp_id
@@ -891,45 +906,45 @@ def vectorize_detections(
         if px_count < min_pixels:
             continue
 
-        # --- GATE 1: Ensemble Confidence & Pit Surface Physics (relaxed in NGINDEX_RECALL_MODE=1 for Stage-2 ranking) ---
+        # --- GATE 1: Ensemble Confidence & Pit Surface Physics (bypassed in NGINDEX_DENSE_MODE=1 so Stage-2 ranks every proposal) ---
         comp_probs = prob_map[comp_mask]
         mean_conf = float(np.mean(comp_probs))
         p90_conf = float(np.percentile(comp_probs, 90))
-        min_mean_conf = max(eff_thresh, 0.65) if recall_mode else max(eff_thresh, 0.84)
-        min_p90_conf = 0.72 if recall_mode else 0.89
-        if mean_conf < min_mean_conf or p90_conf < min_p90_conf:
-            continue
+        if not dense_mode:
+            min_mean_conf = max(eff_thresh, 0.65) if recall_mode else max(eff_thresh, 0.84)
+            min_p90_conf = 0.72 if recall_mode else 0.89
+            if mean_conf < min_mean_conf or p90_conf < min_p90_conf:
+                continue
 
         pit_ndvi = ndvi_arr[comp_mask]
         pit_red = red_arr[comp_mask]
         pit_tex = tex_arr[comp_mask]
         pit_bsi_pre = bsi_arr[comp_mask]
-        # Bare-rock interior physics: strict by default; relaxed in recall mode so Stage-2 verifier scores candidates
         bare_frac = float(np.mean(pit_ndvi < 0.185))
         ndvi_med = float(np.median(pit_ndvi))
         ndvi_p75 = float(np.percentile(pit_ndvi, 75))
         bsi_med = float(np.median(pit_bsi_pre))
         water_frac = float(np.mean(mndwi_arr[comp_mask] > 0.05))
-        if water_frac >= 0.60:
-            continue
-        if water_frac >= 0.18:
-            if bare_frac < (0.35 if recall_mode else 0.48):
-                continue
-        else:
-            if recall_mode:
-                if bare_frac < 0.45 or ndvi_med >= 0.26 or ndvi_p75 >= 0.32 or bsi_med < -0.02:
-                    continue
-            else:
-                if bare_frac < 0.70 or ndvi_med >= 0.175 or ndvi_p75 >= 0.21 or bsi_med < 0.03:
-                    continue
-        if float(np.median(pit_red)) < 0.05 and water_frac < 0.20:
-            continue  # cloud/topographic shadow veto
-
-        # Braided river-sandbar veto: smooth low-texture sand ringed extensively by river channels
         ring_pre = binary_dilation(comp_mask, iterations=3) & (~comp_mask) & chip.valid_mask
         ring_water_frac = float(np.mean(mndwi_arr[ring_pre] > 0.02)) if ring_pre.any() else 0.0
-        if ring_water_frac >= 0.20 and float(np.median(pit_tex)) < 0.024:
-            continue
+        if not dense_mode:
+            if water_frac >= 0.60:
+                continue
+            if water_frac >= 0.18:
+                if bare_frac < (0.35 if recall_mode else 0.48):
+                    continue
+            else:
+                if recall_mode:
+                    if bare_frac < 0.45 or ndvi_med >= 0.26 or ndvi_p75 >= 0.32 or bsi_med < -0.02:
+                        continue
+                else:
+                    if bare_frac < 0.70 or ndvi_med >= 0.175 or ndvi_p75 >= 0.21 or bsi_med < 0.03:
+                        continue
+            if float(np.median(pit_red)) < 0.05 and water_frac < 0.20:
+                continue  # cloud/topographic shadow veto
+            # Braided river-sandbar veto: smooth low-texture sand ringed extensively by river channels
+            if ring_water_frac >= 0.20 and float(np.median(pit_tex)) < 0.024:
+                continue
 
         # --- GATE 2: Earth-Index 64-dim Foundation Embedding Similarity Margin ---
         emb_sim_mine = 0.0
@@ -951,10 +966,11 @@ def vectorize_detections(
                     emb_sim_mine = float(np.max(mine_protos @ mean_emb))
                     emb_sim_nonmine = float(np.max(nonmine_protos @ mean_emb))
                     emb_margin = emb_sim_mine - emb_sim_nonmine
-                    min_margin = -0.04 if recall_mode else 0.030
-                    min_sim = 0.45 if recall_mode else 0.60
-                    if emb_margin < min_margin or emb_sim_mine < min_sim:
-                        continue
+                    if not dense_mode:
+                        min_margin = -0.04 if recall_mode else 0.030
+                        min_sim = 0.45 if recall_mode else 0.60
+                        if emb_margin < min_margin or emb_sim_mine < min_sim:
+                            continue
 
         geoms_utm = [
             shape(g)
@@ -1171,8 +1187,9 @@ def scan_aoi_list(
                     "detections": 0,
                 }
             prob_map, full_feats = predict_chip_probabilities(chip, bundle)
-            recall_mode = os.environ.get("NGINDEX_RECALL_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
-            eff_t = max(float(threshold), 0.62) if recall_mode else max(float(threshold), 0.75)
+            dense_mode = os.environ.get("NGINDEX_DENSE_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+            recall_mode = (not dense_mode) and os.environ.get("NGINDEX_RECALL_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+            eff_t = max(float(threshold), 0.40) if dense_mode else (max(float(threshold), 0.62) if recall_mode else max(float(threshold), 0.75))
             has_candidates = int(((prob_map >= eff_t) & chip.valid_mask).sum()) >= 5
             osm_excl = fetch_osm_exclusion_geoms(bbox) if has_candidates else []
             osm_roads = fetch_osm_road_geoms(bbox) if has_candidates else []
