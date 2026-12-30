@@ -1,0 +1,130 @@
+{
+ "batch": "unclear46-batch1",
+ "date": "2026-12-30",
+ "note": "Batch1 final after hi-res recheck of 7 unsure: confirmed 6 return queue eye-verified not yet live (push pending); rejected 3 hard negatives not published; unsure 3 quarantined second reviewer, never published, excluded training/eval until resolved. Panel10 unsure leaning confirmed.",
+ "reviewer": "Mustafa",
+ "summary": {
+  "confirmed_return_queue": 6,
+  "rejected": 3,
+  "unsure_quarantine": 3
+ },
+ "votes": [
+  {
+   "disposition": "rejected_hard_negative_not_published",
+   "lat": 8.766,
+   "lon": 4.128,
+   "n": 1,
+   "site_id": "VER-SITE-01338",
+   "state": "Oyo",
+   "verdict": "rejected",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 8.023362,
+   "lon": 3.201474,
+   "n": 2,
+   "site_id": "VER-SITE-01898",
+   "state": "Oyo",
+   "verdict": "confirmed",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 6.99444,
+   "lon": 3.03895,
+   "n": 3,
+   "site_id": "VER-SITE-01144",
+   "state": "",
+   "verdict": "confirmed"
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 6.504467,
+   "lon": 8.272533,
+   "n": 4,
+   "site_id": "VER-SITE-00169",
+   "state": "Ebonyi",
+   "verdict": "confirmed"
+  },
+  {
+   "disposition": "quarantine_second_reviewer_not_published",
+   "lat": 7.368,
+   "lon": 6.408,
+   "n": 5,
+   "site_id": "VER-SITE-01196",
+   "state": "Edo",
+   "verdict": "unsure",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 9.069335,
+   "lon": 4.048965,
+   "n": 6,
+   "site_id": "VER-SITE-01938",
+   "state": "Kwara",
+   "verdict": "confirmed"
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 9.077866,
+   "lon": 4.047816,
+   "n": 7,
+   "site_id": "VER-SITE-01939",
+   "state": "Kwara",
+   "verdict": "confirmed"
+  },
+  {
+   "disposition": "return_queue_eye_verified",
+   "lat": 8.786498,
+   "lon": 7.950287,
+   "n": 8,
+   "site_id": "VER-SITE-00210",
+   "state": "Nasarawa",
+   "verdict": "confirmed"
+  },
+  {
+   "disposition": "rejected_hard_negative_not_published",
+   "lat": 8.750806,
+   "lon": 7.900904,
+   "n": 9,
+   "site_id": "VER-SITE-03033",
+   "state": "Nasarawa",
+   "verdict": "rejected",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "quarantine_second_reviewer_not_published",
+   "lat": 8.815306,
+   "lon": 7.909583,
+   "n": 10,
+   "site_id": "VER-SITE-03035",
+   "state": "Nasarawa",
+   "verdict": "unsure",
+   "leaning": "confirmed",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "quarantine_second_reviewer_not_published",
+   "lat": 8.419889,
+   "lon": 9.152806,
+   "n": 11,
+   "site_id": "VER-SITE-03037",
+   "state": "Nasarawa",
+   "verdict": "unsure",
+   "hires_recheck": true
+  },
+  {
+   "disposition": "rejected_hard_negative_not_published",
+   "lat": 13.047,
+   "lon": 5.176,
+   "n": 12,
+   "site_id": "VER-SITE-00143",
+   "state": "Sokoto",
+   "verdict": "rejected",
+   "hires_recheck": true
+  }
+ ],
+ "hires_sequence": "panels 1,2,5,9,10,11,12 = Reject, Confirm, Unsure, Reject, Unsure leaning confirm, Unsure, Reject"
+}

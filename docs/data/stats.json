@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T18:06:56Z",
- "total_sites": 220,
- "confirmed_sites": 182,
- "multi_source_confirmed_sites": 182,
+ "updated_at_utc": "2026-12-30T19:00:32Z",
+ "total_sites": 234,
+ "confirmed_sites": 196,
+ "multi_source_confirmed_sites": 196,
  "open_seed_sites": 25,
  "ai_candidate_leads": 13,
- "active_sites": 133,
- "total_area_ha": 2161.58,
+ "active_sites": 147,
+ "total_area_ha": 2218.58,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,36 +18,36 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 182,
+  "tier_3_multi_source_active": 196,
   "tier_1_open_satellite_seed": 25,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 158,
-  "artisanal": 62
+  "industrial": 168,
+  "artisanal": 66
  },
  "sites_by_match_status": {
-  "candidate_extraction_titles": 195,
+  "candidate_extraction_titles": 202,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 17
+  "unmatched_off_cadastre": 24
  },
  "sites_by_spectral_class": {
-  "verified_mine": 83,
+  "verified_mine": 88,
   "iron_laterite_cut": 7,
-  "industrial_quarry_pit": 91,
+  "industrial_quarry_pit": 95,
   "carbonate_or_granite_quarry": 11,
-  "open_seed_site": 23,
-  "artisanal_alluvial_candidate": 5
+  "artisanal_alluvial_candidate": 10,
+  "open_seed_site": 23
  },
  "top_states": [
   [
    "Osun",
-   25
+   29
   ],
   [
    "Ogun",
-   21
+   22
   ],
   [
    "Kano",
@@ -55,7 +55,7 @@
   ],
   [
    "Unknown",
-   19
+   20
   ],
   [
    "Kogi",
@@ -75,18 +75,18 @@
   ],
   [
    "Ondo",
-   7
+   10
   ],
   [
    "Ebonyi",
-   7
+   8
   ],
   [
    "FCT",
    7
   ],
   [
-   "Kebbi",
+   "Oyo",
    6
   ]
  ],
@@ -306,5 +306,75 @@
   "hard_negative_queue_cumulative": 14,
   "queue_file": "docs/data/mustafa_active_learning_labels_2026-12-30.json",
   "split_rule": "Mustafa-seen examples train/dev only, never blind holdout"
+ },
+ "oba_ile_2026_12_30": {
+  "base_live_total": 220,
+  "pin": "7.277939,5.246326",
+  "captured_already": "VER-SITE-00172",
+  "box_offset": "rounded centroid 7.279,5.247 NE vegetation; recentred SW to Mustafa pin plant/pit",
+  "added_verified": 3,
+  "added_candidates": 0,
+  "new_total": 223,
+  "holder_octopus_star_petroleum": "reported_pending_legal_corroboration",
+  "audit_file": "docs/data/oba_ile_2026-12-30.json"
+ },
+ "orioke_isodotun_2026_12_30": {
+  "base_prepared_total": 223,
+  "base_live_total": 220,
+  "pin": "7.622029,4.539880",
+  "captured_already": "VER-SITE-02339",
+  "box_offset": "green forest box/rounded centroid 7.62193,4.54026; recentred onto pin river workings",
+  "added_verified": 4,
+  "added_candidates": 0,
+  "held_named": [
+   "east reach ~7.644,4.557 same belt, beyond first clusters"
+  ],
+  "new_total_prepared": 227,
+  "component": "alluvial_riverbank_ponds_spoil",
+  "audit_file": "docs/data/orioke_isodotun_2026-12-30.json"
+ },
+ "wet_arena_2026_12_30": {
+  "base_prepared_total": 227,
+  "base_live_total": 220,
+  "confirmed5_return_queue_separate_not_in_prepared": 5,
+  "pin": "7.193131,3.505617",
+  "captured_already": "OGUN-ODE-04 west pit/pond/plant, 0.47km from pin, pointer recentred to 7.1940,3.5019",
+  "added_verified": 1,
+  "added_candidates": 0,
+  "added_ids": [
+   "WET-ARENA-01 east workings 7.1893,3.5073"
+  ],
+  "new_total_prepared": 228,
+  "holder_wet_arena_corporate": "reported_pending_legal_corroboration",
+  "component": "pit_pond_plant west; pit_spoil_haul_plant east",
+  "audit_file": "docs/data/wet_arena_2026-12-30.json"
+ },
+ "unclear46_batch1_2026_12_30": {
+  "base_prepared_total": 228,
+  "base_live_total": 220,
+  "confirmed_returned": 6,
+  "confirmed_ids": [
+   "VER-SITE-01898",
+   "VER-SITE-01144",
+   "VER-SITE-00169",
+   "VER-SITE-01938",
+   "VER-SITE-01939",
+   "VER-SITE-00210"
+  ],
+  "rejected_not_published": 3,
+  "rejected_ids": [
+   "VER-SITE-01338",
+   "VER-SITE-03033",
+   "VER-SITE-00143"
+  ],
+  "unsure_quarantine_second_reviewer": 3,
+  "unsure_ids": [
+   "VER-SITE-01196",
+   "VER-SITE-03035",
+   "VER-SITE-03037"
+  ],
+  "new_total": 234,
+  "audit_file": "docs/data/unclear46_batch1_2026-12-30.json",
+  "note": "228 = live220 + Oba-Ile3 + Orioke4 + WetArena1 (prepared commits f622477/4b64823/a7032a8, HTTPS push failed, pushed via GitHub connector); +6 Mustafa-confirmed unclear batch1 returns"
  }
 }

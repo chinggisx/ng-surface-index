@@ -1,0 +1,21 @@
+{
+ "pin": [
+  7.193131,
+  3.505617
+ ],
+ "captured": "OGUN-ODE-04",
+ "dedupe": "227 prepared + 5 confirmed return queue (all >50km away); nearest OGUN-ODE-04 0.47km, next OGUN-ODE-02 6.02km",
+ "offset_explanation": "green box west pit north edge; west pointer recentred to pit/pond/plant complex 7.1940,3.5019; pin itself is between west and east workings",
+ "added": [
+  [
+   "WET-ARENA-01",
+   "Amushan east granite quarry workings \u2014 Wet Arena area, Odeda, Ogun",
+   7.1893,
+   3.5073,
+   "pit_spoil_haul_plant"
+  ]
+ ],
+ "held": [],
+ "sweep": "Esri z15 ~5.2km + z16 detail; no other clear pits in sweep, farms/forest/village only",
+ "holder": "Wet Arena Corporate reported_pending_legal_corroboration"
+}

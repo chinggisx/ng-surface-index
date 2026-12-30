@@ -1,0 +1,32 @@
+{
+ "pin": [
+  7.277939,
+  5.246326
+ ],
+ "captured": "VER-SITE-00172",
+ "offset_explanation": "square pointer centred rounded centroid 7.279,5.247, NE vegetation/track junction; real star crusher plant and pale pit SW at Mustafa pin",
+ "added": [
+  [
+   "OBA-ILE-01",
+   "Oba-Ile north-west granite plant/pit workings \u2014 Ondo",
+   7.282295,
+   5.242732,
+   "pit_with_plant_stockpiles"
+  ],
+  [
+   "OBA-ILE-02",
+   "Oba-Ile north-east pale benched granite pit \u2014 Ondo",
+   7.282827,
+   5.248203,
+   "benched_pit_spoil_haul"
+  ],
+  [
+   "OBA-ILE-03",
+   "Oba-Ile south-west pale granite pit workings \u2014 Ondo",
+   7.2748,
+   5.2403,
+   "pit_spoil_haul_tracks"
+  ]
+ ],
+ "held": []
+}

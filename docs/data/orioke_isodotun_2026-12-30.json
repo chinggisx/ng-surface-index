@@ -1,0 +1,47 @@
+{
+ "pin": [
+  7.622029,
+  4.53988
+ ],
+ "captured": "VER-SITE-02339",
+ "offset_explanation": "green box forest/rounded centroid; recentred to pin pale riverbank workings, yellow ponds/spoil north",
+ "added": [
+  [
+   "ORIOKE-01",
+   "Orioke Isodotun north alluvial riverbank workings \u2014 Osun",
+   7.6308,
+   4.5413,
+   "alluvial_riverbank_ponds_spoil"
+  ],
+  [
+   "ORIOKE-02",
+   "Orioke Isodotun mid-river alluvial pond/spoil workings \u2014 Osun",
+   7.6362,
+   4.5406,
+   "alluvial_riverbank_ponds_spoil"
+  ],
+  [
+   "ORIOKE-03",
+   "Orioke Isodotun north-bend alluvial riverbank workings \u2014 Osun",
+   7.6413,
+   4.5418,
+   "alluvial_riverbank_ponds_spoil"
+  ],
+  [
+   "ORIOKE-04",
+   "Orioke Isodotun east-reach alluvial riverbank workings \u2014 Osun",
+   7.6453,
+   4.548,
+   "alluvial_riverbank_ponds_spoil"
+  ]
+ ],
+ "held": [
+  [
+   "east reach",
+   7.644,
+   4.557,
+   "same alluvial belt, held for next sweep"
+  ]
+ ],
+ "dedupe": "223 prepared; nearest other VER-SITE-02252 5.2km NE"
+}
