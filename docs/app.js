@@ -667,6 +667,8 @@
       </div>
       <div class="sheet-title">${esc(p.name || p.lga || "—")}</div><div class="micro-label">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>
       <div class="micro-label">${esc(p.site_id)} · ${p.centroid_lat.toFixed(5)}, ${p.centroid_lon.toFixed(5)}</div>
+      ${p.town_nearest ? `<div class="micro-label" style="margin-top:2px">NEAREST TOWN: ${esc(p.town_nearest)} (${(Number(p.town_distance_m || 0) / 1000).toFixed(1)} KM, OPENSTREETMAP)</div>` : ""}
+      ${p.holder_witness ? `<div class="micro-label" style="margin-top:2px">HOLDER WITNESS (WEAK, NOT VERIFIED): ${esc(p.holder_witness)} (${(Number(p.holder_witness_distance_m || 0) / 1000).toFixed(1)} KM, OVERTURE PLACES)</div>` : ""}
       <div class="micro-label" style="margin-top:2px">SOURCE: ${esc(provText)} · STATUS: ${esc(activityText)}</div>
       <div class="sheet-grid">
         <div><span class="micro-label">AREA / CU EST</span><strong>${Number(p.area_ha).toFixed(2)} HA (${cuCount} CU)</strong></div>
