@@ -67,3 +67,21 @@ texture/depth threshold exists yet (Phase2 south prec@40 ~39-42%,
 FAIL); eye workings via the merge guard are required. See
 `docs/data/edo_iguoshodin_2026-12-30.json`. No holder/title/commodity
 asserted.
+
+## Ore, Ondo — Woda Quarry / Coswen sweep (2026-12-30)
+
+Mustafa pin 6.771000,4.963863 (Woda Quarry Safety / Coswen, Ore):
+the 210 screenshot's single green polygon is NG-000073
+(6.767060,4.965560), the east quarry by Tee J/Agbede Abo — already
+captured. The black-marked Woda pit at the pin and the yellow
+south workings (Ken-Clinton/Alagbado, 2.4-3.6 km SW) were missed.
+Deduped against latest live 215 at `9f524fd` (frozen 210 + Edo 5).
+Esri z14/z15 5 km sweep + z16/z17 eye-check added 4 verified
+workings (ORE-ONDO-01 Woda pit; 02 SW east pond spoil, pointer on
+spoil south of sump pond not water; 03 SW central benches;
+04 SW west pit/plant), 0 candidates, held NW rectangular clearing
+and farm/settlement/powerline clearings. New total 219. South
+split (seed 20261230, complex as one unit to avoid leakage):
+blind_holdout 02-04, training 01. Holder Coswen is reported from
+the screenshot label only, pending legal corroboration; no
+title/commodity asserted. See `docs/data/ore_ondo_2026-12-30.json`.

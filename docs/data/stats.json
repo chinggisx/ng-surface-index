@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T17:35:00Z",
- "total_sites": 215,
- "confirmed_sites": 177,
- "multi_source_confirmed_sites": 177,
+ "updated_at_utc": "2026-12-30T17:45:00Z",
+ "total_sites": 219,
+ "confirmed_sites": 181,
+ "multi_source_confirmed_sites": 181,
  "open_seed_sites": 25,
  "ai_candidate_leads": 13,
- "active_sites": 130,
- "total_area_ha": 2121.74,
+ "active_sites": 133,
+ "total_area_ha": 2145.24,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,24 +18,24 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 177,
+  "tier_3_multi_source_active": 181,
   "tier_1_open_satellite_seed": 25,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 153,
+  "industrial": 157,
   "artisanal": 62
  },
  "sites_by_match_status": {
   "candidate_extraction_titles": 195,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 12
+  "unmatched_off_cadastre": 16
  },
  "sites_by_spectral_class": {
   "verified_mine": 84,
   "iron_laterite_cut": 7,
-  "industrial_quarry_pit": 85,
+  "industrial_quarry_pit": 89,
   "carbonate_or_granite_quarry": 11,
   "open_seed_site": 23,
   "artisanal_alluvial_candidate": 5
@@ -82,12 +82,12 @@
    7
   ],
   [
-   "Kebbi",
-   6
+   "Ondo",
+   7
   ],
   [
-   "Oyo",
-   5
+   "Kebbi",
+   6
   ]
  ],
  "lgas_total": 774,
@@ -244,5 +244,25 @@
   "south_training": 3,
   "south_split_seed": 20261230,
   "audit_file": "docs/data/edo_iguoshodin_2026-12-30.json"
+ },
+ "ore_ondo_2026_12_30": {
+  "base_live_total": 215,
+  "base_commit": "9f524fd8647fbb522d9593802a2628708eca5890",
+  "screenshot_total": 210,
+  "pin": "6.771000,4.963863",
+  "captured_already": "NG-000073",
+  "captured_centroid": [
+   6.76706,
+   4.96556
+  ],
+  "added_verified": 4,
+  "added_candidates": 0,
+  "held_named": 4,
+  "new_total": 219,
+  "south_blind_holdout": 3,
+  "south_training": 1,
+  "south_split_seed": 20261230,
+  "holder_coswen": "reported_pending_legal_corroboration",
+  "audit_file": "docs/data/ore_ondo_2026-12-30.json"
  }
 }

@@ -1,0 +1,117 @@
+{
+ "audit": "ore_ondo_woda_eye_sweep_2026-12-30",
+ "base_commit": "9f524fd8647fbb522d9593802a2628708eca5890",
+ "base_live_total": 215,
+ "screenshot_total_210_plus_edo_5": 215,
+ "pin": {
+  "lat": 6.771,
+  "lon": 4.963863,
+  "place": "Woda Quarry Safety / Coswen, Ore, Ondo",
+  "verdict": "pin pit was missed; published as ORE-ONDO-01 pointer 141m SW of pin on pit centre"
+ },
+ "captured_already": {
+  "site_id": "NG-000073",
+  "centroid_lat": 6.76706,
+  "centroid_lon": 4.96556,
+  "dist_pin_m": 477,
+  "verdict": "green polygon in 210 screenshot = red east quarry Tee J/Agbede Abo; already captured, not republished; only site within 10km in live 215"
+ },
+ "method": "Esri World Imagery z14/z15 5km-radius sweep + z16/z17 eye-check 2026-12-30 around Mustafa pin 6.771000,4.963863 Woda Quarry Safety/Coswen, Ore, Ondo; deduped against latest live 215 @9f524fd (frozen 210 @40f1c7b + Edo Iguoshodin 5), not the 210 screenshot total alone; publish only spoil/bench/haul workings seen at pointer per merge_guard.assert_publishable; candidate only if workings seen. Google screenshot is rotated (highway vertical); Esri north-up: black Woda pit north, red east quarry Tee J/Agbede Abo = captured NG-000073 green polygon, yellow south workings Ken-Clinton/Alagbado = SW complex 2.4-3.6km SW. South rule (lat<10): pale colour, Sobel/Gabor/GLCM texture or DEM depth alone never publishes and no south texture/depth threshold exists yet (Phase2 south prec@40 ~39-42% FAIL); eye workings required, blind split excluded from training.",
+ "sweep": "Esri World Imagery z14 11km frame + z15 6km + z16/z17 eye-check, 5km radius pale cluster scan; Google screenshot rotated, Esri north-up is publish evidence.",
+ "added_verified": [
+  {
+   "site_id": "ORE-ONDO-01",
+   "direction": "Woda pin pit (black)",
+   "centroid_lat": 6.7703,
+   "centroid_lon": 4.9628,
+   "area_ha_approx": 7.0,
+   "dist_pin_m": 141,
+   "south_split": "training",
+   "note": "Benched quarry pit at Mustafa pin (141m NE of pointer), spoil aprons east/south, stockpile/plant lobe south-west, haul road south-west; clear workings at pointer. Forest strip separates it from captured NG-000073 east quarry 477m SE of pin. Holder Coswen reported from screenshot label 'Woda Quarry Safety / Coswen', pending legal corroboration; not asserted as title holder."
+  },
+  {
+   "site_id": "ORE-ONDO-02",
+   "direction": "SW complex east pond (yellow)",
+   "centroid_lat": 6.7582,
+   "centroid_lon": 4.9459,
+   "area_ha_approx": 3.5,
+   "dist_pin_m": 2441,
+   "south_split": "blind_holdout",
+   "note": "Pointer on pale spoil/bench south of dark sump pond (not water-only), haul loop around pond, plant buildings west; clear workings at pointer."
+  },
+  {
+   "site_id": "ORE-ONDO-03",
+   "direction": "SW complex central benches (yellow)",
+   "centroid_lat": 6.7571,
+   "centroid_lon": 4.9426,
+   "area_ha_approx": 6.0,
+   "dist_pin_m": 2811,
+   "south_split": "blind_holdout",
+   "note": "Partly revegetated terraced bench strips and spoil, haul road along south edge, tracks north to east/west lobes; bench/spoil/haul seen at pointer, older/less fresh than east/west lobes."
+  },
+  {
+   "site_id": "ORE-ONDO-04",
+   "direction": "SW complex west pit (yellow)",
+   "centroid_lat": 6.7565,
+   "centroid_lon": 4.9347,
+   "area_ha_approx": 7.0,
+   "dist_pin_m": 3601,
+   "south_split": "blind_holdout",
+   "note": "Pale quarry pit/yard with stockpiles, benched east lobe, haul tracks south/east; clear workings at pointer."
+  }
+ ],
+ "added_candidates": [],
+ "candidate_rule": "Candidate tier only where workings are seen; pale colour alone is held, never candidate. All four published lobes had spoil/bench/haul at pointer, so verified, candidate count 0.",
+ "held": [
+  {
+   "label": "NW rectangular clearing north-west of Woda pit",
+   "centroid_lat": 6.7722,
+   "centroid_lon": 4.9607,
+   "verdict": "held_not_published",
+   "reason": "Fenced/rectangular clearing, trees standing, no spoil/bench/haul at pointer."
+  },
+  {
+   "label": "South powerline/pipeline straight clearing + farm patches SE",
+   "centroid_lat": 6.755,
+   "centroid_lon": 4.975,
+   "verdict": "held_not_published",
+   "reason": "Linear clearing and farm/forest patches, no bench/spoil/haul workings."
+  },
+  {
+   "label": "West highway settlement clearings beyond SW complex ~4.5-5km",
+   "centroid_lat": 6.752,
+   "centroid_lon": 4.92,
+   "verdict": "held_not_published",
+   "reason": "Settlement plots/buildings, no quarry bench/spoil."
+  },
+  {
+   "label": "Agbede Abo / Alagbado settlement and farm clearings",
+   "centroid_lat": 6.766,
+   "centroid_lon": 4.972,
+   "verdict": "held_not_published",
+   "reason": "Settlement/farm, no workings at pointer."
+  }
+ ],
+ "counts": {
+  "captured_already": 1,
+  "new_verified": 4,
+  "new_candidates": 0,
+  "held_named": 4,
+  "new_total": 219
+ },
+ "south_depth_texture_rule": "South (lat<10): pale colour, texture (Sobel/Gabor/GLCM) or DEM depth/relief alone never publishes; no separate south texture/depth production threshold exists (Phase2 CPU south prec@40 ~39-42%, FAIL, HOLD on algorithm publishing). Publish requires eye-seen spoil/bench/haul workings at the pointer via merge_guard.assert_publishable. Blind_holdout sites excluded from training/tuning.",
+ "split": {
+  "seed": 20261230,
+  "method": "unit hash sha256('20261230:ORE-ONDO-SW-COMPLEX')=76ec.. < sha256('20261230:ORE-ONDO-WODA')=9ef9.., so SW complex blind as one unit (02-04, no split leakage across same complex), Woda 01 training",
+  "blind_holdout": [
+   "ORE-ONDO-02",
+   "ORE-ONDO-03",
+   "ORE-ONDO-04"
+  ],
+  "training": [
+   "ORE-ONDO-01"
+  ]
+ },
+ "panel": "~/workspace/your_files/sprnt-one/ore-ondo-2026-12-30.jpg",
+ "holder_title": "Coswen reported from screenshot label only, pending legal corroboration; no holder/title/commodity asserted; unmatched_off_cadastre. Nearby NG-000073 candidate pool includes WODA(MOUNTAIN)INVESTMENT LTD QL-19185, geometry not verified."
+}
