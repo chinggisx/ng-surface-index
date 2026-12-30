@@ -714,3 +714,19 @@ def test_road_share_veto_audit_only_and_enforced_switch(tmp_path: Path, monkeypa
     assert flagged_ok2 is False and vetoed_ok2 is False
 
 
+def test_persisted_model_bundle_env_load(tmp_path: Path, monkeypatch):
+    """Verify NGINDEX_MODEL_PATH loads a persisted joblib bundle without retraining."""
+    import joblib
+    from ngindex.ml.detector import load_detector_bundle
+
+    bundle_path = tmp_path / "custom_detector.joblib"
+    payload = {"feature_names": ("a", "b"), "threshold": 0.79, "site_threshold": 0.81}
+    joblib.dump(payload, bundle_path)
+
+    monkeypatch.setenv("NGINDEX_MODEL_PATH", str(bundle_path))
+    loaded = load_detector_bundle()
+    assert loaded["threshold"] == 0.79
+    assert loaded["site_threshold"] == 0.81
+
+
+

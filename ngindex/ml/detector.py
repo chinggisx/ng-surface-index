@@ -777,8 +777,11 @@ def train_nigeria_detector(
     return metrics
 
 
-def load_detector_bundle(path: Path = MODEL_PATH) -> dict[str, Any]:
-    return joblib.load(path)
+def load_detector_bundle(path: Path | None = None) -> dict[str, Any]:
+    target = Path(path) if path is not None else Path(os.environ.get("NGINDEX_MODEL_PATH", str(MODEL_PATH))).expanduser()
+    if not target.exists():
+        raise FileNotFoundError(f"Persisted model artifact not found: {target}")
+    return joblib.load(target)
 
 
 def predict_chip_probabilities(
