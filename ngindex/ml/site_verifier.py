@@ -739,14 +739,22 @@ def spatial_block_groups(lats: np.ndarray, lons: np.ndarray, block_deg: float = 
     return np.array([f"{y}_{x}" for y, x in zip(la, lo)], dtype=object)
 
 
-def _parse_binary_label(raw: Any) -> int | None:
-    """Parse binary proposal label (1=CONFIRMED pit/mine, 0=NOT_MINE); return None for UNCERTAIN/blank."""
+def _parse_binary_label(raw: Any, *, include_inactive_as_pos: bool = False) -> int | None:
+    """Parse binary proposal label (1=CONFIRMED/active pit, 0=NOT_MINE/hard negative); None for unsure/blank.
+
+    Supports both legacy labels (CONFIRMED/NOT_MINE/UNCERTAIN) and Phase 1 refinement tags:
+      - positive: active (and inactive only if include_inactive_as_pos=True)
+      - negative: gully, riverbank, industrial, other (plus NOT_MINE/FP)
+      - excluded: unsure, uncertain, blank
+    """
     if raw is None:
         return None
     s = str(raw).strip().upper()
-    if s in {"1", "TRUE", "YES", "CONFIRMED", "PIT", "MINE"}:
+    if s in {"1", "TRUE", "YES", "CONFIRMED", "PIT", "MINE", "ACTIVE"}:
         return 1
-    if s in {"0", "FALSE", "NO", "NOT_MINE", "NEGATIVE", "HARD_NEGATIVE", "FP"}:
+    if s == "INACTIVE":
+        return 1 if include_inactive_as_pos else None
+    if s in {"0", "FALSE", "NO", "NOT_MINE", "NEGATIVE", "HARD_NEGATIVE", "FP", "GULLY", "RIVERBANK", "INDUSTRIAL", "OTHER"}:
         return 0
     return None
 

@@ -45,6 +45,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--backend", choices=("auto", "catboost", "hgb"), default="auto", help="Model backend.")
     p.add_argument("--depth", type=int, default=4, help="Tree depth (3-4 recommended).")
     p.add_argument("--include-non-pit-pos", action="store_true", help="Do not exclude plant/pond/ancillary positives.")
+    p.add_argument("--recall-denom", type=int, default=48, help="Pinned holdout positive denominator for comparable recall reporting.")
+    p.add_argument("--total-confirmed-ref", type=int, default=532, help="Pinned total confirmed label corpus reference count.")
     p.add_argument("--seed", type=int, default=42, help="Random seed.")
     return p
 
@@ -84,6 +86,11 @@ def main(argv: list[str] | None = None) -> int:
     metrics["proposal_source"] = str(Path(args.proposals).name)
     metrics["skipped_unlabeled"] = ds["skipped_unlabeled"]
     metrics["skipped_non_pit_pos"] = ds["skipped_non_pit_pos"]
+    metrics["recall_denominator_holdout"] = int(args.recall_denom)
+    metrics["total_confirmed_corpus_ref"] = int(args.total_confirmed_ref)
+    if args.recall_denom > 0 and metrics.get("oof_pos"):
+        oof_tp_est = round(float(metrics.get("oof_recall", 0.0)) * int(metrics["oof_pos"]))
+        metrics["recall_vs_holdout_denom"] = round(oof_tp_est / float(args.recall_denom), 4)
 
     metrics_path = Path(args.metrics_out).expanduser()
     metrics_path.parent.mkdir(parents=True, exist_ok=True)

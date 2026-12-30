@@ -848,6 +848,82 @@ def test_proposal_loader_and_spatial_groupkfold_verifier(tmp_path: Path):
     assert "pit" in metrics["oof_by_component"]
 
 
+def test_harvest_queue_and_refinement_tags():
+    """Verify harvest queue freezes test regions, caps per AOI, spreads states, and parses refinement tags."""
+    from ngindex.ml.harvest_queue import build_harvest_queue
+    from ngindex.ml.site_verifier import _parse_binary_label
+
+    assert _parse_binary_label("active") == 1
+    assert _parse_binary_label("inactive") is None
+    assert _parse_binary_label("inactive", include_inactive_as_pos=True) == 1
+    for neg_tag in ("gully", "riverbank", "industrial", "other"):
+        assert _parse_binary_label(neg_tag) == 0
+    assert _parse_binary_label("unsure") is None
+
+    features = []
+    # Frozen state Plateau: must yield 0 rows
+    for i in range(5):
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": None,
+                "properties": {
+                    "state": "Plateau",
+                    "lga": "Kanam",
+                    "aoi_name": "kanam_1",
+                    "centroid_lat": 9.3 + i * 0.01,
+                    "centroid_lon": 9.9 + i * 0.01,
+                    "confidence": 0.62,
+                },
+            }
+        )
+    # Osun single AOI with 6 close proposals -> capped at max_per_aoi=2
+    for i in range(6):
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": None,
+                "properties": {
+                    "state": "Osun",
+                    "lga": "Atakunmosa East",
+                    "aoi_name": "osun_site_a",
+                    "centroid_lat": 7.5 + i * 0.01,
+                    "centroid_lon": 4.7 + i * 0.01,
+                    "confidence": 0.60,
+                },
+            }
+        )
+    # Nasarawa proposals across 2 AOIs (mid-score + edge)
+    for i, conf in enumerate((0.58, 0.64, 0.77, 0.78)):
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": None,
+                "properties": {
+                    "state": "Nasarawa",
+                    "lga": "Keffi",
+                    "aoi_name": f"nas_{i}",
+                    "centroid_lat": 8.8 + i * 0.02,
+                    "centroid_lon": 7.8 + i * 0.02,
+                    "confidence": conf,
+                },
+            }
+        )
+
+    chosen, summary = build_harvest_queue(
+        features,
+        target_n=6,
+        max_per_aoi=2,
+        freeze_states={"Plateau"},
+    )
+    assert summary["skipped_frozen_test_region"] == 5
+    states = [f["properties"]["state"] for f in chosen]
+    assert "Plateau" not in states
+    assert states.count("Osun") == 2
+    assert states.count("Nasarawa") == 4
+
+
+
 
 
 
