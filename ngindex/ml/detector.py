@@ -43,6 +43,7 @@ from ngindex.ingest.spatial_seeds import (
 from ngindex.ml.site_verifier import (
     SITE_OBJECT_FEATURE_NAMES,
     build_site_object_vector,
+    classify_component_class,
     compute_amw_proximity_features,
     fit_calibrated_site_verifier,
     load_master_labels,
@@ -1118,6 +1119,13 @@ def vectorize_detections(
 
         feats_px = chip.features[:, comp_mask]
         spectral_class = classify_surface_signature(feats_px)
+        component_class = classify_component_class(
+            bare_frac=bare_frac,
+            ndvi_med=ndvi_med,
+            water_frac=water_frac,
+            osm_overlap_frac=osm_overlap_frac,
+            bsi_med=bsi_med,
+        )
 
         geom_wgs = geom_wgs.simplify(0.00009, preserve_topology=True)
         centroid = geom_wgs.centroid
@@ -1143,6 +1151,7 @@ def vectorize_detections(
                     "osm_overlap_frac": round(osm_overlap_frac, 3),
                     "osm_road_overlap_frac": round(road_overlap_frac, 3),
                     "road_share_veto_flagged": bool(road_veto_flagged),
+                    "component_class": component_class,
                     "activity_score": activity_score,
                     "is_active": activity_score >= 0.58,
                     "bare_surface_pct": round(bare_frac * 100.0, 1),

@@ -654,11 +654,15 @@
         )
         .join("") || `<div class="sheet-lic alert">NO CANDIDATE TITLE RECORDED IN ${esc(p.lga || "SECTOR")}.</div>`;
 
+    const compTag = p.component_class
+      ? `<span class="row-tag">${esc(String(p.component_class).toUpperCase())}</span>`
+      : "";
     document.getElementById("site-drawer").classList.remove("hidden");
     document.getElementById("drawer-body").innerHTML = `
       <div class="row-tags" style="margin-top:0">
         <span class="row-tag ${tCls}">${esc(tLbl)}</span>
         <span class="row-tag ${mCls}">${esc(mLbl)}</span>
+        ${compTag}
         ${formatCommodityBadges(p.inferred_commodities)}
       </div>
       <div class="sheet-title">${esc(p.lga || "—")}, ${esc(p.state || "—")}</div>

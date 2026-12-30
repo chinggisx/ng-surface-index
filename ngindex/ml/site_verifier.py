@@ -710,3 +710,22 @@ def point_in_geology_belt(lat: float, lon: float, belts: list[Any] | None = None
     return 1.0 if any(g.contains(pt) for g in geoms) else 0.0
 
 
+def classify_component_class(
+    *,
+    bare_frac: float,
+    ndvi_med: float,
+    water_frac: float,
+    osm_overlap_frac: float,
+    bsi_med: float = 0.0,
+) -> str:
+    """Separate swallowed site polygons into physical sub-components: pit | plant | pond | ancillary."""
+    if water_frac >= 0.45:
+        return "pond"
+    if osm_overlap_frac >= 0.12:
+        return "plant"
+    if bare_frac >= 0.55 and ndvi_med < 0.19 and bsi_med >= 0.01:
+        return "pit"
+    return "ancillary"
+
+
+

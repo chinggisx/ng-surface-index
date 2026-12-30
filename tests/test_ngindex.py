@@ -729,4 +729,15 @@ def test_persisted_model_bundle_env_load(tmp_path: Path, monkeypatch):
     assert loaded["site_threshold"] == 0.81
 
 
+def test_component_class_pit_plant_pond_ancillary():
+    """Verify swallowed site polygons classify cleanly into pit | plant | pond | ancillary."""
+    from ngindex.ml.site_verifier import classify_component_class
+
+    assert classify_component_class(bare_frac=0.80, ndvi_med=0.08, water_frac=0.02, osm_overlap_frac=0.01, bsi_med=0.14) == "pit"
+    assert classify_component_class(bare_frac=0.70, ndvi_med=0.12, water_frac=0.00, osm_overlap_frac=0.25, bsi_med=0.08) == "plant"
+    assert classify_component_class(bare_frac=0.10, ndvi_med=0.00, water_frac=0.65, osm_overlap_frac=0.00, bsi_med=-0.10) == "pond"
+    assert classify_component_class(bare_frac=0.20, ndvi_med=0.38, water_frac=0.02, osm_overlap_frac=0.02, bsi_med=-0.05) == "ancillary"
+
+
+
 
