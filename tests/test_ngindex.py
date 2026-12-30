@@ -60,6 +60,7 @@ def test_anonymization_audit_public_files():
         ROOT / "cli/ngindex.py",
         ROOT / "cli/install.sh",
         ROOT / ".github/workflows/continuous_sweep.yml",
+        ROOT / ".github/workflows/train_detector.yml",
         ROOT / "ngindex/api/server.py",
         ROOT / "ngindex/spatial/export_targets.py",
         ROOT / "ngindex/spatial/matcher.py",

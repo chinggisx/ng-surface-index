@@ -1,0 +1,108 @@
+name: Bounded Model Training & Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pos:
+        description: "Max seed positive chips"
+        required: false
+        default: "15"
+      max_neg:
+        description: "Max built-in hard-negative chips"
+        required: false
+        default: "18"
+      max_label_pos:
+        description: "Max train-split label positive chips"
+        required: false
+        default: "35"
+      max_label_neg:
+        description: "Max train-split hard-negative chips"
+        required: false
+        default: "45"
+      max_site_eval:
+        description: "Max Stage-2 eval sites per split (val/test)"
+        required: false
+        default: "90"
+      workers:
+        description: "Parallel COG fetch workers"
+        required: false
+        default: "4"
+      cache_key_suffix:
+        description: "Optional chip cache key suffix"
+        required: false
+        default: "v1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bounded-model-train
+  cancel-in-progress: true
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Restore cached satellite and embedding chips
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/cache/chips
+            data/cache/aef_chips
+            data/raw/aef_index_stac_geoparquet.parquet
+          key: ngindex-chips-${{ inputs.cache_key_suffix }}-${{ hashFiles('data/labels/master-labels.csv') }}
+          restore-keys: |
+            ngindex-chips-${{ inputs.cache_key_suffix }}-
+            ngindex-chips-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run unit and anonymization tests
+        run: pytest -q
+
+      - name: Run bounded Stage-1 + Stage-2 training
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m ngindex train \
+            --max-pos "${{ inputs.max_pos }}" \
+            --max-neg "${{ inputs.max_neg }}" \
+            --max-label-pos "${{ inputs.max_label_pos }}" \
+            --max-label-neg "${{ inputs.max_label_neg }}" \
+            --max-site-eval "${{ inputs.max_site_eval }}" \
+            --workers "${{ inputs.workers }}"
+
+      - name: Summarize anonymized metrics
+        run: |
+          python -c '
+          import json
+          from pathlib import Path
+          m = json.loads(Path("docs/data/model_metrics.json").read_text(encoding="utf-8"))
+          s2 = m.get("site_verifier", {})
+          print(f"Stage-1: ROC-AUC={m.get(\"roc_auc\")} PR-AUC={m.get(\"pr_auc\")} Prec={m.get(\"precision\")} F1={m.get(\"f1\")}")
+          print(f"Stage-2: status={s2.get(\"status\")} thr={s2.get(\"site_threshold\")} val_prec={s2.get(\"val_precision\")} test_prec={s2.get(\"test_precision\")} test_rec={s2.get(\"test_recall\")} test_roc_auc={s2.get(\"test_roc_auc\")}")
+          for b in s2.get("test_calibration_bins", []):
+              print("  bin", b)
+          '
+
+      - name: Upload model and metrics artifacts (manual gate before main)
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-eval-${{ github.run_id }}
+          retention-days: 14
+          path: |
+            docs/data/model_metrics.json
+            models/surface_detector.joblib
