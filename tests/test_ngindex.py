@@ -1107,6 +1107,38 @@ def test_texture_gate0_and_transfer_weights():
     assert res["tabular_only"]["oof_n"] == n_ng
 
 
+def test_aef_temporal_deltas():
+    """Verify AlphaEarth 2024->2025 and 2021->2025 core-vs-ring deltas separate active pits from static bare soil."""
+    from ngindex.ml.aef_temporal import compute_aef_temporal_features
+
+    def _unit(v: np.ndarray) -> np.ndarray:
+        return v / np.maximum(np.linalg.norm(v, axis=0, keepdims=True), 1e-6)
+
+    rng = np.random.default_rng(31)
+    base = _unit(rng.normal(0.0, 1.0, size=(64, 48, 48)).astype(np.float32))
+    e24 = base.copy()
+    e25_static = base.copy()
+    e25_active = base.copy()
+
+    yy, xx = np.mgrid[0:48, 0:48]
+    r = np.hypot(yy - 23.5, xx - 23.5)
+    core = r <= 8.0
+    # Active pit changes strongly in core between 2024 and 2025 while surrounding ring stays stable
+    pert = _unit(rng.normal(0.0, 1.0, size=(64, 48, 48)).astype(np.float32))
+    e25_active[:, core] = _unit(0.2 * base[:, core] + 0.8 * pert[:, core])
+
+    f_act = compute_aef_temporal_features({2021: base, 2024: e24, 2025: e25_active})
+    f_sta = compute_aef_temporal_features({2021: base, 2024: e24, 2025: e25_static})
+
+    assert f_act["aef_temporal_valid_24_25"] == 1.0
+    assert f_act["aef_temporal_valid_21_25"] == 1.0
+    assert f_act["aef_temporal_valid_17_25"] == 0.0
+    assert f_act["aef_change_contrast_24_25"] > 0.30
+    assert f_sta["aef_change_contrast_24_25"] < 0.01
+    assert f_act["aef_l2_delta_24_25_core"] > f_sta["aef_l2_delta_24_25_core"] + 0.5
+
+
+
 
 
 

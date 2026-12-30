@@ -75,7 +75,7 @@ def _ensure_aef_index() -> list[dict[str, Any]]:
                 continue
             dt_str = str(cols["datetime"][i])[:10]
             year = int(dt_str[:4]) if dt_str[:4].isdigit() else 0
-            if year < 2023:
+            if year < 2017:
                 continue
             s3_href = cols["assets"][i]["data"]["href"]
             https_href = s3_href.replace(SOURCE_COOP_S3_PREFIX, SOURCE_COOP_HTTPS_PREFIX)
