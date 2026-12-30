@@ -680,8 +680,8 @@
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>
       <div class="export-actions" style="margin-bottom:6px">
-        <button class="action-btn" id="btn-confirm-site" title="Vote valid — saved locally in your browser">VOTE VALID ✓</button>
-        <button class="action-btn primary" id="btn-reject-site" title="Vote invalid — saved locally, hides site">VOTE INVALID ✗</button>
+        <button class="action-btn" id="btn-confirm-site" title="Confirm pit — saved locally in your browser">CONFIRM PIT</button>
+        <button class="action-btn primary" id="btn-reject-site" title="Reject site — saved locally, hides site">REJECT SITE</button>
       </div>
       <div class="export-actions" style="margin-bottom:8px">
         <button class="action-btn" id="btn-dl-kml">KML</button>
