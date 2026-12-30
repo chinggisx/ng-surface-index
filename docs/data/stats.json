@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-30T16:52:42Z",
+ "updated_at_utc": "2026-12-30T17:03:24Z",
  "total_sites": 353,
  "confirmed_sites": 277,
  "multi_source_confirmed_sites": 277,
@@ -141,5 +141,27 @@
   "total_after": 353,
   "base_commit": "5d2f5da",
   "audit_file": "docs/data/plateau_water_farm_audit_2026-12-30.json"
+ },
+ "plateau_paired_fix_2026_12_30": {
+  "base_commit": "fd64c5327f7671ab61b20af94c9fc48bcda1a687",
+  "base_total": 353,
+  "removed_south_wrong": "VER-SITE-02901",
+  "removed_centroid": [
+   9.40991,
+   8.93225
+  ],
+  "added_north_workings": "PLATEAU-BOKKOS-01",
+  "added_centroid": [
+   9.4125,
+   8.9334
+  ],
+  "mustafa_pin": [
+   9.41221,
+   8.933062
+  ],
+  "total_after": 353,
+  "paired_scene_id": "PLATEAU-PAIR-20261230-01",
+  "queue": "paired hard positive + hard negative, same scene, keep pair in same blind/training split (no split leakage)",
+  "audit_file": "docs/data/plateau_paired_fix_2026-12-30.json"
  }
 }

@@ -1,0 +1,74 @@
+{
+ "audit": "plateau_paired_fix_2026-12-30",
+ "base_origin_main": "fd64c5327f7671ab61b20af94c9fc48bcda1a687",
+ "base_total_sites": 353,
+ "total_after": 353,
+ "mustafa_pin": [
+  9.41221,
+  8.933062
+ ],
+ "screenshots": [
+  "182827_79_hsh8.png red north / black south",
+  "182829_80_m5xy.png sprnt green square south, no north pointer, 352 stale",
+  "182828_81_0hm5.png dropped pin north spoil",
+  "Screenshot_20261230-180112_82 close-up shell/fan spoil texture"
+ ],
+ "method": "Esri World Imagery eye-check z15 (4.71m/px), z16 (2.36), z17 (1.18), z18 (0.59) wide+close both sides of road, cross-checked against Mustafa Google screenshots (Google used for human judgement only, not training chips).",
+ "north_hard_positive": {
+  "site_id": "PLATEAU-BOKKOS-01",
+  "centroid_lat": 9.4125,
+  "centroid_lon": 8.9334,
+  "label": "MINE_WORKINGS",
+  "queue": "hard_positive_queue",
+  "blind_split": "hard_positive_queue",
+  "split_seed": 20261230,
+  "verification_tier": "tier_3_multi_source_active",
+  "mine_track": "artisanal",
+  "confidence": 0.92,
+  "evidence": "North of road: large turquoise pit pond (Google) / yellow+turquoise pit ponds (Esri) ringed south+east by pale spoil apron with benches and radial rill shell/fan texture; disturbed bare ground extends NE. Water gated by spoil/bench ring, passes NDWI guard.",
+  "recentre_note": "Pin 9.412210,8.933062 sits on south spoil shore; pointer recentred ~65m NE to pond/spoil interface so square covers both components."
+ },
+ "south_hard_negative": {
+  "site_id": "VER-SITE-02901",
+  "centroid_lat": 9.40991,
+  "centroid_lon": 8.93225,
+  "label": "NOT_MINE",
+  "subclass": "pond_farm_scrub",
+  "queue": "hard_negative_queue",
+  "action": "removed_from_map_relabelled_not_mine",
+  "evidence": "South of road green square centred on murky green pond edge / tree scrub with farm plots east+south; no pale spoil benches/fans or haul ring at pointer in Google or Esri z17/z18. Earlier plateau audit kept it for 'bare red workings + ponds west/south' - that disturbance is west/north scene bleed, not at centroid. Do not re-add without spoil/bench evidence at centroid.",
+  "leakage_warning": "Wide chips centred south include north workings and west disturbed pond ground; use tight chip / mask annulus and keep pair in same split."
+ },
+ "paired_queue": {
+  "paired_scene_id": "PLATEAU-PAIR-20261230-01",
+  "same_scene": true,
+  "hard_positive": "PLATEAU-BOKKOS-01",
+  "hard_negative": "VER-SITE-02901",
+  "split_rule": "Keep pair together in blind holdout OR training, never split across (same road/scene leakage). Seed 20261230.",
+  "centre_distance_m": 315
+ },
+ "phase2_texture_lesson": {
+  "name": "radial_rill_spoil_fan_shell_texture",
+  "observation": "Close-up pin: pale spoil fans carry ridge-like scratches in shell/fan pattern - fine radial rills converging toward fan apex, arcuate bench scarps, repeated overlapping fans along pit shore. Visible strongly in Google close-up, faintly as fan arcs on Esri z18 pale spoil south/east shore.",
+  "vs_farm_rows": "Farm rows (south/east of negative): straight parallel lines, rectangular plot boundaries, uniform spacing, orientation locked to plot grid. Shell/fan: orientations rotate around a local apex, lines converge/diverge radially, arcs nested, spacing irregular, bounded by pit pond shore.",
+  "vs_lake_shore": "Natural lake/pond shore (south negative): smooth shoreline, tree/scrub fringe, water-to-vegetation gradient, no radial rill fans, no pale bench scarps. Pit pond shore: abrupt pale spoil apron, bench steps, fan rills draining to water.",
+  "candidate_features": [
+   "Sobel gradient orientation field: orientation variance/coherence in annulus around water, and radial-alignment score = |cos(theta_gradient - theta_radial_from_apex/centroid)| averaged over high-gradient pixels (fan rills align radially; farm rows align to one grid angle)",
+   "Gabor filter bank multi-scale/multi-orientation: energy spread across orientations at fine scale (shell) vs single-orientation peak (farm rows); ratio max-orientation energy / total",
+   "GLCM (contrast/homogeneity/entropy) at small offsets 1-4px multiple angles: spoil fan high contrast short-range, low homogeneity; water/farm smoother or periodic",
+   "Local binary pattern / Laws texture + structure-tensor coherence mapped spatially - fan apex convergence, not global histogram alone",
+   "Annulus gating: texture computed in spoil annulus around NDWI water component, not whole chip (prevents north-workings bleed labelling south pond positive)"
+  ],
+  "honest_check": "Plain Sobel orientation entropy on Esri z18 crops did NOT separate: north spoil fan 4.129 bits vs south farm rows 4.136 vs south pond+scrub 4.144 (18-bin mag-weighted). Global orientation histogram alone is useless here; spatial radial arrangement / apex convergence must be tested on paired blind set before use. Do not ship as feature on this one scene.",
+  "training_note": "Extract training chips from Esri/satellite source with rights, not Google screenshots. Include tight north positive, tight south negative, plus farm-row and lake-shore negatives at same zoom."
+ },
+ "counts": {
+  "removed": 1,
+  "added": 1,
+  "net": 0,
+  "map_total_after": 353,
+  "tier_3": 277,
+  "artisanal": 125,
+  "plateau": 14
+ }
+}
