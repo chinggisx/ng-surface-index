@@ -342,6 +342,7 @@ def main() -> None:
     p_tr.add_argument("--max-label-neg", type=int, default=36)
     p_tr.add_argument("--max-site-eval", type=int, default=60)
     p_tr.add_argument("--workers", type=int, default=5, help="Parallel COG chip fetch workers")
+    p_tr.add_argument("--neg-spacing-deg", type=float, default=0.025, help="Min degree spacing between train hard-negative chips")
     p_tr.add_argument("--refresh-seeds", action="store_true", help="Re-download external academic/OSM seed archives if cache missing")
 
     p_all = sub.add_parser("run-all", help="Run ingestion, training, mineral-belt sweep, and export")
@@ -360,6 +361,7 @@ def main() -> None:
         import os as _os
 
         _os.environ["NGINDEX_FETCH_WORKERS"] = str(max(1, args.workers))
+        _os.environ["NGINDEX_NEG_SPACING_DEG"] = str(max(0.0, args.neg_spacing_deg))
         res = cmd_train(
             max_pos=args.max_pos,
             max_neg=args.max_neg,

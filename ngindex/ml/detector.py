@@ -471,11 +471,12 @@ def train_nigeria_detector(
         logger.info("Sampled mine chip %s (%s, emb=%.0f%%): +%d / -%d px", chip_name, chip.current_date, emb_cov, n_pos, n_neg)
 
     # Select diverse train-split hard-negative chips (never leaking val/test splits!)
+    neg_spacing_deg = float(os.environ.get("NGINDEX_NEG_SPACING_DEG", "0.025"))
     train_neg_rows = splits["train"]["neg"]
     chosen_neg = select_diverse_label_chips(
         train_neg_rows,
         max_chips=max_label_neg_chips,
-        min_spacing_deg=0.09,
+        min_spacing_deg=neg_spacing_deg,
         by_fp_reason=True,
     )
     audited_neg_anchors = [
