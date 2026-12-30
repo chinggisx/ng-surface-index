@@ -23,11 +23,11 @@ def configure_gdal_proxy_env() -> str | None:
     """Propagate standard HTTPS/HTTP proxy environment variables into GDAL_HTTP_PROXY for rasterio/VSICURL."""
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
     os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif,.tiff")
-    os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "YES")
-    os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "YES")
-    os.environ.setdefault("GDAL_HTTP_TIMEOUT", "15")
-    os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "2")
-    os.environ.setdefault("GDAL_HTTP_RETRY_DELAY", "1")
+    os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "NO")
+    os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "NO")
+    os.environ.setdefault("GDAL_HTTP_TIMEOUT", "60")
+    os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "5")
+    os.environ.setdefault("GDAL_HTTP_RETRY_DELAY", "2")
 
     existing = os.environ.get("GDAL_HTTP_PROXY", "").strip()
     if existing:
