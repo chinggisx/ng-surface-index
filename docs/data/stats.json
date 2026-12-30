@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T23:00:52Z",
- "total_sites": 231,
- "confirmed_sites": 194,
- "multi_source_confirmed_sites": 194,
- "open_seed_sites": 24,
+ "updated_at_utc": "2026-12-30T23:17:00Z",
+ "total_sites": 228,
+ "confirmed_sites": 193,
+ "multi_source_confirmed_sites": 193,
+ "open_seed_sites": 22,
  "ai_candidate_leads": 13,
  "active_sites": 145,
- "total_area_ha": 2208.4,
+ "total_area_ha": 2162.5,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,24 +18,24 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 194,
-  "tier_1_open_satellite_seed": 24,
+  "tier_3_multi_source_active": 193,
+  "tier_1_open_satellite_seed": 22,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 166,
+  "industrial": 163,
   "artisanal": 65
  },
  "sites_by_match_status": {
-  "candidate_extraction_titles": 199,
+  "candidate_extraction_titles": 197,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 24
+  "unmatched_off_cadastre": 23
  },
  "sites_by_spectral_class": {
   "verified_mine": 86,
   "iron_laterite_cut": 7,
-  "industrial_quarry_pit": 94,
+  "industrial_quarry_pit": 91,
   "carbonate_or_granite_quarry": 11,
   "artisanal_alluvial_candidate": 10,
   "open_seed_site": 23
@@ -75,11 +75,11 @@
   ],
   [
    "Ondo",
-   10
+   9
   ],
   [
    "Ebonyi",
-   8
+   7
   ],
   [
    "Oyo",
@@ -377,7 +377,7 @@
   "audit_file": "docs/data/unclear46_batch1_2026-12-30.json",
   "note": "228 = live220 + Oba-Ile3 + Orioke4 + WetArena1 (prepared commits f622477/4b64823/a7032a8, HTTPS push failed, pushed via GitHub connector); +6 Mustafa-confirmed unclear batch1 returns"
  },
- "set_hash_sha256_sorted_site_ids": "2d0298f058b7d41e86bab1417a062d15b4e2d303a545af028f59e6509f10c384",
+ "set_hash_sha256_sorted_site_ids": "b024f1d26bc0f0e56ea5ecf26e9ed29c2d5a5f90ad696d2d6641f8e61b540ca3",
  "quarantined_in_index": 0,
  "live_correction_2026_12_31": {
   "base_commit": "56c80a69e6d12d0c467b9e7a7e9fbe5a5720646f",
@@ -392,5 +392,35 @@
   "merged": 0,
   "other_row_changes": 0,
   "new_total": 231
+ },
+ "live_quarantined_count": 0,
+ "quarantine_registry_size": 10,
+ "quarantine_registry_ids": [
+  "NG-000018",
+  "NG-000056",
+  "NG-000124",
+  "VER-SITE-01196",
+  "VER-SITE-01350",
+  "VER-SITE-02405",
+  "VER-SITE-02617",
+  "VER-SITE-02638",
+  "VER-SITE-03035",
+  "VER-SITE-03037"
+ ],
+ "labels128_subtractive_staging_2026_12_31": {
+  "base_total": 231,
+  "removed_ids": [
+   "NG-000018",
+   "NG-000124",
+   "ORE-ONDO-03"
+  ],
+  "removed_reasons": {
+   "NG-000018": "Mustafa labels128 UNSURE, quarantine second reviewer",
+   "NG-000124": "Mustafa labels128 UNSURE, quarantine second reviewer; prepared merged_ids NG-000137 conflict flagged",
+   "ORE-ONDO-03": "Mustafa labels128 REJECTED"
+  },
+  "added": 0,
+  "new_total": 228,
+  "push": "NOT pushed, staging only, parent/Mustafa decide"
  }
 }
