@@ -677,8 +677,8 @@
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>
       <div class="export-actions" style="margin-bottom:6px">
-        <button class="action-btn" id="btn-confirm-site" title="Confirm active mine pit (feeds active-learning labels)">CONFIRM PIT</button>
-        <button class="action-btn primary" id="btn-reject-site" title="Hide false positive and log negative training sample">REJECT SITE</button>
+        <button class="action-btn" id="btn-confirm-site" title="Vote valid — saved locally in your browser">VOTE VALID ✓</button>
+        <button class="action-btn primary" id="btn-reject-site" title="Vote invalid — saved locally, hides site">VOTE INVALID ✗</button>
       </div>
       <div class="export-actions" style="margin-bottom:8px">
         <button class="action-btn" id="btn-dl-kml">KML</button>

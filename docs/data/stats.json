@@ -1,8 +1,8 @@
 {
-  "updated_at_utc": "2026-12-30T08:14:36.537943+00:00",
-  "total_sites": 145,
-  "confirmed_sites": 13,
-  "multi_source_confirmed_sites": 13,
+  "updated_at_utc": "2026-12-30T14:05:14.842336+00:00",
+  "total_sites": 306,
+  "confirmed_sites": 258,
+  "multi_source_confirmed_sites": 258,
   "open_seed_sites": 123,
   "ai_candidate_leads": 9,
   "active_sites": 22,
@@ -18,13 +18,13 @@
     "ML": 408
   },
   "sites_by_tier": {
-    "tier_3_multi_source_active": 13,
-    "tier_1_open_satellite_seed": 123,
-    "tier_2_ai_detected": 9
+    "tier_3_multi_source_active": 258,
+    "tier_1_open_satellite_seed": 44,
+    "tier_2_ai_detected": 4
   },
   "sites_by_track": {
-    "industrial": 97,
-    "artisanal": 48
+    "industrial": 192,
+    "artisanal": 114
   },
   "sites_by_match_status": {
     "title_probable": 7,
@@ -92,5 +92,9 @@
   "lgas_total": 774,
   "lgas_scanned": 85,
   "model_roc_auc": 0.9707,
-  "model_f1": 0.5412
+  "model_f1": 0.5412,
+  "verified_nigeria_confirmed": 309,
+  "verified_added": 161,
+  "verified_upgraded_live": 148,
+  "southwest_verified": 69
 }
