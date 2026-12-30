@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import logging
 import os
 import threading
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -13,10 +15,9 @@ import numpy as np
 import pyarrow.parquet as pq
 from pyproj import Transformer
 
-os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
-os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif,.tiff")
-os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "YES")
-os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "YES")
+from ngindex.satellite.sentinel2_cog import configure_gdal_proxy_env
+
+configure_gdal_proxy_env()
 os.environ.setdefault("CPL_VSIL_CURL_CACHE_SIZE", "134217728")
 
 import rasterio
@@ -24,6 +25,7 @@ from rasterio.windows import Window
 
 from ngindex.config import (
     AEF_INDEX_PARQUET_URL,
+    CACHE_DIR,
     RAW_DIR,
     SOURCE_COOP_HTTPS_PREFIX,
     SOURCE_COOP_S3_PREFIX,
@@ -145,17 +147,49 @@ def _read_64band_window_parallel(
     return out
 
 
+def _aef_chip_cache_path(
+    bbox_wgs84: tuple[float, float, float, float],
+    target_crs: str,
+    target_shape: tuple[int, int],
+    preferred_year: int,
+    cache_dir: Path | None = None,
+) -> Path:
+    key_str = (
+        f"v1|{[round(float(x), 5) for x in bbox_wgs84]}|"
+        f"{target_crs.upper()}|{int(target_shape[0])}x{int(target_shape[1])}|{int(preferred_year)}"
+    )
+    digest = hashlib.sha256(key_str.encode("utf-8")).hexdigest()[:24]
+    root = cache_dir if cache_dir is not None else (CACHE_DIR / "aef_chips")
+    return root / f"aef_{digest}.npz"
+
+
 def fetch_foundation_embeddings_for_grid(
     bbox_wgs84: tuple[float, float, float, float],
     target_crs: str,
     target_shape: tuple[int, int],
     preferred_year: int = 2025,
+    use_cache: bool = True,
+    cache_dir: Path | None = None,
 ) -> tuple[np.ndarray, np.ndarray] | None:
-    """Fetch 64-dim AlphaEarth foundation embeddings co-registered to (H, W) in target_crs.
+    """Fetch 64-dim AlphaEarth foundation embeddings co-registered to (H, W) in target_crs (with disk cache).
 
     Automatically uses OVERVIEW_LEVEL=0 (native 20 m overview, 1.000 correlation) when grid spacing >= 18 m,
     handles bottom-up AEF COGs (`T.e > 0`), and reads 64 ZSTD band planes in parallel.
     """
+    configure_gdal_proxy_env()
+    cache_enabled = use_cache and os.environ.get("NGINDEX_DISABLE_CHIP_CACHE", "0").strip() not in {"1", "true", "yes"}
+    cache_path = _aef_chip_cache_path(bbox_wgs84, target_crs, target_shape, preferred_year, cache_dir=cache_dir)
+    if cache_enabled and cache_path.exists():
+        try:
+            with np.load(cache_path, allow_pickle=False) as data:
+                raw_cached = np.array(data["raw_mosaic"], dtype=np.int8)
+            if raw_cached.shape == (AEF_EMBEDDING_DIMS, int(target_shape[0]), int(target_shape[1])):
+                emb, valid = dequantize_aef_int8(raw_cached)
+                if float(valid.mean()) >= 0.15:
+                    return emb, valid
+        except Exception as exc:
+            logger.debug("Ignoring corrupt AEF cache %s: %s", cache_path.name, exc)
+
     rows = _ensure_aef_index()
     min_lon, min_lat, max_lon, max_lat = bbox_wgs84
     hits = [
@@ -239,4 +273,13 @@ def fetch_foundation_embeddings_for_grid(
     emb, valid = dequantize_aef_int8(raw_mosaic)
     if float(valid.mean()) < 0.15:
         return None
+    if cache_enabled:
+        try:
+            ensure_dirs()
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache_path.with_name(f"{cache_path.stem}_{threading.get_ident()}.tmp.npz")
+            np.savez_compressed(tmp, raw_mosaic=raw_mosaic)
+            tmp.replace(cache_path)
+        except Exception as exc:
+            logger.debug("Failed writing AEF cache %s: %s", cache_path.name, exc)
     return emb, valid

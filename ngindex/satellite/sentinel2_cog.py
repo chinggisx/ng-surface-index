@@ -2,31 +2,68 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 import numpy as np
 from pyproj import Transformer
 from scipy.ndimage import uniform_filter
 
-# Configure GDAL for fast HTTP 206 byte-range reads on S3 COGs before importing rasterio
-os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
-os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif,.tiff")
-os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "YES")
-os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "YES")
-os.environ.setdefault("GDAL_HTTP_TIMEOUT", "30")
-os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "3")
+
+def configure_gdal_proxy_env() -> str | None:
+    """Propagate standard HTTPS/HTTP proxy environment variables into GDAL_HTTP_PROXY for rasterio/VSICURL."""
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+    os.environ.setdefault("CPL_VSIL_CURL_ALLOWED_EXTENSIONS", ".tif,.tiff")
+    os.environ.setdefault("GDAL_HTTP_MERGE_CONSECUTIVE_RANGES", "YES")
+    os.environ.setdefault("GDAL_HTTP_MULTIPLEX", "YES")
+    os.environ.setdefault("GDAL_HTTP_TIMEOUT", "25")
+    os.environ.setdefault("GDAL_HTTP_MAX_RETRY", "3")
+    os.environ.setdefault("GDAL_HTTP_RETRY_DELAY", "3")
+
+    existing = os.environ.get("GDAL_HTTP_PROXY", "").strip()
+    if existing:
+        return existing
+
+    raw_proxy = (
+        os.environ.get("HTTPS_PROXY")
+        or os.environ.get("https_proxy")
+        or os.environ.get("HTTP_PROXY")
+        or os.environ.get("http_proxy")
+        or ""
+    ).strip()
+    if not raw_proxy:
+        return None
+
+    parsed = urlsplit(raw_proxy if "://" in raw_proxy else f"http://{raw_proxy}")
+    if parsed.hostname:
+        host_port = f"{parsed.hostname}:{parsed.port}" if parsed.port else parsed.hostname
+        os.environ["GDAL_HTTP_PROXY"] = host_port
+        if parsed.username and not os.environ.get("GDAL_HTTP_PROXYUSERPWD"):
+            pwd = parsed.password or ""
+            os.environ["GDAL_HTTP_PROXYUSERPWD"] = f"{parsed.username}:{pwd}"
+        return host_port
+
+    os.environ["GDAL_HTTP_PROXY"] = raw_proxy
+    return raw_proxy
+
+
+configure_gdal_proxy_env()
 
 import rasterio
 from rasterio.enums import Resampling
-from rasterio.transform import from_bounds
+from rasterio.transform import Affine, from_bounds
 from rasterio.windows import from_bounds as window_from_bounds
 
-from ngindex.config import EARTH_SEARCH_STAC_URL, SENTINEL2_COLLECTION
+from ngindex.config import CACHE_DIR, EARTH_SEARCH_STAC_URL, SENTINEL2_COLLECTION, ensure_dirs
 
 logger = logging.getLogger(__name__)
 
@@ -298,12 +335,107 @@ def compute_spectral_temporal_features(
     return stack
 
 
+DEFAULT_CURRENT_WINDOW = "2025-11-01T00:00:00Z/2026-12-29T23:59:59Z"
+DEFAULT_BASELINE_WINDOW = "2020-11-01T00:00:00Z/2022-04-30T23:59:59Z"
+
+
+def _s2_chip_cache_path(
+    bbox_wgs84: tuple[float, float, float, float],
+    pixel_size_m: float,
+    current_window: str,
+    baseline_window: str,
+    cache_dir: Path | None = None,
+) -> Path:
+    key_payload = json.dumps(
+        {
+            "v": 1,
+            "bbox": [round(float(x), 5) for x in bbox_wgs84],
+            "pixel_size_m": round(float(pixel_size_m), 2),
+            "current_window": current_window,
+            "baseline_window": baseline_window,
+        },
+        sort_keys=True,
+    )
+    digest = hashlib.sha256(key_payload.encode("utf-8")).hexdigest()[:24]
+    root = cache_dir if cache_dir is not None else (CACHE_DIR / "chips")
+    return root / f"s2_{digest}.npz"
+
+
+def _load_cached_s2_chip(path: Path) -> SentinelChip | None:
+    if not path.exists():
+        return None
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            meta = json.loads(str(data["meta_json"].item()))
+            features = np.array(data["features"], dtype=np.float32)
+            valid_mask = np.array(data["valid_mask"], dtype=bool)
+        tf = Affine(*meta["transform"])
+        return SentinelChip(
+            bbox_wgs84=tuple(meta["bbox_wgs84"]),
+            crs=str(meta["crs"]),
+            transform=tf,
+            height=int(meta["height"]),
+            width=int(meta["width"]),
+            pixel_size_m=float(meta["pixel_size_m"]),
+            current_scene_id=str(meta["current_scene_id"]),
+            current_date=str(meta["current_date"]),
+            current_cloud=float(meta["current_cloud"]),
+            baseline_scene_id=meta.get("baseline_scene_id"),
+            baseline_date=meta.get("baseline_date"),
+            features=features,
+            valid_mask=valid_mask,
+        )
+    except Exception as exc:
+        logger.debug("Ignoring corrupt S2 chip cache %s: %s", path.name, exc)
+        return None
+
+
+def _save_cached_s2_chip(path: Path, chip: SentinelChip) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "bbox_wgs84": [float(x) for x in chip.bbox_wgs84],
+            "crs": chip.crs,
+            "transform": list(chip.transform)[:6],
+            "height": int(chip.height),
+            "width": int(chip.width),
+            "pixel_size_m": float(chip.pixel_size_m),
+            "current_scene_id": chip.current_scene_id,
+            "current_date": chip.current_date,
+            "current_cloud": float(chip.current_cloud),
+            "baseline_scene_id": chip.baseline_scene_id,
+            "baseline_date": chip.baseline_date,
+        }
+        tmp = path.with_name(f"{path.stem}_{threading.get_ident()}.tmp.npz")
+        np.savez_compressed(
+            tmp,
+            features=chip.features.astype(np.float32, copy=False),
+            valid_mask=chip.valid_mask.astype(bool, copy=False),
+            meta_json=np.array(json.dumps(meta)),
+        )
+        tmp.replace(path)
+    except Exception as exc:
+        logger.debug("Failed writing S2 chip cache %s: %s", path.name, exc)
+
+
 def fetch_multitemporal_chip(
     bbox_wgs84: tuple[float, float, float, float],
     pixel_size_m: float = 20.0,
     max_cloud: float = 20.0,
+    current_window: str = DEFAULT_CURRENT_WINDOW,
+    baseline_window: str = DEFAULT_BASELINE_WINDOW,
+    use_cache: bool = True,
+    cache_dir: Path | None = None,
 ) -> SentinelChip | None:
-    """Fetch co-registered 2021-baseline & 2025/2026-current Sentinel-2 L2A chip for bbox."""
+    """Fetch co-registered 2021-baseline & 2025/2026-current Sentinel-2 L2A chip for bbox (with disk cache)."""
+    configure_gdal_proxy_env()
+    cache_enabled = use_cache and os.environ.get("NGINDEX_DISABLE_CHIP_CACHE", "0").strip() not in {"1", "true", "yes"}
+    cache_path = _s2_chip_cache_path(bbox_wgs84, pixel_size_m, current_window, baseline_window, cache_dir=cache_dir)
+    if cache_enabled:
+        cached = _load_cached_s2_chip(cache_path)
+        if cached is not None:
+            return cached
+
     # Estimate target pixel dimensions from WGS84 bbox
     mid_lat = 0.5 * (bbox_wgs84[1] + bbox_wgs84[3])
     width_m = abs(bbox_wgs84[2] - bbox_wgs84[0]) * 111320.0 * max(0.2, float(np.cos(np.radians(mid_lat))))
@@ -313,8 +445,8 @@ def fetch_multitemporal_chip(
     target_shape = (height_px, width_px)
 
     # Current dry-season epoch (with fallback to 2024 dry season for persistently cloudy southern tiles)
-    curr_scenes = search_stac_scenes(bbox_wgs84, "2025-11-01T00:00:00Z/2026-12-29T23:59:59Z", max_cloud=max_cloud)
-    if not curr_scenes:
+    curr_scenes = search_stac_scenes(bbox_wgs84, current_window, max_cloud=max_cloud)
+    if not curr_scenes and current_window == DEFAULT_CURRENT_WINDOW:
         curr_scenes = search_stac_scenes(bbox_wgs84, "2024-11-01T00:00:00Z/2026-12-29T23:59:59Z", max_cloud=30.0)
     if not curr_scenes:
         logger.warning("No low-cloud current Sentinel-2 scene found for %s", bbox_wgs84)
@@ -340,7 +472,7 @@ def fetch_multitemporal_chip(
         return None
 
     # Baseline dry-season epoch (2020-2022)
-    base_scenes = search_stac_scenes(bbox_wgs84, "2020-11-01T00:00:00Z/2022-04-30T23:59:59Z", max_cloud=25.0)
+    base_scenes = search_stac_scenes(bbox_wgs84, baseline_window, max_cloud=25.0)
     chosen_base = None
     base_bands = None
     base_valid = None
@@ -355,7 +487,7 @@ def fetch_multitemporal_chip(
 
     features = compute_spectral_temporal_features(now_bands, base_bands, base_valid)
 
-    return SentinelChip(
+    chip = SentinelChip(
         bbox_wgs84=bbox_wgs84,
         crs=crs_out,
         transform=tf_out,
@@ -370,3 +502,7 @@ def fetch_multitemporal_chip(
         features=features,
         valid_mask=now_valid,
     )
+    if cache_enabled:
+        ensure_dirs()
+        _save_cached_s2_chip(cache_path, chip)
+    return chip

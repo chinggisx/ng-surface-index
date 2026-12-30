@@ -6,6 +6,7 @@ import csv
 import json
 import logging
 import math
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,7 +34,12 @@ from ngindex.config import (
     MODEL_PATH,
     ensure_dirs,
 )
-from ngindex.ingest.spatial_seeds import NigeriaAdminIndex, fetch_osm_exclusion_geoms, geodesic_area_ha
+from ngindex.ingest.spatial_seeds import (
+    NigeriaAdminIndex,
+    fetch_osm_exclusion_geoms,
+    fetch_osm_road_geoms,
+    geodesic_area_ha,
+)
 from ngindex.ml.site_verifier import (
     SITE_OBJECT_FEATURE_NAMES,
     build_site_object_vector,
@@ -726,6 +732,33 @@ def predict_chip_probabilities(
     return probs.reshape(chip.height, chip.width), full_features
 
 
+def evaluate_road_share_veto(
+    geom_wgs: Any,
+    road_geoms: list[Any] | None,
+    road_tree: STRtree | None = None,
+    threshold: float = 0.10,
+    enforce: bool | None = None,
+) -> tuple[float, bool, bool]:
+    """Compute buffered OSM road overlap fraction and audit/veto decision (default audit-only unless NGINDEX_ROAD_SHARE_VETO=1)."""
+    if enforce is None:
+        enforce = os.environ.get("NGINDEX_ROAD_SHARE_VETO", "0").strip().lower() in {"1", "true", "yes", "on"}
+    if not road_geoms or geom_wgs is None or geom_wgs.is_empty or geom_wgs.area <= 0:
+        return 0.0, False, False
+
+    tree = road_tree if road_tree is not None else STRtree(road_geoms)
+    hit_idxs = tree.query(geom_wgs)
+    if len(hit_idxs) == 0:
+        return 0.0, False, False
+    inter_roads = [road_geoms[int(i)] for i in hit_idxs if geom_wgs.intersects(road_geoms[int(i)])]
+    if not inter_roads:
+        return 0.0, False, False
+
+    overlap_area = unary_union(inter_roads).intersection(geom_wgs).area
+    road_frac = float(np.clip(overlap_area / geom_wgs.area, 0.0, 1.0))
+    flagged = road_frac > float(threshold)
+    return road_frac, flagged, bool(enforce and flagged)
+
+
 def vectorize_detections(
     chip: SentinelChip,
     prob_map: np.ndarray,
@@ -733,10 +766,13 @@ def vectorize_detections(
     full_features: np.ndarray | None = None,
     bundle: dict[str, Any] | None = None,
     osm_exclusion_geoms: list[Any] | None = None,
+    osm_road_geoms: list[Any] | None = None,
     seed_geoms_wgs84: list[Any] | None = None,
     threshold: float = 0.72,
     min_area_ha: float = 2.0,
     aoi_name: str = "",
+    road_share_veto_threshold: float = 0.10,
+    enforce_road_share_veto: bool | None = None,
 ) -> list[dict[str, Any]]:
     """Vectorize high-confidence mine polygons and apply 4-Gate Veto (Confidence, Earth-Embedding Margin, Road Shape, OSM Urban/Farm)."""
     eff_thresh = max(float(threshold), 0.79)
@@ -761,6 +797,7 @@ def vectorize_detections(
     audited_fp_coords = bundle.get("audited_fp_coords") if bundle else None
 
     excl_tree = STRtree(osm_exclusion_geoms) if osm_exclusion_geoms else None
+    road_tree = STRtree(osm_road_geoms) if osm_road_geoms else None
     seed_tree = STRtree(seed_geoms_wgs84) if seed_geoms_wgs84 else None
 
     detections: list[dict[str, Any]] = []
@@ -887,6 +924,17 @@ def vectorize_detections(
                     if not overlaps_known_seed and osm_overlap_frac >= 0.16:
                         continue
 
+        # Switchable / audit-only buffered road-share veto (>10% road share; default OFF unless NGINDEX_ROAD_SHARE_VETO=1)
+        road_overlap_frac, road_veto_flagged, road_vetoed = evaluate_road_share_veto(
+            geom_wgs,
+            osm_road_geoms,
+            road_tree=road_tree,
+            threshold=road_share_veto_threshold,
+            enforce=enforce_road_share_veto,
+        )
+        if not overlaps_known_seed and road_vetoed:
+            continue
+
         pit_dndvi = delta_ndvi_arr[comp_mask]
         pit_bsi = bsi_arr[comp_mask]
 
@@ -965,6 +1013,8 @@ def vectorize_detections(
                     "emb_similarity": round(emb_sim_mine, 3),
                     "emb_margin": round(emb_margin, 3),
                     "osm_overlap_frac": round(osm_overlap_frac, 3),
+                    "osm_road_overlap_frac": round(road_overlap_frac, 3),
+                    "road_share_veto_flagged": bool(road_veto_flagged),
                     "activity_score": activity_score,
                     "is_active": activity_score >= 0.58,
                     "bare_surface_pct": round(bare_frac * 100.0, 1),
@@ -988,7 +1038,7 @@ def scan_aoi_list(
     admin_index: NigeriaAdminIndex,
     seed_geoms_wgs84: list[Any] | None = None,
     pixel_size_m: float = 20.0,
-    threshold: float = 0.76,
+    threshold: float = 0.72,
     min_area_ha: float = 2.0,
     max_workers: int = 4,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -1012,6 +1062,7 @@ def scan_aoi_list(
             eff_t = max(float(threshold), 0.75)
             has_candidates = int(((prob_map >= eff_t) & chip.valid_mask).sum()) >= 5
             osm_excl = fetch_osm_exclusion_geoms(bbox) if has_candidates else []
+            osm_roads = fetch_osm_road_geoms(bbox) if has_candidates else []
             dets = vectorize_detections(
                 chip,
                 prob_map,
@@ -1019,6 +1070,7 @@ def scan_aoi_list(
                 full_features=full_feats,
                 bundle=bundle,
                 osm_exclusion_geoms=osm_excl,
+                osm_road_geoms=osm_roads,
                 seed_geoms_wgs84=seed_geoms_wgs84,
                 threshold=eff_t,
                 min_area_ha=min_area_ha,

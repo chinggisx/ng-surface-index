@@ -508,7 +508,10 @@ def _ensure_local_osm_exclusion_index() -> tuple[list[Any], STRtree | None]:
         return _LOCAL_OSM_GEOMS, _LOCAL_OSM_TREE
 
 
-def _query_osm_exclusion_dir(bbox_wgs84: tuple[float, float, float, float]) -> list[Any] | None:
+def _query_osm_exclusion_dir(
+    bbox_wgs84: tuple[float, float, float, float],
+    only_roads: bool = False,
+) -> list[Any] | None:
     """Memory-safe bbox query across multi-layer GeoParquet dir (NGINDEX_OSM_EXCLUSION_DIR) via PyArrow pushdown."""
     import os
 
@@ -524,12 +527,15 @@ def _query_osm_exclusion_dir(bbox_wgs84: tuple[float, float, float, float]) -> l
     min_lon, min_lat, max_lon, max_lat = bbox_wgs84
     bb_poly = box(min_lon, min_lat, max_lon, max_lat)
     geoms: list[Any] = []
-    # Query residential, buildings, and roads_buffered layers (skip point-only places layer)
-    pq_files = sorted(
-        p for p in osm_dir.glob("*.parquet") if "place" not in p.stem.lower()
-    )
+    if only_roads:
+        pq_files = sorted(p for p in osm_dir.glob("*.parquet") if "road" in p.stem.lower())
+    else:
+        # Query residential, buildings, and roads_buffered layers (skip point-only places layer)
+        pq_files = sorted(
+            p for p in osm_dir.glob("*.parquet") if "place" not in p.stem.lower()
+        )
     if not pq_files:
-        return None
+        return [] if only_roads else None
 
     for pq_path in pq_files:
         try:
@@ -577,10 +583,16 @@ def _query_osm_exclusion_dir(bbox_wgs84: tuple[float, float, float, float]) -> l
     return geoms
 
 
+def fetch_osm_road_geoms(bbox_wgs84: tuple[float, float, float, float]) -> list[Any]:
+    """Fetch buffered OSM road geometries inside bbox from NGINDEX_OSM_EXCLUSION_DIR (*road*.parquet)."""
+    road_geoms = _query_osm_exclusion_dir(bbox_wgs84, only_roads=True)
+    return road_geoms if road_geoms is not None else []
+
+
 def fetch_osm_exclusion_geoms(bbox_wgs84: tuple[float, float, float, float]) -> list[Any]:
     """Fetch OSM residential estates, commercial zones, buildings, farmland, and roads inside bbox to veto false positives."""
     global _LAST_OVERPASS_TS
-    dir_geoms = _query_osm_exclusion_dir(bbox_wgs84)
+    dir_geoms = _query_osm_exclusion_dir(bbox_wgs84, only_roads=False)
     if dir_geoms is not None:
         return dir_geoms
 

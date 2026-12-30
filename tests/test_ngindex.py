@@ -586,3 +586,122 @@ def test_osm_exclusion_dir_pyarrow_pushdown(tmp_path: Path, monkeypatch):
     assert len(geoms) == 1
     assert geoms[0].equals(g_in)
 
+
+def test_gdal_http_proxy_auto_wired_from_https_proxy(monkeypatch):
+    """Verify configure_gdal_proxy_env propagates https_proxy (and credentials) into GDAL_HTTP_PROXY."""
+    import os
+    from ngindex.satellite.sentinel2_cog import configure_gdal_proxy_env
+
+    monkeypatch.delenv("GDAL_HTTP_PROXY", raising=False)
+    monkeypatch.delenv("GDAL_HTTP_PROXYUSERPWD", raising=False)
+    monkeypatch.delenv("HTTPS_PROXY", raising=False)
+    monkeypatch.delenv("HTTP_PROXY", raising=False)
+    monkeypatch.delenv("http_proxy", raising=False)
+    monkeypatch.setenv("https_proxy", "http://alice:secret@proxy.local:8080")
+
+    wired = configure_gdal_proxy_env()
+    assert wired == "proxy.local:8080"
+    assert os.environ["GDAL_HTTP_PROXY"] == "proxy.local:8080"
+    assert os.environ["GDAL_HTTP_PROXYUSERPWD"] == "alice:secret"
+
+
+def test_disk_backed_s2_and_aef_chip_cache(tmp_path: Path, monkeypatch):
+    """Verify S2 multitemporal chip and AEF 64D embedding chip caches hit disk without network calls."""
+    from rasterio.transform import from_bounds
+    from ngindex.satellite import earth_embeddings as aef_mod
+    from ngindex.satellite import sentinel2_cog as s2_mod
+
+    bbox = (7.40, 9.05, 7.42, 9.07)
+    s2_dir = tmp_path / "chips"
+    fake_chip = s2_mod.SentinelChip(
+        bbox_wgs84=bbox,
+        crs="EPSG:32632",
+        transform=from_bounds(324000, 1000000, 326000, 1002000, 16, 16),
+        height=16,
+        width=16,
+        pixel_size_m=20.0,
+        current_scene_id="S2A_TEST_CURR",
+        current_date="2026-01-15",
+        current_cloud=3.5,
+        baseline_scene_id="S2A_TEST_BASE",
+        baseline_date="2021-01-15",
+        features=np.full((len(s2_mod.FEATURE_NAMES), 16, 16), 0.25, dtype=np.float32),
+        valid_mask=np.ones((16, 16), dtype=bool),
+    )
+    cpath = s2_mod._s2_chip_cache_path(
+        bbox, 20.0, s2_mod.DEFAULT_CURRENT_WINDOW, s2_mod.DEFAULT_BASELINE_WINDOW, cache_dir=s2_dir
+    )
+    s2_mod._save_cached_s2_chip(cpath, fake_chip)
+
+    # Ensure STAC search is never invoked on cache hit
+    monkeypatch.setattr(s2_mod, "search_stac_scenes", lambda *a, **k: (_ for _ in ()).throw(AssertionError("network called")))
+    loaded = s2_mod.fetch_multitemporal_chip(bbox, pixel_size_m=20.0, cache_dir=s2_dir)
+    assert loaded is not None
+    assert loaded.current_scene_id == "S2A_TEST_CURR"
+    assert loaded.features.shape == fake_chip.features.shape
+    assert np.allclose(loaded.features, fake_chip.features)
+
+    # Different date window must produce a distinct cache key
+    cpath_other = s2_mod._s2_chip_cache_path(
+        bbox, 20.0, "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z", s2_mod.DEFAULT_BASELINE_WINDOW, cache_dir=s2_dir
+    )
+    assert cpath_other != cpath
+
+    # AEF 64D embedding disk cache hit without calling _ensure_aef_index
+    aef_dir = tmp_path / "aef_chips"
+    aef_dir.mkdir(parents=True, exist_ok=True)
+    aef_path = aef_mod._aef_chip_cache_path(bbox, "EPSG:32632", (16, 16), 2025, cache_dir=aef_dir)
+    raw_emb = np.zeros((64, 16, 16), dtype=np.int8)
+    raw_emb[0, :, :] = 90
+    raw_emb[1, :, :] = -90
+    np.savez_compressed(aef_path, raw_mosaic=raw_emb)
+
+    monkeypatch.setattr(aef_mod, "_ensure_aef_index", lambda: (_ for _ in ()).throw(AssertionError("network called")))
+    emb_res = aef_mod.fetch_foundation_embeddings_for_grid(bbox, "EPSG:32632", (16, 16), preferred_year=2025, cache_dir=aef_dir)
+    assert emb_res is not None
+    emb_arr, valid_arr = emb_res
+    assert emb_arr.shape == (64, 16, 16)
+    assert valid_arr.all()
+
+
+def test_road_share_veto_audit_only_and_enforced_switch(tmp_path: Path, monkeypatch):
+    """Verify >10% road-share veto is audit-only by default and enforces cleanly when NGINDEX_ROAD_SHARE_VETO=1."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from ngindex.ingest.spatial_seeds import fetch_osm_road_geoms
+    from ngindex.ml.detector import evaluate_road_share_veto
+
+    # Write a roads_buffered layer and a residential layer; fetch_osm_road_geoms must return ONLY roads
+    road_poly = box(4.080, 7.980, 4.083, 7.990)  # covers 30% of candidate [4.080..4.090, 7.980..7.990]
+    res_poly = box(4.083, 7.980, 4.090, 7.990)
+    pq.write_table(
+        pa.table({"geometry": [road_poly.wkb], "xmin": [4.080], "ymin": [7.980], "xmax": [4.083], "ymax": [7.990]}),
+        tmp_path / "roads_buffered.parquet",
+    )
+    pq.write_table(
+        pa.table({"geometry": [res_poly.wkb], "xmin": [4.083], "ymin": [7.980], "xmax": [4.090], "ymax": [7.990]}),
+        tmp_path / "residential.parquet",
+    )
+    monkeypatch.setenv("NGINDEX_OSM_EXCLUSION_DIR", str(tmp_path))
+    roads = fetch_osm_road_geoms((4.079, 7.979, 4.091, 7.991))
+    assert len(roads) == 1 and roads[0].equals(road_poly)
+
+    cand_fp = box(4.080, 7.980, 4.090, 7.990)  # 30% road share -> flagged
+    cand_ok = box(4.0825, 7.980, 4.0925, 7.990)  # 5% road share -> not flagged
+
+    # Default (env unset): audit-only (flagged=True, vetoed=False)
+    monkeypatch.delenv("NGINDEX_ROAD_SHARE_VETO", raising=False)
+    frac_fp, flagged_fp, vetoed_fp = evaluate_road_share_veto(cand_fp, roads, threshold=0.10)
+    assert 0.28 <= frac_fp <= 0.32 and flagged_fp is True and vetoed_fp is False
+
+    frac_ok, flagged_ok, vetoed_ok = evaluate_road_share_veto(cand_ok, roads, threshold=0.10)
+    assert 0.04 <= frac_ok <= 0.06 and flagged_ok is False and vetoed_ok is False
+
+    # Switch enabled via env var -> vetoed=True for >10% road share, False for 5%
+    monkeypatch.setenv("NGINDEX_ROAD_SHARE_VETO", "1")
+    _, flagged_on, vetoed_on = evaluate_road_share_veto(cand_fp, roads, threshold=0.10)
+    _, flagged_ok2, vetoed_ok2 = evaluate_road_share_veto(cand_ok, roads, threshold=0.10)
+    assert flagged_on is True and vetoed_on is True
+    assert flagged_ok2 is False and vetoed_ok2 is False
+
+
