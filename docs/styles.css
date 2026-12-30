@@ -199,6 +199,8 @@ html, body {
 }
 .ticker-text {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   padding: 0 12px;
   font-family: "JetBrains Mono", monospace;
@@ -668,6 +670,16 @@ html, body {
   .spec-cell:nth-last-child(-n + 2) { border-bottom: none; }
   .spec-num { font-size: 20px; }
   .hazard-stripes { width: 48px; }
+  .hazard-bar { height: auto; min-height: 26px; }
+  .ticker-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    padding: 4px 8px;
+  }
   .workspace { grid-template-rows: 62vh auto; }
   .map-pane { height: 62vh; }
   .map-index-strip {
