@@ -1,104 +1,109 @@
 {
-  "updated_at_utc": "2026-12-30T15:10:00Z",
-  "total_sites": 341,
-  "confirmed_sites": 281,
-  "multi_source_confirmed_sites": 281,
-  "open_seed_sites": 123,
-  "ai_candidate_leads": 18,
-  "active_sites": 22,
-  "total_area_ha": 3599.64,
-  "total_mco_licenses": 11645,
-  "valid_mco_licenses": 9064,
-  "industrial_priority_licenses": 3785,
-  "revoked_or_expired_licenses": 2581,
-  "licenses_by_type": {
-    "QL": 1058,
-    "EL": 4192,
-    "SSML": 3406,
-    "ML": 408
-  },
-  "sites_by_tier": {
-    "tier_3_multi_source_active": 281,
-    "tier_1_open_satellite_seed": 44,
-    "tier_2_ai_detected": 16
-  },
-  "sites_by_track": {
-    "industrial": 215,
-    "artisanal": 126
-  },
-  "sites_by_match_status": {
-    "title_probable": 7,
-    "candidate_extraction_titles": 153,
-    "revoked_or_expired_match": 3,
-    "exploration_only_in_lga": 1,
-    "unmatched_off_cadastre": 4
-  },
-  "sites_by_spectral_class": {
-    "iron_laterite_cut": 10,
-    "industrial_quarry_pit": 103,
-    "carbonate_or_granite_quarry": 11,
-    "open_seed_site": 44
-  },
-  "top_states": [
-    [
-      "Kogi",
-      25
-    ],
-    [
-      "Kano",
-      11
-    ],
-    [
-      "Kebbi",
-      11
-    ],
-    [
-      "Cross River",
-      11
-    ],
-    [
-      "Ebonyi",
-      9
-    ],
-    [
-      "Edo",
-      7
-    ],
-    [
-      "FCT",
-      7
-    ],
-    [
-      "Yobe",
-      6
-    ],
-    [
-      "Osun",
-      5
-    ],
-    [
-      "Delta",
-      5
-    ],
-    [
-      "Nasarawa",
-      4
-    ],
-    [
-      "Adamawa",
-      4
-    ]
+ "updated_at_utc": "2026-12-30T16:10:00Z",
+ "total_sites": 349,
+ "confirmed_sites": 286,
+ "multi_source_confirmed_sites": 286,
+ "open_seed_sites": 123,
+ "ai_candidate_leads": 18,
+ "active_sites": 22,
+ "total_area_ha": 3599.64,
+ "total_mco_licenses": 11645,
+ "valid_mco_licenses": 9064,
+ "industrial_priority_licenses": 3785,
+ "revoked_or_expired_licenses": 2581,
+ "licenses_by_type": {
+  "QL": 1058,
+  "EL": 4192,
+  "SSML": 3406,
+  "ML": 408
+ },
+ "sites_by_tier": {
+  "tier_3_multi_source_active": 286,
+  "tier_1_open_satellite_seed": 44,
+  "tier_2_ai_detected": 19
+ },
+ "sites_by_track": {
+  "industrial": 223,
+  "artisanal": 126
+ },
+ "sites_by_match_status": {
+  "title_probable": 7,
+  "candidate_extraction_titles": 153,
+  "revoked_or_expired_match": 3,
+  "exploration_only_in_lga": 1,
+  "unmatched_off_cadastre": 4
+ },
+ "sites_by_spectral_class": {
+  "iron_laterite_cut": 10,
+  "industrial_quarry_pit": 103,
+  "carbonate_or_granite_quarry": 11,
+  "open_seed_site": 44
+ },
+ "top_states": [
+  [
+   "Kogi",
+   25
   ],
-  "lgas_total": 774,
-  "lgas_scanned": 85,
-  "model_roc_auc": 0.9707,
-  "model_f1": 0.5412,
-  "verified_nigeria_confirmed": 309,
-  "verified_added": 161,
-  "verified_upgraded_live": 148,
-  "southwest_verified": 92,
-  "osun_belt_candidates": 9,
-  "ewekoro_west_candidates": 3,
-  "ogun_kajola_odedda_granite_added": 18,
-  "ogun_casa_sobiye_added": 5
+  [
+   "Kano",
+   19
+  ],
+  [
+   "Kebbi",
+   11
+  ],
+  [
+   "Cross River",
+   11
+  ],
+  [
+   "Ebonyi",
+   9
+  ],
+  [
+   "Edo",
+   7
+  ],
+  [
+   "FCT",
+   7
+  ],
+  [
+   "Yobe",
+   6
+  ],
+  [
+   "Osun",
+   5
+  ],
+  [
+   "Delta",
+   5
+  ],
+  [
+   "Nasarawa",
+   4
+  ],
+  [
+   "Adamawa",
+   4
+  ]
+ ],
+ "lgas_total": 774,
+ "lgas_scanned": 85,
+ "model_roc_auc": 0.9707,
+ "model_f1": 0.5412,
+ "verified_nigeria_confirmed": 309,
+ "verified_added": 161,
+ "verified_upgraded_live": 148,
+ "southwest_verified": 92,
+ "osun_belt_candidates": 9,
+ "ewekoro_west_candidates": 3,
+ "ogun_kajola_odedda_granite_added": 18,
+ "ogun_casa_sobiye_added": 5,
+ "kano_gano_fanisau_added": 8,
+ "kano_gano_fanisau_verified": 4,
+ "kano_gano_fanisau_candidates": 4,
+ "north_blind_cohort_kano": 3,
+ "north_blind_seed": 20261230
 }
