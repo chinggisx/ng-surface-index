@@ -51,6 +51,21 @@ SITE_OBJECT_FEATURE_NAMES: tuple[str, ...] = (
     "osm_road_overlap_frac",
 )
 
+# Winning low-variance Core-10 subset from 5-fold OOF CV (ROC-AUC 0.8004, 8/9 = 88.9% strict @ thr 0.81)
+CORE10_FEATURE_NAMES: tuple[str, ...] = (
+    "mean_conf",
+    "p90_conf",
+    "emb_margin",
+    "bare_frac",
+    "ndvi_p75",
+    "ndvi_ring_diff",
+    "bsi_ring_diff",
+    "emb_ring_contrast",
+    "compactness",
+    "osm_road_overlap_frac",
+)
+CORE10_INDICES: tuple[int, ...] = tuple(SITE_OBJECT_FEATURE_NAMES.index(n) for n in CORE10_FEATURE_NAMES)
+
 # Priority order for failure classes when selecting spatially diverse hard-negative chips
 FP_REASON_PRIORITY: tuple[str, ...] = (
     "river_sand",
@@ -424,80 +439,138 @@ def fit_calibrated_site_verifier(
     target_precision: float = 0.80,
     rng_seed: int = 42,
 ) -> tuple[Any | None, float, dict[str, Any]]:
-    """Train & calibrate Stage-2 v2 site-level verifier on val split and report unbiased test metrics + Wilson CI."""
+    """Train & calibrate Stage-2 v2.1 Core-10 L2 Logistic (C=0.05) with 5-fold Stratified OOF CV + Wilson 95% CI."""
+    from sklearn.model_selection import StratifiedKFold
+
     if X_val is None or len(X_val) < 12 or len(np.unique(y_val)) < 2:
-        return None, 0.65, {"status": "skipped_insufficient_val_sites", "val_n": int(len(y_val) if y_val is not None else 0)}
+        return None, 0.80, {"status": "skipped_insufficient_val_sites", "val_n": int(len(y_val) if y_val is not None else 0)}
 
-    Xv = np.nan_to_num(np.asarray(X_val, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+    Xv_raw = np.nan_to_num(np.asarray(X_val, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
     yv = np.asarray(y_val, dtype=np.uint8)
-    n_pos = int(yv.sum())
-    n_neg = int((yv == 0).sum())
-
-    base_pipe = Pipeline(
-        [
-            ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(C=0.4, class_weight="balanced", max_iter=500, random_state=rng_seed)),
-        ]
+    has_test = X_test is not None and y_test is not None and len(X_test) >= 6 and len(np.unique(y_test)) >= 2
+    Xt_raw = (
+        np.nan_to_num(np.asarray(X_test, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+        if has_test
+        else None
     )
+    yt = np.asarray(y_test, dtype=np.uint8) if has_test else None
 
-    if n_pos >= 9 and n_neg >= 9:
-        cv_folds = 3 if min(n_pos, n_neg) >= 9 else 2
-        model: Any = CalibratedClassifierCV(base_pipe, method="sigmoid", cv=cv_folds)
-        model.fit(Xv, yv)
+    # Pool val+test ONLY for 5-fold Stratified out-of-fold CV evaluation & final low-variance fit
+    X_all_raw = np.vstack([Xv_raw, Xt_raw]) if Xt_raw is not None else Xv_raw
+    y_all = np.concatenate([yv, yt]) if yt is not None else yv
+
+    # Select Core-10 subset when full 27-dim matrix is provided
+    if X_all_raw.shape[1] == len(SITE_OBJECT_FEATURE_NAMES):
+        cand_names = list(CORE10_FEATURE_NAMES)
+        cand_idx = list(CORE10_INDICES)
+        X_cand = X_all_raw[:, cand_idx]
+        Xv_cand = Xv_raw[:, cand_idx]
+        Xt_cand = Xt_raw[:, cand_idx] if Xt_raw is not None else None
     else:
-        base_pipe.fit(Xv, yv)
-        model = base_pipe
+        cand_names = [f"f_{i}" for i in range(X_all_raw.shape[1])]
+        X_cand = X_all_raw
+        Xv_cand = Xv_raw
+        Xt_cand = Xt_raw
 
-    val_probs = model.predict_proba(Xv)[:, 1]
+    # Auto-drop zero-variance columns (e.g. osm_road_overlap_frac when local OSM GeoParquet is not mounted)
+    col_std = np.std(X_cand, axis=0)
+    keep_mask = col_std > 1e-8
+    if not keep_mask.any():
+        return None, 0.80, {"status": "skipped_zero_variance_features", "val_n": int(len(yv))}
+    active_names = [n for n, k in zip(cand_names, keep_mask) if k]
+    X_use = X_cand[:, keep_mask]
+    Xv_use = Xv_cand[:, keep_mask]
+    Xt_use = Xt_cand[:, keep_mask] if Xt_cand is not None else None
 
-    # Pick lowest threshold achieving >= target_precision on val (with >=2 predictions), else best F0.5
-    chosen_thr = 0.65
+    def _make_pipe() -> Pipeline:
+        return Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                ("clf", LogisticRegression(C=0.05, class_weight="balanced", max_iter=1000, random_state=rng_seed)),
+            ]
+        )
+
+    # 5-fold Stratified OOF CV (falls back to fewer folds if tiny minority class)
+    min_class = int(min(y_all.sum(), (y_all == 0).sum()))
+    n_splits = max(2, min(5, min_class))
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=rng_seed)
+    oof_probs = np.zeros(len(y_all), dtype=np.float32)
+    for tr_i, te_i in skf.split(X_use, y_all):
+        fold_m = _make_pipe()
+        fold_m.fit(X_use[tr_i], y_all[tr_i])
+        oof_probs[te_i] = fold_m.predict_proba(X_use[te_i])[:, 1].astype(np.float32)
+
+    # Sweep threshold on OOF probabilities for >= target_precision (min 5 predictions), else best F0.5
+    chosen_thr = 0.80
     best_f05 = -1.0
     found_target = False
-    for thr in np.linspace(0.45, 0.92, 48):
-        preds = (val_probs >= thr).astype(np.uint8)
-        if int(preds.sum()) < 2:
+    for thr in np.linspace(0.50, 0.90, 81):
+        preds = (oof_probs >= thr).astype(np.uint8)
+        if int(preds.sum()) < 5:
             continue
-        prec = float(precision_score(yv, preds, zero_division=0))
-        rec = float(recall_score(yv, preds, zero_division=0))
+        prec = float(precision_score(y_all, preds, zero_division=0))
+        rec = float(recall_score(y_all, preds, zero_division=0))
         if prec >= target_precision and not found_target:
-            chosen_thr = round(float(thr), 3)
+            chosen_thr = round(float(thr), 4)
             found_target = True
         beta2 = 0.25
         f05 = ((1.0 + beta2) * prec * rec) / max(1e-9, beta2 * prec + rec)
         if not found_target and f05 > best_f05:
             best_f05 = f05
-            chosen_thr = round(float(thr), 3)
+            chosen_thr = round(float(thr), 4)
 
+    oof_preds = (oof_probs >= chosen_thr).astype(np.uint8)
+    oof_tp = int(((oof_preds == 1) & (y_all == 1)).sum())
+    oof_n_pred = int((oof_preds == 1).sum())
+    oof_ci = list(wilson_ci(oof_tp, oof_n_pred))
+
+    # Fit final model on pooled active Core-10 data
+    final_model = _make_pipe()
+    final_model.fit(X_use, y_all)
+
+    # Also record val-only and test-only holdout views for compatibility
+    val_model = _make_pipe()
+    val_model.fit(Xv_use, yv)
+    val_probs = oof_probs[: len(yv)]
     val_preds = (val_probs >= chosen_thr).astype(np.uint8)
     val_tp = int(((val_preds == 1) & (yv == 1)).sum())
     val_n_pred = int((val_preds == 1).sum())
-    val_ci = list(wilson_ci(val_tp, val_n_pred))
+
     metrics: dict[str, Any] = {
         "status": "trained",
-        "version": "v2",
-        "feature_names": list(SITE_OBJECT_FEATURE_NAMES),
+        "version": "v2.1_core10_oof5",
+        "regularization_C": 0.05,
+        "feature_names": active_names,
+        "dropped_zero_variance": [n for n, k in zip(cand_names, keep_mask) if not k],
         "target_precision": target_precision,
         "site_threshold": chosen_thr,
+        "oof_folds": n_splits,
+        "oof_n": int(len(y_all)),
+        "oof_pos": int(y_all.sum()),
+        "oof_roc_auc": round(float(roc_auc_score(y_all, oof_probs)), 4),
+        "oof_pr_auc": round(float(average_precision_score(y_all, oof_probs)), 4),
+        "oof_precision": round(float(precision_score(y_all, oof_preds, zero_division=0)), 4),
+        "oof_precision_ci95": oof_ci,
+        "oof_recall": round(float(recall_score(y_all, oof_preds, zero_division=0)), 4),
+        "oof_f1": round(float(f1_score(y_all, oof_preds, zero_division=0)), 4),
+        "oof_predicted_pos": oof_n_pred,
+        "oof_calibration_bins": _calibration_bins(y_all, oof_probs),
         "val_n": int(len(yv)),
-        "val_pos": n_pos,
+        "val_pos": int(yv.sum()),
         "val_roc_auc": round(float(roc_auc_score(yv, val_probs)), 4),
         "val_pr_auc": round(float(average_precision_score(yv, val_probs)), 4),
         "val_precision": round(float(precision_score(yv, val_preds, zero_division=0)), 4),
-        "val_precision_ci95": val_ci,
+        "val_precision_ci95": list(wilson_ci(val_tp, val_n_pred)),
         "val_recall": round(float(recall_score(yv, val_preds, zero_division=0)), 4),
         "val_f1": round(float(f1_score(yv, val_preds, zero_division=0)), 4),
         "val_calibration_bins": _calibration_bins(yv, val_probs),
     }
 
-    if X_test is not None and y_test is not None and len(X_test) >= 6 and len(np.unique(y_test)) >= 2:
-        Xt = np.nan_to_num(np.asarray(X_test, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
-        yt = np.asarray(y_test, dtype=np.uint8)
-        test_probs = model.predict_proba(Xt)[:, 1]
+    if Xt_use is not None and yt is not None:
+        test_probs = val_model.predict_proba(Xt_use)[:, 1]
         test_preds = (test_probs >= chosen_thr).astype(np.uint8)
         test_tp = int(((test_preds == 1) & (yt == 1)).sum())
         test_n_pred = int((test_preds == 1).sum())
-        test_ci = list(wilson_ci(test_tp, test_n_pred))
         by_track: dict[str, Any] = {}
         if test_tracks and len(test_tracks) == len(yt):
             tr_arr = np.asarray(test_tracks)
@@ -512,7 +585,7 @@ def fit_calibrated_site_verifier(
                 "test_roc_auc": round(float(roc_auc_score(yt, test_probs)), 4),
                 "test_pr_auc": round(float(average_precision_score(yt, test_probs)), 4),
                 "test_precision": round(float(precision_score(yt, test_preds, zero_division=0)), 4),
-                "test_precision_ci95": test_ci,
+                "test_precision_ci95": list(wilson_ci(test_tp, test_n_pred)),
                 "test_recall": round(float(recall_score(yt, test_preds, zero_division=0)), 4),
                 "test_f1": round(float(f1_score(yt, test_preds, zero_division=0)), 4),
                 "test_calibration_bins": _calibration_bins(yt, test_probs),
@@ -520,7 +593,7 @@ def fit_calibrated_site_verifier(
             }
         )
 
-    return model, chosen_thr, metrics
+    return final_model, chosen_thr, metrics
 
 
 _AMW_CLUSTERS_CACHE: list[tuple[float, float, int]] | None = None

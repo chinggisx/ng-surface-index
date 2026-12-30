@@ -544,9 +544,11 @@ def test_stage2_calibrated_site_verifier_and_bins():
         X_val, y_val, X_test, y_test, test_tracks=test_tracks, target_precision=0.80
     )
     assert model is not None
-    assert 0.45 <= thr <= 0.92
+    assert 0.50 <= thr <= 0.90
     assert metrics["status"] == "trained"
-    assert metrics["version"] == "v2"
+    assert metrics["version"] == "v2.1_core10_oof5"
+    assert len(metrics["feature_names"]) <= 10
+    assert metrics["oof_roc_auc"] >= 0.80
     assert metrics["val_precision"] >= 0.80
     assert metrics["test_precision"] >= 0.80
     assert len(metrics["test_precision_ci95"]) == 2

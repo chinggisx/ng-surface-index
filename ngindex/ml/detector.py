@@ -761,7 +761,7 @@ def train_nigeria_detector(
         "audited_fp_coords": audited_fp_coords,
         "site_verifier": site_verifier,
         "site_threshold": site_threshold,
-        "site_object_features": SITE_OBJECT_FEATURE_NAMES,
+        "site_object_features": tuple(site_verifier_metrics.get("feature_names") or SITE_OBJECT_FEATURE_NAMES),
         "metrics": metrics,
     }
     joblib.dump(bundle, MODEL_PATH, compress=3)
@@ -1056,8 +1056,13 @@ def vectorize_detections(
                 in_geology_belt=in_belt,
                 osm_road_overlap_frac=road_overlap_frac,
             )
-            expected_dims = len(bundle.get("site_object_features") or SITE_OBJECT_FEATURE_NAMES)
-            calibrated_conf = float(site_verifier.predict_proba(obj_vec[:expected_dims].reshape(1, -1))[0, 1])
+            feat_names = list(bundle.get("site_object_features") or SITE_OBJECT_FEATURE_NAMES)
+            if all(fn in SITE_OBJECT_FEATURE_NAMES for fn in feat_names):
+                sel_idx = [SITE_OBJECT_FEATURE_NAMES.index(fn) for fn in feat_names]
+                vec_in = obj_vec[sel_idx]
+            else:
+                vec_in = obj_vec[: len(feat_names)]
+            calibrated_conf = float(site_verifier.predict_proba(vec_in.reshape(1, -1))[0, 1])
             if not overlaps_known_seed and calibrated_conf < site_thr:
                 continue
 
