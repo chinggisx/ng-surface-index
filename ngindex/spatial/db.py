@@ -313,7 +313,9 @@ def export_static_shards(
         "holder_witness", "holder_witness_distance_m", "holder_witness_source",
         "holder_witness_strength", "town_nearest", "town_distance_m",
         "town_place_type", "town_source", "belt", "region_tier",
-        "candidate_note", "consolidated_id", "landuse_quarry_area_ha",
+        "candidate_note", "consolidated_id", "eye_audit_2026_12_30", "eye_audit_method",
+        "confidence_raw_provenance_constant", "confidence_basis",
+        "match_confidence_raw", "match_confidence_basis", "mustafa_confirmed", "landuse_quarry_area_ha",
         "landuse_quarry_overlap",
     )
     incoming_features = []
@@ -329,7 +331,7 @@ def export_static_shards(
             "detection_source": s["detection_source"],
             "verification_tier": s["verification_tier"],
             "mine_track": s.get("mine_track", "industrial"),
-            "confidence": s["confidence"],
+            "confidence": s.get("confidence"),
             "activity_score": s["activity_score"],
             "is_active": bool(s["is_active"]),
             "expansion_2021_2026_pct": s.get("expansion_2021_2026_pct", 0.0),
@@ -337,7 +339,7 @@ def export_static_shards(
             "spectral_mineral_class": s.get("spectral_mineral_class", "industrial_quarry_pit"),
             "inferred_commodities": s.get("inferred_commodities", []),
             "license_match_status": s["license_match_status"],
-            "match_confidence": round(float(s.get("match_confidence", 0.0)), 3),
+            "match_confidence": (round(float(s["match_confidence"]), 3) if s.get("match_confidence") is not None else None),
             "match_margin": round(float(s.get("match_margin", 0.0)), 3),
             "match_basis": s.get("match_basis", "none"),
             "candidate_pool_size": int(s.get("candidate_pool_size", 0)),
@@ -358,7 +360,14 @@ def export_static_shards(
             {"type": "Feature", "geometry": _compact_geom(s["geometry"]), "properties": props}
         )
 
-    features = union_features(existing_features, incoming_features)
+    blocked_ids: set[str] = set()
+    audit_path = out_dir / "eye_audit_2026-12-30.json"
+    if audit_path.exists():
+        try:
+            blocked_ids = {r["site_id"] for r in json.loads(audit_path.read_text(encoding="utf-8")).get("removed", [])}
+        except (ValueError, AttributeError, KeyError):
+            blocked_ids = set()
+    features = union_features(existing_features, incoming_features, blocked_ids=blocked_ids)
     assert_never_shrink(len(existing_features), len(features))
     index_rows = [f.get("properties", {}) for f in features]
 

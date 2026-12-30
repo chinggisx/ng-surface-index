@@ -23,3 +23,29 @@ python3 cli/ngindex.py --data-dir docs/data stats
 python3 cli/ngindex.py --data-dir docs/data search --mineral lithium --min-area 2
 python3 cli/ngindex.py --data-dir docs/data near --lat 6.442 --lon 8.002 --km 20
 ```
+
+## Publishing freeze & eye-audit rule (2026-12-30)
+
+Full eye audit of all 353 pointers live at `d551399` (rebased onto
+`a2c9204`, Mustafa labels): 206 clear spoil/bench/haul workings,
+20 water-only/water-centred, 66 farm/settlement/forest, 10 plant/rock,
+51 unclear at the pointer. Published map now keeps 210 (202 workings +
+8 Mustafa-confirmed overrides; north 41 / south 169) and removes 135;
+see `docs/data/eye_audit_2026-12-30.json`.
+
+- **No algorithm/water pointer publishes without an eye check** recording
+  spoil/bench/haul workings at the pointer (`verified_eye=true` +
+  `eye_audit_2026_12_30=workings_spoil_bench_haul...`), enforced by
+  `ngindex.spatial.merge_guard.assert_publishable` in the export path.
+  Removed ids are blocked from resurrection by the sweep.
+- The 30-minute sweep schedule is **disabled** (manual dispatch only,
+  still gated).
+- `confidence`/`match_confidence` were uncalibrated provenance constants
+  (0.95/0.90 by source; title match flat 0.50), not probabilities, and
+  are now hidden (`null`, raw retained). Do not display a % until a
+  calibrated, region-sliced (north lat>=10 / south) precision exists.
+- North/south texture split status: Sobel/Gabor/GLCM texture features
+  exist and Phase2 CPU fused prec@40 was ~41% overall / ~39-42% south
+  (FAIL); the north slice/threshold was never reported and there are no
+  separate north/south production thresholds. HOLD on algorithm
+  publishing until both slices are reported and eye-gated.

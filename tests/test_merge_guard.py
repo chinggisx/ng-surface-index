@@ -19,7 +19,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from ngindex.spatial.merge_guard import (  # noqa: E402
+    PublishGateError,
     ShrinkGuardError,
+    assert_publishable,
     assert_never_shrink,
     union_features,
 )
@@ -43,6 +45,8 @@ def _feat(site_id, lat, lon, tier="tier_3_multi_source_active",
         "is_active": True,
         "spectral_mineral_class": "verified_mine",
         "license_match_status": "candidate_extraction_titles",
+        "verified_eye": True,
+        "eye_audit_2026_12_30": "workings_spoil_bench_haul_seen_at_pointer",
     }
     props.update(extra)
     ring = [
@@ -174,3 +178,27 @@ if __name__ == "__main__":
             fn()
             print(f"ok {name}")
     print("merge guard tests passed")
+
+
+def test_uneyed_algorithm_pointer_cannot_publish():
+    water = _feat("NG-000900", 9.5, 6.5, tier="tier_2_ai_detected",
+                  source="sentinel2_aef_ai_new", verified_eye=False,
+                  eye_audit_2026_12_30="water_only_or_water_centred")
+    try:
+        assert_publishable(water)
+    except PublishGateError:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("uneyed water pointer was publishable")
+    try:
+        union_features(EXISTING, [water])
+    except PublishGateError:
+        pass
+    else:  # pragma: no cover
+        raise AssertionError("sweep added an uneyed pointer")
+
+
+def test_eye_audit_removed_id_never_resurrects():
+    removed = _feat("VER-SITE-02049", 9.5, 6.5)
+    merged = union_features(EXISTING, [removed], blocked_ids={"VER-SITE-02049"})
+    assert "VER-SITE-02049" not in {f["properties"]["site_id"] for f in merged}

@@ -145,12 +145,36 @@ def is_duplicate(
     return _geometry_overlap_frac(incoming, existing) > overlap_dedupe_frac
 
 
+class PublishGateError(RuntimeError):
+    """Raised when an uneyed algorithm/water pointer tries to publish."""
+
+
+WORKINGS_EYE_AUDIT_PREFIXES = ("workings_spoil_bench_haul", "mustafa_confirmed")
+
+
+def assert_publishable(feature: dict[str, Any]) -> None:
+    """Freeze rule (2026-12-30): no algorithm pointer publishes without
+    an eye check recording spoil/bench/haul workings at the pointer.
+    Water/pond/lake signature alone, farm, plant/rock and unclear
+    pointers are blocked, however high the model score."""
+    props = feature.get("properties") or {}
+    audit = str(props.get("eye_audit_2026_12_30") or props.get("eye_audit") or "")
+    if props.get("verified_eye") is not True or not audit.startswith(WORKINGS_EYE_AUDIT_PREFIXES):
+        raise PublishGateError(
+            f"refusing to publish {props.get('site_id')}: no eye-verified "
+            "spoil/bench/haul workings recorded (publishing frozen for "
+            "uneyed algorithm/water pointers)"
+        )
+
+
 def union_features(
     existing_features: list[dict[str, Any]],
     incoming_features: list[dict[str, Any]],
     *,
     centroid_dedupe_m: float = CENTROID_DEDUPE_M,
     overlap_dedupe_frac: float = OVERLAP_DEDUPE_FRAC,
+    blocked_ids: set[str] | None = None,
+    require_eye_verified_new: bool = True,
 ) -> list[dict[str, Any]]:
     """Union by id/coords/geometry; existing features preserved verbatim.
 
@@ -165,7 +189,10 @@ def union_features(
         for f in merged
         if (f.get("properties") or {}).get("site_id")
     }
+    blocked = blocked_ids or set()
     for feat in incoming_features:
+        if (feat.get("properties") or {}).get("site_id") in blocked:
+            continue  # eye-audit removed: never resurrect via sweep
         if any(
             is_duplicate(
                 feat,
@@ -176,6 +203,8 @@ def union_features(
             for kept in merged
         ):
             continue
+        if require_eye_verified_new:
+            assert_publishable(feat)
         new_feat = copy.deepcopy(feat)
         props = new_feat.setdefault("properties", {})
         site_id = props.get("site_id")

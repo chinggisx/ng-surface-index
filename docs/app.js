@@ -61,9 +61,9 @@
 
   const TIER_SHORT = {
     tier_4_field_verified: ["VERIFIED", "emerald"],
-    tier_3_multi_source_active: ["CONFIRMED+AI", "emerald"],
-    tier_1_open_satellite_seed: ["OPEN SEED", "teal"],
-    tier_2_ai_detected: ["CANDIDATE · UNVERIFIED", "amber"],
+    tier_3_multi_source_active: ["EYE-AUDITED WORKINGS", "emerald"],
+    tier_1_open_satellite_seed: ["OPEN SEED · EYE-AUDITED", "teal"],
+    tier_2_ai_detected: ["CANDIDATE · WORKINGS SEEN", "amber"],
   };
 
   const MATCH_SHORT = {
@@ -361,7 +361,7 @@
           <span class="row-id">${esc(p.site_id)} · ${esc(p.lga || "—")}, ${esc(p.state || "—")}</span>
           <span class="row-metric">${Number(p.area_ha).toFixed(1)}HA</span>
         </div>
-        <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · CONF ${Math.round((p.confidence || 0) * 100)}% · P${Math.round(p.priority_score || 0)}</div>
+        <div class="row-sub">${p.centroid_lat.toFixed(4)}, ${p.centroid_lon.toFixed(4)} · EYE-AUDITED · P${Math.round(p.priority_score || 0)}</div>
         <div class="row-tags">
           <span class="row-tag">${trackLbl}</span>
           <span class="row-tag ${tCls}">${esc(tLbl)}</span>
@@ -633,13 +633,13 @@
       tier === "tier_4_field_verified"
         ? "FIELD VERIFIED"
         : tier === "tier_3_multi_source_active"
-          ? "ACTIVE (AI + SEED)"
+          ? "EYE-AUDITED WORKINGS (SPOIL/BENCH/HAUL)"
           : tier === "tier_2_ai_detected"
             ? "UNVERIFIED CANDIDATE"
             : p.is_active
               ? "ACTIVE (AUDITED SEED)"
               : "ARCHIVAL SEED (UNAUDITED)";
-    const matchConfPct = Math.round((p.match_confidence || 0) * 100);
+    const matchConfPct = p.match_confidence == null ? null : Math.round(p.match_confidence * 100);
     const matchBasis = (p.match_basis || "lga_attribute_rank").replaceAll("_", " ").toUpperCase();
     const poolSize = Number(p.candidate_pool_size || 0);
     const cuCount = Number(p.cu_count_est || 0);
@@ -674,8 +674,8 @@
       <div class="sheet-grid">
         <div><span class="micro-label">AREA / CU EST</span><strong>${Number(p.area_ha).toFixed(2)} HA (${cuCount} CU)</strong></div>
         <div><span class="micro-label">PRIORITY</span><strong>${Math.round(p.priority_score || 0)} / 100</strong></div>
-        <div><span class="micro-label">PIT SCORE</span><strong>${Math.round((p.confidence || 0) * 100)}%</strong></div>
-        <div><span class="micro-label">TITLE MATCH CONF</span><strong>${matchConfPct}% (${poolSize} IN LGA)</strong></div>
+        <div><span class="micro-label">EYE AUDIT</span><strong>${p.verified_eye ? "WORKINGS SEEN" : "UNVERIFIED"}</strong></div>
+        <div><span class="micro-label">CANDIDATE TITLES</span><strong>${poolSize} IN LGA (NOT GEOMETRY-VERIFIED)</strong></div>
         <div><span class="micro-label">21→26 CLEARED</span><strong>${Number(p.expansion_2021_2026_pct || 0).toFixed(1)}%</strong></div>
         <div><span class="micro-label">LAST PASS</span><strong>${esc(p.last_observed || "—")}</strong></div>
       </div>

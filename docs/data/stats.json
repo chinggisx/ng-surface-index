@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T17:22:02Z",
- "total_sites": 345,
- "confirmed_sites": 270,
- "multi_source_confirmed_sites": 270,
- "open_seed_sites": 43,
- "ai_candidate_leads": 32,
- "active_sites": 195,
- "total_area_ha": 3425.79,
+ "updated_at_utc": "2026-12-30T17:30:00Z",
+ "total_sites": 210,
+ "confirmed_sites": 172,
+ "multi_source_confirmed_sites": 172,
+ "open_seed_sites": 25,
+ "ai_candidate_leads": 13,
+ "active_sites": 125,
+ "total_area_ha": 2093.34,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,78 +18,76 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 270,
-  "tier_1_open_satellite_seed": 43,
-  "tier_2_ai_detected": 32
+  "tier_3_multi_source_active": 172,
+  "tier_1_open_satellite_seed": 25,
+  "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 223,
-  "artisanal": 122
+  "industrial": 148,
+  "artisanal": 62
  },
  "sites_by_match_status": {
-  "candidate_extraction_titles": 309,
-  "title_probable": 7,
+  "candidate_extraction_titles": 195,
+  "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "exploration_only_in_lga": 1,
-  "unmatched_off_cadastre": 25
+  "unmatched_off_cadastre": 7
  },
  "sites_by_spectral_class": {
-  "verified_mine": 141,
-  "iron_laterite_cut": 10,
-  "industrial_quarry_pit": 117,
-  "carbonate_or_granite_quarry": 15,
-  "open_seed_site": 44,
-  "artisanal_alluvial_candidate": 9,
-  "artisanal_workings_candidate": 9
+  "verified_mine": 84,
+  "iron_laterite_cut": 7,
+  "industrial_quarry_pit": 80,
+  "carbonate_or_granite_quarry": 11,
+  "open_seed_site": 23,
+  "artisanal_alluvial_candidate": 5
  },
  "top_states": [
   [
    "Osun",
-   53
-  ],
-  [
-   "Ogun",
-   34
-  ],
-  [
-   "Kano",
-   31
-  ],
-  [
-   "Kogi",
-   28
-  ],
-  [
-   "Unknown",
    25
   ],
   [
-   "Cross River",
+   "Ogun",
+   21
+  ],
+  [
+   "Kano",
+   21
+  ],
+  [
+   "Unknown",
+   19
+  ],
+  [
+   "Kogi",
    18
   ],
   [
-   "Nasarawa",
-   16
-  ],
-  [
-   "Edo",
-   14
-  ],
-  [
-   "Ebonyi",
-   11
+   "Cross River",
+   17
   ],
   [
    "Plateau",
    11
   ],
   [
-   "Kebbi",
-   11
+   "Edo",
+   10
+  ],
+  [
+   "Ebonyi",
+   7
   ],
   [
    "FCT",
-   9
+   7
+  ],
+  [
+   "Kebbi",
+   6
+  ],
+  [
+   "Oyo",
+   5
   ]
  ],
  "lgas_total": 774,
@@ -130,7 +128,7 @@
  "sweep_overwrite_commit": "da4f1bd",
  "sweep_overwrite_sites_lost": 18,
  "merged_union_total": 371,
- "merge_guard": "union_by_id_coords_geometry_never_shrink_except_documented_water_farm_removals_plateau_2026-12-30",
+ "merge_guard": "union_by_id_coords_geometry_never_shrink_except_documented_eye_audit_removals_2026-12-30; no_uneyed_algorithm_picks; removed_ids_blocked",
  "plateau_water_farm_audit_2026_12_30": {
   "audited": 36,
   "kept": 17,
@@ -202,5 +200,34 @@
   ],
   "queue_file": "docs/data/mustafa_active_learning_labels_2026-12-30.json",
   "split_rule": "Mustafa-seen examples train/dev only, never blind holdout"
+ },
+ "publishing_frozen": true,
+ "eye_audit_2026_12_30": {
+  "base_total": 345,
+  "kept_published": 210,
+  "removed_now": 135,
+  "kept_by_region": {
+   "south<10": 169,
+   "north>=10": 41
+  },
+  "removed_by_region": {
+   "south_lat_lt_10": 104,
+   "north_lat_gte_10": 31
+  },
+  "removed_by_class": {
+   "W": 19,
+   "P": 8,
+   "F": 62,
+   "U": 46
+  },
+  "kept_by_tier": {
+   "tier_3_multi_source_active": 172,
+   "tier_1_open_satellite_seed": 25,
+   "tier_2_ai_detected": 13
+  },
+  "mustafa_confirmed_kept": 22,
+  "base_audited_total": 353,
+  "audit_file": "docs/data/eye_audit_2026-12-30.json",
+  "confidence_hidden_uncalibrated": true
  }
 }
