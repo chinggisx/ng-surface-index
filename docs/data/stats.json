@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T18:10:00Z",
+ "updated_at_utc": "2026-12-30T18:06:56Z",
  "total_sites": 220,
  "confirmed_sites": 182,
  "multi_source_confirmed_sites": 182,
  "open_seed_sites": 25,
  "ai_candidate_leads": 13,
- "active_sites": 134,
- "total_area_ha": 2155.24,
+ "active_sites": 133,
+ "total_area_ha": 2161.58,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -33,9 +33,9 @@
   "unmatched_off_cadastre": 17
  },
  "sites_by_spectral_class": {
-  "verified_mine": 84,
+  "verified_mine": 83,
   "iron_laterite_cut": 7,
-  "industrial_quarry_pit": 90,
+  "industrial_quarry_pit": 91,
   "carbonate_or_granite_quarry": 11,
   "open_seed_site": 23,
   "artisanal_alluvial_candidate": 5
@@ -74,15 +74,15 @@
    11
   ],
   [
+   "Ondo",
+   7
+  ],
+  [
    "Ebonyi",
    7
   ],
   [
    "FCT",
-   7
-  ],
-  [
-   "Ondo",
    7
   ],
   [
@@ -162,7 +162,7 @@
   "queue": "paired hard positive + hard negative, same scene, keep pair in same blind/training split (no split leakage)",
   "audit_file": "docs/data/plateau_paired_fix_2026-12-30.json"
  },
- "mustafa_confirmed_sites": 22,
+ "mustafa_confirmed_sites": 45,
  "mustafa_active_learning_labels_2026_12_30": {
   "source_file": "ng_s01_active_learning_labels_83_ndf4.json",
   "base_commit": "d55139988fa0593240ed052b4c451d6f10ab3995",
@@ -281,5 +281,30 @@
   "holder_cgc": "reported_pending_legal_corroboration",
   "component": "pit_with_plant_pond_components",
   "audit_file": "docs/data/adamawa_cgc_2026-12-30.json"
+ },
+ "mustafa_active_learning_labels_2026_12_30_batch2": {
+  "source_file": "ng_s01_active_learning_labels__1__90_qfys.json",
+  "base_commit": "c1830fa6544e6bb9fc5767c65e75cccb7c32d84f",
+  "base_total_sites": 220,
+  "labels_total_cumulative": 59,
+  "confirmed_cumulative": 45,
+  "rejected_cumulative": 14,
+  "delta_vs_first_35": 24,
+  "delta_confirmed": 23,
+  "delta_rejected": 1,
+  "delta_rejected_ids": [
+   "VER-SITE-00424"
+  ],
+  "restored_mustafa_override_eye_audit_W": [
+   "NG-000118"
+  ],
+  "removed_from_map_now": [
+   "VER-SITE-00424"
+  ],
+  "total_after": 220,
+  "hard_positive_queue_cumulative": 45,
+  "hard_negative_queue_cumulative": 14,
+  "queue_file": "docs/data/mustafa_active_learning_labels_2026-12-30.json",
+  "split_rule": "Mustafa-seen examples train/dev only, never blind holdout"
  }
 }
