@@ -1,0 +1,123 @@
+{
+ "audit": "edo_iguoshodin_eye_sweep_2026-12-30",
+ "base_commit": "40f1c7b36efa2c5be7c642a6e0943ec742e6889d",
+ "base_live_total": 210,
+ "stale_screenshot_total_ignored": 345,
+ "pin": {
+  "lat": 6.448639,
+  "lon": 5.52308,
+  "place": "Iguoshodin Nebudin, Edo",
+  "captured_as": "VER-SITE-01093",
+  "distance_m": 50,
+  "verdict": "already_captured_not_republished"
+ },
+ "method": "Esri World Imagery z15 5km-radius sweep + z16/z17 eye-check 2026-12-30 around Mustafa pin 6.448639,5.523080 Iguoshodin Nebudin, Edo; deduped against live frozen 210 @40f1c7b (not stale 345 screenshot); publish only spoil/bench/haul workings seen at pointer per merge_guard.assert_publishable; candidate only if workings seen. South rule (lat<10): pale laterite/sand colour, Sobel/Gabor/GLCM texture or DEM depth alone never publishes and no south texture/depth threshold exists yet (Phase2 south prec@40 ~39-42% FAIL); eye workings required, blind split excluded from training.",
+ "sweep": "Esri World Imagery z15 mosaic 5km radius red/pale cluster scan, z16 overview, z17 crops eye-checked for spoil/bench/haul at pointer; Google screenshot pale neighbours north/east/southwest cross-checked, Esri is publish evidence.",
+ "added_verified": [
+  {
+   "site_id": "EDO-IGUOSHODIN-01",
+   "direction": "NW",
+   "centroid_lat": 6.453826,
+   "centroid_lon": 5.519122,
+   "area_ha_approx": 2.4,
+   "dist_pin_m": 724,
+   "south_split": "blind_holdout",
+   "note": "Terraced pale/red pit, spoil benches, haul tracks north/east; clear workings at pointer."
+  },
+  {
+   "site_id": "EDO-IGUOSHODIN-02",
+   "direction": "N",
+   "centroid_lat": 6.453091,
+   "centroid_lon": 5.526182,
+   "area_ha_approx": 3.2,
+   "dist_pin_m": 602,
+   "south_split": "training",
+   "note": "Pale benched pit, spoil apron south, haul road east; clear workings at pointer."
+  },
+  {
+   "site_id": "EDO-IGUOSHODIN-03",
+   "direction": "W/SW",
+   "centroid_lat": 6.448609,
+   "centroid_lon": 5.518893,
+   "area_ha_approx": 4.5,
+   "dist_pin_m": 463,
+   "south_split": "training",
+   "note": "Benched spoil pit west of pin, haul track south; clear workings at pointer (Google pale SW neighbour)."
+  },
+  {
+   "site_id": "EDO-IGUOSHODIN-04",
+   "direction": "E/SE",
+   "centroid_lat": 6.444467,
+   "centroid_lon": 5.530492,
+   "area_ha_approx": 16.3,
+   "dist_pin_m": 941,
+   "south_split": "blind_holdout",
+   "note": "Large multi-bench pit complex incl. south lobe, haul roads, spoil, sump ponds; clear workings at pointer."
+  },
+  {
+   "site_id": "EDO-IGUOSHODIN-05",
+   "direction": "S/SE",
+   "centroid_lat": 6.441795,
+   "centroid_lon": 5.527251,
+   "area_ha_approx": 2.0,
+   "dist_pin_m": 890,
+   "south_split": "training",
+   "note": "Elongated spoil/bench pit south, haul road west/south, north lobe partly cloud-covered on Esri; clear workings at south pointer."
+  }
+ ],
+ "added_candidates": [],
+ "candidate_rule": "Candidate tier only where workings are seen; pale colour alone is held, never candidate. All five published neighbours had clear workings, so verified, candidate count 0.",
+ "held": [
+  {
+   "label": "ENE branching red clearing",
+   "centroid_lat": 6.448801,
+   "centroid_lon": 5.529054,
+   "verdict": "held_not_published",
+   "reason": "Flat branching clearing, trees standing, no bench/spoil/haul texture at pointer; pale/red colour alone fails guard."
+  },
+  {
+   "label": "N river red patch 4.2km",
+   "centroid_lat": 6.485924,
+   "centroid_lon": 5.522004,
+   "verdict": "held_not_published",
+   "reason": "Farm/forest clearing, no workings."
+  },
+  {
+   "label": "E red patch 2.65km",
+   "centroid_lat": 6.448895,
+   "centroid_lon": 5.547042,
+   "verdict": "held_not_published",
+   "reason": "Road/settlement plots, no workings."
+  },
+  {
+   "label": "NE red patch 4.6km",
+   "centroid_lat": 6.489132,
+   "centroid_lon": 5.53096,
+   "verdict": "held_not_published",
+   "reason": "Farm clearing, no workings."
+  }
+ ],
+ "counts": {
+  "captured_already": 1,
+  "new_verified": 5,
+  "new_candidates": 0,
+  "held_named": 4,
+  "new_total": 215
+ },
+ "south_depth_texture_rule": "South (lat<10): pale laterite/sand colour, texture (Sobel/Gabor/GLCM) or DEM depth/relief alone never publishes; no separate south texture/depth production threshold exists (Phase2 CPU south prec@40 ~39-42%, FAIL, HOLD on algorithm publishing). Publish requires eye-seen spoil/bench/haul workings at the pointer via merge_guard.assert_publishable. Report depth/texture south-sliced before any threshold; blind_holdout sites excluded from training/tuning.",
+ "split": {
+  "seed": 20261230,
+  "method": "sort site_ids by sha256('20261230:'+site_id), lowest 2 blind_holdout, rest training",
+  "blind_holdout": [
+   "EDO-IGUOSHODIN-01",
+   "EDO-IGUOSHODIN-04"
+  ],
+  "training": [
+   "EDO-IGUOSHODIN-02",
+   "EDO-IGUOSHODIN-03",
+   "EDO-IGUOSHODIN-05"
+  ]
+ },
+ "panel": "~/workspace/your_files/sprnt-one/edo-iguoshodin-2026-12-30.jpg",
+ "holder_title": "none asserted; unmatched_off_cadastre, commodity not inferred from pale colour"
+}

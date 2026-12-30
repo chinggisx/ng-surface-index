@@ -49,3 +49,21 @@ see `docs/data/eye_audit_2026-12-30.json`.
   (FAIL); the north slice/threshold was never reported and there are no
   separate north/south production thresholds. HOLD on algorithm
   publishing until both slices are reported and eye-gated.
+
+## Edo Iguoshodin Nebudin sweep (2026-12-30)
+
+Mustafa pin 6.448639,5.523080 was already captured as VER-SITE-01093
+(50 m) in the frozen live 210 at `40f1c7b` (the 345 in his screenshot
+is the pre-freeze total). Esri z15 5 km sweep + z16/z17 eye-check of the
+pale north/east/south-west neighbours added 5 verified workings
+(EDO-IGUOSHODIN-01..05, spoil/bench/haul seen at pointer), 0 candidates
+(candidate only where workings are seen; pale colour alone is held),
+and held the ENE branching red clearing (no bench/spoil/haul) plus
+farm/road red patches at 2.65-4.6 km. New total 215. South split
+(seed 20261230): blind_holdout 01/04, training 02/03/05; blind sites
+must not train/tune. South depth/texture rule: pale colour, texture
+or DEM depth alone never publishes in the south and no south
+texture/depth threshold exists yet (Phase2 south prec@40 ~39-42%,
+FAIL); eye workings via the merge guard are required. See
+`docs/data/edo_iguoshodin_2026-12-30.json`. No holder/title/commodity
+asserted.
