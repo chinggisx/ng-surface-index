@@ -38,14 +38,23 @@ def _load_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _load_existing_ai_features() -> list[dict[str, Any]]:
+def _load_existing_features() -> list[dict[str, Any]]:
+    """Every published site, all tiers.
+
+    Filtering to tier_2/3/4 here (the old behaviour) dropped tier_1 seeds
+    and, combined with reconcile renumbering/rewriting and a wholesale
+    export, let the 30-minute sweep overwrite manually published
+    verified/north/internal-visual-audit pointers (361 -> 352 on
+    2026-12-30).  ``export_static_shards`` now unions against the
+    published file and refuses to shrink the total; loading all tiers
+    keeps the reconcile pool consistent with what is live.
+    """
     sites_gj = _load_json(DOCS_DATA_DIR / "sites.geojson", {"features": []})
-    out = []
-    for f in sites_gj.get("features", []):
-        tier = f.get("properties", {}).get("verification_tier", "")
-        if tier in {"tier_2_ai_detected", "tier_3_multi_source_active", "tier_4_field_verified"}:
-            out.append(f)
-    return out
+    return list(sites_gj.get("features", []))
+
+
+# Backwards-compatible alias.
+_load_existing_ai_features = _load_existing_features
 
 
 def _build_mineral_belt_aois(
@@ -304,7 +313,7 @@ def cmd_update_batch(batch_size: int = 12, state_filter: str = "") -> dict[str, 
         if s.get("status") == "scanned"
     }
 
-    existing_ai = _load_existing_ai_features()
+    existing_ai = _load_existing_features()
     sites = reconcile_spatial_index(
         seed_features=seed_features,
         ai_detections=new_dets,

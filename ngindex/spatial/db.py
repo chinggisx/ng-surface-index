@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from ngindex.config import DOCS_DATA_DIR, SQLITE_PATH, ensure_dirs
+from ngindex.spatial.merge_guard import assert_never_shrink, union_features
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS mco_licenses (
@@ -277,12 +278,45 @@ def export_static_shards(
     model_metrics: dict[str, Any] | None = None,
     out_dir: Path = DOCS_DATA_DIR,
 ) -> dict[str, Any]:
-    """Write compact static JSON and GeoJSON shards with 5-decimal coordinate rounding."""
+    """Write compact static JSON and GeoJSON shards with 5-decimal coordinate rounding.
+
+    Publishing is a union, never a replacement: sites already in
+    ``out_dir/sites.geojson`` (verified / north / internal-visual-audit
+    pointers published by hand) are preserved verbatim and incoming
+    records are added only when they are not duplicates by id, centroid
+    or geometry overlap.  The published total can never shrink; see
+    ``ngindex.spatial.merge_guard``.
+    """
     ensure_dirs()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    features = []
-    index_rows = []
+    existing_features: list[dict[str, Any]] = []
+    sites_path = out_dir / "sites.geojson"
+    if sites_path.exists():
+        try:
+            existing_features = json.loads(sites_path.read_text(encoding="utf-8")).get("features", [])
+        except (ValueError, AttributeError):
+            existing_features = []
+    existing_stats: dict[str, Any] = {}
+    stats_path = out_dir / "stats.json"
+    if stats_path.exists():
+        try:
+            existing_stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        except ValueError:
+            existing_stats = {}
+
+    # Provenance fields carried by manually published pointers; pass them
+    # through instead of stripping them with the property whitelist.
+    passthrough = (
+        "verified_eye", "component_class", "component_note", "track_basis",
+        "north_split", "north_split_seed", "blind_split", "split_seed",
+        "holder_witness", "holder_witness_distance_m", "holder_witness_source",
+        "holder_witness_strength", "town_nearest", "town_distance_m",
+        "town_place_type", "town_source", "belt", "region_tier",
+        "candidate_note", "consolidated_id", "landuse_quarry_area_ha",
+        "landuse_quarry_overlap",
+    )
+    incoming_features = []
     for s in sites:
         props = {
             "site_id": s["site_id"],
@@ -317,10 +351,18 @@ def export_static_shards(
             "last_observed": s.get("last_observed") or "",
             "scene_id": s.get("scene_id", ""),
         }
-        features.append({"type": "Feature", "geometry": _compact_geom(s["geometry"]), "properties": props})
-        index_rows.append(props)
+        for key in passthrough:
+            if s.get(key) is not None:
+                props[key] = s[key]
+        incoming_features.append(
+            {"type": "Feature", "geometry": _compact_geom(s["geometry"]), "properties": props}
+        )
 
-    (out_dir / "sites.geojson").write_text(
+    features = union_features(existing_features, incoming_features)
+    assert_never_shrink(len(existing_features), len(features))
+    index_rows = [f.get("properties", {}) for f in features]
+
+    sites_path.write_text(
         json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")),
         encoding="utf-8",
     )
@@ -346,24 +388,30 @@ def export_static_shards(
         }
         for r in licenses
     ]
-    (out_dir / "licenses_registry.json").write_text(
-        json.dumps(lic_compact, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    # Never blank out the cadastre/queue shards on an empty ingest.
+    if licenses or not (out_dir / "licenses_registry.json").exists():
+        (out_dir / "licenses_registry.json").write_text(
+            json.dumps(lic_compact, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    if queue_rows or not (out_dir / "lga_priority_queue.json").exists():
+        (out_dir / "lga_priority_queue.json").write_text(
+            json.dumps(queue_rows, separators=(",", ":")),
+            encoding="utf-8",
+        )
 
-    (out_dir / "lga_priority_queue.json").write_text(
-        json.dumps(queue_rows, separators=(",", ":")),
-        encoding="utf-8",
-    )
-
+    # Stats describe the merged published map, not just this run's input.
+    merged_props = index_rows
     tier_counts: dict[str, int] = {}
     match_counts: dict[str, int] = {}
     state_counts: dict[str, int] = {}
     class_counts: dict[str, int] = {}
-    for s in sites:
-        tier_counts[s["verification_tier"]] = tier_counts.get(s["verification_tier"], 0) + 1
-        match_counts[s["license_match_status"]] = match_counts.get(s["license_match_status"], 0) + 1
-        st = s["state"] or "Unknown"
+    for s in merged_props:
+        tier = s.get("verification_tier", "unknown")
+        tier_counts[tier] = tier_counts.get(tier, 0) + 1
+        match = s.get("license_match_status", "unknown")
+        match_counts[match] = match_counts.get(match, 0) + 1
+        st = s.get("state") or "Unknown"
         state_counts[st] = state_counts.get(st, 0) + 1
         sc = s.get("spectral_mineral_class", "unknown")
         class_counts[sc] = class_counts.get(sc, 0) + 1
@@ -376,40 +424,53 @@ def export_static_shards(
     if model_metrics is None and (out_dir / "model_metrics.json").exists():
         model_metrics = json.loads((out_dir / "model_metrics.json").read_text(encoding="utf-8"))
 
-    stats = {
-        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "total_sites": len(sites),
-        "confirmed_sites": sum(
-            1
-            for s in sites
-            if s["verification_tier"] in {"tier_3_multi_source_active", "tier_4_field_verified"}
-        ),
-        "multi_source_confirmed_sites": sum(
-            1
-            for s in sites
-            if s["verification_tier"] in {"tier_3_multi_source_active", "tier_4_field_verified"}
-        ),
-        "open_seed_sites": tier_counts.get("tier_1_open_satellite_seed", 0),
-        "ai_candidate_leads": tier_counts.get("tier_2_ai_detected", 0),
-        "active_sites": sum(1 for s in sites if s["is_active"]),
-        "total_area_ha": round(sum(float(s["area_ha"]) for s in sites), 2),
-        "total_mco_licenses": len(licenses),
-        "valid_mco_licenses": len(valid_lic),
-        "industrial_priority_licenses": sum(1 for r in valid_lic if r.get("is_industrial_priority")),
-        "revoked_or_expired_licenses": sum(1 for r in licenses if r["status"] != "valid"),
-        "licenses_by_type": lic_by_type,
-        "sites_by_tier": tier_counts,
-        "sites_by_track": {
-            "industrial": sum(1 for s in sites if s.get("mine_track", "industrial") == "industrial"),
-            "artisanal": sum(1 for s in sites if s.get("mine_track") == "artisanal"),
-        },
-        "sites_by_match_status": match_counts,
-        "sites_by_spectral_class": class_counts,
-        "top_states": sorted(state_counts.items(), key=lambda kv: -kv[1])[:12],
-        "lgas_total": len(queue_rows),
-        "lgas_scanned": sum(1 for q in queue_rows if q.get("scan_status") == "scanned"),
-        "model_roc_auc": model_metrics.get("roc_auc") if model_metrics else None,
-        "model_f1": model_metrics.get("f1") if model_metrics else None,
-    }
-    (out_dir / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    confirmed = sum(
+        1
+        for s in merged_props
+        if s.get("verification_tier") in {"tier_3_multi_source_active", "tier_4_field_verified"}
+    )
+    # Preserve custom counters from manual publishes (north blind cohorts,
+    # internal-visual-audit splits, ...) instead of wiping them each sweep.
+    stats = dict(existing_stats)
+    stats.update(
+        {
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "total_sites": len(features),
+            "confirmed_sites": confirmed,
+            "multi_source_confirmed_sites": confirmed,
+            "open_seed_sites": tier_counts.get("tier_1_open_satellite_seed", 0),
+            "ai_candidate_leads": tier_counts.get("tier_2_ai_detected", 0),
+            "active_sites": sum(1 for s in merged_props if s.get("is_active")),
+            "total_area_ha": round(sum(float(s.get("area_ha") or 0) for s in merged_props), 2),
+            "sites_by_tier": tier_counts,
+            "sites_by_track": {
+                "industrial": sum(1 for s in merged_props if s.get("mine_track", "industrial") == "industrial"),
+                "artisanal": sum(1 for s in merged_props if s.get("mine_track") == "artisanal"),
+            },
+            "sites_by_match_status": match_counts,
+            "sites_by_spectral_class": class_counts,
+            "top_states": sorted(state_counts.items(), key=lambda kv: -kv[1])[:12],
+            "model_roc_auc": model_metrics.get("roc_auc") if model_metrics else existing_stats.get("model_roc_auc"),
+            "model_f1": model_metrics.get("f1") if model_metrics else existing_stats.get("model_f1"),
+        }
+    )
+    if licenses:
+        stats.update(
+            {
+                "total_mco_licenses": len(licenses),
+                "valid_mco_licenses": len(valid_lic),
+                "industrial_priority_licenses": sum(1 for r in valid_lic if r.get("is_industrial_priority")),
+                "revoked_or_expired_licenses": sum(1 for r in licenses if r["status"] != "valid"),
+                "licenses_by_type": lic_by_type,
+            }
+        )
+    if queue_rows:
+        stats.update(
+            {
+                "lgas_total": len(queue_rows),
+                "lgas_scanned": sum(1 for q in queue_rows if q.get("scan_status") == "scanned"),
+            }
+        )
+    assert_never_shrink(len(existing_features), stats["total_sites"])
+    stats_path.write_text(json.dumps(stats, indent=2), encoding="utf-8")
     return stats

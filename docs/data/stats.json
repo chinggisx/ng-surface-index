@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T16:34:06Z",
- "total_sites": 362,
- "confirmed_sites": 88,
- "multi_source_confirmed_sites": 88,
- "open_seed_sites": 36,
- "ai_candidate_leads": 238,
- "active_sites": 216,
- "total_area_ha": 4148.41,
+ "updated_at_utc": "2026-12-30T16:37:43Z",
+ "total_sites": 371,
+ "confirmed_sites": 294,
+ "multi_source_confirmed_sites": 294,
+ "open_seed_sites": 44,
+ "ai_candidate_leads": 33,
+ "active_sites": 217,
+ "total_area_ha": 3813.64,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,27 +18,27 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 88,
-  "tier_1_open_satellite_seed": 36,
-  "tier_2_ai_detected": 238
+  "tier_3_multi_source_active": 294,
+  "tier_1_open_satellite_seed": 44,
+  "tier_2_ai_detected": 33
  },
  "sites_by_track": {
-  "industrial": 177,
-  "artisanal": 185
+  "industrial": 238,
+  "artisanal": 133
  },
  "sites_by_match_status": {
-  "title_probable": 10,
-  "candidate_extraction_titles": 332,
+  "candidate_extraction_titles": 334,
+  "title_probable": 7,
   "revoked_or_expired_match": 3,
   "exploration_only_in_lga": 1,
-  "unmatched_off_cadastre": 16
+  "unmatched_off_cadastre": 26
  },
  "sites_by_spectral_class": {
+  "verified_mine": 163,
   "iron_laterite_cut": 10,
-  "industrial_quarry_pit": 117,
+  "industrial_quarry_pit": 120,
   "carbonate_or_granite_quarry": 15,
-  "verified_mine": 162,
-  "open_seed_site": 39,
+  "open_seed_site": 44,
   "artisanal_alluvial_candidate": 9,
   "artisanal_workings_candidate": 10
  },
@@ -61,7 +61,7 @@
   ],
   [
    "Kogi",
-   27
+   30
   ],
   [
    "Unknown",
@@ -69,7 +69,7 @@
   ],
   [
    "Cross River",
-   17
+   18
   ],
   [
    "Nasarawa",
@@ -84,22 +84,51 @@
    11
   ],
   [
-   "FCT",
-   9
+   "Kebbi",
+   11
   ],
   [
-   "Kebbi",
-   8
+   "FCT",
+   9
   ]
  ],
  "lgas_total": 774,
  "lgas_scanned": 100,
  "model_roc_auc": 0.9707,
  "model_f1": 0.5412,
+ "verified_nigeria_confirmed": 312,
+ "verified_added": 164,
+ "verified_upgraded_live": 148,
+ "southwest_verified": 92,
+ "osun_belt_candidates": 9,
+ "ewekoro_west_candidates": 3,
+ "ogun_kajola_odedda_granite_added": 18,
+ "ogun_casa_sobiye_added": 5,
+ "kano_gano_fanisau_added": 8,
+ "kano_gano_fanisau_verified": 4,
+ "kano_gano_fanisau_candidates": 4,
+ "north_blind_cohort_kano": 3,
+ "north_blind_seed": 20261230,
+ "kaduna_zeberced_added": 1,
+ "north_blind_cohort_kaduna": 1,
+ "kano_zango_added": 9,
+ "kano_zango_verified": 3,
+ "kano_zango_candidates": 6,
+ "kano_zango_upgraded_live": 1,
+ "north_blind_cohort_zango": 3,
+ "jigawa_kazaure_added": 2,
+ "jigawa_kazaure_verified": 2,
+ "jigawa_kazaure_candidates": 0,
+ "north_blind_cohort_kazaure": 1,
  "internal_visual_audit_added": 10,
  "internal_visual_audit_verified": 2,
  "internal_visual_audit_candidates": 8,
  "internal_visual_audit_blind_holdout": 4,
  "internal_visual_audit_hard_positive_queue": 6,
- "internal_visual_audit_seed": 20261230
+ "internal_visual_audit_seed": 20261230,
+ "sweep_overwrite_restored_from": "f5dfe5",
+ "sweep_overwrite_commit": "da4f1bd",
+ "sweep_overwrite_sites_lost": 18,
+ "merged_union_total": 371,
+ "merge_guard": "union_by_id_coords_geometry_never_shrink"
 }
