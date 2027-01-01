@@ -32,7 +32,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-01130",
-    "name": "Ewekoro limestone quarry pit \u2014 Odo area, Ogun",
+    "name": "Ewekoro limestone quarry pit — Odo area, Ogun",
     "state": "Ogun",
     "lga": "Ewekoro",
     "centroid_lat": 6.924,
@@ -172,7 +172,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-01191",
-    "name": "Dandola area, Ogun \u2014 verified industrial granite mine",
+    "name": "Dandola area, Ogun — verified industrial granite mine",
     "state": "Ogun",
     "lga": "",
     "centroid_lat": 7.058515,
@@ -445,7 +445,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-00171",
-    "name": "Ikota area, Ondo \u2014 verified industrial granite mine",
+    "name": "Ikota area, Ondo — verified industrial granite mine",
     "state": "Ondo",
     "lga": "",
     "centroid_lat": 7.339,
@@ -579,7 +579,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-00172",
-    "name": "Oba-Ile, Ondo \u2014 verified industrial granite pit/plant (Octopus-Star Petroleum reported)",
+    "name": "Oba-Ile, Ondo — verified industrial granite pit/plant (Octopus-Star Petroleum reported)",
     "state": "Ondo",
     "lga": "",
     "centroid_lat": 7.277939,
@@ -851,7 +851,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-01886",
-    "name": "Lukosi area, Osun \u2014 verified industrial gold mine",
+    "name": "Lukosi area, Osun — verified industrial gold mine",
     "state": "Osun",
     "lga": "",
     "centroid_lat": 7.404,
@@ -1253,7 +1253,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-01183",
-    "name": "Odo Ona area, Oyo \u2014 verified industrial granite mine",
+    "name": "Odo Ona area, Oyo — verified industrial granite mine",
     "state": "Oyo",
     "lga": "",
     "centroid_lat": 7.283306,
@@ -1392,7 +1392,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-01185",
-    "name": "Mamu area, Oyo \u2014 verified industrial granite mine",
+    "name": "Mamu area, Oyo — verified industrial granite mine",
     "state": "Oyo",
     "lga": "",
     "centroid_lat": 7.128,
@@ -1751,7 +1751,7 @@
    },
    "properties": {
     "site_id": "NG-000001",
-    "name": "Atakunmosa West, Osun \u2014 Iron Laterite Cut",
+    "name": "Atakunmosa West, Osun — Iron Laterite Cut",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.55166,
@@ -2172,7 +2172,7 @@
    },
    "properties": {
     "site_id": "NG-000003",
-    "name": "Ikwo, Ebonyi \u2014 Industrial Quarry Pit",
+    "name": "Ikwo, Ebonyi — Industrial Quarry Pit",
     "state": "Ebonyi",
     "lga": "Ikwo",
     "centroid_lat": 6.17756,
@@ -2477,7 +2477,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-00586",
-    "name": "Doka large quarry pit and crusher plant \u2014 Doka/Tofa, Kano",
+    "name": "Doka large quarry pit and crusher plant — Doka/Tofa, Kano",
     "state": "Kano",
     "lga": "Tofa",
     "centroid_lat": 11.98976,
@@ -2571,7 +2571,7 @@
     "town_distance_m": 0,
     "town_source": "OpenStreetMap Nominatim reverse (ODbL) 2026-12-30: Doka, Tofa, Kano",
     "component_class": "pit_plant",
-    "component_note": "Mustafa pin 11.988526,8.292029 blue-circled large quarry+crusher plant west; already live as VER-SITE-00586 (consolidated SITE-00586, train split) \u2014 upgraded in place, not double-counted; blank state/LGA and bogus blank-pool candidate titles replaced with Tofa ranked candidates, not geometry-verified; no holder asserted (no legal corroboration).",
+    "component_note": "Mustafa pin 11.988526,8.292029 blue-circled large quarry+crusher plant west; already live as VER-SITE-00586 (consolidated SITE-00586, train split) — upgraded in place, not double-counted; blank state/LGA and bogus blank-pool candidate titles replaced with Tofa ranked candidates, not geometry-verified; no holder asserted (no legal corroboration).",
     "north_split": "training",
     "north_split_seed": 20261230,
     "eye_audit_2026_12_30": "workings_spoil_bench_haul_seen_at_pointer",
@@ -4574,7 +4574,7 @@
    "properties": {
     "site_id": "VER-SITE-01433",
     "name": "Verified industrial mine, Nigeria",
-    "state": "Abuja Federal Capital Territory",
+    "state": "FCT",
     "lga": "",
     "centroid_lat": 9.15335,
     "centroid_lon": 7.47833,
@@ -4668,7 +4668,7 @@
     "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
     "match_confidence_raw": 0.5,
     "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-    "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); label normalised Abuja Federal Capital Territory -> FCT"
    }
   },
   {
@@ -6389,9 +6389,9 @@
    },
    "properties": {
     "site_id": "VER-SITE-01853",
-    "name": "Verified industrial mine, Enugu",
-    "state": "Enugu",
-    "lga": "",
+    "name": "Verified industrial mine, Ebonyi",
+    "state": "Ebonyi",
+    "lga": "Ishielu",
     "centroid_lat": 6.463,
     "centroid_lon": 7.774,
     "area_ha": 1.0,
@@ -6485,7 +6485,8 @@
     "confidence_raw_provenance_constant": 0.95,
     "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
     "match_confidence_raw": 0.5,
-    "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+    "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Enugu"
    }
   },
   {
@@ -6779,8 +6780,8 @@
    },
    "properties": {
     "site_id": "VER-SITE-02045",
-    "name": "Verified industrial mine, Kogi",
-    "state": "Kogi",
+    "name": "Verified industrial mine, Benue",
+    "state": "Benue",
     "lga": "Apa",
     "centroid_lat": 7.422395,
     "centroid_lon": 7.78071,
@@ -6875,7 +6876,8 @@
     "confidence_raw_provenance_constant": 0.95,
     "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
     "match_confidence_raw": 0.5,
-    "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+    "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Kogi"
    }
   },
   {
@@ -8347,7 +8349,7 @@
    },
    "properties": {
     "site_id": "NG-000004",
-    "name": "Enugu East, Enugu \u2014 Carbonate Or Granite Quarry",
+    "name": "Enugu East, Enugu — Carbonate Or Granite Quarry",
     "state": "Enugu",
     "lga": "Enugu East",
     "centroid_lat": 6.52976,
@@ -8794,7 +8796,7 @@
    },
    "properties": {
     "site_id": "NG-000005",
-    "name": "Alkaleri, Bauchi \u2014 Carbonate Or Granite Quarry",
+    "name": "Alkaleri, Bauchi — Carbonate Or Granite Quarry",
     "state": "Bauchi",
     "lga": "Alkaleri",
     "centroid_lat": 9.58859,
@@ -9058,7 +9060,7 @@
    },
    "properties": {
     "site_id": "NG-000008",
-    "name": "Etsako West, Edo \u2014 Carbonate Or Granite Quarry",
+    "name": "Etsako West, Edo — Carbonate Or Granite Quarry",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.14052,
@@ -9331,7 +9333,7 @@
    },
    "properties": {
     "site_id": "NG-000009",
-    "name": "Funakaye, Gombe \u2014 Iron Laterite Cut",
+    "name": "Funakaye, Gombe — Iron Laterite Cut",
     "state": "Gombe",
     "lga": "Funakaye",
     "centroid_lat": 10.93719,
@@ -9642,7 +9644,7 @@
    },
    "properties": {
     "site_id": "NG-000015",
-    "name": "Ivo, Ebonyi \u2014 Industrial Quarry Pit",
+    "name": "Ivo, Ebonyi — Industrial Quarry Pit",
     "state": "Ebonyi",
     "lga": "Ivo",
     "centroid_lat": 5.95381,
@@ -9855,7 +9857,7 @@
    },
    "properties": {
     "site_id": "NG-000016",
-    "name": "Abuja Municipal, FCT \u2014 Industrial Quarry Pit",
+    "name": "Abuja Municipal, FCT — Industrial Quarry Pit",
     "state": "FCT",
     "lga": "Abuja Municipal",
     "centroid_lat": 8.95049,
@@ -10029,7 +10031,7 @@
    },
    "properties": {
     "site_id": "NG-000017",
-    "name": "Bebeji, Kano \u2014 Industrial Quarry Pit",
+    "name": "Bebeji, Kano — Industrial Quarry Pit",
     "state": "Kano",
     "lga": "Bebeji",
     "centroid_lat": 11.60733,
@@ -10382,7 +10384,7 @@
    },
    "properties": {
     "site_id": "NG-000019",
-    "name": "Song, Adamawa \u2014 Carbonate Or Granite Quarry",
+    "name": "Song, Adamawa — Carbonate Or Granite Quarry",
     "state": "Adamawa",
     "lga": "Song",
     "centroid_lat": 9.93855,
@@ -10570,7 +10572,7 @@
    },
    "properties": {
     "site_id": "NG-000020",
-    "name": "Wasagu-Danko, Kebbi \u2014 Industrial Quarry Pit",
+    "name": "Wasagu-Danko, Kebbi — Industrial Quarry Pit",
     "state": "Kebbi",
     "lga": "Wasagu-Danko",
     "centroid_lat": 11.40432,
@@ -10782,7 +10784,7 @@
    },
    "properties": {
     "site_id": "NG-000022",
-    "name": "Alkaleri, Bauchi \u2014 Industrial Quarry Pit",
+    "name": "Alkaleri, Bauchi — Industrial Quarry Pit",
     "state": "Bauchi",
     "lga": "Alkaleri",
     "centroid_lat": 9.60416,
@@ -11015,7 +11017,7 @@
    },
    "properties": {
     "site_id": "NG-000023",
-    "name": "Gujba, Yobe \u2014 Industrial Quarry Pit",
+    "name": "Gujba, Yobe — Industrial Quarry Pit",
     "state": "Yobe",
     "lga": "Gujba",
     "centroid_lat": 11.16895,
@@ -11305,7 +11307,7 @@
    },
    "properties": {
     "site_id": "NG-000024",
-    "name": "Oshimili North, Delta \u2014 Iron Laterite Cut",
+    "name": "Oshimili North, Delta — Iron Laterite Cut",
     "state": "Delta",
     "lga": "Oshimili North",
     "centroid_lat": 6.19005,
@@ -11505,7 +11507,7 @@
    },
    "properties": {
     "site_id": "NG-000025",
-    "name": "Atiba, Oyo \u2014 Industrial Quarry Pit",
+    "name": "Atiba, Oyo — Industrial Quarry Pit",
     "state": "Oyo",
     "lga": "Atiba",
     "centroid_lat": 7.96734,
@@ -11744,7 +11746,7 @@
    },
    "properties": {
     "site_id": "NG-000026",
-    "name": "Jos South, Plateau \u2014 Industrial Quarry Pit",
+    "name": "Jos South, Plateau — Industrial Quarry Pit",
     "state": "Plateau",
     "lga": "Jos South",
     "centroid_lat": 9.69709,
@@ -12070,7 +12072,7 @@
    },
    "properties": {
     "site_id": "NG-000027",
-    "name": "Lokoja, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Lokoja, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Lokoja",
     "centroid_lat": 8.00189,
@@ -12308,7 +12310,7 @@
    },
    "properties": {
     "site_id": "NG-000028",
-    "name": "Yewa North, Ogun \u2014 Industrial Quarry Pit",
+    "name": "Yewa North, Ogun — Industrial Quarry Pit",
     "state": "Ogun",
     "lga": "Yewa North",
     "centroid_lat": 6.99331,
@@ -12509,7 +12511,7 @@
    },
    "properties": {
     "site_id": "NG-000029",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.07497,
@@ -12720,7 +12722,7 @@
    },
    "properties": {
     "site_id": "NG-000031",
-    "name": "Ankpa, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Ankpa, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Ankpa",
     "centroid_lat": 7.47825,
@@ -12928,7 +12930,7 @@
    },
    "properties": {
     "site_id": "NG-000033",
-    "name": "Talata Mafara, Zamfara \u2014 Carbonate Or Granite Quarry",
+    "name": "Talata Mafara, Zamfara — Carbonate Or Granite Quarry",
     "state": "Zamfara",
     "lga": "Talata Mafara",
     "centroid_lat": 12.42463,
@@ -13168,7 +13170,7 @@
    },
    "properties": {
     "site_id": "NG-000034",
-    "name": "Abuja Municipal, FCT \u2014 Industrial Quarry Pit",
+    "name": "Abuja Municipal, FCT — Industrial Quarry Pit",
     "state": "FCT",
     "lga": "Abuja Municipal",
     "centroid_lat": 8.92168,
@@ -13455,7 +13457,7 @@
    },
    "properties": {
     "site_id": "NG-000035",
-    "name": "Abuja Municipal, FCT \u2014 Industrial Quarry Pit",
+    "name": "Abuja Municipal, FCT — Industrial Quarry Pit",
     "state": "FCT",
     "lga": "Abuja Municipal",
     "centroid_lat": 9.03069,
@@ -13613,7 +13615,7 @@
    },
    "properties": {
     "site_id": "NG-000036",
-    "name": "Akko, Gombe \u2014 Industrial Quarry Pit",
+    "name": "Akko, Gombe — Industrial Quarry Pit",
     "state": "Gombe",
     "lga": "Akko",
     "centroid_lat": 9.98871,
@@ -13825,7 +13827,7 @@
    },
    "properties": {
     "site_id": "NG-000037",
-    "name": "Odeda, Ogun \u2014 Industrial Quarry Pit",
+    "name": "Odeda, Ogun — Industrial Quarry Pit",
     "state": "Ogun",
     "lga": "Odeda",
     "centroid_lat": 7.44264,
@@ -14017,7 +14019,7 @@
    },
    "properties": {
     "site_id": "NG-000039",
-    "name": "Abuja Municipal, FCT \u2014 Industrial Quarry Pit",
+    "name": "Abuja Municipal, FCT — Industrial Quarry Pit",
     "state": "FCT",
     "lga": "Abuja Municipal",
     "centroid_lat": 8.9572,
@@ -14235,7 +14237,7 @@
    },
    "properties": {
     "site_id": "NG-000040",
-    "name": "Ajaokuta, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Ajaokuta, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Ajaokuta",
     "centroid_lat": 7.66512,
@@ -14464,7 +14466,7 @@
    },
    "properties": {
     "site_id": "NG-000043",
-    "name": "Okehi, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Okehi, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Okehi",
     "centroid_lat": 7.63312,
@@ -14698,7 +14700,7 @@
    },
    "properties": {
     "site_id": "NG-000042",
-    "name": "Gashaka, Taraba \u2014 Industrial Quarry Pit",
+    "name": "Gashaka, Taraba — Industrial Quarry Pit",
     "state": "Taraba",
     "lga": "Gashaka",
     "centroid_lat": 7.50876,
@@ -14957,7 +14959,7 @@
    },
    "properties": {
     "site_id": "NG-000044",
-    "name": "Shanga, Kebbi \u2014 Industrial Quarry Pit",
+    "name": "Shanga, Kebbi — Industrial Quarry Pit",
     "state": "Kebbi",
     "lga": "Shanga",
     "centroid_lat": 11.05557,
@@ -15166,7 +15168,7 @@
    },
    "properties": {
     "site_id": "NG-000045",
-    "name": "Odukpani, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Odukpani, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Odukpani",
     "centroid_lat": 5.20134,
@@ -15784,7 +15786,7 @@
    },
    "properties": {
     "site_id": "NG-000047",
-    "name": "Kagarko, Kaduna \u2014 Industrial Quarry Pit",
+    "name": "Kagarko, Kaduna — Industrial Quarry Pit",
     "state": "Kaduna",
     "lga": "Kagarko",
     "centroid_lat": 9.59626,
@@ -17406,7 +17408,7 @@
    },
    "properties": {
     "site_id": "VER-SITE-02339",
-    "name": "Orioke Isodotun alluvial riverbank workings \u2014 Atakumosa West, Osun",
+    "name": "Orioke Isodotun alluvial riverbank workings — Atakumosa West, Osun",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.622029,
@@ -19276,7 +19278,7 @@
    },
    "properties": {
     "site_id": "NG-000048",
-    "name": "Chikun, Kaduna \u2014 Industrial Quarry Pit",
+    "name": "Chikun, Kaduna — Industrial Quarry Pit",
     "state": "Kaduna",
     "lga": "Chikun",
     "centroid_lat": 10.50442,
@@ -19508,7 +19510,7 @@
    },
    "properties": {
     "site_id": "NG-000050",
-    "name": "Kabba/Bunu, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Kabba/Bunu, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.91981,
@@ -19712,7 +19714,7 @@
    },
    "properties": {
     "site_id": "NG-000054",
-    "name": "Lokoja, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Lokoja, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Lokoja",
     "centroid_lat": 7.92788,
@@ -19818,7 +19820,7 @@
    },
    "properties": {
     "site_id": "NG-000057",
-    "name": "Bwari, FCT \u2014 Industrial Quarry Pit",
+    "name": "Bwari, FCT — Industrial Quarry Pit",
     "state": "FCT",
     "lga": "Bwari",
     "centroid_lat": 9.13205,
@@ -20055,7 +20057,7 @@
    },
    "properties": {
     "site_id": "NG-000060",
-    "name": "Shanga, Kebbi \u2014 Industrial Quarry Pit",
+    "name": "Shanga, Kebbi — Industrial Quarry Pit",
     "state": "Kebbi",
     "lga": "Shanga",
     "centroid_lat": 11.05777,
@@ -20274,7 +20276,7 @@
    },
    "properties": {
     "site_id": "NG-000061",
-    "name": "Akko, Gombe \u2014 Industrial Quarry Pit",
+    "name": "Akko, Gombe — Industrial Quarry Pit",
     "state": "Gombe",
     "lga": "Akko",
     "centroid_lat": 9.98466,
@@ -20473,7 +20475,7 @@
    },
    "properties": {
     "site_id": "NG-000064",
-    "name": "Kabba/Bunu, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Kabba/Bunu, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.91203,
@@ -20663,7 +20665,7 @@
    },
    "properties": {
     "site_id": "NG-000066",
-    "name": "Lokoja, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Lokoja, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Lokoja",
     "centroid_lat": 7.92645,
@@ -20880,7 +20882,7 @@
    },
    "properties": {
     "site_id": "NG-000068",
-    "name": "Kabba/Bunu, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Kabba/Bunu, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.90667,
@@ -21080,7 +21082,7 @@
    },
    "properties": {
     "site_id": "NG-000070",
-    "name": "Mokwa, Niger \u2014 Industrial Quarry Pit",
+    "name": "Mokwa, Niger — Industrial Quarry Pit",
     "state": "Niger",
     "lga": "Mokwa",
     "centroid_lat": 9.11744,
@@ -21283,7 +21285,7 @@
    },
    "properties": {
     "site_id": "NG-000071",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.21915,
@@ -21497,7 +21499,7 @@
    },
    "properties": {
     "site_id": "NG-000074",
-    "name": "Kabba/Bunu, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Kabba/Bunu, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.92155,
@@ -21743,7 +21745,7 @@
    },
    "properties": {
     "site_id": "NG-000073",
-    "name": "Odigbo, Ondo \u2014 Industrial Quarry Pit",
+    "name": "Odigbo, Ondo — Industrial Quarry Pit",
     "state": "Ondo",
     "lga": "Odigbo",
     "centroid_lat": 6.76706,
@@ -21940,7 +21942,7 @@
    },
    "properties": {
     "site_id": "NG-000075",
-    "name": "Odukpani, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Odukpani, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Odukpani",
     "centroid_lat": 5.17389,
@@ -22125,7 +22127,7 @@
    },
    "properties": {
     "site_id": "NG-000076",
-    "name": "Lokoja, Kogi \u2014 Industrial Quarry Pit",
+    "name": "Lokoja, Kogi — Industrial Quarry Pit",
     "state": "Kogi",
     "lga": "Lokoja",
     "centroid_lat": 7.93204,
@@ -22229,7 +22231,7 @@
    },
    "properties": {
     "site_id": "NG-000077",
-    "name": "Jalingo, Taraba \u2014 Industrial Quarry Pit",
+    "name": "Jalingo, Taraba — Industrial Quarry Pit",
     "state": "Taraba",
     "lga": "Jalingo",
     "centroid_lat": 9.02006,
@@ -22380,7 +22382,7 @@
    },
    "properties": {
     "site_id": "NG-000078",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.21145,
@@ -22600,7 +22602,7 @@
    },
    "properties": {
     "site_id": "NG-000079",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.20716,
@@ -22782,7 +22784,7 @@
    },
    "properties": {
     "site_id": "NG-000081",
-    "name": "Awe, Nasarawa \u2014 Open Seed Site",
+    "name": "Awe, Nasarawa — Open Seed Site",
     "state": "Nasarawa",
     "lga": "Awe",
     "centroid_lat": 8.31386,
@@ -22968,7 +22970,7 @@
    },
    "properties": {
     "site_id": "NG-000080",
-    "name": "Atakunmosa West, Osun \u2014 Open Seed Site",
+    "name": "Atakunmosa West, Osun — Open Seed Site",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.55673,
@@ -23170,7 +23172,7 @@
    },
    "properties": {
     "site_id": "NG-000083",
-    "name": "Shanga, Kebbi \u2014 Open Seed Site",
+    "name": "Shanga, Kebbi — Open Seed Site",
     "state": "Kebbi",
     "lga": "Shanga",
     "centroid_lat": 11.04862,
@@ -23350,7 +23352,7 @@
    },
    "properties": {
     "site_id": "NG-000084",
-    "name": "Odukpani, Cross River \u2014 Open Seed Site",
+    "name": "Odukpani, Cross River — Open Seed Site",
     "state": "Cross River",
     "lga": "Odukpani",
     "centroid_lat": 5.18596,
@@ -23528,7 +23530,7 @@
    },
    "properties": {
     "site_id": "NG-000087",
-    "name": "Awe, Nasarawa \u2014 Open Seed Site",
+    "name": "Awe, Nasarawa — Open Seed Site",
     "state": "Nasarawa",
     "lga": "Awe",
     "centroid_lat": 8.28181,
@@ -23721,7 +23723,7 @@
    },
    "properties": {
     "site_id": "NG-000089",
-    "name": "Dawakin Kudu, Kano \u2014 Industrial Quarry Pit",
+    "name": "Dawakin Kudu, Kano — Industrial Quarry Pit",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.82883,
@@ -23917,7 +23919,7 @@
    },
    "properties": {
     "site_id": "NG-000090",
-    "name": "Ajaokuta, Kogi \u2014 Open Seed Site",
+    "name": "Ajaokuta, Kogi — Open Seed Site",
     "state": "Kogi",
     "lga": "Ajaokuta",
     "centroid_lat": 7.60372,
@@ -24109,7 +24111,7 @@
    },
    "properties": {
     "site_id": "NG-000088",
-    "name": "Talata Mafara, Zamfara \u2014 Industrial Quarry Pit",
+    "name": "Talata Mafara, Zamfara — Industrial Quarry Pit",
     "state": "Zamfara",
     "lga": "Talata Mafara",
     "centroid_lat": 12.42245,
@@ -24293,7 +24295,7 @@
    },
    "properties": {
     "site_id": "NG-000094",
-    "name": "Shanga, Kebbi \u2014 Open Seed Site",
+    "name": "Shanga, Kebbi — Open Seed Site",
     "state": "Kebbi",
     "lga": "Shanga",
     "centroid_lat": 11.05322,
@@ -24476,7 +24478,7 @@
    },
    "properties": {
     "site_id": "NG-000097",
-    "name": "Kabba/Bunu, Kogi \u2014 Open Seed Site",
+    "name": "Kabba/Bunu, Kogi — Open Seed Site",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.91966,
@@ -24655,7 +24657,7 @@
    },
    "properties": {
     "site_id": "NG-000095",
-    "name": "Atakunmosa West, Osun \u2014 Open Seed Site",
+    "name": "Atakunmosa West, Osun — Open Seed Site",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.55284,
@@ -24836,7 +24838,7 @@
    },
    "properties": {
     "site_id": "NG-000101",
-    "name": "Kabba/Bunu, Kogi \u2014 Open Seed Site",
+    "name": "Kabba/Bunu, Kogi — Open Seed Site",
     "state": "Kogi",
     "lga": "Kabba/Bunu",
     "centroid_lat": 7.91812,
@@ -25023,7 +25025,7 @@
    },
    "properties": {
     "site_id": "NG-000100",
-    "name": "Pategi, Kwara \u2014 Open Seed Site",
+    "name": "Pategi, Kwara — Open Seed Site",
     "state": "Kwara",
     "lga": "Pategi",
     "centroid_lat": 8.44149,
@@ -25230,7 +25232,7 @@
    },
    "properties": {
     "site_id": "NG-000098",
-    "name": "Illela, Sokoto \u2014 Open Seed Site",
+    "name": "Illela, Sokoto — Open Seed Site",
     "state": "Sokoto",
     "lga": "Illela",
     "centroid_lat": 13.7289,
@@ -25435,7 +25437,7 @@
    },
    "properties": {
     "site_id": "NG-000103",
-    "name": "Shanga, Kebbi \u2014 Open Seed Site",
+    "name": "Shanga, Kebbi — Open Seed Site",
     "state": "Kebbi",
     "lga": "Shanga",
     "centroid_lat": 10.99995,
@@ -25635,7 +25637,7 @@
    },
    "properties": {
     "site_id": "NG-000104",
-    "name": "Ikom, Cross River \u2014 Open Seed Site",
+    "name": "Ikom, Cross River — Open Seed Site",
     "state": "Cross River",
     "lga": "Ikom",
     "centroid_lat": 5.96055,
@@ -25843,7 +25845,7 @@
    },
    "properties": {
     "site_id": "NG-000106",
-    "name": "Bagwai, Kano \u2014 Open Seed Site",
+    "name": "Bagwai, Kano — Open Seed Site",
     "state": "Kano",
     "lga": "Bagwai",
     "centroid_lat": 12.14955,
@@ -26035,7 +26037,7 @@
    },
    "properties": {
     "site_id": "NG-000105",
-    "name": "Awe, Nasarawa \u2014 Open Seed Site",
+    "name": "Awe, Nasarawa — Open Seed Site",
     "state": "Nasarawa",
     "lga": "Awe",
     "centroid_lat": 8.31493,
@@ -26212,7 +26214,7 @@
    },
    "properties": {
     "site_id": "NG-000109",
-    "name": "Bichi, Kano \u2014 Open Seed Site",
+    "name": "Bichi, Kano — Open Seed Site",
     "state": "Kano",
     "lga": "Bichi",
     "centroid_lat": 12.30467,
@@ -26387,7 +26389,7 @@
    },
    "properties": {
     "site_id": "NG-000113",
-    "name": "Gudu, Sokoto \u2014 Open Seed Site",
+    "name": "Gudu, Sokoto — Open Seed Site",
     "state": "Sokoto",
     "lga": "Gudu",
     "centroid_lat": 13.24693,
@@ -26559,7 +26561,7 @@
    },
    "properties": {
     "site_id": "NG-000116",
-    "name": "Kumbotso, Kano \u2014 Industrial Quarry Pit",
+    "name": "Kumbotso, Kano — Industrial Quarry Pit",
     "state": "Kano",
     "lga": "Kumbotso",
     "centroid_lat": 11.91558,
@@ -26799,7 +26801,7 @@
    },
    "properties": {
     "site_id": "NG-000119",
-    "name": "Emuoha, Rivers \u2014 Industrial Quarry Pit",
+    "name": "Emuoha, Rivers — Industrial Quarry Pit",
     "state": "Rivers",
     "lga": "Emuoha",
     "centroid_lat": 4.90858,
@@ -27016,7 +27018,7 @@
    },
    "properties": {
     "site_id": "NG-000120",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.22442,
@@ -27199,7 +27201,7 @@
    },
    "properties": {
     "site_id": "NG-000121",
-    "name": "Akamkpa, Cross River \u2014 Industrial Quarry Pit",
+    "name": "Akamkpa, Cross River — Industrial Quarry Pit",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.22877,
@@ -27499,7 +27501,7 @@
    },
    "properties": {
     "site_id": "NG-000123",
-    "name": "Ori Ire, Oyo \u2014 Iron Laterite Cut",
+    "name": "Ori Ire, Oyo — Iron Laterite Cut",
     "state": "Oyo",
     "lga": "Ori Ire",
     "centroid_lat": 7.98224,
@@ -27695,7 +27697,7 @@
    },
    "properties": {
     "site_id": "NG-000125",
-    "name": "Makoda, Kano \u2014 Industrial Quarry Pit",
+    "name": "Makoda, Kano — Industrial Quarry Pit",
     "state": "Kano",
     "lga": "Makoda",
     "centroid_lat": 12.32847,
@@ -27881,7 +27883,7 @@
    },
    "properties": {
     "site_id": "NG-000128",
-    "name": "Akamkpa, Cross River \u2014 Open Seed Site",
+    "name": "Akamkpa, Cross River — Open Seed Site",
     "state": "Cross River",
     "lga": "Akamkpa",
     "centroid_lat": 5.27387,
@@ -28104,7 +28106,7 @@
    },
    "properties": {
     "site_id": "NG-000129",
-    "name": "Ivo, Ebonyi \u2014 Open Seed Site",
+    "name": "Ivo, Ebonyi — Open Seed Site",
     "state": "Ebonyi",
     "lga": "Ivo",
     "centroid_lat": 5.93144,
@@ -28288,7 +28290,7 @@
    },
    "properties": {
     "site_id": "NG-000130",
-    "name": "Oshimili North, Delta \u2014 Open Seed Site",
+    "name": "Oshimili North, Delta — Open Seed Site",
     "state": "Delta",
     "lga": "Oshimili North",
     "centroid_lat": 6.19295,
@@ -28474,7 +28476,7 @@
    },
    "properties": {
     "site_id": "NG-000137",
-    "name": "Ivo, Ebonyi \u2014 Open Seed Site",
+    "name": "Ivo, Ebonyi — Open Seed Site",
     "state": "Ebonyi",
     "lga": "Ivo",
     "centroid_lat": 5.93509,
@@ -28654,7 +28656,7 @@
    },
    "properties": {
     "site_id": "NG-000136",
-    "name": "Makoda, Kano \u2014 Open Seed Site",
+    "name": "Makoda, Kano — Open Seed Site",
     "state": "Kano",
     "lga": "Makoda",
     "centroid_lat": 12.30129,
@@ -28998,7 +29000,7 @@
    },
    "properties": {
     "site_id": "NG-000139",
-    "name": "Abakaliki, Ebonyi \u2014 Carbonate Or Granite Quarry",
+    "name": "Abakaliki, Ebonyi — Carbonate Or Granite Quarry",
     "state": "Ebonyi",
     "lga": "Abakaliki",
     "centroid_lat": 6.19505,
@@ -29287,7 +29289,7 @@
    },
    "properties": {
     "site_id": "NG-000140",
-    "name": "Ankpa, Kogi \u2014 Iron Laterite Cut",
+    "name": "Ankpa, Kogi — Iron Laterite Cut",
     "state": "Kogi",
     "lga": "Ankpa",
     "centroid_lat": 7.45823,
@@ -29540,7 +29542,7 @@
    },
    "properties": {
     "site_id": "NG-000141",
-    "name": "Etsako West, Edo \u2014 Iron Laterite Cut",
+    "name": "Etsako West, Edo — Iron Laterite Cut",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.13142,
@@ -29805,7 +29807,7 @@
    },
    "properties": {
     "site_id": "NG-000142",
-    "name": "Dawakin Kudu, Kano \u2014 Carbonate Or Granite Quarry",
+    "name": "Dawakin Kudu, Kano — Carbonate Or Granite Quarry",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.81504,
@@ -30013,7 +30015,7 @@
    },
    "properties": {
     "site_id": "NG-000143",
-    "name": "Aniocha South, Delta \u2014 Iron Laterite Cut",
+    "name": "Aniocha South, Delta — Iron Laterite Cut",
     "state": "Delta",
     "lga": "Aniocha South",
     "centroid_lat": 6.2414,
@@ -30299,7 +30301,7 @@
    },
    "properties": {
     "site_id": "NG-000144",
-    "name": "Etsako West, Edo \u2014 Carbonate Or Granite Quarry",
+    "name": "Etsako West, Edo — Carbonate Or Granite Quarry",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.15385,
@@ -30556,7 +30558,7 @@
    },
    "properties": {
     "site_id": "NG-000145",
-    "name": "Etsako West, Edo \u2014 Carbonate Or Granite Quarry",
+    "name": "Etsako West, Edo — Carbonate Or Granite Quarry",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.13709,
@@ -31130,7 +31132,7 @@
    },
    "properties": {
     "site_id": "OGUN-KAJ-01",
-    "name": "Kajola west granite quarry \u2014 Abayomi area, Ogun",
+    "name": "Kajola west granite quarry — Abayomi area, Ogun",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.134,
@@ -31670,7 +31672,7 @@
    },
    "properties": {
     "site_id": "OGUN-KAJ-07",
-    "name": "Alapinni\u2013Idi Osan west granite quarry, Ogun",
+    "name": "Alapinni–Idi Osan west granite quarry, Ogun",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.088,
@@ -32075,7 +32077,7 @@
    },
    "properties": {
     "site_id": "OGUN-ODE-01",
-    "name": "West Odeda granite quarry \u2014 Papa area, Ogun",
+    "name": "West Odeda granite quarry — Papa area, Ogun",
     "state": "Ogun",
     "lga": "Odeda",
     "centroid_lat": 7.247,
@@ -32210,7 +32212,7 @@
    },
    "properties": {
     "site_id": "OGUN-ODE-02",
-    "name": "East Odeda granite quarry \u2014 Olori area, Ogun",
+    "name": "East Odeda granite quarry — Olori area, Ogun",
     "state": "Ogun",
     "lga": "Odeda",
     "centroid_lat": 7.228573,
@@ -32616,7 +32618,7 @@
    },
    "properties": {
     "site_id": "OGUN-CASA-01",
-    "name": "Ogunti quarry pit \u2014 Casa Central area, Isara, Ogun",
+    "name": "Ogunti quarry pit — Casa Central area, Isara, Ogun",
     "state": "Ogun",
     "lga": "Remo North",
     "centroid_lat": 7.024053,
@@ -33122,7 +33124,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-01",
-    "name": "Gano south-east granite quarry pit \u2014 Gano area, Kano",
+    "name": "Gano south-east granite quarry pit — Gano area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.82109,
@@ -33259,7 +33261,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-02",
-    "name": "Gano centre-east granite quarry pit \u2014 Gano area, Kano",
+    "name": "Gano centre-east granite quarry pit — Gano area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.8272,
@@ -33396,7 +33398,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-03",
-    "name": "Kundara east dark granite working \u2014 Kundara area, Kano",
+    "name": "Kundara east dark granite working — Kundara area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.82823,
@@ -33533,7 +33535,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-04",
-    "name": "Fanisau dark granite working \u2014 Fanisau/Gano area, Kano",
+    "name": "Fanisau dark granite working — Fanisau/Gano area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.8155,
@@ -33670,7 +33672,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-06",
-    "name": "Kunkurawa west elongated grey pit candidate \u2014 Kunkurawa/Bina area, Kano",
+    "name": "Kunkurawa west elongated grey pit candidate — Kunkurawa/Bina area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.8101,
@@ -33807,7 +33809,7 @@
    },
    "properties": {
     "site_id": "KANO-GANO-07",
-    "name": "Kunkurawa west round dark pit candidate \u2014 Kunkurawa/Bina area, Kano",
+    "name": "Kunkurawa west round dark pit candidate — Kunkurawa/Bina area, Kano",
     "state": "Kano",
     "lga": "Dawakin Kudu",
     "centroid_lat": 11.8121,
@@ -33944,7 +33946,7 @@
    },
    "properties": {
     "site_id": "KADUNA-ZEB-01",
-    "name": "Zargina/Farakwai granite quarry pit \u2014 Turunku area, Kaduna",
+    "name": "Zargina/Farakwai granite quarry pit — Turunku area, Kaduna",
     "state": "Kaduna",
     "lga": "Igabi",
     "centroid_lat": 10.886062,
@@ -34043,7 +34045,7 @@
     "holder_witness_distance_m": 680,
     "holder_witness_source": "Overture Places CDLA-Permissive-2.0 'Zeberced Asphalt Plant' pin 10.882397,7.656281 locality Turunku (plant component SW of pit) + news NEV-0077 Zeberced second granite quarry Farakwai/Zagina Igabi (theblacksea.eu 2025-09-01) + zeberced.com two quarries Abuja/Kaduna + registry ML-23476 Zeberced Igabi granite valid; Mustafa-reported Zeberced Quarry/Iron Stallion labels corroborated for Zeberced only, Iron Stallion unverified (no registry/Overture/OSM row); exact title geometry not verified",
     "component_class": "pit",
-    "component_note": "Pit pointer only: large pale benched granite workings with NE pond at Mustafa pin; asphalt/crushing plant yard SW at Overture pin 10.882397,7.656281 is a separate plant component, NOT_MINE for training, no mine pointer on plant. Status: Mustafa labels read Closed (business-hours style) \u2014 under strict active definition is_active=false/activity unproven, NOT proof of permanent closure (2025 news production, ML-23476 valid to 2031). Eye-checked Esri World Imagery 2026-12-30, 3-5km sweep: no other large industrial pit; SE pale hill scars ~10.875,7.677 and ~10.870,7.673 held (rock-hill/small workings unproven, possible Sunshine/Iron Stallion component unresolved); south lobe part of same complex. Candidate titles ranked state/LGA/mineral, not geometry-verified. North split frozen_blind seed20261230 (NQ-AOI-0039 blind AOI), do not train before Phase2.",
+    "component_note": "Pit pointer only: large pale benched granite workings with NE pond at Mustafa pin; asphalt/crushing plant yard SW at Overture pin 10.882397,7.656281 is a separate plant component, NOT_MINE for training, no mine pointer on plant. Status: Mustafa labels read Closed (business-hours style) — under strict active definition is_active=false/activity unproven, NOT proof of permanent closure (2025 news production, ML-23476 valid to 2031). Eye-checked Esri World Imagery 2026-12-30, 3-5km sweep: no other large industrial pit; SE pale hill scars ~10.875,7.677 and ~10.870,7.673 held (rock-hill/small workings unproven, possible Sunshine/Iron Stallion component unresolved); south lobe part of same complex. Candidate titles ranked state/LGA/mineral, not geometry-verified. North split frozen_blind seed20261230 (NQ-AOI-0039 blind AOI), do not train before Phase2.",
     "north_split": "frozen_blind",
     "north_split_seed": 20261230,
     "eye_audit_2026_12_30": "workings_spoil_bench_haul_seen_at_pointer",
@@ -34085,7 +34087,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-01",
-    "name": "Zango north-east pale quarry pits with dark pond \u2014 Zango, Kano",
+    "name": "Zango north-east pale quarry pits with dark pond — Zango, Kano",
     "state": "Kano",
     "lga": "Rimin Gado",
     "centroid_lat": 11.9854,
@@ -34209,7 +34211,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-02",
-    "name": "Zango central quarry pit with green/dark ponds \u2014 Unguwar Wanzamai, Kano",
+    "name": "Zango central quarry pit with green/dark ponds — Unguwar Wanzamai, Kano",
     "state": "Kano",
     "lga": "Rimin Gado",
     "centroid_lat": 11.981,
@@ -34333,7 +34335,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-03",
-    "name": "Zango south-west pale quarry pit by road \u2014 Unguwar Wanzamai, Kano",
+    "name": "Zango south-west pale quarry pit by road — Unguwar Wanzamai, Kano",
     "state": "Kano",
     "lga": "Rimin Gado",
     "centroid_lat": 11.9787,
@@ -34457,7 +34459,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-07",
-    "name": "Wangara south-of-road orange/grey pit candidate \u2014 Wangara, Kano",
+    "name": "Wangara south-of-road orange/grey pit candidate — Wangara, Kano",
     "state": "Kano",
     "lga": "Tofa",
     "centroid_lat": 11.9843,
@@ -34594,7 +34596,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-08",
-    "name": "Unguwar Wanzamai west pale pit with dark pond candidate \u2014 Kano",
+    "name": "Unguwar Wanzamai west pale pit with dark pond candidate — Kano",
     "state": "Kano",
     "lga": "Rimin Gado",
     "centroid_lat": 11.9813,
@@ -34718,7 +34720,7 @@
    },
    "properties": {
     "site_id": "KANO-ZANGO-09",
-    "name": "Unguwar Wanzamai south-west pale pit candidate \u2014 Kano",
+    "name": "Unguwar Wanzamai south-west pale pit candidate — Kano",
     "state": "Kano",
     "lga": "Rimin Gado",
     "centroid_lat": 11.9792,
@@ -34842,7 +34844,7 @@
    },
    "properties": {
     "site_id": "JIGAWA-KAZAURE-01",
-    "name": "Kazaure MCC long granite quarry pit with north pond \u2014 Zauma/Gwiwa, Jigawa",
+    "name": "Kazaure MCC long granite quarry pit with north pond — Zauma/Gwiwa, Jigawa",
     "state": "Jigawa",
     "lga": "Gwiwa",
     "centroid_lat": 12.660447,
@@ -34983,7 +34985,7 @@
    },
    "properties": {
     "site_id": "JIGAWA-KAZAURE-02",
-    "name": "Kazaure west twin pond granite pits \u2014 Zauma/Gwiwa, Jigawa",
+    "name": "Kazaure west twin pond granite pits — Zauma/Gwiwa, Jigawa",
     "state": "Jigawa",
     "lga": "Gwiwa",
     "centroid_lat": 12.656583,
@@ -35120,7 +35122,7 @@
    },
    "properties": {
     "site_id": "PLATEAU-BOKKOS-01",
-    "name": "Bokkos north-of-road turquoise pit pond + pale spoil benches \u2014 Plateau",
+    "name": "Bokkos north-of-road turquoise pit pond + pale spoil benches — Plateau",
     "state": "Plateau",
     "lga": "Bokkos",
     "centroid_lat": 9.4125,
@@ -35254,7 +35256,7 @@
    },
    "properties": {
     "site_id": "EDO-IGUOSHODIN-01",
-    "name": "Iguoshodin Nebudin north-west quarry pit \u2014 Edo",
+    "name": "Iguoshodin Nebudin north-west quarry pit — Edo",
     "state": "Edo",
     "lga": "",
     "centroid_lat": 6.453826,
@@ -35334,7 +35336,7 @@
    },
    "properties": {
     "site_id": "EDO-IGUOSHODIN-02",
-    "name": "Iguoshodin Nebudin north quarry pit \u2014 Edo",
+    "name": "Iguoshodin Nebudin north quarry pit — Edo",
     "state": "Edo",
     "lga": "",
     "centroid_lat": 6.453091,
@@ -35414,7 +35416,7 @@
    },
    "properties": {
     "site_id": "EDO-IGUOSHODIN-03",
-    "name": "Iguoshodin Nebudin west/south-west quarry pit \u2014 Edo",
+    "name": "Iguoshodin Nebudin west/south-west quarry pit — Edo",
     "state": "Edo",
     "lga": "",
     "centroid_lat": 6.448609,
@@ -35494,7 +35496,7 @@
    },
    "properties": {
     "site_id": "EDO-IGUOSHODIN-04",
-    "name": "Iguoshodin Nebudin east large quarry pit \u2014 Edo",
+    "name": "Iguoshodin Nebudin east large quarry pit — Edo",
     "state": "Edo",
     "lga": "",
     "centroid_lat": 6.444467,
@@ -35574,7 +35576,7 @@
    },
    "properties": {
     "site_id": "EDO-IGUOSHODIN-05",
-    "name": "Iguoshodin Nebudin south quarry pit \u2014 Edo",
+    "name": "Iguoshodin Nebudin south quarry pit — Edo",
     "state": "Edo",
     "lga": "",
     "centroid_lat": 6.441795,
@@ -35654,7 +35656,7 @@
    },
    "properties": {
     "site_id": "ORE-ONDO-01",
-    "name": "Woda Quarry pit, Ore/Agbede Abo \u2014 Ondo (Coswen reported)",
+    "name": "Woda Quarry pit, Ore/Agbede Abo — Ondo (Coswen reported)",
     "state": "Ondo",
     "lga": "Odigbo",
     "centroid_lat": 6.7703,
@@ -35738,7 +35740,7 @@
    },
    "properties": {
     "site_id": "ORE-ONDO-02",
-    "name": "Alagbado south-west workings east pond pit \u2014 Ondo",
+    "name": "Alagbado south-west workings east pond pit — Ondo",
     "state": "Ondo",
     "lga": "Odigbo",
     "centroid_lat": 6.7582,
@@ -35818,7 +35820,7 @@
    },
    "properties": {
     "site_id": "ORE-ONDO-04",
-    "name": "Alagbado south-west west quarry pit/plant \u2014 Ondo",
+    "name": "Alagbado south-west west quarry pit/plant — Ondo",
     "state": "Ondo",
     "lga": "Odigbo",
     "centroid_lat": 6.7565,
@@ -35871,7 +35873,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "ADAMAWA-CGC-01",
-    "name": "CGC Quarry pit workings, Nzifei/Dwam, Yola-Numan Rd \u2014 Adamawa (CGC reported)",
+    "name": "CGC Quarry pit workings, Nzifei/Dwam, Yola-Numan Rd — Adamawa (CGC reported)",
     "state": "Adamawa",
     "lga": "Demsa",
     "centroid_lat": 9.4441,
@@ -36099,7 +36101,7 @@
    },
    "properties": {
     "site_id": "NG-000118",
-    "name": "Emuoha, Rivers \u2014 Industrial Quarry Pit",
+    "name": "Emuoha, Rivers — Industrial Quarry Pit",
     "state": "Rivers",
     "lga": "Emuoha",
     "centroid_lat": 4.90161,
@@ -36248,7 +36250,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "OBA-ILE-01",
-    "name": "Oba-Ile north-west granite plant/pit workings \u2014 Ondo",
+    "name": "Oba-Ile north-west granite plant/pit workings — Ondo",
     "state": "Ondo",
     "lga": "",
     "centroid_lat": 7.282295,
@@ -36339,7 +36341,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "OBA-ILE-02",
-    "name": "Oba-Ile north-east pale benched granite pit \u2014 Ondo",
+    "name": "Oba-Ile north-east pale benched granite pit — Ondo",
     "state": "Ondo",
     "lga": "",
     "centroid_lat": 7.282827,
@@ -36430,7 +36432,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "OBA-ILE-03",
-    "name": "Oba-Ile south-west pale granite pit workings \u2014 Ondo",
+    "name": "Oba-Ile south-west pale granite pit workings — Ondo",
     "state": "Ondo",
     "lga": "",
     "centroid_lat": 7.2748,
@@ -36521,7 +36523,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "ORIOKE-01",
-    "name": "Orioke Isodotun north alluvial riverbank workings \u2014 Osun",
+    "name": "Orioke Isodotun north alluvial riverbank workings — Osun",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.6308,
@@ -36605,7 +36607,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "ORIOKE-02",
-    "name": "Orioke Isodotun mid-river alluvial pond/spoil workings \u2014 Osun",
+    "name": "Orioke Isodotun mid-river alluvial pond/spoil workings — Osun",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.6362,
@@ -36689,7 +36691,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "ORIOKE-03",
-    "name": "Orioke Isodotun north-bend alluvial riverbank workings \u2014 Osun",
+    "name": "Orioke Isodotun north-bend alluvial riverbank workings — Osun",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.6413,
@@ -36773,7 +36775,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "ORIOKE-04",
-    "name": "Orioke Isodotun east-reach alluvial riverbank workings \u2014 Osun",
+    "name": "Orioke Isodotun east-reach alluvial riverbank workings — Osun",
     "state": "Osun",
     "lga": "Atakunmosa West",
     "centroid_lat": 7.6453,
@@ -36884,7 +36886,7 @@
    },
    "properties": {
     "site_id": "WET-ARENA-01",
-    "name": "Amushan east granite quarry workings \u2014 Wet Arena area, Odeda, Ogun",
+    "name": "Amushan east granite quarry workings — Wet Arena area, Odeda, Ogun",
     "state": "Ogun",
     "lga": "Odeda",
     "centroid_lat": 7.1893,
@@ -37117,7 +37119,7 @@
     "town_source": "OpenStreetMap places (ODbL-1.0), nearest named place",
     "holder_witness": "Acmegeo Limited",
     "holder_witness_distance_m": 3278,
-    "holder_witness_source": "Overture Places (CDLA-Permissive-2.0), weak witness \u2014 pin may be HQ/depot, not workings",
+    "holder_witness_source": "Overture Places (CDLA-Permissive-2.0), weak witness — pin may be HQ/depot, not workings",
     "holder_witness_strength": "weak",
     "confidence_raw_provenance_constant": 0.95,
     "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
@@ -38105,7 +38107,7 @@
    },
    "properties": {
     "site_id": "KWARA-MID-01",
-    "name": "Kwara middle pit pond workings \u2014 between VER-SITE-01939 and VER-SITE-01938",
+    "name": "Kwara middle pit pond workings — between VER-SITE-01939 and VER-SITE-01938",
     "state": "Kwara",
     "lga": "",
     "centroid_lat": 9.07226,
@@ -38193,7 +38195,7 @@
    },
    "properties": {
     "site_id": "EDO-IMEKE-01",
-    "name": "Imeke north quarry workings (N and N Limited reported) \u2014 Etsako West, Edo",
+    "name": "Imeke north quarry workings (N and N Limited reported) — Etsako West, Edo",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.1515,
@@ -38277,7 +38279,7 @@
    },
    "properties": {
     "site_id": "EDO-IMEKE-02",
-    "name": "Imeke west-northwest quarry workings \u2014 Etsako West, Edo",
+    "name": "Imeke west-northwest quarry workings — Etsako West, Edo",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.1498,
@@ -38361,7 +38363,7 @@
    },
    "properties": {
     "site_id": "EDO-IMEKE-03",
-    "name": "Imeke east large quarry pit \u2014 Etsako West, Edo",
+    "name": "Imeke east large quarry pit — Etsako West, Edo",
     "state": "Edo",
     "lga": "Etsako West",
     "centroid_lat": 7.1458,
@@ -38445,7 +38447,7 @@
    },
    "properties": {
     "site_id": "UBAKALA-EAST-01",
-    "name": "Ubakala East, Abia \u2014 excavation east of A3",
+    "name": "Ubakala East, Abia — excavation east of A3",
     "state": "Abia",
     "lga": "Umuahia South",
     "centroid_lat": 5.5025,
@@ -38586,7 +38588,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-S01",
-    "name": "Ulegu/Ohere south sand pit \u2014 Ikpoba-Okha, Edo",
+    "name": "Ulegu/Ohere south sand pit — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.274,
@@ -38728,7 +38730,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E02",
-    "name": "Iguomo south river sand pit \u2014 Edo",
+    "name": "Iguomo south river sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.305,
@@ -38870,7 +38872,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E03",
-    "name": "Iguomo/Okeze west-bank sand pit \u2014 Edo",
+    "name": "Iguomo/Okeze west-bank sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.315,
@@ -39012,7 +39014,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E04",
-    "name": "Okeze east-bank sand pit \u2014 Edo",
+    "name": "Okeze east-bank sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.316,
@@ -39154,7 +39156,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E05",
-    "name": "Idumwunha south sand pit belt \u2014 Edo",
+    "name": "Idumwunha south sand pit belt — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.343,
@@ -39296,7 +39298,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E06",
-    "name": "Idumwunha central sand pit \u2014 Edo",
+    "name": "Idumwunha central sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.354,
@@ -39438,7 +39440,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E07",
-    "name": "Idumwunha north-central sand pit \u2014 Edo",
+    "name": "Idumwunha north-central sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.3615,
@@ -39580,7 +39582,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E08",
-    "name": "Idumwunha north sand pit \u2014 Edo",
+    "name": "Idumwunha north sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.37,
@@ -39722,7 +39724,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E09",
-    "name": "Idumwunha far-north sand pit \u2014 Edo",
+    "name": "Idumwunha far-north sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.376,
@@ -39864,7 +39866,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-E10",
-    "name": "Idumwunha Mustafa-pin sand pit \u2014 Edo",
+    "name": "Idumwunha Mustafa-pin sand pit — Edo",
     "state": "Edo",
     "lga": "Uhunmwonde",
     "centroid_lat": 6.3822,
@@ -40006,7 +40008,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-W01",
-    "name": "Avbiama/St Saviour east sand pit \u2014 Ikpoba-Okha, Edo",
+    "name": "Avbiama/St Saviour east sand pit — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.326,
@@ -40148,7 +40150,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-W02",
-    "name": "Avbiama north sand pit/plant \u2014 Ikpoba-Okha, Edo",
+    "name": "Avbiama north sand pit/plant — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.319,
@@ -40290,7 +40292,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-W03",
-    "name": "Avbiama south large sand pit \u2014 Ikpoba-Okha, Edo",
+    "name": "Avbiama south large sand pit — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.313,
@@ -40432,7 +40434,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-W04",
-    "name": "Ikpoba valley sand pit chain west \u2014 Ikpoba-Okha, Edo",
+    "name": "Ikpoba valley sand pit chain west — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.308,
@@ -40574,7 +40576,7 @@
    },
    "properties": {
     "site_id": "EDO-IKPOBA-W05",
-    "name": "Ikpoba valley sand pit chain east \u2014 Ikpoba-Okha, Edo",
+    "name": "Ikpoba valley sand pit chain east — Ikpoba-Okha, Edo",
     "state": "Edo",
     "lga": "Ikpoba-Okha",
     "centroid_lat": 6.3,
@@ -40689,7 +40691,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "FLAG-WAMAKKO-01",
-    "name": "Wamakko limestone quarry pit \u2014 BUA, Sokoto",
+    "name": "Wamakko limestone quarry pit — BUA, Sokoto",
     "state": "Sokoto",
     "lga": "Wamakko",
     "centroid_lat": 13.047,
@@ -40779,7 +40781,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "FLAG-GBOKO-01",
-    "name": "Gboko limestone quarry pit \u2014 Dangote, Benue",
+    "name": "Gboko limestone quarry pit — Dangote, Benue",
     "state": "Benue",
     "lga": "Gboko",
     "centroid_lat": 7.4045,
@@ -40868,7 +40870,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "FLAG-SAGAMU-01",
-    "name": "Sagamu limestone quarry pit \u2014 Lafarge/Huaxin, Ogun",
+    "name": "Sagamu limestone quarry pit — Lafarge/Huaxin, Ogun",
     "state": "Ogun",
     "lga": "Sagamu",
     "centroid_lat": 6.8025,
@@ -40958,7 +40960,7 @@
    "type": "Feature",
    "properties": {
     "site_id": "P0-N03-SETRACO-EBONYI-01",
-    "name": "Setraco granite quarry complex \u2014 Ebonyi (Ohaozara/Afikpo North)",
+    "name": "Setraco granite quarry complex — Ebonyi (Ohaozara/Afikpo North)",
     "state": "Ebonyi",
     "lga": "Ohaozara, Afikpo North",
     "centroid_lat": 5.947,
@@ -41054,7 +41056,7 @@
    },
    "properties": {
     "site_id": "MV-VC01-20270101",
-    "name": "Mustafa-verified cluster VC01 (26 pins, IB35_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC01 (26 pins, IB35_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Ewekoro",
     "centroid_lat": 6.984026,
@@ -41155,7 +41157,7 @@
    },
    "properties": {
     "site_id": "MV-VC02-20270101",
-    "name": "Mustafa-verified cluster VC02 (9 pins, IB9_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC02 (9 pins, IB9_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Ewekoro",
     "centroid_lat": 6.967923,
@@ -41239,7 +41241,7 @@
    },
    "properties": {
     "site_id": "MV-VC03-20270101",
-    "name": "Mustafa-verified cluster VC03 (9 pins, OT16_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC03 (9 pins, OT16_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.150068,
@@ -41323,7 +41325,7 @@
    },
    "properties": {
     "site_id": "MV-VC04-20270101",
-    "name": "Mustafa-verified cluster VC04 (1 pins, YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC04 (1 pins, YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.117265,
@@ -41399,7 +41401,7 @@
    },
    "properties": {
     "site_id": "MV-VC05-20270101",
-    "name": "Mustafa-verified cluster VC05 (1 pins, OT16_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC05 (1 pins, OT16_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.133399,
@@ -41475,7 +41477,7 @@
    },
    "properties": {
     "site_id": "MV-VC06-20270101",
-    "name": "Mustafa-verified cluster VC06 (3 pins, OT16_batch YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC06 (3 pins, OT16_batch YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.114596,
@@ -41553,7 +41555,7 @@
    },
    "properties": {
     "site_id": "MV-VC07-20270101",
-    "name": "Mustafa-verified cluster VC07 (3 pins, YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC07 (3 pins, YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.019479,
@@ -41631,7 +41633,7 @@
    },
    "properties": {
     "site_id": "MV-VC08-20270101",
-    "name": "Mustafa-verified cluster VC08 (9 pins, OT16_batch YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC08 (9 pins, OT16_batch YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.103906,
@@ -41715,7 +41717,7 @@
    },
    "properties": {
     "site_id": "MV-VC09-20270101",
-    "name": "Mustafa-verified cluster VC09 (2 pins, OT16_batch YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC09 (2 pins, OT16_batch YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.091079,
@@ -41792,7 +41794,7 @@
    },
    "properties": {
     "site_id": "MV-VC10-20270101",
-    "name": "Mustafa-verified cluster VC10 (4 pins, YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC10 (4 pins, YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.140342,
@@ -41871,7 +41873,7 @@
    },
    "properties": {
     "site_id": "MV-VC11-20270101",
-    "name": "Mustafa-verified cluster VC11 (2 pins, YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC11 (2 pins, YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.128092,
@@ -41948,7 +41950,7 @@
    },
    "properties": {
     "site_id": "MV-VC12-20270101",
-    "name": "Mustafa-verified cluster VC12 (1 pins, YT19_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC12 (1 pins, YT19_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "Obafemi-Owode",
     "centroid_lat": 7.148738,
@@ -42024,7 +42026,7 @@
    },
    "properties": {
     "site_id": "MV-VC13-20270101",
-    "name": "Mustafa-verified cluster VC13 (7 pins, VT55_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC13 (7 pins, VT55_batch) — Tier-2 candidate",
     "state": "Ogun",
     "lga": "",
     "centroid_lat": 7.161846,
@@ -42106,9 +42108,9 @@
    },
    "properties": {
     "site_id": "MV-VC14-20270101",
-    "name": "Mustafa-verified cluster VC14 (4 pins, VT55_batch) \u2014 Tier-2 candidate",
-    "state": "Ogun",
-    "lga": "",
+    "name": "Mustafa-verified cluster VC14 (4 pins, VT55_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Oluyole",
     "centroid_lat": 7.229248,
     "centroid_lon": 3.815207,
     "area_ha": 1.0,
@@ -42151,7 +42153,8 @@
      "VT48"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
    }
   },
   {
@@ -42185,9 +42188,9 @@
    },
    "properties": {
     "site_id": "MV-VC15-20270101",
-    "name": "Mustafa-verified cluster VC15 (5 pins, VT55_batch) \u2014 Tier-2 candidate",
-    "state": "Ogun",
-    "lga": "",
+    "name": "Mustafa-verified cluster VC15 (5 pins, VT55_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Oluyole",
     "centroid_lat": 7.214674,
     "centroid_lon": 3.819499,
     "area_ha": 1.0,
@@ -42231,7 +42234,8 @@
      "VT44"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
    }
   },
   {
@@ -42265,9 +42269,9 @@
    },
    "properties": {
     "site_id": "MV-VC16-20270101",
-    "name": "Mustafa-verified cluster VC16 (36 pins, VT55_batch) \u2014 Tier-2 candidate",
-    "state": "Ogun",
-    "lga": "",
+    "name": "Mustafa-verified cluster VC16 (36 pins, VT55_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Oluyole",
     "centroid_lat": 7.247593,
     "centroid_lon": 3.841611,
     "area_ha": 1.0,
@@ -42342,7 +42346,8 @@
      "VT39"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
    }
   },
   {
@@ -42376,9 +42381,9 @@
    },
    "properties": {
     "site_id": "MV-VC17-20270101",
-    "name": "Mustafa-verified cluster VC17 (1 pins, VT55_batch) \u2014 Tier-2 candidate",
-    "state": "Ogun",
-    "lga": "",
+    "name": "Mustafa-verified cluster VC17 (1 pins, VT55_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Oluyole",
     "centroid_lat": 7.273326,
     "centroid_lon": 3.851394,
     "area_ha": 1.0,
@@ -42418,7 +42423,8 @@
      "VT01"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
    }
   },
   {
@@ -42452,9 +42458,9 @@
    },
    "properties": {
     "site_id": "MV-VC18-20270101",
-    "name": "Mustafa-verified cluster VC18 (1 pins, VT55_batch) \u2014 Tier-2 candidate",
-    "state": "Ogun",
-    "lga": "",
+    "name": "Mustafa-verified cluster VC18 (1 pins, VT55_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Oluyole",
     "centroid_lat": 7.242969,
     "centroid_lon": 3.854219,
     "area_ha": 1.0,
@@ -42494,7 +42500,8 @@
      "VT38"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
    }
   },
   {
@@ -42528,7 +42535,7 @@
    },
    "properties": {
     "site_id": "MV-VC19-20270101",
-    "name": "Mustafa-verified cluster VC19 (1 pins, MT12_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC19 (1 pins, MT12_batch) — Tier-2 candidate",
     "state": "Abia",
     "lga": "Obi Nwga",
     "centroid_lat": 5.157056,
@@ -42602,7 +42609,7 @@
    },
    "properties": {
     "site_id": "MV-VC20-20270101",
-    "name": "Mustafa-verified cluster VC20 (13 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC20 (13 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.473729,
@@ -42688,7 +42695,7 @@
    },
    "properties": {
     "site_id": "MV-VC21-20270101",
-    "name": "Mustafa-verified cluster VC21 (8 pins, UB8_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC21 (8 pins, UB8_batch) — Tier-2 candidate",
     "state": "Abia",
     "lga": "",
     "centroid_lat": 5.51106,
@@ -42769,7 +42776,7 @@
    },
    "properties": {
     "site_id": "MV-VC22-20270101",
-    "name": "Mustafa-verified cluster VC22 (1 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC22 (1 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.459049,
@@ -42843,7 +42850,7 @@
    },
    "properties": {
     "site_id": "MV-VC23-20270101",
-    "name": "Mustafa-verified cluster VC23 (2 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC23 (2 pins, NT36_batch) — Tier-2 candidate",
     "state": "Abia",
     "lga": "",
     "centroid_lat": 5.919284,
@@ -42918,7 +42925,7 @@
    },
    "properties": {
     "site_id": "MV-VC24-20270101",
-    "name": "Mustafa-verified cluster VC24 (2 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC24 (2 pins, NT36_batch) — Tier-2 candidate",
     "state": "Abia",
     "lga": "",
     "centroid_lat": 5.904138,
@@ -42993,7 +43000,7 @@
    },
    "properties": {
     "site_id": "MV-VC25-20270101",
-    "name": "Mustafa-verified cluster VC25 (1 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC25 (1 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.402298,
@@ -43067,7 +43074,7 @@
    },
    "properties": {
     "site_id": "MV-VC26-20270101",
-    "name": "Mustafa-verified cluster VC26 (2 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC26 (2 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.45481,
@@ -43142,7 +43149,7 @@
    },
    "properties": {
     "site_id": "MV-VC27-20270101",
-    "name": "Mustafa-verified cluster VC27 (3 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC27 (3 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.474609,
@@ -43218,7 +43225,7 @@
    },
    "properties": {
     "site_id": "MV-VC28-20270101",
-    "name": "Mustafa-verified cluster VC28 (4 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC28 (4 pins, NT36_batch) — Tier-2 candidate",
     "state": "Abia",
     "lga": "",
     "centroid_lat": 5.922993,
@@ -43295,7 +43302,7 @@
    },
    "properties": {
     "site_id": "MV-VC29-20270101",
-    "name": "Mustafa-verified cluster VC29 (5 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC29 (5 pins, NT36_batch) — Tier-2 candidate",
     "state": "Enugu",
     "lga": "",
     "centroid_lat": 6.389096,
@@ -43373,7 +43380,7 @@
    },
    "properties": {
     "site_id": "MV-VC30-20270101",
-    "name": "Mustafa-verified cluster VC30 (2 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC30 (2 pins, NT36_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "",
     "centroid_lat": 5.964719,
@@ -43448,7 +43455,7 @@
    },
    "properties": {
     "site_id": "MV-VC31-20270101",
-    "name": "Mustafa-verified cluster VC31 (1 pins, NT36_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC31 (1 pins, NT36_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "",
     "centroid_lat": 5.935397,
@@ -43522,7 +43529,7 @@
    },
    "properties": {
     "site_id": "MV-VC32-20270101",
-    "name": "Mustafa-verified cluster VC32 (2 pins, MT12_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC32 (2 pins, MT12_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "",
     "centroid_lat": 5.945085,
@@ -43597,7 +43604,7 @@
    },
    "properties": {
     "site_id": "MV-VC33-20270101",
-    "name": "Mustafa-verified cluster VC33 (2 pins, MT12_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC33 (2 pins, MT12_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "",
     "centroid_lat": 5.940667,
@@ -43672,7 +43679,7 @@
    },
    "properties": {
     "site_id": "MV-VC34-20270101",
-    "name": "Mustafa-verified cluster VC34 (2 pins, MT12_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC34 (2 pins, MT12_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "",
     "centroid_lat": 5.945483,
@@ -43747,7 +43754,7 @@
    },
    "properties": {
     "site_id": "MV-VC35-20270101",
-    "name": "Mustafa-verified cluster VC35 (2 pins, MT12_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC35 (2 pins, MT12_batch) — Tier-2 candidate",
     "state": "Ebonyi",
     "lga": "Afikpo North",
     "centroid_lat": 5.9515,
@@ -43822,9 +43829,9 @@
    },
    "properties": {
     "site_id": "MV-VC36-20270101",
-    "name": "Mustafa-verified cluster VC36 (3 pins, OY6_batch) \u2014 Tier-2 candidate",
-    "state": "Oyo/Kwara",
-    "lga": "border unconfirmed",
+    "name": "Mustafa-verified cluster VC36 (3 pins, OY6_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Saki East",
     "centroid_lat": 8.875501,
     "centroid_lon": 3.568752,
     "area_ha": 1.0,
@@ -43866,7 +43873,8 @@
      "OY03"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
    }
   },
   {
@@ -43900,9 +43908,9 @@
    },
    "properties": {
     "site_id": "MV-VC37-20270101",
-    "name": "Mustafa-verified cluster VC37 (2 pins, OY6_batch) \u2014 Tier-2 candidate",
-    "state": "Oyo/Kwara",
-    "lga": "border unconfirmed",
+    "name": "Mustafa-verified cluster VC37 (2 pins, OY6_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Saki East",
     "centroid_lat": 8.85365,
     "centroid_lon": 3.573454,
     "area_ha": 1.0,
@@ -43943,7 +43951,8 @@
      "OY05"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
    }
   },
   {
@@ -43977,9 +43986,9 @@
    },
    "properties": {
     "site_id": "MV-VC38-20270101",
-    "name": "Mustafa-verified cluster VC38 (1 pins, OY6_batch) \u2014 Tier-2 candidate",
-    "state": "Oyo/Kwara",
-    "lga": "border unconfirmed",
+    "name": "Mustafa-verified cluster VC38 (1 pins, OY6_batch) — Tier-2 candidate",
+    "state": "Oyo",
+    "lga": "Saki East",
     "centroid_lat": 8.86352,
     "centroid_lon": 3.576332,
     "area_ha": 1.0,
@@ -44019,7 +44028,8 @@
      "OY06"
     ],
     "brand_new": false,
-    "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+    "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+    "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
    }
   },
   {
@@ -44053,7 +44063,7 @@
    },
    "properties": {
     "site_id": "MV-VC39-20270101",
-    "name": "Mustafa-verified cluster VC39 (32 pins, KG33_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC39 (32 pins, KG33_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Kagarko",
     "centroid_lat": 9.458919,
@@ -44160,7 +44170,7 @@
    },
    "properties": {
     "site_id": "MV-VC40-20270101",
-    "name": "Mustafa-verified cluster VC40 (1 pins, KG33_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC40 (1 pins, KG33_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Kagarko",
     "centroid_lat": 9.458287,
@@ -44236,7 +44246,7 @@
    },
    "properties": {
     "site_id": "MV-VC41-20270101",
-    "name": "Mustafa-verified cluster VC41 (4 pins, CH13_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC41 (4 pins, CH13_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Chikun",
     "centroid_lat": 10.508356,
@@ -44315,7 +44325,7 @@
    },
    "properties": {
     "site_id": "MV-VC42-20270101",
-    "name": "Mustafa-verified cluster VC42 (2 pins, CH13_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC42 (2 pins, CH13_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Chikun",
     "centroid_lat": 10.498234,
@@ -44392,7 +44402,7 @@
    },
    "properties": {
     "site_id": "MV-VC43-20270101",
-    "name": "Mustafa-verified cluster VC43 (6 pins, CH13_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC43 (6 pins, CH13_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Chikun",
     "centroid_lat": 10.502749,
@@ -44473,7 +44483,7 @@
    },
    "properties": {
     "site_id": "MV-VC44-20270101",
-    "name": "Mustafa-verified cluster VC44 (1 pins, CH13_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC44 (1 pins, CH13_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Chikun",
     "centroid_lat": 10.476131,
@@ -44549,7 +44559,7 @@
    },
    "properties": {
     "site_id": "MV-VC45-20270101",
-    "name": "Mustafa-verified cluster VC45 (1 pins, KG8_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC45 (1 pins, KG8_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Kagarko",
     "centroid_lat": 9.433255,
@@ -44625,7 +44635,7 @@
    },
    "properties": {
     "site_id": "MV-VC46-20270101",
-    "name": "Mustafa-verified cluster VC46 (7 pins, KG8_batch) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC46 (7 pins, KG8_batch) — Tier-2 candidate",
     "state": "Kaduna",
     "lga": "Kagarko",
     "centroid_lat": 9.433673,
@@ -44707,7 +44717,7 @@
    },
    "properties": {
     "site_id": "MV-VC47-20270101",
-    "name": "Mustafa-verified cluster VC47 (1 pin, OG8_batch T1) \u2014 Tier-2 candidate",
+    "name": "Mustafa-verified cluster VC47 (1 pin, OG8_batch T1) — Tier-2 candidate",
     "state": "FCT",
     "lga": "Abuja Municipal",
     "centroid_lat": 8.922927,
@@ -44742,7 +44752,7 @@
     "scene_id": "",
     "verified_eye": true,
     "component_class": "pit",
-    "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NS01, T1; not Ogun \u2014 Abuja Municipal, FCT, 790 m from NG-000034); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending. T2-T8 Ogun pins in same batch already on map as MV-VC15/MV-VC16, not duplicated.",
+    "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NS01, T1; not Ogun — Abuja Municipal, FCT, 790 m from NG-000034); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending. T2-T8 Ogun pins in same batch already on map as MV-VC15/MV-VC16, not duplicated.",
     "mustafa_verified_cluster": "VC47",
     "n_pins": 1,
     "pin_ids": [

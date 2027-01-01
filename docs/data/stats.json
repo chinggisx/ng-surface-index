@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2027-01-01T15:10:00Z",
+ "updated_at_utc": "2027-01-01T15:15:00Z",
  "total_sites": 301,
  "confirmed_sites": 219,
  "multi_source_confirmed_sites": 219,
@@ -44,7 +44,7 @@
  "top_states": [
   [
    "Ogun",
-   43
+   38
   ],
   [
    "Edo",
@@ -60,10 +60,6 @@
   ],
   [
    "Kogi",
-   18
-  ],
-  [
-   "Enugu",
    17
   ],
   [
@@ -71,7 +67,15 @@
    17
   ],
   [
+   "Enugu",
+   16
+  ],
+  [
    "Ebonyi",
+   15
+  ],
+  [
+   "Oyo",
    14
   ],
   [
@@ -85,10 +89,6 @@
   [
    "Ondo",
    9
-  ],
-  [
-   "Abia",
-   7
   ]
  ],
  "lgas_total": 774,
@@ -806,5 +806,23 @@
   "ai_promotions": 0,
   "sweep_reenabled": false,
   "note": "OG8 batch: T1 NS01 Abuja Municipal FCT lobe (not Ogun) added VC47; T2-T8 OG01-OG07 Ogun re-pins of VT55 complex already live as MV-VC15/MV-VC16 (27-171 m from prior VT pins), ingested to training, not duplicated on map."
+ },
+ "state_label_boundary_audit_2027_01_01": {
+  "method": "ADM1 point-in-polygon, nga_adm1.geojson (37 states/FCT), centroid of every live site",
+  "sites_checked": 301,
+  "corrected": 10,
+  "corrections": {
+   "VER-SITE-01853": "Enugu -> Ebonyi",
+   "VER-SITE-02045": "Kogi -> Benue",
+   "MV-VC14-20270101": "Ogun -> Oyo",
+   "MV-VC15-20270101": "Ogun -> Oyo",
+   "MV-VC16-20270101": "Ogun -> Oyo",
+   "MV-VC17-20270101": "Ogun -> Oyo",
+   "MV-VC18-20270101": "Ogun -> Oyo",
+   "MV-VC36-20270101": "Oyo/Kwara -> Oyo",
+   "MV-VC37-20270101": "Oyo/Kwara -> Oyo",
+   "MV-VC38-20270101": "Oyo/Kwara -> Oyo"
+  },
+  "fct_label_normalised": 1
  }
 }
