@@ -182,6 +182,69 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
   }
 
+
+  function initTargetCrosshair(map) {
+    const coordsEl = document.getElementById("target-coords");
+    const zoomEl = document.getElementById("target-zoom");
+    const listEl = document.getElementById("target-list");
+    const itemsEl = document.getElementById("target-items");
+    const countEl = document.getElementById("target-count");
+    if (!coordsEl) return;
+    const KEY = "ng_s01_target_captures_v1";
+    let captures = [];
+    try { captures = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { captures = []; }
+    const layer = L.layerGroup().addTo(map);
+    const fmt = (c) => `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`;
+    function copyText(text, btn) {
+      const done = () => { if (btn) { const o = btn.textContent; btn.textContent = "COPIED ✓"; setTimeout(() => { btn.textContent = o; }, 1200); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback());
+      } else fallback();
+      function fallback() {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove(); done();
+      }
+    }
+    function render() {
+      layer.clearLayers();
+      captures.forEach((c, i) => {
+        L.circleMarker([c.lat, c.lng], { radius: 9, color: "#00e5ff", weight: 3, fillColor: "#ff2d55", fillOpacity: 0.9 })
+          .bindTooltip(`T${i + 1} · ${fmt(c)}`, { permanent: false })
+          .addTo(layer);
+      });
+      countEl.textContent = `CAPTURED ${captures.length} — TAP ONE TO COPY`;
+      listEl.classList.toggle("hidden", captures.length === 0);
+      itemsEl.innerHTML = "";
+      captures.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "target-item";
+        b.innerHTML = `<b>T${i + 1}</b><span>${fmt(c)}</span><span>⧉</span>`;
+        b.addEventListener("click", () => copyText(fmt(c), null));
+        itemsEl.appendChild(b);
+      });
+      try { localStorage.setItem(KEY, JSON.stringify(captures)); } catch (e) {}
+    }
+    function update() {
+      const c = map.getCenter();
+      coordsEl.textContent = fmt(c);
+      zoomEl.textContent = `ZOOM ${map.getZoom()} · PAN MAP, TARGET STAYS CENTRE`;
+    }
+    map.on("move zoom moveend zoomend", update);
+    update(); render();
+    document.getElementById("btn-target-capture").addEventListener("click", (ev) => {
+      const c = map.getCenter();
+      captures.push({ lat: c.lat, lng: c.lng, zoom: map.getZoom(), at: new Date().toISOString() });
+      render(); copyText(fmt(c), ev.currentTarget);
+    });
+    document.getElementById("btn-target-copy").addEventListener("click", (ev) => copyText(fmt(map.getCenter()), ev.currentTarget));
+    document.getElementById("btn-target-copy-all").addEventListener("click", (ev) =>
+      copyText(captures.map((c, i) => `T${i + 1}: ${fmt(c)}`).join("\n"), ev.currentTarget));
+    document.getElementById("btn-target-clear").addEventListener("click", () => { captures = []; render(); });
+  }
+
   function initMap() {
     const map = L.map("map", { zoomControl: true, preferCanvas: true }).setView([8.8, 7.5], 6);
     const sat = L.tileLayer(
@@ -230,6 +293,7 @@
     });
 
     app.map = map;
+    initTargetCrosshair(map);
   }
 
   function renderTelemetry() {

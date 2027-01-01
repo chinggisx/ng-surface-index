@@ -249,6 +249,16 @@
 
     <section class="map-pane">
       <div id="map"></div>
+      <div class="target-crosshair" aria-hidden="true"><span class="tc-ring"></span><span class="tc-h"></span><span class="tc-v"></span><span class="tc-dot"></span></div>
+      <div class="target-bar" id="target-bar">
+        <div class="target-readout"><span class="target-label">TARGET</span><span id="target-coords">—, —</span><span id="target-zoom"></span></div>
+        <button type="button" class="target-btn target-capture" id="btn-target-capture">◎ CAPTURE</button>
+        <button type="button" class="target-btn" id="btn-target-copy">COPY</button>
+      </div>
+      <div class="target-list hidden" id="target-list">
+        <div class="target-list-head"><span id="target-count">CAPTURED 0</span><button type="button" id="btn-target-copy-all">COPY ALL</button><button type="button" id="btn-target-clear">CLEAR</button></div>
+        <div class="target-items" id="target-items"></div>
+      </div>
       <div class="map-index-strip">
         <span><i class="sq sq-ai"></i>AI+SEED</span>
         <span><i class="sq sq-seed"></i>OPEN SEED</span>
