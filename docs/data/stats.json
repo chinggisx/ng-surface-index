@@ -1,11 +1,11 @@
 {
- "updated_at_utc": "2027-01-01T08:45:00Z",
- "total_sites": 250,
- "confirmed_sites": 215,
- "multi_source_confirmed_sites": 215,
+ "updated_at_utc": "2027-01-01T12:51:00Z",
+ "total_sites": 254,
+ "confirmed_sites": 219,
+ "multi_source_confirmed_sites": 219,
  "open_seed_sites": 22,
  "ai_candidate_leads": 13,
- "active_sites": 167,
+ "active_sites": 171,
  "total_area_ha": 2412.5,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
@@ -18,22 +18,23 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 215,
+  "tier_3_multi_source_active": 219,
   "tier_1_open_satellite_seed": 22,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 168,
+  "industrial": 172,
   "artisanal": 82
  },
  "sites_by_match_status": {
   "candidate_extraction_titles": 215,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 27
+  "unmatched_off_cadastre": 27,
+  "licence_alignment_pending": 4
  },
  "sites_by_spectral_class": {
-  "verified_mine": 105,
+  "verified_mine": 109,
   "iron_laterite_cut": 7,
   "industrial_quarry_pit": 91,
   "carbonate_or_granite_quarry": 14,
@@ -43,34 +44,34 @@
  "top_states": [
   [
    "Edo",
-   33
+   37
   ],
   [
    "Osun",
-   29
+   30
   ],
   [
    "Ogun",
-   22
+   25
   ],
   [
    "Kano",
-   21
+   22
   ],
   [
-   "",
-   19
+   "Kogi",
+   18
   ],
   [
    "Cross River",
    17
   ],
   [
-   "Kogi",
-   17
+   "Plateau",
+   13
   ],
   [
-   "Plateau",
+   "Enugu",
    11
   ],
   [
@@ -79,7 +80,7 @@
   ],
   [
    "Ebonyi",
-   7
+   8
   ],
   [
    "Oyo",
@@ -514,21 +515,23 @@
   "holder_n_and_n": "reported_pending_legal_corroboration",
   "audit_file": "docs/data/edo_imeke_2026-12-30.json"
  },
- "staging_variant": "published 2027-01-01: live228 + 22 eye-verified prepared additions = 250; quarantine10 excluded; HOLD, no AI promotion",
+ "staging_variant": "published 2027-01-01: live250 + 4 corroborated Tier-1 (Wamakko, Gboko, Sagamu, Setraco N03) + 20 blank-state fixes = 254; Bucket A/B held Tier-2 pending calibration; brand_new 0; HOLD",
  "staging_assertions": {
   "total_eq_len_index": true,
-  "unique_ids": 250,
+  "unique_ids": 254,
   "quarantined_in_index": 0,
-  "removed_absent": [
-   "NG-000018",
-   "NG-000124",
-   "ORE-ONDO-03"
+  "blank_state": 0,
+  "added_ids": [
+   "FLAG-WAMAKKO-01",
+   "FLAG-GBOKO-01",
+   "FLAG-SAGAMU-01",
+   "P0-N03-SETRACO-EBONYI-01"
   ],
-  "restored_present": "NG-000137",
-  "belt_tagged": 17
+  "removed_ids": [],
+  "blank_state_fixed": 20
  },
  "quarantined_in_index": 0,
- "set_hash_sha256_sorted_site_ids": "a98ee1220acb689066dd85843bdc25be1842dd1938cd40added947663ebd5dcc",
+ "set_hash_sha256_sorted_site_ids": "dca10873ddafc59cd45d5f34836ff8cb548d84ac86121378d85bcb50d94acea2",
  "ubakala_2026_12_31": {
   "pin": "5.504836,7.444509",
   "captured_already": "VER-SITE-01087",
@@ -696,5 +699,26 @@
   "ai_promotions": 0,
   "sweep_reenabled": false,
   "note": "All 22 additions tier_3 verified_eye=true. Map total 250 includes 215 tier_3 + 22 tier_1 open seed eye-audited + 13 tier_2 candidate leads labelled as candidates, not confirmed mines."
+ },
+ "changelog_2027_01_01_tier1_254": {
+  "date": "2027-01-01",
+  "previous_live_total": 250,
+  "new_live_total": 254,
+  "added_corroborated": [
+   "FLAG-WAMAKKO-01",
+   "FLAG-GBOKO-01",
+   "FLAG-SAGAMU-01",
+   "P0-N03-SETRACO-EBONYI-01"
+  ],
+  "blank_state_fixed": 20,
+  "held": [
+   "N05 Kursi Kwara",
+   "N12 Julius Berger Akwa Ibom",
+   "7 Bucket A + Bucket B Tier-2 pending Calibration Set B"
+  ],
+  "brand_new_mines": 0,
+  "ai_promotions": 0,
+  "sweep_reenabled": false,
+  "note": "254 = 219 tier_3 + 22 tier_1 open seed + 13 tier_2 candidates labelled candidates, not 254 confirmed mines. Benue 0->1, Sokoto 3, Ogun 25, Ebonyi 8. Licence alignment pending on 4 additions, boundary vertices Day 11-13."
  }
 }
