@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2027-01-01T12:51:00Z",
- "total_sites": 254,
+ "updated_at_utc": "2027-01-01T14:20:00Z",
+ "total_sites": 289,
  "confirmed_sites": 219,
  "multi_source_confirmed_sites": 219,
  "open_seed_sites": 22,
- "ai_candidate_leads": 13,
- "active_sites": 171,
- "total_area_ha": 2412.5,
+ "ai_candidate_leads": 48,
+ "active_sites": 206,
+ "total_area_ha": 2447.5,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -20,10 +20,10 @@
  "sites_by_tier": {
   "tier_3_multi_source_active": 219,
   "tier_1_open_satellite_seed": 22,
-  "tier_2_ai_detected": 13
+  "tier_2_ai_detected": 48
  },
  "sites_by_track": {
-  "industrial": 172,
+  "industrial": 207,
   "artisanal": 82
  },
  "sites_by_match_status": {
@@ -31,17 +31,21 @@
   "title_probable": 5,
   "revoked_or_expired_match": 3,
   "unmatched_off_cadastre": 27,
-  "licence_alignment_pending": 4
+  "licence_alignment_pending": 39
  },
  "sites_by_spectral_class": {
-  "verified_mine": 109,
+  "verified_mine": 126,
   "iron_laterite_cut": 7,
   "industrial_quarry_pit": 91,
-  "carbonate_or_granite_quarry": 14,
+  "carbonate_or_granite_quarry": 32,
   "artisanal_alluvial_candidate": 10,
   "open_seed_site": 23
  },
  "top_states": [
+  [
+   "Ogun",
+   43
+  ],
   [
    "Edo",
    37
@@ -49,10 +53,6 @@
   [
    "Osun",
    30
-  ],
-  [
-   "Ogun",
-   25
   ],
   [
    "Kano",
@@ -63,31 +63,31 @@
    18
   ],
   [
+   "Enugu",
+   17
+  ],
+  [
    "Cross River",
    17
+  ],
+  [
+   "Ebonyi",
+   14
   ],
   [
    "Plateau",
    13
   ],
   [
-   "Enugu",
-   11
-  ],
-  [
    "Ondo",
    9
   ],
   [
-   "Ebonyi",
-   8
+   "Abia",
+   7
   ],
   [
    "Oyo",
-   6
-  ],
-  [
-   "Nasarawa",
    6
   ]
  ],
@@ -515,7 +515,7 @@
   "holder_n_and_n": "reported_pending_legal_corroboration",
   "audit_file": "docs/data/edo_imeke_2026-12-30.json"
  },
- "staging_variant": "published 2027-01-01: live250 + 4 corroborated Tier-1 (Wamakko, Gboko, Sagamu, Setraco N03) + 20 blank-state fixes = 254; Bucket A/B held Tier-2 pending calibration; brand_new 0; HOLD",
+ "staging_variant": "published 2027-01-01: live254 + 35 Mustafa-verified clusters (VC01-VC35) as Tier-2 candidates = 289; brand_new 0; HOLD",
  "staging_assertions": {
   "total_eq_len_index": true,
   "unique_ids": 254,
@@ -531,7 +531,7 @@
   "blank_state_fixed": 20
  },
  "quarantined_in_index": 0,
- "set_hash_sha256_sorted_site_ids": "dca10873ddafc59cd45d5f34836ff8cb548d84ac86121378d85bcb50d94acea2",
+ "set_hash_sha256_sorted_site_ids": "ef9077561b1fc2996fbbd115bd53ed692ff3e3577702cdd7454a61f823c50372",
  "ubakala_2026_12_31": {
   "pin": "5.504836,7.444509",
   "captured_already": "VER-SITE-01087",
@@ -720,5 +720,53 @@
   "ai_promotions": 0,
   "sweep_reenabled": false,
   "note": "254 = 219 tier_3 + 22 tier_1 open seed + 13 tier_2 candidates labelled candidates, not 254 confirmed mines. Benue 0->1, Sokoto 3, Ogun 25, Ebonyi 8. Licence alignment pending on 4 additions, boundary vertices Day 11-13."
+ },
+ "changelog_2027_01_01_mustafa_verified_289": {
+  "date": "2027-01-01",
+  "previous_live_total": 254,
+  "new_live_total": 289,
+  "added_tier2_candidates": [
+   "MV-VC01-20270101",
+   "MV-VC02-20270101",
+   "MV-VC03-20270101",
+   "MV-VC04-20270101",
+   "MV-VC05-20270101",
+   "MV-VC06-20270101",
+   "MV-VC07-20270101",
+   "MV-VC08-20270101",
+   "MV-VC09-20270101",
+   "MV-VC10-20270101",
+   "MV-VC11-20270101",
+   "MV-VC12-20270101",
+   "MV-VC13-20270101",
+   "MV-VC14-20270101",
+   "MV-VC15-20270101",
+   "MV-VC16-20270101",
+   "MV-VC17-20270101",
+   "MV-VC18-20270101",
+   "MV-VC19-20270101",
+   "MV-VC20-20270101",
+   "MV-VC21-20270101",
+   "MV-VC22-20270101",
+   "MV-VC23-20270101",
+   "MV-VC24-20270101",
+   "MV-VC25-20270101",
+   "MV-VC26-20270101",
+   "MV-VC27-20270101",
+   "MV-VC28-20270101",
+   "MV-VC29-20270101",
+   "MV-VC30-20270101",
+   "MV-VC31-20270101",
+   "MV-VC32-20270101",
+   "MV-VC33-20270101",
+   "MV-VC34-20270101",
+   "MV-VC35-20270101"
+  ],
+  "added_count": 35,
+  "composition": "219 tier_3 + 22 tier_1 + 48 tier_2 candidates (13 prior + 35 Mustafa-verified clusters), not 289 confirmed mines",
+  "brand_new_mines": 0,
+  "ai_promotions": 0,
+  "sweep_reenabled": false,
+  "note": "Mustafa spotted/verified pins himself; system independent check 0/163 proposed within 500m. Tier-2 candidates pending calibration, licence alignment pending."
  }
 }
