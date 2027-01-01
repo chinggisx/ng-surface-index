@@ -869,3 +869,82 @@ html, body {
   .basemap-switch{top:8px;right:8px}
   .basemap-switch button{min-height:34px;padding:0 7px;font-size:9px}
 }
+
+/* === v5 PATCH: target bar vertical centering + compact hug + zero attribution collision === */
+.target-readout{
+  display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;
+  min-height:30px;padding:0 7px;border:0;background:transparent;
+  color:#0a0a0a;font-family:inherit;text-align:left;cursor:pointer;
+}
+.target-bar{
+  padding:2px;gap:3px;
+}
+.target-btn{
+  min-height:30px;padding:0 8px;
+}
+.target-google{flex:none}
+.mini-btn.hidden{display:none !important}
+.filters-collapse[open]{display:flex;flex-direction:column;gap:6px}
+.update-details{
+  border-bottom:2px solid currentColor;
+  font-family:'JetBrains Mono',monospace;
+}
+.update-details summary{
+  cursor:pointer;list-style:none;font-size:10px;font-weight:700;
+  padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.update-details summary::-webkit-details-marker{display:none}
+.update-details-body{padding:0 10px 8px;font-size:11px;line-height:1.45}
+.filters-collapse summary{
+  cursor:pointer;padding:7px 10px;font-size:10px;font-weight:800;
+  border:1.5px solid #0a0a0a;background:#f4f4f0;margin-top:6px;list-style:none;
+  font-family:"JetBrains Mono",monospace;
+}
+.filters-collapse summary::-webkit-details-marker{display:none}
+@media (min-width:641px){
+  .filters-collapse summary{display:none}
+}
+
+@media (max-width:640px){
+  /* Attribution top-right below basemap switcher so bottom legend NEVER collides */
+  .leaflet-bottom.leaflet-right{
+    top:48px;right:6px;bottom:auto;left:auto;
+  }
+  .leaflet-control-attribution{
+    background:rgba(244,244,240,.78) !important;
+    color:#262626 !important;
+    font-size:7.5px !important;
+    padding:1px 4px !important;
+    margin:0 !important;
+  }
+
+  /* Legend stays clean single line along bottom edge */
+  .map-index-strip{
+    left:8px;right:auto;bottom:6px;max-width:calc(100% - 16px);
+    flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;
+    gap:7px;padding:3px 7px;font-size:8px;
+  }
+
+  /* Compact centered bar hugging coords + CAPTURE + GOOGLE (no giant empty white rectangle) */
+  .target-bar{
+    left:50%;right:auto;transform:translateX(-50%);
+    width:auto;max-width:calc(100% - 16px);
+    bottom:34px;
+  }
+  #target-coords{font-size:11px;line-height:1;letter-spacing:-.02em}
+  .target-capture{min-width:64px}
+  .target-google{padding:0 6px}
+  .target-list{left:8px;right:8px;width:auto;bottom:76px}
+
+  /* Tighten KPI grid on mobile (3x2 instead of 2x3) so map sits higher above the fold */
+  .kpi-grid, .stats-grid, .spec-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+  .kpi-card, .stat-card, .spec-cell{
+    padding:6px 8px !important;
+  }
+  .spec-cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .spec-cell:nth-child(3n){border-right:none}
+  .spec-cell:nth-child(n+4){border-bottom:none}
+  .spec-num{font-size:17px}
+}

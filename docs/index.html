@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin />
   <link rel="preconnect" href="https://tiles.maps.eox.at" crossorigin />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=46585de6" />
+  <link rel="stylesheet" href="./styles.css?v=85ebe730" />
 </head>
 <body>
   <header class="masthead">
@@ -66,10 +66,12 @@
     <div class="hazard-stripes" aria-hidden="true"></div>
     <div class="ticker-text" id="live-ticker">LOADING SURFACE EXTRACTION INDEX...</div>
   </div>
-  <section aria-label="Update 2027-01-01" style="padding:10px 14px;border-bottom:2px solid currentColor;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6">
-    <strong>UPDATE 2027-01-01 // 254 SITES ON MAP</strong> (was 250) · +4 corroborated industrial pits: Wamakko Sokoto · Gboko Benue (Benue 0→1) · Sagamu Ogun · Setraco Ebonyi · 20 blank-state labels fixed (254/254).<br/>
-    <strong>HOLD:</strong> detector precision/recall uncertified — no AI-discovered site promoted, brand-new mines 0. Tier-2 entries remain labelled candidates, not confirmed mines. Quarantine 10 excluded. Last updated 2027-01-01.
-  </section>
+  <details class="update-details" aria-label="Update 2027-01-01">
+    <summary><span>UPDATE 2027-01-01 // 254 SITES ON MAP (was 250) · HOLD ACTIVE</span><span>DETAILS ▾</span></summary>
+    <div class="update-details-body">
+      +4 corroborated industrial pits: Wamakko Sokoto · Gboko Benue (Benue 0→1) · Sagamu Ogun · Setraco Ebonyi · 20 blank-state labels fixed (254/254). HOLD: detector precision/recall uncertified — no AI-discovered site promoted, brand-new mines 0. Tier-2 entries remain labelled candidates, not confirmed mines. Quarantine 10 excluded. Last updated 2027-01-01.
+    </div>
+  </details>
 
   <main class="workspace">
     <aside class="ledger">
@@ -83,7 +85,9 @@
       <!-- 01 / SITES -->
       <section class="panel active" id="panel-sites">
         <div class="filters">
-          <input type="search" id="site-q" placeholder="FILTER ID / STATE / LGA / MINERAL / HOLDER..." />
+          <input type="search" id="site-q" placeholder="FILTER ID / STATE / LGA / MINERAL" />
+          <details class="filters-collapse" id="site-filters-collapse" open>
+            <summary>FILTERS ▾</summary>
           <div class="filter-2col">
             <select id="site-state"><option value="">STATE: ALL</option></select>
             <select id="site-track">
@@ -140,9 +144,11 @@
               <button type="button" class="mini-btn" id="btn-fit-sites">FIT</button>
             </div>
           </div>
+          </details>
         </div>
         <div class="ledger-meta">
           <span id="site-count-label">—</span>
+          <button type="button" class="mini-btn hidden" id="btn-load-all-sites">LOAD ALL</button>
           <span>ID / SECTOR / HA / CONF</span>
         </div>
         <div class="ledger-list" id="site-list"></div>
@@ -270,6 +276,7 @@
           <span id="target-zoom"></span>
         </button>
         <button type="button" class="target-btn target-capture" id="btn-target-capture">CAPTURE</button>
+        <button type="button" class="target-btn target-google" id="btn-target-google" title="Open crosshair centre in Google Maps satellite">GOOGLE ↗</button>
         <button type="button" class="target-btn hidden" id="btn-target-list" aria-expanded="false">
           <span class="tl-dot" aria-hidden="true"></span>LIST <span id="target-list-n">0</span>
         </button>
@@ -298,6 +305,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./app.js?v=05311346"></script>
+  <script src="./app.js?v=0a852b11"></script>
 </body>
 </html>

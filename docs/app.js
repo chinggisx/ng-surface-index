@@ -190,6 +190,7 @@
     const coordsEl = document.getElementById("target-coords");
     const zoomEl = document.getElementById("target-zoom");
     const btnCapture = document.getElementById("btn-target-capture");
+    const btnGoogle = document.getElementById("btn-target-google");
     const btnCopy = document.getElementById("btn-target-copy");
     const btnList = document.getElementById("btn-target-list");
     const listCountEl = document.getElementById("target-list-n");
@@ -361,6 +362,18 @@
       flashEl(btnCapture, "SAVED ✓");
     });
 
+    if (btnGoogle) {
+      btnGoogle.addEventListener("click", () => {
+        const c = map.getCenter();
+        const z = Math.max(3, Math.min(20, Math.round(map.getZoom())));
+        window.open(
+          `https://www.google.com/maps/@?api=1&map_action=map&center=${c.lat.toFixed(6)},${c.lng.toFixed(6)}&zoom=${z}&basemap=satellite`,
+          "_blank",
+          "noopener"
+        );
+      });
+    }
+
     btnCopy.addEventListener("click", () => {
       const c = map.getCenter();
       copyText(fmt(c));
@@ -409,9 +422,10 @@
       zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
       inertia: true, easeLinearity: 0.18, fadeAnimation: true,
       zoomAnimation: true, markerZoomAnimation: true, worldCopyJump: true,
-    }).setView([8.8, 7.5], 6);
+    });
+    map.fitBounds([[4.2, 2.6], [13.9, 14.7]], { padding: [12, 12], maxZoom: 6 });
     map.attributionControl.setPrefix(false);
-    const tileOpts = { maxZoom: 19, keepBuffer: 4, crossOrigin: true };
+    const tileOpts = { maxZoom: 19, maxNativeZoom: 17, keepBuffer: 4, crossOrigin: true };
     const esriAttr = "Esri, Vantor, Earthstar Geographics, and the GIS User Community";
     const imagery = () => L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -594,7 +608,8 @@
     }).join("");
   }
 
-  function applySiteFilters() {
+  function applySiteFilters(resetLimit = true) {
+    if (resetLimit) app.siteRenderLimit = 150;
     const q = document.getElementById("site-q").value.trim().toLowerCase();
     const stF = document.getElementById("site-state").value;
     const trEl = document.getElementById("site-track");
@@ -629,7 +644,7 @@
         return false;
       }
       if (matchF && p.license_match_status !== matchF) return false;
-      if (Number(p.area_ha || 0) < minArea) return false;
+      if (minArea > 0 && (Number(p.area_ha) || 0) < minArea) return false;
       if (q) {
         const hay = `${p.site_id} ${p.name} ${p.state} ${p.lga} ${track} ${(p.inferred_commodities || []).join(" ")} ${(p.matched_holders || []).join(" ")} ${(p.matched_license_codes || []).join(" ")} ${p.detection_source || p.source || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -641,10 +656,17 @@
     app.siteLayer.clearLayers();
     app.siteLayer.addData({ type: "FeatureCollection", features: app.filteredSites });
 
-    document.getElementById("site-count-label").textContent = `${Math.min(150, app.filteredSites.length)} / ${app.filteredSites.length} SITES`;
+    const renderLimit = app.siteRenderLimit || 150;
+    const totalSites = app.filteredSites.length;
+    document.getElementById("site-count-label").textContent =
+      totalSites > renderLimit
+        ? `SHOWING ${renderLimit} OF ${totalSites} SITES`
+        : `${totalSites} SITES`;
+    const loadAllBtn = document.getElementById("btn-load-all-sites");
+    if (loadAllBtn) loadAllBtn.classList.toggle("hidden", totalSites <= renderLimit);
     const list = document.getElementById("site-list");
     list.innerHTML = "";
-    app.filteredSites.slice(0, 150).forEach((f) => {
+    app.filteredSites.slice(0, renderLimit).forEach((f) => {
       const p = f.properties;
       const tier = effectiveTier(p);
       const trackLbl = (p.mine_track || "industrial") === "artisanal" ? "ASM" : "IND";
@@ -1051,9 +1073,8 @@
     renderPriorityList();
     renderCiLog();
 
-    if (!isPoll && app.siteLayer.getLayers().length) {
-      app.map.fitBounds(app.siteLayer.getBounds().pad(0.05));
-    }
+    // Keep the initial Nigeria fitBounds framing on first load;
+    // FIT button still frames all filtered sites on demand.
   }
 
   async function boot() {
@@ -1127,8 +1148,19 @@
     });
 
     ["site-q", "site-state", "site-track", "site-commodity", "site-class", "site-tier", "site-match", "site-min-area"].forEach((id) => {
-      document.getElementById(id).addEventListener(id === "site-q" || id === "site-min-area" ? "input" : "change", applySiteFilters);
+      document.getElementById(id).addEventListener(id === "site-q" || id === "site-min-area" ? "input" : "change", () => applySiteFilters(true));
     });
+    const loadAllBtn = document.getElementById("btn-load-all-sites");
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener("click", () => {
+        app.siteRenderLimit = Number.MAX_SAFE_INTEGER;
+        applySiteFilters(false);
+      });
+    }
+    const filtersCollapse = document.getElementById("site-filters-collapse");
+    if (filtersCollapse && window.matchMedia("(max-width: 640px)").matches) {
+      filtersCollapse.removeAttribute("open");
+    }
     ["lic-q", "lic-state", "lic-type", "lic-commodity", "lic-ind-only"].forEach((id) => {
       document.getElementById(id).addEventListener(id === "lic-q" ? "input" : "change", applyLicenseFilters);
     });
