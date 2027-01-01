@@ -189,6 +189,9 @@
     const listEl = document.getElementById("target-list");
     const itemsEl = document.getElementById("target-items");
     const countEl = document.getElementById("target-count");
+    const listBtn = document.getElementById("btn-target-list");
+    const listN = document.getElementById("target-list-n");
+    let listOpen = false;
     if (!coordsEl) return;
     const KEY = "ng_s01_target_captures_v1";
     let captures = [];
@@ -211,12 +214,17 @@
     function render() {
       layer.clearLayers();
       captures.forEach((c, i) => {
-        L.circleMarker([c.lat, c.lng], { radius: 9, color: "#00e5ff", weight: 3, fillColor: "#ff2d55", fillOpacity: 0.9 })
+        L.circleMarker([c.lat, c.lng], { radius: 4, color: "#ffffff", weight: 1.5, fillColor: "#0a0a0a", fillOpacity: 1 })
           .bindTooltip(`T${i + 1} · ${fmt(c)}`, { permanent: false })
           .addTo(layer);
       });
-      countEl.textContent = `CAPTURED ${captures.length} — TAP ONE TO COPY`;
-      listEl.classList.toggle("hidden", captures.length === 0);
+      countEl.textContent = `CAPTURED ${captures.length} — TAP TO COPY`;
+      if (listN) listN.textContent = String(captures.length);
+      if (listBtn) {
+        listBtn.classList.toggle("hidden", captures.length === 0);
+        listBtn.setAttribute("aria-expanded", String(listOpen && captures.length > 0));
+      }
+      listEl.classList.toggle("hidden", !listOpen || captures.length === 0);
       itemsEl.innerHTML = "";
       captures.forEach((c, i) => {
         const b = document.createElement("button");
@@ -232,17 +240,20 @@
       coordsEl.textContent = fmt(c);
       zoomEl.textContent = `ZOOM ${map.getZoom()} · PAN MAP, TARGET STAYS CENTRE`;
     }
-    map.on("move zoom moveend zoomend", update);
+    map.on("move zoom moveend zoomend drag", update);
     update(); render();
     document.getElementById("btn-target-capture").addEventListener("click", (ev) => {
       const c = map.getCenter();
       captures.push({ lat: c.lat, lng: c.lng, zoom: map.getZoom(), at: new Date().toISOString() });
-      render(); copyText(fmt(c), ev.currentTarget);
+      listOpen = false; render(); copyText(fmt(c), ev.currentTarget);
     });
     document.getElementById("btn-target-copy").addEventListener("click", (ev) => copyText(fmt(map.getCenter()), ev.currentTarget));
     document.getElementById("btn-target-copy-all").addEventListener("click", (ev) =>
       copyText(captures.map((c, i) => `T${i + 1}: ${fmt(c)}`).join("\n"), ev.currentTarget));
-    document.getElementById("btn-target-clear").addEventListener("click", () => { captures = []; render(); });
+    document.getElementById("btn-target-clear").addEventListener("click", () => { captures = []; listOpen = false; render(); });
+    if (listBtn) listBtn.addEventListener("click", () => { listOpen = !listOpen; render(); });
+    const closeBtn = document.getElementById("btn-target-close");
+    if (closeBtn) closeBtn.addEventListener("click", () => { listOpen = false; render(); });
   }
 
   function initMap() {
@@ -264,6 +275,13 @@
 
     app.siteLayer = L.geoJSON([], {
       style: (feat) => polyStyle(feat.properties),
+      pointToLayer: (feat, latlng) => {
+        const s = polyStyle(feat.properties);
+        return L.circleMarker(latlng, {
+          radius: 5, color: s.color, weight: 2,
+          fillColor: s.fillColor, fillOpacity: 0.85,
+        });
+      },
       onEachFeature: (feat, layer) => {
         const sid = feat.properties.site_id;
         app.layerById.set(sid, layer);
