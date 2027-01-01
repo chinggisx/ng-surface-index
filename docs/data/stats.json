@@ -836,5 +836,16 @@
   "brand_new_mines": 0,
   "ai_promotions": 0,
   "hold": "HOLD locked"
+ },
+ "metadata_fix_2027_01_01": {
+  "live_total": 301,
+  "fixes": {
+   "NG-000009": "Funakaye Iron Laterite Cut -> Lafarge Ashaka Limestone Quarry, mineral limestone",
+   "NG-000028": "-> Dangote Ibese Limestone Quarry, mineral limestone",
+   "NG-000027": "-> Dangote Obajana Limestone Quarry, mineral limestone",
+   "VER-SITE-03091": "Zamfara gold processing, exact coords redacted to ~36km2 hex centre 11.9458,5.5224 (HEX6_-25_238 fallback, h3 unavailable)"
+  },
+  "brand_new_mines": 0,
+  "hold": "HOLD locked"
  }
 }
