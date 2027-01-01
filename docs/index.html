@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin />
   <link rel="preconnect" href="https://tiles.maps.eox.at" crossorigin />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=85ebe730" />
+  <link rel="stylesheet" href="./styles.css?v=0728cea6" />
 </head>
 <body>
   <header class="masthead">
@@ -270,11 +270,21 @@
           <circle class="tc-pin" cx="12" cy="12" r="1.25"/>
         </svg>
       </div>
+      <div class="goto-panel hidden" id="goto-panel">
+        <div class="goto-row">
+          <input type="text" id="goto-input" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="PASTE COORDS — 6.964924, 3.105400" aria-label="Paste coordinates to jump to" />
+          <button type="button" class="target-btn target-capture" id="btn-goto-jump">JUMP</button>
+          <button type="button" class="target-btn" id="btn-goto-close" aria-label="Close paste coordinates">×</button>
+        </div>
+        <div class="goto-hint" id="goto-hint">Accepts lat, lng · T1: lat, lng (z17) · Google Maps link · a whole T-list (jumps to first, adds all to LIST)</div>
+      </div>
       <div class="target-bar" id="target-bar">
         <button type="button" class="target-readout" id="btn-target-copy" title="Tap to copy centre coordinate">
           <span id="target-coords">—, —</span>
           <span id="target-zoom"></span>
         </button>
+        <button type="button" class="target-btn" id="btn-target-goto" title="Paste coordinates and jump there" aria-expanded="false">GO TO</button>
         <button type="button" class="target-btn target-capture" id="btn-target-capture">CAPTURE</button>
         <button type="button" class="target-btn target-google" id="btn-target-google" title="Open crosshair centre in Google Maps satellite">GOOGLE ↗</button>
         <button type="button" class="target-btn hidden" id="btn-target-list" aria-expanded="false">
@@ -305,6 +315,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./app.js?v=0a852b11"></script>
+  <script src="./app.js?v=86fb8a73"></script>
 </body>
 </html>

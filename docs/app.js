@@ -201,6 +201,12 @@
     const btnCopyAll = document.getElementById("btn-target-copy-all");
     const btnClear = document.getElementById("btn-target-clear");
     const btnClose = document.getElementById("btn-target-close");
+    const btnGoto = document.getElementById("btn-target-goto");
+    const gotoPanel = document.getElementById("goto-panel");
+    const gotoInput = document.getElementById("goto-input");
+    const gotoHint = document.getElementById("goto-hint");
+    const btnGotoJump = document.getElementById("btn-goto-jump");
+    const btnGotoClose = document.getElementById("btn-goto-close");
     if (!coordsEl || !btnCapture) return;
 
     let captures = [];
@@ -379,6 +385,101 @@
       copyText(fmt(c));
       flashEl(coordsEl, "COPIED ✓", 900);
     });
+
+    // GO TO: paste coordinates (single, T-list, or Google Maps link) and jump.
+    function parseCoords(text) {
+      if (!text) return [];
+      const out = [];
+      // Google Maps links: @lat,lng,17z or ?q=lat,lng or center=lat,lng&zoom=17
+      const gm = text.match(/@(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)(?:,(\d+(?:\.\d+)?)z)?/)
+        || text.match(/[?&](?:q|center|ll)=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);
+      if (gm) {
+        const zoomM = text.match(/[?&]zoom=(\d+(?:\.\d+)?)/);
+        out.push({ lat: Number(gm[1]), lng: Number(gm[2]), zoom: gm[3] ? Number(gm[3]) : (zoomM ? Number(zoomM[1]) : null) });
+        return out;
+      }
+      // Plain / T-list lines: "6.964924, 3.105400", "T1: 6.964924, 3.105400 (z17)"
+      const re = /(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)(?:\s*\(?\s*z\s*(\d+(?:\.\d+)?)\s*\)?)?/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const lat = Number(m[1]);
+        const lng = Number(m[2]);
+        if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0)) {
+          out.push({ lat, lng, zoom: m[3] ? Number(m[3]) : null });
+        }
+      }
+      return out;
+    }
+
+    function setGotoOpen(open) {
+      if (!gotoPanel) return;
+      gotoPanel.classList.toggle("hidden", !open);
+      if (btnGoto) btnGoto.setAttribute("aria-expanded", String(open));
+      if (open && gotoInput) {
+        gotoInput.classList.remove("is-error");
+        if (gotoHint) {
+          gotoHint.classList.remove("is-error");
+          gotoHint.textContent = "Accepts lat, lng · T1: lat, lng (z17) · Google Maps link · a whole T-list (jumps to first, adds all to LIST)";
+        }
+        setTimeout(() => { gotoInput.focus(); gotoInput.select(); }, 30);
+      }
+    }
+
+    function gotoJump() {
+      if (!gotoInput) return;
+      const pts = parseCoords(gotoInput.value.trim());
+      if (!pts.length) {
+        gotoInput.classList.add("is-error");
+        if (gotoHint) {
+          gotoHint.classList.add("is-error");
+          gotoHint.textContent = "NO COORDINATE FOUND — paste like 6.964924, 3.105400";
+        }
+        return;
+      }
+      const first = pts[0];
+      const z = first.zoom != null && isFinite(first.zoom)
+        ? Math.max(3, Math.min(19, first.zoom))
+        : Math.max(map.getZoom(), 16);
+      map.setView([first.lat, first.lng], z, { animate: true });
+      if (pts.length > 1) {
+        // Whole list pasted: keep every pin in LIST so none are lost.
+        let added = 0;
+        pts.forEach((p) => {
+          const dup = captures.some((c) => Math.abs(c.lat - p.lat) < 1e-6 && Math.abs(c.lng - p.lng) < 1e-6);
+          if (!dup) {
+            captures.push({
+              lat: Number(p.lat.toFixed(6)),
+              lng: Number(p.lng.toFixed(6)),
+              zoom: p.zoom != null ? p.zoom : z,
+              at: new Date().toISOString(),
+            });
+            added += 1;
+          }
+        });
+        save();
+        render();
+        if (btnGoto) flashEl(btnGoto, `+${added} ✓`, 1400);
+      } else if (btnGoto) {
+        flashEl(btnGoto, "THERE ✓", 1200);
+      }
+      gotoInput.value = "";
+      setGotoOpen(false);
+    }
+
+    if (btnGoto) btnGoto.addEventListener("click", () => setGotoOpen(gotoPanel && gotoPanel.classList.contains("hidden")));
+    if (btnGotoClose) btnGotoClose.addEventListener("click", () => setGotoOpen(false));
+    if (btnGotoJump) btnGotoJump.addEventListener("click", gotoJump);
+    if (gotoInput) {
+      gotoInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); gotoJump(); }
+        if (e.key === "Escape") setGotoOpen(false);
+        e.stopPropagation();
+      });
+      gotoInput.addEventListener("paste", () => {
+        // Let the pasted text land, then jump straight away if it parses.
+        setTimeout(() => { if (parseCoords(gotoInput.value.trim()).length) gotoJump(); }, 40);
+      });
+    }
 
     btnList.addEventListener("click", () => setListOpen(!listOpen));
     if (btnClose) btnClose.addEventListener("click", () => setListOpen(false));
