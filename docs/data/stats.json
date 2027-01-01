@@ -1,10 +1,10 @@
 {
- "updated_at_utc": "2027-01-01T14:55:00Z",
- "total_sites": 300,
+ "updated_at_utc": "2027-01-01T15:10:00Z",
+ "total_sites": 301,
  "confirmed_sites": 219,
  "multi_source_confirmed_sites": 219,
  "open_seed_sites": 22,
- "ai_candidate_leads": 59,
+ "ai_candidate_leads": 60,
  "active_sites": 217,
  "total_area_ha": 2458.5,
  "total_mco_licenses": 11645,
@@ -20,10 +20,10 @@
  "sites_by_tier": {
   "tier_3_multi_source_active": 219,
   "tier_1_open_satellite_seed": 22,
-  "tier_2_ai_detected": 59
+  "tier_2_ai_detected": 60
  },
  "sites_by_track": {
-  "industrial": 218,
+  "industrial": 219,
   "artisanal": 82
  },
  "sites_by_match_status": {
@@ -31,13 +31,13 @@
   "title_probable": 5,
   "revoked_or_expired_match": 3,
   "unmatched_off_cadastre": 27,
-  "licence_alignment_pending": 50
+  "licence_alignment_pending": 51
  },
  "sites_by_spectral_class": {
   "verified_mine": 126,
   "iron_laterite_cut": 7,
   "industrial_quarry_pit": 91,
-  "carbonate_or_granite_quarry": 43,
+  "carbonate_or_granite_quarry": 44,
   "artisanal_alluvial_candidate": 10,
   "open_seed_site": 23
  },
@@ -792,5 +792,19 @@
   "ai_promotions": 0,
   "sweep_reenabled": false,
   "note": "Mustafa spotted/verified pins himself (T1-T6 OY6, T1-T33 KG33, T1-T13 CH13, T14-T21 KG8); Tier-2 candidates pending calibration, licence alignment pending. VC36-VC38 state/LGA unconfirmed Oyo/Kwara border."
+ },
+ "changelog_2027_01_01_mustafa_verified_301": {
+  "date": "2027-01-01",
+  "previous_live_total": 300,
+  "new_live_total": 301,
+  "added_tier2_candidates": [
+   "MV-VC47-20270101"
+  ],
+  "added_count": 1,
+  "composition": "219 tier_3 + 22 tier_1 + 60 tier_2 candidates, not 301 confirmed mines",
+  "brand_new_mines": 0,
+  "ai_promotions": 0,
+  "sweep_reenabled": false,
+  "note": "OG8 batch: T1 NS01 Abuja Municipal FCT lobe (not Ogun) added VC47; T2-T8 OG01-OG07 Ogun re-pins of VT55 complex already live as MV-VC15/MV-VC16 (27-171 m from prior VT pins), ingested to training, not duplicated on map."
  }
 }
