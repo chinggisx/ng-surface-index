@@ -404,21 +404,72 @@
     render();
   }
   function initMap() {
-    const map = L.map("map", { zoomControl: true, preferCanvas: true }).setView([8.8, 7.5], 6);
-    const sat = L.tileLayer(
+    const map = L.map("map", {
+      zoomControl: true, preferCanvas: true, attributionControl: true,
+      zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
+      inertia: true, easeLinearity: 0.18, fadeAnimation: true,
+      zoomAnimation: true, markerZoomAnimation: true, worldCopyJump: true,
+    }).setView([8.8, 7.5], 6);
+    map.attributionControl.setPrefix(false);
+    const tileOpts = { maxZoom: 19, keepBuffer: 4, crossOrigin: true };
+    const esriAttr = "Esri, Vantor, Earthstar Geographics, and the GIS User Community";
+    const imagery = () => L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      { maxZoom: 19, attribution: "Esri World Imagery" }
+      { ...tileOpts, attribution: esriAttr }
     );
-    const labels = L.tileLayer(
+    const roads = () => L.tileLayer(
+      "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+      { ...tileOpts, opacity: 0.85 }
+    );
+    const labels = () => L.tileLayer(
       "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-      { maxZoom: 19, opacity: 0.72 }
+      { ...tileOpts, opacity: 0.9 }
     );
-    const satGroup = L.layerGroup([sat, labels]).addTo(map);
-    const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "OpenStreetMap",
+    // Legal free basemaps only: Esri World Imagery (attributed), EOX
+    // Sentinel-2 cloudless 2025 (CC BY-NC-SA 4.0, in-house non-commercial),
+    // Esri World Street Map. No Google/Bing tiles:
+    // Google requires billed Maps Platform key and bans scraping/tracing;
+    // Bing free keys retired 2025-06-30.
+    const basemaps = {
+      hybrid: L.layerGroup([imagery(), roads(), labels()]),
+      sat: L.layerGroup([imagery()]),
+      s2: L.layerGroup([
+        L.tileLayer(
+          "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg",
+          { ...tileOpts, maxNativeZoom: 14,
+            attribution: "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)" }
+        ),
+        labels(),
+      ]),
+      streets: L.layerGroup([
+        L.tileLayer(
+          "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          { ...tileOpts, attribution: esriAttr }
+        ),
+      ]),
+    };
+    let activeBase = "hybrid";
+    try {
+      const saved = localStorage.getItem("ng_s01_basemap_v1");
+      if (saved && basemaps[saved]) activeBase = saved;
+    } catch (_) {}
+    basemaps[activeBase].addTo(map);
+    document.querySelectorAll("[data-basemap]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.basemap === activeBase);
+      btn.setAttribute("aria-pressed", String(btn.dataset.basemap === activeBase));
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.basemap;
+        if (!basemaps[next] || next === activeBase) return;
+        map.removeLayer(basemaps[activeBase]);
+        basemaps[next].addTo(map);
+        activeBase = next;
+        try { localStorage.setItem("ng_s01_basemap_v1", next); } catch (_) {}
+        document.querySelectorAll("[data-basemap]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.basemap === next);
+          b.setAttribute("aria-pressed", String(b.dataset.basemap === next));
+        });
+      });
     });
-    L.control.layers({ SATELLITE: satGroup, OSM: osm }, {}, { position: "topleft" }).addTo(map);
 
     app.siteLayer = L.geoJSON([], {
       style: (feat) => polyStyle(feat.properties),
