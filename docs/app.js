@@ -262,7 +262,7 @@
     document.getElementById("ci-log-date").textContent = (st.updated_at_utc || "").slice(0, 16).replace("T", " ") + " UTC";
     if (!app.sweepPasses.length && !app.probeMode) {
       document.getElementById("live-ticker").textContent =
-        `INDEX READY // ${(visibleCount || st.total_sites || 0).toLocaleString()} SITES · ${st.lgas_scanned || 0}/${st.lgas_total || 774} SECTORS`;
+        `UPDATED 2027-01-01 // ${(visibleCount || st.total_sites || 0).toLocaleString()} SITES · HOLD: DETECTOR UNCERTIFIED, NO AI PROMOTION · ${st.lgas_scanned || 0}/${st.lgas_total || 774} SECTORS`;
     }
 
     const kv = document.getElementById("model-kv");

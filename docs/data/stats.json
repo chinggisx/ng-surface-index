@@ -1,12 +1,12 @@
 {
- "updated_at_utc": "2026-12-30T23:17:00Z",
- "total_sites": 228,
- "confirmed_sites": 193,
- "multi_source_confirmed_sites": 193,
+ "updated_at_utc": "2027-01-01T08:45:00Z",
+ "total_sites": 250,
+ "confirmed_sites": 215,
+ "multi_source_confirmed_sites": 215,
  "open_seed_sites": 22,
  "ai_candidate_leads": 13,
- "active_sites": 145,
- "total_area_ha": 2162.5,
+ "active_sites": 167,
+ "total_area_ha": 2412.5,
  "total_mco_licenses": 11645,
  "valid_mco_licenses": 9064,
  "industrial_priority_licenses": 3785,
@@ -18,29 +18,33 @@
   "ML": 408
  },
  "sites_by_tier": {
-  "tier_3_multi_source_active": 193,
+  "tier_3_multi_source_active": 215,
   "tier_1_open_satellite_seed": 22,
   "tier_2_ai_detected": 13
  },
  "sites_by_track": {
-  "industrial": 163,
-  "artisanal": 65
+  "industrial": 168,
+  "artisanal": 82
  },
  "sites_by_match_status": {
-  "candidate_extraction_titles": 197,
+  "candidate_extraction_titles": 215,
   "title_probable": 5,
   "revoked_or_expired_match": 3,
-  "unmatched_off_cadastre": 23
+  "unmatched_off_cadastre": 27
  },
  "sites_by_spectral_class": {
-  "verified_mine": 86,
+  "verified_mine": 105,
   "iron_laterite_cut": 7,
   "industrial_quarry_pit": 91,
-  "carbonate_or_granite_quarry": 11,
+  "carbonate_or_granite_quarry": 14,
   "artisanal_alluvial_candidate": 10,
   "open_seed_site": 23
  },
  "top_states": [
+  [
+   "Edo",
+   33
+  ],
   [
    "Osun",
    29
@@ -54,8 +58,8 @@
    21
   ],
   [
-   "Unknown",
-   20
+   "",
+   19
   ],
   [
    "Cross River",
@@ -64,10 +68,6 @@
   [
    "Kogi",
    17
-  ],
-  [
-   "Edo",
-   15
   ],
   [
    "Plateau",
@@ -162,7 +162,7 @@
   "queue": "paired hard positive + hard negative, same scene, keep pair in same blind/training split (no split leakage)",
   "audit_file": "docs/data/plateau_paired_fix_2026-12-30.json"
  },
- "mustafa_confirmed_sites": 45,
+ "mustafa_confirmed_sites": 113,
  "mustafa_active_learning_labels_2026_12_30": {
   "source_file": "ng_s01_active_learning_labels_83_ndf4.json",
   "base_commit": "d55139988fa0593240ed052b4c451d6f10ab3995",
@@ -377,21 +377,214 @@
   "audit_file": "docs/data/unclear46_batch1_2026-12-30.json",
   "note": "228 = live220 + Oba-Ile3 + Orioke4 + WetArena1 (prepared commits f622477/4b64823/a7032a8, HTTPS push failed, pushed via GitHub connector); +6 Mustafa-confirmed unclear batch1 returns"
  },
- "set_hash_sha256_sorted_site_ids": "b024f1d26bc0f0e56ea5ecf26e9ed29c2d5a5f90ad696d2d6641f8e61b540ca3",
- "quarantined_in_index": 0,
- "live_correction_2026_12_31": {
-  "base_commit": "56c80a69e6d12d0c467b9e7a7e9fbe5a5720646f",
-  "base_total": 234,
-  "removed_unsure_ids": [
-   "VER-SITE-01350",
-   "VER-SITE-02638",
-   "NG-000056"
+ "kwara_middle_2026_12_30": {
+  "pin": "9.077855,4.048890",
+  "screenshots": [
+   101,
+   102
   ],
-  "reason": "Mustafa labels108 UNSURE votes; unsure never published pending second reviewer; Claude audit correction",
-  "added": 0,
-  "merged": 0,
-  "other_row_changes": 0,
-  "new_total": 231
+  "live_total": 234,
+  "north_captured": "VER-SITE-01939 9.077866,4.047816, 0.118km from pin, batch-1 Mustafa-confirmed",
+  "south_captured": "VER-SITE-01938 9.069335,4.048965, 0.947km from pin, batch-1 Mustafa-confirmed",
+  "next_nearest_live": "VER-SITE-02310 74.975km",
+  "epe_prepared_not_live": [
+   "EPE-SAND-01 6.566179,3.928866",
+   "EPE-SAND-02 6.5645,3.9348"
+  ],
+  "added_eye_verified": 1,
+  "added_candidates": 0,
+  "added": [
+   "KWARA-MID-01 9.07226,4.04939 middle pit pond spoil workings, 0.62km S of 01939, 0.33km N of 01938"
+  ],
+  "row_diff": "live234 + Epe2 prepared = 236 prepared; + KWARA-MID-01 = 237 prepared; live remains 234, push paused pending row-level provenance reconciliation (Neon/Qwen)",
+  "evidence": "pale pit pond inside dark rough excavated/spoil patch, track NE, terraced/contour ground N, same belt as confirmed N/S workings; pond alone would not count",
+  "panel": "workspace/your_files/sprnt-one/kwara-middle-sweep-2026-12-30.jpg"
+ },
+ "bauchi_north_2026_12_30": {
+  "pin": "9.025296,10.230152",
+  "screenshots": [
+   103,
+   104
+  ],
+  "live_total": 234,
+  "prepared_total_before": 237,
+  "captured_already": "VER-SITE-00211",
+  "old_centroid": [
+   9.02548,
+   10.23156
+  ],
+  "pin_distance_km": 0.156,
+  "next_nearest_prepared": "VER-SITE-01935 43.916km",
+  "box_offset": "live green box east over eastern spoil/tailings, plant and main excavation west/north-west; pointer recentred to 9.0250,10.2308 full complex",
+  "sweep": "Esri z14 ~6.5km context with 1/2/3km rings + z17 ~1.2km detail eye-check; no other clear neighbouring workings within 3km, farms/forest/village clearings only",
+  "added_eye_verified": 0,
+  "added_candidates": 0,
+  "component": "pit_plant_tailings_spoil",
+  "evidence": "industrial excavation, processing plant buildings, circular tailings/spoil south/east, spoil banks, haul tracks",
+  "row_diff": "live234; prepared237 unchanged (recentre/update VER-SITE-00211 only, no new row); live remains 234, push paused pending row-level provenance reconciliation (Neon/Qwen)",
+  "panel": "workspace/your_files/sprnt-one/bauchi-north-sweep-2026-12-30.jpg"
+ },
+ "adamawa_song_2026_12_30": {
+  "pin": "9.937949,12.628424",
+  "screenshots": [
+   108,
+   109
+  ],
+  "live_total": 234,
+  "prepared_total_before": 237,
+  "captured_already": "NG-000019",
+  "old_centroid": [
+   9.93855,
+   12.62601
+  ],
+  "pin_distance_km": 0.273,
+  "next_nearest_prepared": "NG-000018 73.919km",
+  "sweep": "Esri z14 ~6.5km rings1/2/3km + z17 ~1.4km detail, 0 placeholder-suspect; no other clear neighbouring workings within 3km, farms/rock/village clearings only",
+  "added_eye_verified": 0,
+  "added_candidates": 0,
+  "component": "pit_plant_stockpile_lorry_yard",
+  "evidence": "pit west benches/spoil/pond; plant east radial conveyor arms, pale stockpile cones, lorries, haul tracks, road",
+  "row_diff": "live234; prepared237 unchanged (update NG-000019 only, no new row); push paused provenance reconciliation Neon/Qwen",
+  "panel": "workspace/your_files/sprnt-one/adamawa-song-crusher-sweep-2026-12-30.jpg"
+ },
+ "mustafa_labels108_2026_12_30": {
+  "counts": {
+   "total": 108,
+   "confirmed": 91,
+   "rejected": 14,
+   "unsure": 3,
+   "unique_ids": 108,
+   "duplicates": [],
+   "latest_timestamp_utc": "2026-12-30T19:38:54.267Z"
+  },
+  "diff_vs_prior94": {
+   "added": 14,
+   "added_confirmed": 11,
+   "added_rejected": 0,
+   "added_unsure": 3,
+   "added_confirmed_ids": [
+    "NG-000035",
+    "NG-000016",
+    "NG-000034",
+    "NG-000039",
+    "NG-000057",
+    "NG-000054",
+    "NG-000066",
+    "NG-000074",
+    "NG-000050",
+    "NG-000064",
+    "NG-000068"
+   ],
+   "added_unsure_ids": [
+    "VER-SITE-01350",
+    "VER-SITE-02638",
+    "NG-000056"
+   ]
+  },
+  "row_diff": "live234 unchanged (3 new unsure still live until push); prepared237->234 quarantining VER-SITE-01350/VER-SITE-02638/NG-000056; prepared-not-live EPE-SAND-01/EPE-SAND-02/KWARA-MID-01 retained; push paused provenance reconciliation Neon/Qwen",
+  "audit_file": "docs/data/mustafa_labels108_2026-12-30.json"
+ },
+ "edo_imeke_2026_12_30": {
+  "base_live_total": 234,
+  "base_prepared_total": 234,
+  "pin": "7.140760,6.237408",
+  "pin_captured_as": "NG-000008",
+  "pin_distance_km": 0.029,
+  "live_count_check": "live stats.json total_sites=234 fetched 2026-12-30; Mustafa screenshot113 shows 231 = 234 minus 3 unsure votes withheld locally on his phone (VER-SITE-01350, VER-SITE-02638, NG-000056), not a server-side drop",
+  "added_verified": 3,
+  "added_candidates": 0,
+  "added_ids": [
+   "EDO-IMEKE-01",
+   "EDO-IMEKE-02",
+   "EDO-IMEKE-03"
+  ],
+  "held_named": [
+   "north small pale pit ~7.1545,6.2418, ~340m N of EDO-IMEKE-01, possible same belt, held not added",
+   "Setraco SW plant/stockpile ~7.1385,6.2345 same complex as NG-000008, component update only",
+   "workings S of NG-000144 along road, same complex"
+  ],
+  "captured_neighbours": [
+   "NG-000145 1.067km ESE of pin",
+   "NG-000144 2.382km NE",
+   "NG-000141 3.803km ESE"
+  ],
+  "new_total_prepared": 237,
+  "live_unchanged": 234,
+  "holder_setraco": "reported_pending_legal_corroboration",
+  "holder_n_and_n": "reported_pending_legal_corroboration",
+  "audit_file": "docs/data/edo_imeke_2026-12-30.json"
+ },
+ "staging_variant": "published 2027-01-01: live228 + 22 eye-verified prepared additions = 250; quarantine10 excluded; HOLD, no AI promotion",
+ "staging_assertions": {
+  "total_eq_len_index": true,
+  "unique_ids": 250,
+  "quarantined_in_index": 0,
+  "removed_absent": [
+   "NG-000018",
+   "NG-000124",
+   "ORE-ONDO-03"
+  ],
+  "restored_present": "NG-000137",
+  "belt_tagged": 17
+ },
+ "quarantined_in_index": 0,
+ "set_hash_sha256_sorted_site_ids": "a98ee1220acb689066dd85843bdc25be1842dd1938cd40added947663ebd5dcc",
+ "ubakala_2026_12_31": {
+  "pin": "5.504836,7.444509",
+  "captured_already": "VER-SITE-01087",
+  "pin_to_old_centroid_m": 57,
+  "recentred_to": [
+   5.5085,
+   7.4415
+  ],
+  "added_eye_verified": [
+   "UBAKALA-EAST-01 5.5025,7.4495"
+  ],
+  "held": [
+   "NE pale clearings east of A3 ~5.510,7.448 settlement/borrow unclear"
+  ],
+  "base_prepared_total": 236,
+  "new_prepared_total": 237,
+  "live_total_unchanged": 231,
+  "holder": "West African Ceramics candidate pending geometry corroboration"
+ },
+ "ikpoba_okha_sand_belt_2026_12_31": {
+  "pins": [
+   "6.273943,5.752179",
+   "6.322363,5.678444",
+   "6.382191,5.773205"
+  ],
+  "existing_pointers": [
+   "VER-SITE-02571 6.28525,5.7391",
+   "VER-SITE-02572 6.29531,5.75225"
+  ],
+  "added_eye_verified": [
+   "EDO-IKPOBA-S01",
+   "EDO-IKPOBA-E02",
+   "EDO-IKPOBA-E03",
+   "EDO-IKPOBA-E04",
+   "EDO-IKPOBA-E05",
+   "EDO-IKPOBA-E06",
+   "EDO-IKPOBA-E07",
+   "EDO-IKPOBA-E08",
+   "EDO-IKPOBA-E09",
+   "EDO-IKPOBA-E10",
+   "EDO-IKPOBA-W01",
+   "EDO-IKPOBA-W02",
+   "EDO-IKPOBA-W03",
+   "EDO-IKPOBA-W04",
+   "EDO-IKPOBA-W05"
+  ],
+  "added_count": 15,
+  "held": [
+   "W chain east ~6.303,5.728 forest/no clear pit in Esri detail",
+   "small pale clearings between lobes same-belt not separate"
+  ],
+  "base_prepared_total": 237,
+  "new_prepared_total": 252,
+  "live_total_unchanged": 231,
+  "holder": "pending corroboration, licence later",
+  "panel": "workspace/your_files/sprnt-one/ikpoba-okha-sand-belt-sweep-2026-12-31.jpg"
  },
  "live_quarantined_count": 0,
  "quarantine_registry_size": 10,
@@ -407,20 +600,101 @@
   "VER-SITE-03035",
   "VER-SITE-03037"
  ],
- "labels128_subtractive_staging_2026_12_31": {
-  "base_total": 231,
-  "removed_ids": [
-   "NG-000018",
-   "NG-000124",
-   "ORE-ONDO-03"
-  ],
-  "removed_reasons": {
-   "NG-000018": "Mustafa labels128 UNSURE, quarantine second reviewer",
-   "NG-000124": "Mustafa labels128 UNSURE, quarantine second reviewer; prepared merged_ids NG-000137 conflict flagged",
-   "ORE-ONDO-03": "Mustafa labels128 REJECTED"
+ "labels128_unmerge_2026_12_31": {
+  "base_prepared": 252,
+  "removed": {
+   "NG-000018": "unsure",
+   "NG-000124": "unsure",
+   "ORE-ONDO-03": "rejected"
   },
-  "added": 0,
-  "new_total": 228,
-  "push": "NOT pushed, staging only, parent/Mustafa decide"
+  "restored": "NG-000137 confirmed separate, no merged_ids",
+  "arithmetic": "252-3+1=250",
+  "flagged_confirmed": [
+   "EDO-IGUOSHODIN-01",
+   "EDO-IGUOSHODIN-02",
+   "EDO-IGUOSHODIN-03",
+   "EDO-IGUOSHODIN-04",
+   "EDO-IGUOSHODIN-05",
+   "NG-000003",
+   "NG-000008",
+   "NG-000015",
+   "NG-000129",
+   "NG-000137",
+   "NG-000139",
+   "ORE-ONDO-01",
+   "ORE-ONDO-02",
+   "ORE-ONDO-04",
+   "VER-SITE-01087",
+   "VER-SITE-01995",
+   "VER-SITE-02572"
+  ],
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "belt_sites": [
+   "EDO-IKPOBA-E02",
+   "EDO-IKPOBA-E03",
+   "EDO-IKPOBA-E04",
+   "EDO-IKPOBA-E05",
+   "EDO-IKPOBA-E06",
+   "EDO-IKPOBA-E07",
+   "EDO-IKPOBA-E08",
+   "EDO-IKPOBA-E09",
+   "EDO-IKPOBA-E10",
+   "EDO-IKPOBA-S01",
+   "EDO-IKPOBA-W01",
+   "EDO-IKPOBA-W02",
+   "EDO-IKPOBA-W03",
+   "EDO-IKPOBA-W04",
+   "EDO-IKPOBA-W05",
+   "VER-SITE-02571",
+   "VER-SITE-02572"
+  ],
+  "no_push": true
+ },
+ "hold_status": "HOLD locked: detector precision/recall uncertified (41.3%-74.7% disputed band); no AI-discovered site promoted; published sites human/eye-checked, tier_2 leads remain labelled candidates",
+ "changelog_2027_01_01": {
+  "date": "2027-01-01",
+  "previous_live_total": 228,
+  "new_live_total": 250,
+  "added_eye_verified": 22,
+  "added_ids": [
+   "EPE-SAND-01",
+   "EPE-SAND-02",
+   "KWARA-MID-01",
+   "EDO-IMEKE-01",
+   "EDO-IMEKE-02",
+   "EDO-IMEKE-03",
+   "UBAKALA-EAST-01",
+   "EDO-IKPOBA-S01",
+   "EDO-IKPOBA-E02",
+   "EDO-IKPOBA-E03",
+   "EDO-IKPOBA-E04",
+   "EDO-IKPOBA-E05",
+   "EDO-IKPOBA-E06",
+   "EDO-IKPOBA-E07",
+   "EDO-IKPOBA-E08",
+   "EDO-IKPOBA-E09",
+   "EDO-IKPOBA-E10",
+   "EDO-IKPOBA-W01",
+   "EDO-IKPOBA-W02",
+   "EDO-IKPOBA-W03",
+   "EDO-IKPOBA-W04",
+   "EDO-IKPOBA-W05"
+  ],
+  "added_breakdown": "Ikpoba-Okha Edo sand belt 15, Imeke Edo 3, Epe Lagos sand 2, Kwara middle 1, Ubakala East Abia 1",
+  "quarantine_excluded": [
+   "NG-000018",
+   "NG-000056",
+   "NG-000124",
+   "VER-SITE-01196",
+   "VER-SITE-01350",
+   "VER-SITE-02405",
+   "VER-SITE-02617",
+   "VER-SITE-02638",
+   "VER-SITE-03035",
+   "VER-SITE-03037"
+  ],
+  "ai_promotions": 0,
+  "sweep_reenabled": false,
+  "note": "All 22 additions tier_3 verified_eye=true. Map total 250 includes 215 tier_3 + 22 tier_1 open seed eye-audited + 13 tier_2 candidate leads labelled as candidates, not confirmed mines."
  }
 }
