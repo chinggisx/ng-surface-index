@@ -107,7 +107,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01191",
@@ -216,7 +217,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03103",
@@ -320,7 +322,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00171",
@@ -424,7 +427,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00172",
@@ -532,7 +536,8 @@
   "holder_reported": "Octopus-Star Petroleum",
   "holder_status": "reported_pending_legal_corroboration",
   "component": "pit_with_star_crusher_plant",
-  "recentred_2026_12_30": "box_offset_NE_vegetation_rounded_centroid_7.279_5.247_to_Mustafa_pin_workings_SW"
+  "recentred_2026_12_30": "box_offset_NE_vegetation_rounded_centroid_7.279_5.247_to_Mustafa_pin_workings_SW",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01222",
@@ -636,7 +641,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01886",
@@ -740,7 +746,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03017",
@@ -844,7 +851,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03019",
@@ -948,7 +956,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01183",
@@ -1057,7 +1066,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01185",
@@ -1166,7 +1176,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "NG-000001",
@@ -1327,7 +1338,8 @@
   "confidence_raw_provenance_constant": 0.93,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.845,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000003",
@@ -1473,7 +1485,8 @@
   "confidence_raw_provenance_constant": 0.886,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.304,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "VER-SITE-00211",
@@ -1572,7 +1585,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00586",
@@ -1678,7 +1692,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00615",
@@ -1777,7 +1792,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01091",
@@ -1881,7 +1897,8 @@
   "mustafa_label_timestamp_utc": "2026-12-30T17:28:20.775Z",
   "active_learning_queue": "hard_positive_queue",
   "active_learning_label": "MINE_WORKINGS",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01093",
@@ -1985,7 +2002,8 @@
   "mustafa_label_timestamp_utc": "2026-12-30T17:28:29.123Z",
   "active_learning_queue": "hard_positive_queue",
   "active_learning_label": "MINE_WORKINGS",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01094",
@@ -2089,7 +2107,8 @@
   "mustafa_label_timestamp_utc": "2026-12-30T17:28:23.323Z",
   "active_learning_queue": "hard_positive_queue",
   "active_learning_label": "MINE_WORKINGS",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01098",
@@ -2193,7 +2212,8 @@
   "mustafa_label_timestamp_utc": "2026-12-30T17:28:18.046Z",
   "active_learning_queue": "hard_positive_queue",
   "active_learning_label": "MINE_WORKINGS",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01100",
@@ -2292,7 +2312,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01104",
@@ -2391,7 +2412,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01106",
@@ -2490,7 +2512,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01108",
@@ -2589,7 +2612,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01114",
@@ -2688,7 +2712,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01117",
@@ -2787,7 +2812,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01121",
@@ -2886,7 +2912,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01125",
@@ -2985,7 +3012,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01171",
@@ -3084,7 +3112,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01224",
@@ -3188,7 +3217,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01433",
@@ -3287,7 +3317,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); label normalised Abuja Federal Capital Territory -> FCT"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); label normalised Abuja Federal Capital Territory -> FCT",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01507",
@@ -3391,7 +3422,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01893",
@@ -3490,7 +3522,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01087",
@@ -3590,7 +3623,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01074",
@@ -3690,7 +3724,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01075",
@@ -3790,7 +3825,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01076",
@@ -3890,7 +3926,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01993",
@@ -3988,7 +4025,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01994",
@@ -4086,7 +4124,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01995",
@@ -4184,7 +4223,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01856",
@@ -4284,7 +4324,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01195",
@@ -4384,7 +4425,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01197",
@@ -4484,7 +4526,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01198",
@@ -4584,7 +4627,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01853",
@@ -4685,7 +4729,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Enugu"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Enugu",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02046",
@@ -4785,7 +4830,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00132",
@@ -4885,7 +4931,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02045",
@@ -4986,7 +5033,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Kogi"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Kogi",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03106",
@@ -5086,7 +5134,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01906",
@@ -5186,7 +5235,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03034",
@@ -5286,7 +5336,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01495",
@@ -5386,7 +5437,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01935",
@@ -5486,7 +5538,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-03091",
@@ -5586,7 +5639,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "NG-000004",
@@ -5735,7 +5789,8 @@
   "confidence_raw_provenance_constant": 0.885,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.319,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000005",
@@ -5879,7 +5934,8 @@
   "confidence_raw_provenance_constant": 0.931,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.305,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000008",
@@ -6030,7 +6086,8 @@
   "confidence_raw_provenance_constant": 0.927,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.271,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000009",
@@ -6183,7 +6240,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:49:47.717Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000015",
@@ -6330,7 +6388,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.537,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000016",
@@ -6406,7 +6465,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.497,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000017",
@@ -6553,7 +6613,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:48:24.697Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000019",
@@ -6699,7 +6760,8 @@
   "confidence_raw_provenance_constant": 0.88,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.315,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000020",
@@ -6821,7 +6883,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.349,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000022",
@@ -6960,7 +7023,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000023",
@@ -7108,7 +7172,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:51:46.437Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000024",
@@ -7246,7 +7311,8 @@
   "confidence_raw_provenance_constant": 0.951,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.287,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000025",
@@ -7395,7 +7461,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.404,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000026",
@@ -7539,7 +7606,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.281,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000027",
@@ -7699,7 +7767,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.846,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000028",
@@ -7854,7 +7923,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.847,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000029",
@@ -7995,7 +8065,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.628,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000031",
@@ -8137,7 +8208,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.29,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000033",
@@ -8275,7 +8347,8 @@
   "confidence_raw_provenance_constant": 0.884,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.3,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000034",
@@ -8416,7 +8489,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.289,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000035",
@@ -8492,7 +8566,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.497,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000036",
@@ -8638,7 +8713,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:52:16.833Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000037",
@@ -8784,7 +8860,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.29,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000039",
@@ -8860,7 +8937,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.497,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000040",
@@ -9003,7 +9081,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.275,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000043",
@@ -9143,7 +9222,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.84,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000042",
@@ -9284,7 +9364,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.297,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000044",
@@ -9427,7 +9508,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000045",
@@ -9573,7 +9655,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.279,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "VER-SITE-02289",
@@ -9673,7 +9756,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02571",
@@ -9771,7 +9855,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02572",
@@ -9869,7 +9954,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "NG-000047",
@@ -10010,7 +10096,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.282,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "VER-SITE-02048",
@@ -10115,7 +10202,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01232",
@@ -10215,7 +10303,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02279",
@@ -10313,7 +10402,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01129",
@@ -10413,7 +10503,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01218",
@@ -10518,7 +10609,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:46:12.024Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02235",
@@ -10621,7 +10713,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:46:30.996Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02242",
@@ -10724,7 +10817,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:35:59.315Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02247",
@@ -10827,7 +10921,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:33:53.619Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02252",
@@ -10925,7 +11020,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02265",
@@ -11028,7 +11124,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:36:06.843Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02312",
@@ -11131,7 +11228,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:33:39.893Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02339",
@@ -11239,7 +11337,8 @@
   },
   "component_note": "Recentred from rounded centroid 7.62193,4.54026 / green forest box in Mustafa screenshot94 onto dropped pin 7.622029,4.539880 Orioke Isodotun (screenshot95): pale excavated riverbank workings, yellow alluvial ponds and spoil banks in/ beside channel, chain continuing north. Identification first; candidate gold titles in LGA not geometry-verified, no holder/commodity asserted, licence alignment later.",
   "town_nearest": "Orioke Isodotun",
-  "town_source": "Mustafa screenshot95 label / dropped pin"
+  "town_source": "Mustafa screenshot95 label / dropped pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02395",
@@ -11337,7 +11436,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02396",
@@ -11435,7 +11535,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02399",
@@ -11538,7 +11639,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02409",
@@ -11636,7 +11738,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02545",
@@ -11739,7 +11842,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02310",
@@ -11837,7 +11941,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01493",
@@ -11937,7 +12042,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02244",
@@ -12035,7 +12141,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02291",
@@ -12133,7 +12240,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02358",
@@ -12231,7 +12339,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02457",
@@ -12336,7 +12445,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02473",
@@ -12439,7 +12549,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-02921",
@@ -12537,7 +12648,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "NG-000048",
@@ -12675,7 +12787,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.524,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000050",
@@ -12813,7 +12926,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000054",
@@ -12885,7 +12999,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.584,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000057",
@@ -13024,7 +13139,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.281,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000060",
@@ -13165,7 +13281,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.298,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000061",
@@ -13310,7 +13427,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.318,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000064",
@@ -13450,7 +13568,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000066",
@@ -13589,7 +13708,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.33,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000068",
@@ -13727,7 +13847,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000070",
@@ -13872,7 +13993,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.368,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000071",
@@ -14012,7 +14134,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000074",
@@ -14152,7 +14275,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000073",
@@ -14303,7 +14427,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:29:34.820Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000075",
@@ -14442,7 +14567,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.366,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000076",
@@ -14512,7 +14638,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.584,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000077",
@@ -14565,7 +14692,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:52:53.060Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000078",
@@ -14703,7 +14831,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000079",
@@ -14843,7 +14972,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000081",
@@ -14979,7 +15109,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.311,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000080",
@@ -15123,7 +15254,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.271,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000083",
@@ -15261,7 +15393,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000084",
@@ -15405,7 +15538,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.28,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000087",
@@ -15540,7 +15674,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.311,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000089",
@@ -15678,7 +15813,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.273,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000090",
@@ -15816,7 +15952,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.281,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000088",
@@ -15954,7 +16091,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.3,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000094",
@@ -16091,7 +16229,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000097",
@@ -16228,7 +16367,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000095",
@@ -16371,7 +16511,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.271,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000101",
@@ -16508,7 +16649,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.283,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000100",
@@ -16645,7 +16787,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.289,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000098",
@@ -16784,7 +16927,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.559,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000103",
@@ -16930,7 +17074,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000104",
@@ -17068,7 +17213,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.318,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000106",
@@ -17206,7 +17352,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.349,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000105",
@@ -17341,7 +17488,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.311,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000109",
@@ -17478,7 +17626,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.301,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000113",
@@ -17524,7 +17673,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000116",
@@ -17662,7 +17812,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.272,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000119",
@@ -17805,7 +17956,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:22:49.907Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000120",
@@ -17942,7 +18094,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000121",
@@ -18078,7 +18231,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000123",
@@ -18216,7 +18370,8 @@
   "confidence_raw_provenance_constant": 0.872,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.485,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000125",
@@ -18352,7 +18507,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.38,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000128",
@@ -18489,7 +18645,8 @@
   "confidence_raw_provenance_constant": 0.84,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.263,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000129",
@@ -18623,7 +18780,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.325,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000130",
@@ -18759,7 +18917,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.28,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000137",
@@ -18893,7 +19052,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.325,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000136",
@@ -19027,7 +19187,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.342,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000139",
@@ -19166,7 +19327,8 @@
   "confidence_raw_provenance_constant": 0.904,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.309,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000140",
@@ -19303,7 +19465,8 @@
   "confidence_raw_provenance_constant": 0.88,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.282,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000141",
@@ -19442,7 +19605,8 @@
   "confidence_raw_provenance_constant": 0.912,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.28,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000142",
@@ -19580,7 +19744,8 @@
   "confidence_raw_provenance_constant": 0.932,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.273,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000143",
@@ -19718,7 +19883,8 @@
   "confidence_raw_provenance_constant": 0.886,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.295,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000144",
@@ -19857,7 +20023,8 @@
   "confidence_raw_provenance_constant": 0.892,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.281,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000145",
@@ -19996,7 +20163,8 @@
   "confidence_raw_provenance_constant": 0.918,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.281,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "OSUN-BELT-01",
@@ -20047,7 +20215,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:35:05.055Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OSUN-BELT-02",
@@ -20098,7 +20267,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:35:33.043Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OSUN-BELT-04",
@@ -20149,7 +20319,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:35:52.770Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OSUN-BELT-05",
@@ -20200,7 +20371,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:45:45.048Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OSUN-BELT-09",
@@ -20251,7 +20423,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:35:14.185Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-01",
@@ -20356,7 +20529,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-03",
@@ -20461,7 +20635,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-04",
@@ -20566,7 +20741,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-06",
@@ -20671,7 +20847,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-07",
@@ -20776,7 +20953,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-09",
@@ -20881,7 +21059,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-10",
@@ -20986,7 +21165,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-ODE-01",
@@ -21091,7 +21271,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-ODE-02",
@@ -21196,7 +21377,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-ODE-04",
@@ -21302,7 +21484,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_reported": "Wet Arena Corporate (reported_pending_legal_corroboration)"
+  "holder_reported": "Wet Arena Corporate (reported_pending_legal_corroboration)",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-KAJ-12",
@@ -21407,7 +21590,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-CASA-01",
@@ -21504,7 +21688,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-CASA-02",
@@ -21596,7 +21781,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-CASA-03",
@@ -21688,7 +21874,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OGUN-SOB-01",
@@ -21793,7 +21980,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-01",
@@ -21900,7 +22088,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-02",
@@ -22007,7 +22196,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-03",
@@ -22114,7 +22304,8 @@
   "confidence_raw_provenance_constant": 0.88,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-04",
@@ -22221,7 +22412,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-06",
@@ -22328,7 +22520,8 @@
   "confidence_raw_provenance_constant": 0.58,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-GANO-07",
@@ -22435,7 +22628,8 @@
   "confidence_raw_provenance_constant": 0.58,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KADUNA-ZEB-01",
@@ -22546,7 +22740,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-01",
@@ -22640,7 +22835,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-02",
@@ -22734,7 +22930,8 @@
   "confidence_raw_provenance_constant": 0.88,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-03",
@@ -22828,7 +23025,8 @@
   "confidence_raw_provenance_constant": 0.88,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-07",
@@ -22935,7 +23133,8 @@
   "confidence_raw_provenance_constant": 0.6,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-08",
@@ -23029,7 +23228,8 @@
   "confidence_raw_provenance_constant": 0.65,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KANO-ZANGO-09",
@@ -23123,7 +23323,8 @@
   "confidence_raw_provenance_constant": 0.62,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "JIGAWA-KAZAURE-01",
@@ -23234,7 +23435,8 @@
   "confidence_raw_provenance_constant": 0.95,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "JIGAWA-KAZAURE-02",
@@ -23341,7 +23543,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "PLATEAU-BOKKOS-01",
@@ -23445,7 +23648,8 @@
   "confidence_raw_provenance_constant": 0.92,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IGUOSHODIN-01",
@@ -23495,7 +23699,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IGUOSHODIN-02",
@@ -23545,7 +23750,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IGUOSHODIN-03",
@@ -23595,7 +23801,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IGUOSHODIN-04",
@@ -23645,7 +23852,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IGUOSHODIN-05",
@@ -23695,7 +23903,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORE-ONDO-01",
@@ -23749,7 +23958,8 @@
   "holder_reported": "Coswen",
   "holder_reported_source": "Mustafa screenshot label 'Woda Quarry Safety / Coswen' 2026-12-30; reported only, pending legal corroboration",
   "holder_witness_strength": "reported_unverified",
-  "nearby_captured_site": "NG-000073 (east quarry, centroid 6.767060,4.965560) candidate-title pool includes WODA(MOUNTAIN)INVESTMENT LTD QL-19185 among others, geometry not verified; Coswen not in that pool"
+  "nearby_captured_site": "NG-000073 (east quarry, centroid 6.767060,4.965560) candidate-title pool includes WODA(MOUNTAIN)INVESTMENT LTD QL-19185 among others, geometry not verified; Coswen not in that pool",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORE-ONDO-02",
@@ -23799,7 +24009,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORE-ONDO-04",
@@ -23849,7 +24060,8 @@
   "confidence_raw_provenance_constant": 0.9,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
-  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified"
+  "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ADAMAWA-CGC-01",
@@ -23908,7 +24120,8 @@
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
   "holder_reported": "CGC",
   "holder_reported_source": "Mustafa screenshot label 'CGC Quarry (Chinese Quarry)' 2026-12-30; reported only, pending legal corroboration",
-  "holder_witness_strength": "reported_unverified"
+  "holder_witness_strength": "reported_unverified",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "NG-000118",
@@ -24054,7 +24267,8 @@
   "mustafa_verdict": "confirmed",
   "mustafa_label_timestamp_utc": "2026-12-30T17:20:52.157Z",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "outline_polygon"
  },
  {
   "site_id": "OBA-ILE-01",
@@ -24115,7 +24329,8 @@
   "holder_reported_source": "Mustafa screenshot label 'CGC Quarry (Chinese Quarry)' 2026-12-30; reported only, pending legal corroboration",
   "holder_witness_strength": "reported_unverified",
   "component": "pit_with_plant_stockpiles",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OBA-ILE-02",
@@ -24176,7 +24391,8 @@
   "holder_reported_source": "Mustafa screenshot label 'CGC Quarry (Chinese Quarry)' 2026-12-30; reported only, pending legal corroboration",
   "holder_witness_strength": "reported_unverified",
   "component": "benched_pit_spoil_haul",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "OBA-ILE-03",
@@ -24237,7 +24453,8 @@
   "holder_reported_source": "Mustafa screenshot label 'CGC Quarry (Chinese Quarry)' 2026-12-30; reported only, pending legal corroboration",
   "holder_witness_strength": "reported_unverified",
   "component": "pit_spoil_haul_tracks",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORIOKE-01",
@@ -24291,7 +24508,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORIOKE-02",
@@ -24345,7 +24563,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORIOKE-03",
@@ -24399,7 +24618,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "ORIOKE-04",
@@ -24453,7 +24673,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_status": "unknown_pending_corroboration"
+  "holder_status": "unknown_pending_corroboration",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "WET-ARENA-01",
@@ -24559,7 +24780,8 @@
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": 0.5,
   "match_confidence_basis": "hidden_uncalibrated_candidate_title_rank_not_geometry_verified",
-  "holder_reported": "Wet Arena Corporate (reported_pending_legal_corroboration)"
+  "holder_reported": "Wet Arena Corporate (reported_pending_legal_corroboration)",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01898",
@@ -24671,7 +24893,8 @@
   "mustafa_confirmed": true,
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01144",
@@ -24774,7 +24997,8 @@
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
   "active_learning_label": "MINE_WORKINGS",
-  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A"
+  "state_source": "ADM1 point-in-polygon fix 2027-01-01 Track A",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00169",
@@ -24878,7 +25102,8 @@
   "mustafa_confirmed": true,
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01938",
@@ -24982,7 +25207,8 @@
   "mustafa_confirmed": true,
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-01939",
@@ -25086,7 +25312,8 @@
   "mustafa_confirmed": true,
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "VER-SITE-00210",
@@ -25190,7 +25417,8 @@
   "mustafa_confirmed": true,
   "mustafa_verdict": "confirmed",
   "active_learning_queue": "hard_positive_queue",
-  "active_learning_label": "MINE_WORKINGS"
+  "active_learning_label": "MINE_WORKINGS",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EPE-SAND-01",
@@ -25297,7 +25525,8 @@
   "imagery_resolution_m": "0.5",
   "imagery_block": "Vivid_Standard_NG03_25Q4",
   "imagery_release": "Raster Basemaps 2026.R05",
-  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared"
+  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EPE-SAND-02",
@@ -25404,7 +25633,8 @@
   "imagery_resolution_m": "0.5",
   "imagery_block": "Vivid_Standard_NG03_25Q4",
   "imagery_release": "Raster Basemaps 2026.R05",
-  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared"
+  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "KWARA-MID-01",
@@ -25462,7 +25692,8 @@
   "imagery_release": "Raster Basemaps 2025.R05",
   "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
   "mustafa_confirmed_provenance": "STRIPPED_2026-12-30: eye-verified neighbour between Mustafa-confirmed VER-SITE-01938/01939, not itself a Mustafa vote",
-  "eye_verified_neighbour": true
+  "eye_verified_neighbour": true,
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IMEKE-01",
@@ -25516,7 +25747,8 @@
   "imagery_resolution_m": "0.34",
   "imagery_block": "Vivid_Standard_NG03_25Q4",
   "imagery_release": "Raster Basemaps 2026.R05",
-  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared"
+  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IMEKE-02",
@@ -25570,7 +25802,8 @@
   "imagery_resolution_m": "0.34",
   "imagery_block": "Vivid_Standard_NG03_25Q4",
   "imagery_release": "Raster Basemaps 2026.R05",
-  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared"
+  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IMEKE-03",
@@ -25624,7 +25857,8 @@
   "imagery_resolution_m": "0.34",
   "imagery_block": "Vivid_Standard_NG03_25Q4",
   "imagery_release": "Raster Basemaps 2026.R05",
-  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared"
+  "licence_derivative_status": "UNRESOLVED_internal_staging_only_do_not_publish_or_train_until_Esri_Vantor_Airbus_derivative_rights_cleared",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "UBAKALA-EAST-01",
@@ -25735,7 +25969,8 @@
   "town_nearest": "Ubakala",
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified pale excavation/spoil east of A3, separated from VER-SITE-01087 by highway/forest; holder pending corroboration, licence later",
-  "eye_audit_2026_12_31": "mustafa_screenshot_plus_esri_z15_z17_eye_verified"
+  "eye_audit_2026_12_31": "mustafa_screenshot_plus_esri_z15_z17_eye_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-S01",
@@ -25847,7 +26082,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E02",
@@ -25959,7 +26195,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E03",
@@ -26071,7 +26308,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E04",
@@ -26183,7 +26421,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E05",
@@ -26295,7 +26534,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E06",
@@ -26407,7 +26647,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E07",
@@ -26519,7 +26760,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E08",
@@ -26631,7 +26873,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E09",
@@ -26743,7 +26986,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-E10",
@@ -26855,7 +27099,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-W01",
@@ -26967,7 +27212,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-W02",
@@ -27079,7 +27325,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-W03",
@@ -27191,7 +27438,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-W04",
@@ -27303,7 +27551,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "EDO-IKPOBA-W05",
@@ -27415,7 +27664,8 @@
   "component_class": "pit_spoil_haul",
   "component_note": "Eye-verified orange sand excavation: pit benches/spoil/haul tracks along Ikpoba valley; holder pending corroboration, licence later",
   "eye_audit_2026_12_31": "mustafa_screenshots_00_11_plus_esri_export_detail_eye_verified",
-  "belt_id": "IKPOBA-OKHA-SAND"
+  "belt_id": "IKPOBA-OKHA-SAND",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "FLAG-WAMAKKO-01",
@@ -27475,7 +27725,8 @@
   "confidence_raw_provenance_constant": null,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": null,
-  "match_confidence_basis": "candidate_title_not_geometry_verified"
+  "match_confidence_basis": "candidate_title_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "FLAG-GBOKO-01",
@@ -27534,7 +27785,8 @@
   "confidence_raw_provenance_constant": null,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": null,
-  "match_confidence_basis": "candidate_title_not_geometry_verified"
+  "match_confidence_basis": "candidate_title_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "FLAG-SAGAMU-01",
@@ -27594,7 +27846,8 @@
   "confidence_raw_provenance_constant": null,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": null,
-  "match_confidence_basis": "candidate_title_not_geometry_verified"
+  "match_confidence_basis": "candidate_title_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "P0-N03-SETRACO-EBONYI-01",
@@ -27653,15 +27906,16 @@
   "confidence_raw_provenance_constant": null,
   "confidence_basis": "hidden_uncalibrated_provenance_constant_not_a_probability",
   "match_confidence_raw": null,
-  "match_confidence_basis": "candidate_title_not_geometry_verified"
+  "match_confidence_basis": "candidate_title_not_geometry_verified",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC01-20270101",
   "name": "Mustafa-verified cluster VC01 (26 pins, IB35_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Ewekoro",
-  "centroid_lat": 6.984026,
-  "centroid_lon": 3.072968,
+  "centroid_lat": 6.985399,
+  "centroid_lon": 3.076964,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -27692,7 +27946,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (IB10 IB11 IB12 IB13 IB14 IB15 IB16 IB17 IB18 IB19 IB20 IB21 IB22 IB23 IB24 IB25 IB26 IB27 IB28 IB29 IB30 IB31 IB32 IB33 IB34 IB35); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (IB10 IB11 IB12 IB13 IB14 IB15 IB16 IB17 IB18 IB19 IB20 IB21 IB22 IB23 IB24 IB25 IB26 IB27 IB28 IB29 IB30 IB31 IB32 IB33 IB34 IB35); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC01",
   "n_pins": 26,
   "pin_ids": [
@@ -27724,15 +27978,124 @@
    "IB35"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.989516,
+    3.077277
+   ],
+   [
+    6.988302,
+    3.079122
+   ],
+   [
+    6.988781,
+    3.071961
+   ],
+   [
+    6.992256,
+    3.069331
+   ],
+   [
+    6.987021,
+    3.069134
+   ],
+   [
+    6.987403,
+    3.067183
+   ],
+   [
+    6.986007,
+    3.065639
+   ],
+   [
+    6.98556,
+    3.066415
+   ],
+   [
+    6.984293,
+    3.063614
+   ],
+   [
+    6.984023,
+    3.066639
+   ],
+   [
+    6.979756,
+    3.069071
+   ],
+   [
+    6.977648,
+    3.067998
+   ],
+   [
+    6.979475,
+    3.073658
+   ],
+   [
+    6.984936,
+    3.081472
+   ],
+   [
+    6.985991,
+    3.078034
+   ],
+   [
+    6.985399,
+    3.076964
+   ],
+   [
+    6.982944,
+    3.078235
+   ],
+   [
+    6.987572,
+    3.078353
+   ],
+   [
+    6.987833,
+    3.076677
+   ],
+   [
+    6.982758,
+    3.077484
+   ],
+   [
+    6.979595,
+    3.076857
+   ],
+   [
+    6.979186,
+    3.075904
+   ],
+   [
+    6.979892,
+    3.074996
+   ],
+   [
+    6.979847,
+    3.074166
+   ],
+   [
+    6.97929,
+    3.069982
+   ],
+   [
+    6.979395,
+    3.070996
+   ]
+  ],
+  "cluster_rep_pin": "IB25",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC02-20270101",
   "name": "Mustafa-verified cluster VC02 (9 pins, IB9_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Ewekoro",
-  "centroid_lat": 6.967923,
-  "centroid_lon": 3.11082,
+  "centroid_lat": 6.965417,
+  "centroid_lon": 3.107729,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -27763,7 +28126,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (IB01 IB02 IB03 IB04 IB05 IB06 IB07 IB08 IB09); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (IB01 IB02 IB03 IB04 IB05 IB06 IB07 IB08 IB09); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC02",
   "n_pins": 9,
   "pin_ids": [
@@ -27778,15 +28141,56 @@
    "IB09"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.964924,
+    3.1054
+   ],
+   [
+    6.964006,
+    3.103926
+   ],
+   [
+    6.965417,
+    3.107729
+   ],
+   [
+    6.965137,
+    3.108999
+   ],
+   [
+    6.968556,
+    3.106646
+   ],
+   [
+    6.970848,
+    3.109999
+   ],
+   [
+    6.96978,
+    3.11922
+   ],
+   [
+    6.973139,
+    3.114201
+   ],
+   [
+    6.969504,
+    3.121264
+   ]
+  ],
+  "cluster_rep_pin": "IB03",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC03-20270101",
   "name": "Mustafa-verified cluster VC03 (9 pins, OT16_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.150068,
-  "centroid_lon": 3.480787,
+  "centroid_lat": 7.150945,
+  "centroid_lon": 3.482802,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -27817,7 +28221,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT01 OT02 OT03 OT04 OT05 OT06 OT07 OT08 OT09); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT01 OT02 OT03 OT04 OT05 OT06 OT07 OT08 OT09); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC03",
   "n_pins": 9,
   "pin_ids": [
@@ -27832,7 +28236,48 @@
    "OT09"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.150607,
+    3.486628
+   ],
+   [
+    7.150945,
+    3.482802
+   ],
+   [
+    7.153899,
+    3.48521
+   ],
+   [
+    7.147548,
+    3.487259
+   ],
+   [
+    7.142321,
+    3.479675
+   ],
+   [
+    7.145515,
+    3.476305
+   ],
+   [
+    7.150814,
+    3.477752
+   ],
+   [
+    7.155475,
+    3.476577
+   ],
+   [
+    7.153487,
+    3.474878
+   ]
+  ],
+  "cluster_rep_pin": "OT02",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC04-20270101",
@@ -27871,14 +28316,23 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT16); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT16); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC04",
   "n_pins": 1,
   "pin_ids": [
    "YT16"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.117265,
+    3.486549
+   ]
+  ],
+  "cluster_rep_pin": "YT16",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC05-20270101",
@@ -27917,22 +28371,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT10); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT10); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC05",
   "n_pins": 1,
   "pin_ids": [
    "OT10"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.133399,
+    3.490483
+   ]
+  ],
+  "cluster_rep_pin": "OT10",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC06-20270101",
   "name": "Mustafa-verified cluster VC06 (3 pins, OT16_batch YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.114596,
-  "centroid_lon": 3.494032,
+  "centroid_lat": 7.113998,
+  "centroid_lon": 3.49402,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -27963,7 +28426,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT11 YT14 YT15); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT11 YT14 YT15); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC06",
   "n_pins": 3,
   "pin_ids": [
@@ -27972,15 +28435,32 @@
    "YT15"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.113998,
+    3.49402
+   ],
+   [
+    7.113791,
+    3.49465
+   ],
+   [
+    7.115999,
+    3.493425
+   ]
+  ],
+  "cluster_rep_pin": "OT11",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC07-20270101",
   "name": "Mustafa-verified cluster VC07 (3 pins, YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.019479,
-  "centroid_lon": 3.500618,
+  "centroid_lat": 7.019761,
+  "centroid_lon": 3.502104,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28011,7 +28491,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT17 YT18 YT19); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT17 YT18 YT19); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC07",
   "n_pins": 3,
   "pin_ids": [
@@ -28020,15 +28500,32 @@
    "YT19"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.023284,
+    3.499866
+   ],
+   [
+    7.019761,
+    3.502104
+   ],
+   [
+    7.015392,
+    3.499885
+   ]
+  ],
+  "cluster_rep_pin": "YT18",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC08-20270101",
   "name": "Mustafa-verified cluster VC08 (9 pins, OT16_batch YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.103906,
-  "centroid_lon": 3.508038,
+  "centroid_lat": 7.104298,
+  "centroid_lon": 3.507254,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28059,7 +28556,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT12 OT14 OT15 OT16 YT09 YT10 YT11 YT12 YT13); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT12 OT14 OT15 OT16 YT09 YT10 YT11 YT12 YT13); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC08",
   "n_pins": 9,
   "pin_ids": [
@@ -28074,15 +28571,56 @@
    "YT13"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.106138,
+    3.505166
+   ],
+   [
+    7.101801,
+    3.511553
+   ],
+   [
+    7.101852,
+    3.509924
+   ],
+   [
+    7.104607,
+    3.506991
+   ],
+   [
+    7.101506,
+    3.511827
+   ],
+   [
+    7.101993,
+    3.509818
+   ],
+   [
+    7.104298,
+    3.507254
+   ],
+   [
+    7.106895,
+    3.506552
+   ],
+   [
+    7.106067,
+    3.503253
+   ]
+  ],
+  "cluster_rep_pin": "YT11",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC09-20270101",
   "name": "Mustafa-verified cluster VC09 (2 pins, OT16_batch YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.091079,
-  "centroid_lon": 3.508856,
+  "centroid_lat": 7.091269,
+  "centroid_lon": 3.509144,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28113,7 +28651,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT13 YT08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OT13 YT08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC09",
   "n_pins": 2,
   "pin_ids": [
@@ -28121,15 +28659,28 @@
    "YT08"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.091269,
+    3.509144
+   ],
+   [
+    7.09089,
+    3.508567
+   ]
+  ],
+  "cluster_rep_pin": "OT13",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC10-20270101",
   "name": "Mustafa-verified cluster VC10 (4 pins, YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.140342,
-  "centroid_lon": 3.532125,
+  "centroid_lat": 7.142593,
+  "centroid_lon": 3.531467,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28160,7 +28711,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT01 YT02 YT06 YT07); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT01 YT02 YT06 YT07); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC10",
   "n_pins": 4,
   "pin_ids": [
@@ -28170,15 +28721,36 @@
    "YT07"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.139396,
+    3.534569
+   ],
+   [
+    7.136826,
+    3.533786
+   ],
+   [
+    7.142552,
+    3.528679
+   ],
+   [
+    7.142593,
+    3.531467
+   ]
+  ],
+  "cluster_rep_pin": "YT07",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC11-20270101",
   "name": "Mustafa-verified cluster VC11 (2 pins, YT19_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "Obafemi-Owode",
-  "centroid_lat": 7.128092,
-  "centroid_lon": 3.539812,
+  "centroid_lat": 7.128504,
+  "centroid_lon": 3.539711,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28209,7 +28781,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT04 YT05); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT04 YT05); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC11",
   "n_pins": 2,
   "pin_ids": [
@@ -28217,7 +28789,20 @@
    "YT05"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.128504,
+    3.539711
+   ],
+   [
+    7.12768,
+    3.539913
+   ]
+  ],
+  "cluster_rep_pin": "YT04",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC12-20270101",
@@ -28256,22 +28841,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (YT03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC12",
   "n_pins": 1,
   "pin_ids": [
    "YT03"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.148738,
+    3.544494
+   ]
+  ],
+  "cluster_rep_pin": "YT03",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC13-20270101",
   "name": "Mustafa-verified cluster VC13 (7 pins, VT55_batch) — Tier-2 candidate",
   "state": "Ogun",
   "lga": "",
-  "centroid_lat": 7.161846,
-  "centroid_lon": 3.785859,
+  "centroid_lat": 7.160852,
+  "centroid_lon": 3.785471,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28302,7 +28896,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT49 VT50 VT51 VT52 VT53 VT54 VT55); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT49 VT50 VT51 VT52 VT53 VT54 VT55); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC13",
   "n_pins": 7,
   "pin_ids": [
@@ -28315,15 +28909,48 @@
    "VT55"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    7.166311,
+    3.786363
+   ],
+   [
+    7.163718,
+    3.78556
+   ],
+   [
+    7.160852,
+    3.785471
+   ],
+   [
+    7.161759,
+    3.784297
+   ],
+   [
+    7.16148,
+    3.786741
+   ],
+   [
+    7.158406,
+    3.786925
+   ],
+   [
+    7.160398,
+    3.785655
+   ]
+  ],
+  "cluster_rep_pin": "VT51",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC14-20270101",
   "name": "Mustafa-verified cluster VC14 (4 pins, VT55_batch) — Tier-2 candidate",
   "state": "Oyo",
   "lga": "Oluyole",
-  "centroid_lat": 7.229248,
-  "centroid_lon": 3.815207,
+  "centroid_lat": 7.228566,
+  "centroid_lon": 3.814167,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28354,7 +28981,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT45 VT46 VT47 VT48); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT45 VT46 VT47 VT48); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC14",
   "n_pins": 4,
   "pin_ids": [
@@ -28365,15 +28992,36 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun",
+  "lobe_pins": [
+   [
+    7.230505,
+    3.817182
+   ],
+   [
+    7.229791,
+    3.81663
+   ],
+   [
+    7.228132,
+    3.812848
+   ],
+   [
+    7.228566,
+    3.814167
+   ]
+  ],
+  "cluster_rep_pin": "VT48",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC15-20270101",
   "name": "Mustafa-verified cluster VC15 (5 pins, VT55_batch) — Tier-2 candidate",
   "state": "Oyo",
   "lga": "Oluyole",
-  "centroid_lat": 7.214674,
-  "centroid_lon": 3.819499,
+  "centroid_lat": 7.215539,
+  "centroid_lon": 3.819998,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28404,7 +29052,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT40 VT41 VT42 VT43 VT44); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT40 VT41 VT42 VT43 VT44); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC15",
   "n_pins": 5,
   "pin_ids": [
@@ -28416,15 +29064,40 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun",
+  "lobe_pins": [
+   [
+    7.212305,
+    3.81772
+   ],
+   [
+    7.207037,
+    3.820851
+   ],
+   [
+    7.215539,
+    3.819998
+   ],
+   [
+    7.218186,
+    3.818418
+   ],
+   [
+    7.220301,
+    3.820506
+   ]
+  ],
+  "cluster_rep_pin": "VT42",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC16-20270101",
   "name": "Mustafa-verified cluster VC16 (36 pins, VT55_batch) — Tier-2 candidate",
   "state": "Oyo",
   "lga": "Oluyole",
-  "centroid_lat": 7.247593,
-  "centroid_lon": 3.841611,
+  "centroid_lat": 7.248535,
+  "centroid_lon": 3.841194,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28455,7 +29128,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT02 VT03 VT04 VT05 VT06 VT07 VT08 VT09 VT10 VT11 VT13 VT14 VT15 VT16 VT17 VT18 VT19 VT20 VT21 VT22 VT23 VT24 VT25 VT26 VT27 VT28 VT29 VT30 VT31 VT32 VT33 VT34 VT35 VT36 VT37 VT39); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT02 VT03 VT04 VT05 VT06 VT07 VT08 VT09 VT10 VT11 VT13 VT14 VT15 VT16 VT17 VT18 VT19 VT20 VT21 VT22 VT23 VT24 VT25 VT26 VT27 VT28 VT29 VT30 VT31 VT32 VT33 VT34 VT35 VT36 VT37 VT39); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC16",
   "n_pins": 36,
   "pin_ids": [
@@ -28498,7 +29171,156 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun",
+  "lobe_pins": [
+   [
+    7.263851,
+    3.844353
+   ],
+   [
+    7.259358,
+    3.84552
+   ],
+   [
+    7.255858,
+    3.845404
+   ],
+   [
+    7.254051,
+    3.845739
+   ],
+   [
+    7.252433,
+    3.846213
+   ],
+   [
+    7.252289,
+    3.847437
+   ],
+   [
+    7.25381,
+    3.843773
+   ],
+   [
+    7.252731,
+    3.842555
+   ],
+   [
+    7.251894,
+    3.841625
+   ],
+   [
+    7.251756,
+    3.842849
+   ],
+   [
+    7.253804,
+    3.840967
+   ],
+   [
+    7.256311,
+    3.84138
+   ],
+   [
+    7.254472,
+    3.840909
+   ],
+   [
+    7.253824,
+    3.842272
+   ],
+   [
+    7.252097,
+    3.840539
+   ],
+   [
+    7.248535,
+    3.841194
+   ],
+   [
+    7.249235,
+    3.839681
+   ],
+   [
+    7.247886,
+    3.839871
+   ],
+   [
+    7.246383,
+    3.839981
+   ],
+   [
+    7.246286,
+    3.838254
+   ],
+   [
+    7.243743,
+    3.836782
+   ],
+   [
+    7.242331,
+    3.834392
+   ],
+   [
+    7.241562,
+    3.836262
+   ],
+   [
+    7.242044,
+    3.836569
+   ],
+   [
+    7.242607,
+    3.835726
+   ],
+   [
+    7.239053,
+    3.834185
+   ],
+   [
+    7.239299,
+    3.831251
+   ],
+   [
+    7.24213,
+    3.841812
+   ],
+   [
+    7.241677,
+    3.843769
+   ],
+   [
+    7.239904,
+    3.845663
+   ],
+   [
+    7.240329,
+    3.848088
+   ],
+   [
+    7.238016,
+    3.846125
+   ],
+   [
+    7.238355,
+    3.84437
+   ],
+   [
+    7.238223,
+    3.843221
+   ],
+   [
+    7.237609,
+    3.843798
+   ],
+   [
+    7.249592,
+    3.845451
+   ]
+  ],
+  "cluster_rep_pin": "VT18",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC17-20270101",
@@ -28537,7 +29359,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT01); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT01); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC17",
   "n_pins": 1,
   "pin_ids": [
@@ -28545,7 +29367,16 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun",
+  "lobe_pins": [
+   [
+    7.273326,
+    3.851394
+   ]
+  ],
+  "cluster_rep_pin": "VT01",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC18-20270101",
@@ -28584,7 +29415,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT38); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (VT38); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC18",
   "n_pins": 1,
   "pin_ids": [
@@ -28592,7 +29423,16 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Ogun",
+  "lobe_pins": [
+   [
+    7.242969,
+    3.854219
+   ]
+  ],
+  "cluster_rep_pin": "VT38",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC19-20270101",
@@ -28629,22 +29469,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT01); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT01); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC19",
   "n_pins": 1,
   "pin_ids": [
    "MT01"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.157056,
+    7.379393
+   ]
+  ],
+  "cluster_rep_pin": "MT01",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC20-20270101",
   "name": "Mustafa-verified cluster VC20 (13 pins, NT36_batch) — Tier-2 candidate",
   "state": "Enugu",
   "lga": "",
-  "centroid_lat": 6.473729,
-  "centroid_lon": 7.43934,
+  "centroid_lat": 6.472906,
+  "centroid_lon": 7.438771,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28673,7 +29522,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT04 NT05 NT06 NT07 NT08 NT09 NT10 NT11 NT12 NT13 NT14 NT15 NT18); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT04 NT05 NT06 NT07 NT08 NT09 NT10 NT11 NT12 NT13 NT14 NT15 NT18); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC20",
   "n_pins": 13,
   "pin_ids": [
@@ -28692,15 +29541,72 @@
    "NT18"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.47004,
+    7.447851
+   ],
+   [
+    6.474234,
+    7.44386
+   ],
+   [
+    6.474442,
+    7.443356
+   ],
+   [
+    6.472906,
+    7.438771
+   ],
+   [
+    6.472714,
+    7.438932
+   ],
+   [
+    6.472758,
+    7.43988
+   ],
+   [
+    6.473351,
+    7.437722
+   ],
+   [
+    6.478125,
+    7.43381
+   ],
+   [
+    6.477073,
+    7.433501
+   ],
+   [
+    6.476114,
+    7.433232
+   ],
+   [
+    6.475371,
+    7.434235
+   ],
+   [
+    6.474799,
+    7.435117
+   ],
+   [
+    6.466552,
+    7.451151
+   ]
+  ],
+  "cluster_rep_pin": "NT07",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC21-20270101",
   "name": "Mustafa-verified cluster VC21 (8 pins, UB8_batch) — Tier-2 candidate",
   "state": "Abia",
   "lga": "",
-  "centroid_lat": 5.51106,
-  "centroid_lon": 7.44159,
+  "centroid_lat": 5.511456,
+  "centroid_lon": 7.440351,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28729,7 +29635,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (UB01 UB02 UB03 UB04 UB05 UB06 UB07 UB08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (UB01 UB02 UB03 UB04 UB05 UB06 UB07 UB08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC21",
   "n_pins": 8,
   "pin_ids": [
@@ -28743,7 +29649,44 @@
    "UB08"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.507998,
+    7.44044
+   ],
+   [
+    5.508053,
+    7.437309
+   ],
+   [
+    5.510169,
+    7.43805
+   ],
+   [
+    5.513208,
+    7.439348
+   ],
+   [
+    5.511456,
+    7.440351
+   ],
+   [
+    5.513755,
+    7.442662
+   ],
+   [
+    5.512077,
+    7.446057
+   ],
+   [
+    5.511764,
+    7.448499
+   ]
+  ],
+  "cluster_rep_pin": "UB05",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC22-20270101",
@@ -28780,22 +29723,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT19); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT19); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC22",
   "n_pins": 1,
   "pin_ids": [
    "NT19"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.459049,
+    7.439922
+   ]
+  ],
+  "cluster_rep_pin": "NT19",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC23-20270101",
   "name": "Mustafa-verified cluster VC23 (2 pins, NT36_batch) — Tier-2 candidate",
   "state": "Abia",
   "lga": "",
-  "centroid_lat": 5.919284,
-  "centroid_lon": 7.445756,
+  "centroid_lat": 5.920772,
+  "centroid_lon": 7.443631,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28824,7 +29776,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT33 NT34); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT33 NT34); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC23",
   "n_pins": 2,
   "pin_ids": [
@@ -28832,15 +29784,28 @@
    "NT34"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.920772,
+    7.443631
+   ],
+   [
+    5.917797,
+    7.447881
+   ]
+  ],
+  "cluster_rep_pin": "NT33",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC24-20270101",
   "name": "Mustafa-verified cluster VC24 (2 pins, NT36_batch) — Tier-2 candidate",
   "state": "Abia",
   "lga": "",
-  "centroid_lat": 5.904138,
-  "centroid_lon": 7.444245,
+  "centroid_lat": 5.905328,
+  "centroid_lon": 7.444493,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28869,7 +29834,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT35 NT36); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT35 NT36); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC24",
   "n_pins": 2,
   "pin_ids": [
@@ -28877,7 +29842,20 @@
    "NT36"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.905328,
+    7.444493
+   ],
+   [
+    5.902947,
+    7.443998
+   ]
+  ],
+  "cluster_rep_pin": "NT35",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC25-20270101",
@@ -28914,22 +29892,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT20); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT20); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC25",
   "n_pins": 1,
   "pin_ids": [
    "NT20"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.402298,
+    7.444126
+   ]
+  ],
+  "cluster_rep_pin": "NT20",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC26-20270101",
   "name": "Mustafa-verified cluster VC26 (2 pins, NT36_batch) — Tier-2 candidate",
   "state": "Enugu",
   "lga": "",
-  "centroid_lat": 6.45481,
-  "centroid_lon": 7.453068,
+  "centroid_lat": 6.455104,
+  "centroid_lon": 7.452687,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -28958,7 +29945,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT16 NT17); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT16 NT17); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC26",
   "n_pins": 2,
   "pin_ids": [
@@ -28966,15 +29953,28 @@
    "NT17"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.455104,
+    7.452687
+   ],
+   [
+    6.454516,
+    7.453449
+   ]
+  ],
+  "cluster_rep_pin": "NT16",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC27-20270101",
   "name": "Mustafa-verified cluster VC27 (3 pins, NT36_batch) — Tier-2 candidate",
   "state": "Enugu",
   "lga": "",
-  "centroid_lat": 6.474609,
-  "centroid_lon": 7.454625,
+  "centroid_lat": 6.474507,
+  "centroid_lon": 7.453958,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29003,7 +30003,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT01 NT02 NT03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT01 NT02 NT03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC27",
   "n_pins": 3,
   "pin_ids": [
@@ -29012,15 +30012,32 @@
    "NT03"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.477413,
+    7.453224
+   ],
+   [
+    6.474507,
+    7.453958
+   ],
+   [
+    6.471907,
+    7.456693
+   ]
+  ],
+  "cluster_rep_pin": "NT02",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC28-20270101",
   "name": "Mustafa-verified cluster VC28 (4 pins, NT36_batch) — Tier-2 candidate",
   "state": "Abia",
   "lga": "",
-  "centroid_lat": 5.922993,
-  "centroid_lon": 7.454895,
+  "centroid_lat": 5.921445,
+  "centroid_lon": 7.455626,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29049,7 +30066,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT29 NT30 NT31 NT32); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT29 NT30 NT31 NT32); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC28",
   "n_pins": 4,
   "pin_ids": [
@@ -29059,15 +30076,36 @@
    "NT32"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.924735,
+    7.455277
+   ],
+   [
+    5.921445,
+    7.455626
+   ],
+   [
+    5.919762,
+    7.45515
+   ],
+   [
+    5.926031,
+    7.453529
+   ]
+  ],
+  "cluster_rep_pin": "NT30",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC29-20270101",
   "name": "Mustafa-verified cluster VC29 (5 pins, NT36_batch) — Tier-2 candidate",
   "state": "Enugu",
   "lga": "",
-  "centroid_lat": 6.389096,
-  "centroid_lon": 7.458587,
+  "centroid_lat": 6.389209,
+  "centroid_lon": 7.458711,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29096,7 +30134,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT21 NT22 NT23 NT24 NT25); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT21 NT22 NT23 NT24 NT25); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC29",
   "n_pins": 5,
   "pin_ids": [
@@ -29107,15 +30145,40 @@
    "NT25"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    6.389865,
+    7.4584
+   ],
+   [
+    6.389209,
+    7.458711
+   ],
+   [
+    6.388356,
+    7.459172
+   ],
+   [
+    6.38709,
+    7.45911
+   ],
+   [
+    6.39096,
+    7.457542
+   ]
+  ],
+  "cluster_rep_pin": "NT22",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC30-20270101",
   "name": "Mustafa-verified cluster VC30 (2 pins, NT36_batch) — Tier-2 candidate",
   "state": "Ebonyi",
   "lga": "",
-  "centroid_lat": 5.964719,
-  "centroid_lon": 7.575246,
+  "centroid_lat": 5.966109,
+  "centroid_lon": 7.575414,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29144,7 +30207,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT27 NT28); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT27 NT28); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC30",
   "n_pins": 2,
   "pin_ids": [
@@ -29152,7 +30215,20 @@
    "NT28"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.966109,
+    7.575414
+   ],
+   [
+    5.963329,
+    7.575077
+   ]
+  ],
+  "cluster_rep_pin": "NT27",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC31-20270101",
@@ -29189,22 +30265,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT26); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NT26); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC31",
   "n_pins": 1,
   "pin_ids": [
    "NT26"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.935397,
+    7.647853
+   ]
+  ],
+  "cluster_rep_pin": "NT26",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC32-20270101",
   "name": "Mustafa-verified cluster VC32 (2 pins, MT12_batch) — Tier-2 candidate",
   "state": "Ebonyi",
   "lga": "",
-  "centroid_lat": 5.945085,
-  "centroid_lon": 7.904395,
+  "centroid_lat": 5.947119,
+  "centroid_lon": 7.904199,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29233,7 +30318,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT05 MT06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT05 MT06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC32",
   "n_pins": 2,
   "pin_ids": [
@@ -29241,15 +30326,28 @@
    "MT06"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.947119,
+    7.904199
+   ],
+   [
+    5.943051,
+    7.904591
+   ]
+  ],
+  "cluster_rep_pin": "MT05",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC33-20270101",
   "name": "Mustafa-verified cluster VC33 (2 pins, MT12_batch) — Tier-2 candidate",
   "state": "Ebonyi",
   "lga": "",
-  "centroid_lat": 5.940667,
-  "centroid_lon": 7.913859,
+  "centroid_lat": 5.941815,
+  "centroid_lon": 7.913116,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29278,7 +30376,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT07 MT08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT07 MT08); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC33",
   "n_pins": 2,
   "pin_ids": [
@@ -29286,15 +30384,28 @@
    "MT08"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.941815,
+    7.913116
+   ],
+   [
+    5.93952,
+    7.914602
+   ]
+  ],
+  "cluster_rep_pin": "MT07",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC34-20270101",
   "name": "Mustafa-verified cluster VC34 (2 pins, MT12_batch) — Tier-2 candidate",
   "state": "Ebonyi",
   "lga": "",
-  "centroid_lat": 5.945483,
-  "centroid_lon": 7.919975,
+  "centroid_lat": 5.946858,
+  "centroid_lon": 7.920171,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29323,7 +30434,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT09 MT10); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT09 MT10); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC34",
   "n_pins": 2,
   "pin_ids": [
@@ -29331,15 +30442,28 @@
    "MT10"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.946858,
+    7.920171
+   ],
+   [
+    5.944109,
+    7.919779
+   ]
+  ],
+  "cluster_rep_pin": "MT09",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC35-20270101",
   "name": "Mustafa-verified cluster VC35 (2 pins, MT12_batch) — Tier-2 candidate",
   "state": "Ebonyi",
   "lga": "Afikpo North",
-  "centroid_lat": 5.9515,
-  "centroid_lon": 7.944676,
+  "centroid_lat": 5.952523,
+  "centroid_lon": 7.944115,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29368,7 +30492,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT11 MT12); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (MT11 MT12); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found, system would not have proposed it). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC35",
   "n_pins": 2,
   "pin_ids": [
@@ -29376,7 +30500,20 @@
    "MT12"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    5.952523,
+    7.944115
+   ],
+   [
+    5.950477,
+    7.945237
+   ]
+  ],
+  "cluster_rep_pin": "MT11",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC36-20270101",
@@ -29384,7 +30521,7 @@
   "state": "Oyo",
   "lga": "Saki East",
   "centroid_lat": 8.875501,
-  "centroid_lon": 3.568752,
+  "centroid_lon": 3.568167,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29415,7 +30552,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY01 OY02 OY03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY01 OY02 OY03); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC36",
   "n_pins": 3,
   "pin_ids": [
@@ -29425,15 +30562,32 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara",
+  "lobe_pins": [
+   [
+    8.87446,
+    3.567885
+   ],
+   [
+    8.875501,
+    3.568167
+   ],
+   [
+    8.876543,
+    3.570203
+   ]
+  ],
+  "cluster_rep_pin": "OY02",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC37-20270101",
   "name": "Mustafa-verified cluster VC37 (2 pins, OY6_batch) — Tier-2 candidate",
   "state": "Oyo",
   "lga": "Saki East",
-  "centroid_lat": 8.85365,
-  "centroid_lon": 3.573454,
+  "centroid_lat": 8.853941,
+  "centroid_lon": 3.574272,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29464,7 +30618,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY04 OY05); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY04 OY05); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC37",
   "n_pins": 2,
   "pin_ids": [
@@ -29473,7 +30627,20 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara",
+  "lobe_pins": [
+   [
+    8.853941,
+    3.574272
+   ],
+   [
+    8.853359,
+    3.572636
+   ]
+  ],
+  "cluster_rep_pin": "OY04",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC38-20270101",
@@ -29512,7 +30679,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (OY06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC38",
   "n_pins": 1,
   "pin_ids": [
@@ -29520,15 +30687,24 @@
   ],
   "brand_new": false,
   "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
-  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara"
+  "state_source": "ADM1 point-in-polygon boundary audit 2027-01-01 (nga_adm1.geojson); corrected from Oyo/Kwara",
+  "lobe_pins": [
+   [
+    8.86352,
+    3.576332
+   ]
+  ],
+  "cluster_rep_pin": "OY06",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC39-20270101",
   "name": "Mustafa-verified cluster VC39 (32 pins, KG33_batch) — Tier-2 candidate",
   "state": "Kaduna",
   "lga": "Kagarko",
-  "centroid_lat": 9.458919,
-  "centroid_lon": 7.373158,
+  "centroid_lat": 9.458866,
+  "centroid_lon": 7.372291,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29559,7 +30735,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG01 KG02 KG03 KG04 KG05 KG06 KG07 KG08 KG09 KG10 KG11 KG12 KG13 KG14 KG15 KG16 KG17 KG18 KG19 KG20 KG21 KG23 KG24 KG25 KG26 KG27 KG28 KG29 KG30 KG31 KG32 KG33); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG01 KG02 KG03 KG04 KG05 KG06 KG07 KG08 KG09 KG10 KG11 KG12 KG13 KG14 KG15 KG16 KG17 KG18 KG19 KG20 KG21 KG23 KG24 KG25 KG26 KG27 KG28 KG29 KG30 KG31 KG32 KG33); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC39",
   "n_pins": 32,
   "pin_ids": [
@@ -29597,7 +30773,140 @@
    "KG33"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    9.453432,
+    7.380531
+   ],
+   [
+    9.458052,
+    7.373812
+   ],
+   [
+    9.457909,
+    7.374991
+   ],
+   [
+    9.458184,
+    7.372615
+   ],
+   [
+    9.453496,
+    7.371406
+   ],
+   [
+    9.451882,
+    7.368981
+   ],
+   [
+    9.452302,
+    7.366931
+   ],
+   [
+    9.449518,
+    7.362342
+   ],
+   [
+    9.448686,
+    7.362452
+   ],
+   [
+    9.449359,
+    7.363093
+   ],
+   [
+    9.450003,
+    7.36511
+   ],
+   [
+    9.457801,
+    7.371413
+   ],
+   [
+    9.460532,
+    7.372435
+   ],
+   [
+    9.458866,
+    7.372291
+   ],
+   [
+    9.461648,
+    7.372222
+   ],
+   [
+    9.463541,
+    7.37113
+   ],
+   [
+    9.462062,
+    7.370179
+   ],
+   [
+    9.460731,
+    7.369895
+   ],
+   [
+    9.460402,
+    7.368956
+   ],
+   [
+    9.466016,
+    7.369791
+   ],
+   [
+    9.463882,
+    7.363766
+   ],
+   [
+    9.462558,
+    7.379865
+   ],
+   [
+    9.463676,
+    7.384427
+   ],
+   [
+    9.455072,
+    7.381406
+   ],
+   [
+    9.454631,
+    7.378419
+   ],
+   [
+    9.461933,
+    7.381724
+   ],
+   [
+    9.463199,
+    7.383589
+   ],
+   [
+    9.465152,
+    7.377879
+   ],
+   [
+    9.466111,
+    7.376932
+   ],
+   [
+    9.466337,
+    7.378286
+   ],
+   [
+    9.464679,
+    7.376764
+   ],
+   [
+    9.463744,
+    7.377427
+   ]
+  ],
+  "cluster_rep_pin": "KG14",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC40-20270101",
@@ -29636,22 +30945,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG22); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG22); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC40",
   "n_pins": 1,
   "pin_ids": [
    "KG22"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    9.458287,
+    7.358441
+   ]
+  ],
+  "cluster_rep_pin": "KG22",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC41-20270101",
   "name": "Mustafa-verified cluster VC41 (4 pins, CH13_batch) — Tier-2 candidate",
   "state": "Kaduna",
   "lga": "Chikun",
-  "centroid_lat": 10.508356,
-  "centroid_lon": 7.467083,
+  "centroid_lat": 10.50785,
+  "centroid_lon": 7.466405,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29682,7 +31000,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH01 CH02 CH03 CH04); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH01 CH02 CH03 CH04); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC41",
   "n_pins": 4,
   "pin_ids": [
@@ -29692,15 +31010,36 @@
    "CH04"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    10.50785,
+    7.466405
+   ],
+   [
+    10.507001,
+    7.467426
+   ],
+   [
+    10.508588,
+    7.468203
+   ],
+   [
+    10.509984,
+    7.466299
+   ]
+  ],
+  "cluster_rep_pin": "CH01",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC42-20270101",
   "name": "Mustafa-verified cluster VC42 (2 pins, CH13_batch) — Tier-2 candidate",
   "state": "Kaduna",
   "lga": "Chikun",
-  "centroid_lat": 10.498234,
-  "centroid_lon": 7.462281,
+  "centroid_lat": 10.498855,
+  "centroid_lon": 7.462108,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29731,7 +31070,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH05 CH06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH05 CH06); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC42",
   "n_pins": 2,
   "pin_ids": [
@@ -29739,15 +31078,28 @@
    "CH06"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    10.498855,
+    7.462108
+   ],
+   [
+    10.497613,
+    7.462455
+   ]
+  ],
+  "cluster_rep_pin": "CH05",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC43-20270101",
   "name": "Mustafa-verified cluster VC43 (6 pins, CH13_batch) — Tier-2 candidate",
   "state": "Kaduna",
   "lga": "Chikun",
-  "centroid_lat": 10.502749,
-  "centroid_lon": 7.491727,
+  "centroid_lat": 10.502901,
+  "centroid_lon": 7.492487,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29778,7 +31130,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH07 CH08 CH09 CH10 CH11 CH12); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH07 CH08 CH09 CH10 CH11 CH12); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC43",
   "n_pins": 6,
   "pin_ids": [
@@ -29790,7 +31142,36 @@
    "CH12"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    10.501934,
+    7.494659
+   ],
+   [
+    10.502901,
+    7.492487
+   ],
+   [
+    10.501263,
+    7.491621
+   ],
+   [
+    10.504778,
+    7.490721
+   ],
+   [
+    10.502066,
+    7.485913
+   ],
+   [
+    10.503549,
+    7.494961
+   ]
+  ],
+  "cluster_rep_pin": "CH08",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC44-20270101",
@@ -29829,14 +31210,23 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH13); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (CH13); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC44",
   "n_pins": 1,
   "pin_ids": [
    "CH13"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    10.476131,
+    7.467391
+   ]
+  ],
+  "cluster_rep_pin": "CH13",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC45-20270101",
@@ -29875,22 +31265,31 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG34); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG34); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC45",
   "n_pins": 1,
   "pin_ids": [
    "KG34"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    9.433255,
+    7.356045
+   ]
+  ],
+  "cluster_rep_pin": "KG34",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC46-20270101",
   "name": "Mustafa-verified cluster VC46 (7 pins, KG8_batch) — Tier-2 candidate",
   "state": "Kaduna",
   "lga": "Kagarko",
-  "centroid_lat": 9.433673,
-  "centroid_lon": 7.408667,
+  "centroid_lat": 9.434713,
+  "centroid_lon": 7.407751,
   "area_ha": 1.0,
   "detection_source": "mustafa_verified_target_capture_2027-01-01",
   "verification_tier": "tier_2_ai_detected",
@@ -29921,7 +31320,7 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG35 KG36 KG37 KG38 KG39 KG40 KG41); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (KG35 KG36 KG37 KG38 KG39 KG40 KG41); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending.",
   "mustafa_verified_cluster": "VC46",
   "n_pins": 7,
   "pin_ids": [
@@ -29934,7 +31333,40 @@
    "KG41"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    9.432762,
+    7.409452
+   ],
+   [
+    9.430551,
+    7.408897
+   ],
+   [
+    9.435842,
+    7.41025
+   ],
+   [
+    9.435157,
+    7.408682
+   ],
+   [
+    9.434713,
+    7.407751
+   ],
+   [
+    9.434241,
+    7.407008
+   ],
+   [
+    9.432445,
+    7.408628
+   ]
+  ],
+  "cluster_rep_pin": "KG39",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  },
  {
   "site_id": "MV-VC47-20270101",
@@ -29973,13 +31405,22 @@
   "scene_id": "",
   "verified_eye": true,
   "component_class": "pit",
-  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NS01, T1; not Ogun — Abuja Municipal, FCT, 790 m from NG-000034); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Pointer box is a placeholder, not a pit outline. Licence alignment pending. T2-T8 Ogun pins in same batch already on map as MV-VC15/MV-VC16, not duplicated.",
+  "component_note": "Mustafa spotted and verified these workings himself 2027-01-01 (NS01, T1; not Ogun — Abuja Municipal, FCT, 790 m from NG-000034); published as Tier-2 candidate pending calibration, not a confirmed mine and not brand-new (human-found). Marker is the exact medoid tapped pin (never an averaged centroid); small lobe dots show every tapped pin in this complex; no pit outline yet. Licence alignment pending. T2-T8 Ogun pins in same batch already on map as MV-VC15/MV-VC16, not duplicated.",
   "mustafa_verified_cluster": "VC47",
   "n_pins": 1,
   "pin_ids": [
    "NS01"
   ],
   "brand_new": false,
-  "hold_status": "HOLD: Tier-2 candidate, no AI promotion"
+  "hold_status": "HOLD: Tier-2 candidate, no AI promotion",
+  "lobe_pins": [
+   [
+    8.922927,
+    7.328394
+   ]
+  ],
+  "cluster_rep_pin": "NS01",
+  "cluster_rep_method": "exact_medoid_tapped_pin",
+  "geometry_kind": "pointer_point_no_outline"
  }
 ]

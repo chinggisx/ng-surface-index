@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2027-01-01T15:15:00Z",
+ "updated_at_utc": "2027-01-01T15:20:00Z",
  "total_sites": 301,
  "confirmed_sites": 219,
  "multi_source_confirmed_sites": 219,
@@ -824,5 +824,17 @@
    "MV-VC38-20270101": "Oyo/Kwara -> Oyo"
   },
   "fct_label_normalised": 1
+ },
+ "changelog_2027_01_01_medoid_lobe_fix": {
+  "date": "2027-01-01",
+  "live_total": 301,
+  "mv_clusters_medoid_snapped": 47,
+  "lobe_pins_rendered": 238,
+  "placeholder_squares_replaced_with_point_markers": 210,
+  "real_outline_polygons_kept": 91,
+  "rule": "cluster rep = exact medoid tapped pin, never mean(lat/lon); 1 site count per complex, lobe dot per tapped pin",
+  "brand_new_mines": 0,
+  "ai_promotions": 0,
+  "hold": "HOLD locked"
  }
 }

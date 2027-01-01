@@ -608,6 +608,12 @@
       },
     }).addTo(map);
 
+    // Verified lobe dots: one small marker on every tapped pin of a
+    // Mustafa-verified complex. The complex still counts as 1 site;
+    // its representative marker sits on the exact medoid tapped pin
+    // (never an averaged centroid, which can land on empty forest).
+    app.lobeLayer = L.layerGroup().addTo(map);
+
     app.reticleLayer = L.layerGroup().addTo(map);
 
     map.on("click", (ev) => {
@@ -632,7 +638,16 @@
     const visibleCount = app.sitesFeatures.filter(
       (f) => !isHiddenByFeedback(f.properties.site_id)
     ).length;
-    document.getElementById("kpi-sites").textContent = (visibleCount || st.total_sites || 0).toLocaleString();
+    const siteCount = visibleCount || st.total_sites || 0;
+    document.getElementById("kpi-sites").textContent = siteCount.toLocaleString();
+    // Bind the update-details summary to the exact same count as
+    // 01 / SITES and the hazard banner so they can never drift
+    // (299 vs 300 contradiction, 2027-01-01 screenshot).
+    const updSummary = document.getElementById("update-summary-count");
+    if (updSummary) {
+      updSummary.textContent =
+        `UPDATE 2027-01-01 // ${siteCount.toLocaleString()} SITES ON MAP · HOLD ACTIVE`;
+    }
     const tiers = st.sites_by_tier || {};
     const multiActive =
       st.multi_source_confirmed_sites != null
@@ -756,6 +771,27 @@
     app.layerById.clear();
     app.siteLayer.clearLayers();
     app.siteLayer.addData({ type: "FeatureCollection", features: app.filteredSites });
+
+    if (app.lobeLayer) {
+      app.lobeLayer.clearLayers();
+      app.filteredSites.forEach((f) => {
+        const lobes = f.properties.lobe_pins;
+        if (!Array.isArray(lobes) || lobes.length < 2) return;
+        const s = polyStyle(f.properties);
+        lobes.forEach(([lat, lon]) => {
+          L.circleMarker([lat, lon], {
+            radius: 3.5, color: s.color, weight: 1.5,
+            fillColor: s.fillColor, fillOpacity: 0.9,
+          })
+            .on("click", (ev) => {
+              if (app.probeMode) return;
+              L.DomEvent.stopPropagation(ev);
+              selectSite(f.properties.site_id, false);
+            })
+            .addTo(app.lobeLayer);
+        });
+      });
+    }
 
     const renderLimit = app.siteRenderLimit || 150;
     const totalSites = app.filteredSites.length;
