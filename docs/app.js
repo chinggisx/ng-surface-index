@@ -184,78 +184,225 @@
 
 
   function initTargetCrosshair(map) {
+    const STORAGE_KEY = "ng_s01_target_captures_v1";
+    const crosshairEl = document.getElementById("target-crosshair");
+    const barEl = document.getElementById("target-bar");
     const coordsEl = document.getElementById("target-coords");
     const zoomEl = document.getElementById("target-zoom");
+    const btnCapture = document.getElementById("btn-target-capture");
+    const btnCopy = document.getElementById("btn-target-copy");
+    const btnList = document.getElementById("btn-target-list");
+    const listCountEl = document.getElementById("target-list-n");
+    const btnUndo = document.getElementById("btn-target-undo");
     const listEl = document.getElementById("target-list");
-    const itemsEl = document.getElementById("target-items");
     const countEl = document.getElementById("target-count");
-    const listBtn = document.getElementById("btn-target-list");
-    const listN = document.getElementById("target-list-n");
-    let listOpen = false;
-    if (!coordsEl) return;
-    const KEY = "ng_s01_target_captures_v1";
+    const itemsEl = document.getElementById("target-items");
+    const btnCopyAll = document.getElementById("btn-target-copy-all");
+    const btnClear = document.getElementById("btn-target-clear");
+    const btnClose = document.getElementById("btn-target-close");
+    if (!coordsEl || !btnCapture) return;
+
     let captures = [];
-    try { captures = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { captures = []; }
-    const layer = L.layerGroup().addTo(map);
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(raw)) captures = raw;
+    } catch (_) {}
+
+    let listOpen = false;
+    let lastDeleted = null;
+    let undoTimer = 0;
+    let rafId = 0;
+    let flashTimers = new WeakMap();
+    const markerLayer = L.layerGroup().addTo(map);
+
     const fmt = (c) => `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`;
-    function copyText(text, btn) {
-      const done = () => { if (btn) { const o = btn.textContent; btn.textContent = "COPIED ✓"; setTimeout(() => { btn.textContent = o; }, 1200); } };
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(captures)); } catch (_) {}
+    }
+
+    function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallback());
-      } else fallback();
-      function fallback() {
-        const ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
-        ta.remove(); done();
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
       }
     }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function flashEl(el, label, ms = 1100) {
+      const orig = el.dataset.origLabel || el.textContent;
+      el.dataset.origLabel = orig;
+      el.textContent = label;
+      clearTimeout(flashTimers.get(el));
+      flashTimers.set(el, setTimeout(() => { el.textContent = orig; }, ms));
+    }
+
+    function showUndo(snapshot) {
+      lastDeleted = snapshot;
+      if (btnUndo) btnUndo.classList.remove("hidden");
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        lastDeleted = null;
+        if (btnUndo) btnUndo.classList.add("hidden");
+      }, 4000);
+    }
+
+    function setListOpen(open) {
+      listOpen = open && captures.length > 0;
+      listEl.classList.toggle("hidden", !listOpen);
+      btnList.setAttribute("aria-expanded", String(listOpen));
+    }
+
     function render() {
-      layer.clearLayers();
-      captures.forEach((c, i) => {
-        L.circleMarker([c.lat, c.lng], { radius: 4, color: "#ffffff", weight: 1.5, fillColor: "#0a0a0a", fillOpacity: 1 })
-          .bindTooltip(`T${i + 1} · ${fmt(c)}`, { permanent: false })
-          .addTo(layer);
-      });
-      countEl.textContent = `CAPTURED ${captures.length} — TAP TO COPY`;
-      if (listN) listN.textContent = String(captures.length);
-      if (listBtn) {
-        listBtn.classList.toggle("hidden", captures.length === 0);
-        listBtn.setAttribute("aria-expanded", String(listOpen && captures.length > 0));
-      }
-      listEl.classList.toggle("hidden", !listOpen || captures.length === 0);
+      markerLayer.clearLayers();
+      const n = captures.length;
+      btnList.classList.toggle("hidden", n === 0);
+      listCountEl.textContent = String(n);
+      countEl.textContent = `CAPTURED ${n}`;
+      if (n === 0) setListOpen(false);
+
       itemsEl.innerHTML = "";
-      captures.forEach((c, i) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "target-item";
-        b.innerHTML = `<b>T${i + 1}</b><span>${fmt(c)}</span><span>⧉</span>`;
-        b.addEventListener("click", () => copyText(fmt(c), null));
-        itemsEl.appendChild(b);
+      captures.forEach((cap, idx) => {
+        L.circleMarker([cap.lat, cap.lng], {
+          radius: 3.5,
+          color: "#ffffff",
+          weight: 1.5,
+          fillColor: "#0a0a0a",
+          fillOpacity: 1,
+          interactive: true,
+        }).bindTooltip(`T${idx + 1} · ${cap.lat.toFixed(6)}, ${cap.lng.toFixed(6)}`, {
+          direction: "top",
+          offset: [0, -4],
+        }).addTo(markerLayer);
+
+        const row = document.createElement("div");
+        row.className = "target-row";
+
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        itemBtn.className = "target-item";
+        itemBtn.innerHTML = `<b>T${idx + 1}</b><span>${cap.lat.toFixed(6)}, ${cap.lng.toFixed(6)}</span>`;
+        itemBtn.addEventListener("click", () => {
+          const txt = `${cap.lat.toFixed(6)}, ${cap.lng.toFixed(6)}`;
+          copyText(txt);
+          map.panTo([cap.lat, cap.lng], { animate: true });
+          flashEl(itemBtn.querySelector("span"), "COPIED ✓", 900);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "target-del";
+        delBtn.setAttribute("aria-label", `Delete T${idx + 1}`);
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showUndo(captures.slice());
+          captures.splice(idx, 1);
+          save();
+          render();
+        });
+
+        row.appendChild(itemBtn);
+        row.appendChild(delBtn);
+        itemsEl.appendChild(row);
       });
-      try { localStorage.setItem(KEY, JSON.stringify(captures)); } catch (e) {}
     }
-    function update() {
+
+    function updateCoords() {
       const c = map.getCenter();
       coordsEl.textContent = fmt(c);
-      zoomEl.textContent = `ZOOM ${map.getZoom()} · PAN MAP, TARGET STAYS CENTRE`;
+      if (zoomEl) zoomEl.textContent = `z${map.getZoom()}`;
     }
-    map.on("move zoom moveend zoomend drag", update);
-    update(); render();
-    document.getElementById("btn-target-capture").addEventListener("click", (ev) => {
-      const c = map.getCenter();
-      captures.push({ lat: c.lat, lng: c.lng, zoom: map.getZoom(), at: new Date().toISOString() });
-      listOpen = false; render(); copyText(fmt(c), ev.currentTarget);
-    });
-    document.getElementById("btn-target-copy").addEventListener("click", (ev) => copyText(fmt(map.getCenter()), ev.currentTarget));
-    document.getElementById("btn-target-copy-all").addEventListener("click", (ev) =>
-      copyText(captures.map((c, i) => `T${i + 1}: ${fmt(c)}`).join("\n"), ev.currentTarget));
-    document.getElementById("btn-target-clear").addEventListener("click", () => { captures = []; listOpen = false; render(); });
-    if (listBtn) listBtn.addEventListener("click", () => { listOpen = !listOpen; render(); });
-    const closeBtn = document.getElementById("btn-target-close");
-    if (closeBtn) closeBtn.addEventListener("click", () => { listOpen = false; render(); });
-  }
 
+    function scheduleUpdate() {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        updateCoords();
+      });
+    }
+
+    map.on("movestart zoomstart", () => {
+      if (crosshairEl) crosshairEl.classList.add("is-moving");
+      if (barEl) barEl.classList.add("is-moving");
+      if (listOpen) setListOpen(false);
+      scheduleUpdate();
+    });
+    map.on("move zoom", scheduleUpdate);
+    map.on("moveend zoomend", () => {
+      if (crosshairEl) crosshairEl.classList.remove("is-moving");
+      if (barEl) barEl.classList.remove("is-moving");
+      updateCoords();
+    });
+
+    btnCapture.addEventListener("click", () => {
+      const c = map.getCenter();
+      const entry = {
+        lat: Number(c.lat.toFixed(6)),
+        lng: Number(c.lng.toFixed(6)),
+        zoom: map.getZoom(),
+        at: new Date().toISOString(),
+      };
+      captures.push(entry);
+      save();
+      setListOpen(false);
+      render();
+      copyText(fmt(c));
+      flashEl(btnCapture, "SAVED ✓");
+    });
+
+    btnCopy.addEventListener("click", () => {
+      const c = map.getCenter();
+      copyText(fmt(c));
+      flashEl(coordsEl, "COPIED ✓", 900);
+    });
+
+    btnList.addEventListener("click", () => setListOpen(!listOpen));
+    if (btnClose) btnClose.addEventListener("click", () => setListOpen(false));
+
+    if (btnCopyAll) {
+      btnCopyAll.addEventListener("click", () => {
+        const lines = captures.map((c, i) => `T${i + 1}: ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} (z${c.zoom ?? ""})`);
+        copyText(lines.join("\n"));
+        flashEl(btnCopyAll, "COPIED ✓");
+      });
+    }
+
+    if (btnClear) {
+      btnClear.addEventListener("click", () => {
+        if (!captures.length) return;
+        showUndo(captures.slice());
+        captures = [];
+        save();
+        render();
+      });
+    }
+
+    if (btnUndo) {
+      btnUndo.addEventListener("click", () => {
+        if (!lastDeleted) return;
+        captures = lastDeleted;
+        lastDeleted = null;
+        clearTimeout(undoTimer);
+        btnUndo.classList.add("hidden");
+        save();
+        render();
+      });
+    }
+
+    updateCoords();
+    render();
+  }
   function initMap() {
     const map = L.map("map", { zoomControl: true, preferCanvas: true }).setView([8.8, 7.5], 6);
     const sat = L.tileLayer(
@@ -278,7 +425,7 @@
       pointToLayer: (feat, latlng) => {
         const s = polyStyle(feat.properties);
         return L.circleMarker(latlng, {
-          radius: 5, color: s.color, weight: 2,
+          radius: 4.5, color: s.color, weight: 2,
           fillColor: s.fillColor, fillOpacity: 0.85,
         });
       },

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./styles.css?v=20270101-target3" />
+  <link rel="stylesheet" href="./styles.css?v=34004219" />
 </head>
 <body>
   <header class="masthead">
@@ -249,15 +249,30 @@
 
     <section class="map-pane">
       <div id="map"></div>
-      <div class="target-crosshair" aria-hidden="true"><span class="tc-ring"></span><span class="tc-h"></span><span class="tc-v"></span><span class="tc-dot"></span></div>
+      <div class="target-crosshair" id="target-crosshair" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+          <path class="tc-ticks" d="M12 1v6M12 17v6M1 12h6M17 12h6"/>
+          <circle class="tc-pin" cx="12" cy="12" r="1.25"/>
+        </svg>
+      </div>
       <div class="target-bar" id="target-bar">
-        <div class="target-readout"><span id="target-coords">—, —</span><span id="target-zoom"></span></div>
+        <button type="button" class="target-readout" id="btn-target-copy" title="Tap to copy centre coordinate">
+          <span id="target-coords">—, —</span>
+          <span id="target-zoom"></span>
+        </button>
         <button type="button" class="target-btn target-capture" id="btn-target-capture">CAPTURE</button>
-        <button type="button" class="target-btn" id="btn-target-copy">COPY</button>
-        <button type="button" class="target-btn hidden" id="btn-target-list" aria-expanded="false">LIST <span id="target-list-n">0</span></button>
+        <button type="button" class="target-btn hidden" id="btn-target-list" aria-expanded="false">
+          <span class="tl-dot" aria-hidden="true"></span>LIST <span id="target-list-n">0</span>
+        </button>
+        <button type="button" class="target-btn hidden" id="btn-target-undo">UNDO</button>
       </div>
       <div class="target-list hidden" id="target-list">
-        <div class="target-list-head"><span id="target-count">CAPTURED 0</span><button type="button" id="btn-target-copy-all">COPY ALL</button><button type="button" id="btn-target-clear">CLEAR</button><button type="button" id="btn-target-close" aria-label="Close list">×</button></div>
+        <div class="target-list-head">
+          <span id="target-count">CAPTURED 0</span>
+          <button type="button" id="btn-target-copy-all">COPY ALL</button>
+          <button type="button" id="btn-target-clear">CLEAR</button>
+          <button type="button" id="btn-target-close" aria-label="Close list">×</button>
+        </div>
         <div class="target-items" id="target-items"></div>
       </div>
       <div class="map-index-strip">
@@ -274,6 +289,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./app.js?v=20270101-target3"></script>
+  <script src="./app.js?v=792641eb"></script>
 </body>
 </html>
